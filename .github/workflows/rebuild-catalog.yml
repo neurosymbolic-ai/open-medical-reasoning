@@ -1,0 +1,58 @@
+name: Rebuild Repository Catalog on Main
+
+on:
+  push:
+    branches: [ main ]
+    paths-ignore:
+      - "catalog.jsonld"
+      - "NOTICE"
+      - "README.md"
+      - "LICENSE"
+      - "LICENSES/**"
+  workflow_dispatch:
+
+concurrency:
+  group: rebuild-catalog-main
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  rebuild-catalog:
+    name: Rebuild catalog.jsonld, NOTICE & README.md
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Regenerate root index & legal ledger
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git pull --rebase origin main
+          curl -Ls https://sh.jbang.dev | bash -s - .github/scripts/RebuildCatalog.java
+          git status --porcelain
+          if [ -n "$(git status --porcelain)" ]; then
+            git add catalog.jsonld NOTICE README.md LICENSES
+            git commit -m "chore(catalog): regenerate catalog.jsonld, NOTICE, README.md, and LICENSES [skip ci]"
+            git push origin HEAD:main || (
+              git reset --hard origin/main
+              git pull --rebase origin main
+              ~/.jbang/bin/jbang .github/scripts/RebuildCatalog.java
+              if [ -n "$(git status --porcelain)" ]; then
+                git add catalog.jsonld NOTICE README.md LICENSES
+                git commit -m "chore(catalog): regenerate catalog.jsonld, NOTICE, README.md, and LICENSES [skip ci]"
+                git push origin HEAD:main
+              fi
+            )
+          fi
