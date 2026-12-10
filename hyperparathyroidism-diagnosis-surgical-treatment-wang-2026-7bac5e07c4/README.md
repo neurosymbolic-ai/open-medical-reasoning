@@ -2,7 +2,7 @@
 
 # Hyperparathyroidism: Diagnosis and Surgical Treatment (Wang & Yu, 2026) — Neuro-Symbolic AI KnowledgeModule for YPipe
 
-> **[Run this study locally in YPipe](https://ypipe.com/reasoning/?knowledgemodule=https://github.com/neurosymbolic-ai/open-medical-reasoning/blob/main/hyperparathyroidism-diagnosis-surgical-treatment-wang-2026-7bac5e07c4/hyperparathyroidism-diagnosis-surgical-treatment-wang-2026-7bac5e07c4.knowledgemodule.ypipe)** — opens directly in your local YPipe 2.0 Neuro-Symbolic Manifold Engine with this KnowledgeModule pre-loaded.
+[![Run Hyperparathyroidism: Diagnosis and Surgical Treatment (Wang & Yu, 2026) locally in YPipe](https://img.shields.io/badge/Run_Locally_in_YPipe-Launch_YAgent-0F62FE?style=for-the-badge&logo=rocket&logoColor=white)](https://ypipe.com/reasoning/?knowledgemodule=https://github.com/neurosymbolic-ai/open-medical-reasoning/blob/main/hyperparathyroidism-diagnosis-surgical-treatment-wang-2026-7bac5e07c4/hyperparathyroidism-diagnosis-surgical-treatment-wang-2026-7bac5e07c4.knowledgemodule.ypipe) [![Hyperparathyroidism: Diagnosis and Surgical Treatment (Wang & Yu, 2026) — Study Detail Page on ypipe.com](https://img.shields.io/badge/Study_Detail_Page-ypipe.com%2Freasoning-1F2937?style=for-the-badge&logo=bookstack&logoColor=white)](https://ypipe.com/reasoning/open-medical-reasoning/hyperparathyroidism-diagnosis-surgical-treatment-wang-2026-7bac5e07c4/)
 
 This repository directory contains the machine-verifiable **neuro-symbolic AI** symbolization of **Hyperparathyroidism: Diagnosis and Surgical Treatment (Wang & Yu, 2026)** (_Frontiers in Endocrinology_, 2026, PMID: [42434307](https://pubmed.ncbi.nlm.nih.gov/42434307/), DOI: [10.3389/fendo.2026.1809252](https://doi.org/10.3389/fendo.2026.1809252)), packaged as an executable KnowledgeModule for **[YPipe](https://ypipe.com)** — **The Sovereign AI Platform**. Built for the **neuro-symbolic YPipe Manifold Engine**, this module combines local and on-premise **800M–32B** language models with deterministic symbolic rules, half-open parameter ranges, algebraic formulas, and RDF/SKOS ontology triples so domain thresholds execute with zero arithmetic or threshold hallucination.
 
@@ -16,7 +16,7 @@ This repository directory contains the machine-verifiable **neuro-symbolic AI** 
 > [!NOTE]
 > **AI-Generated Content Notice:** All KnowledgeModules, symbolic rules, formulas, ontology triples, summaries, and documentation in this repository are **AI-generated** via automated symbolization of published medical studies and clinical guidelines. Always verify outputs against the authoritative primary publication.
 
-**KnowledgeModuleID:** `7d63a5c9-ab17-405b-abd2-1f816b13d098` · **Slug:** `hyperparathyroidism-diagnosis-surgical-treatment-wang-2026-7bac5e07c4` · **Domain:** `medicine` · **Document Type:** `practice_guideline` · **PMID:** [42434307](https://pubmed.ncbi.nlm.nih.gov/42434307/) · **DOI:** [10.3389/fendo.2026.1809252](https://doi.org/10.3389/fendo.2026.1809252) · **License:** `CC-BY-4.0` · **Status:** `active` · **Review:** `draft` · **Extracted:** `2026-12-10T14:56:22.646745Z` (v2.0.0)
+**KnowledgeModuleID:** `7d63a5c9-ab17-405b-abd2-1f816b13d098` · **Slug:** `hyperparathyroidism-diagnosis-surgical-treatment-wang-2026-7bac5e07c4` · **Domain:** `medicine` · **Document Type:** `practice_guideline` · **PMID:** [42434307](https://pubmed.ncbi.nlm.nih.gov/42434307/) · **DOI:** [10.3389/fendo.2026.1809252](https://doi.org/10.3389/fendo.2026.1809252) · **License:** `CC-BY-4.0` · **Status:** `active` · **Review:** `draft` · **Extracted:** `2026-12-10T15:01:26.266323Z` (v2.0.0)
 
 - **Classification Areas:** `endocrinology/hyperparathyroidism` · `surgery/endocrine-surgery` · `nephrology/mineral-metabolism`
 - **Keywords:** `hyperparathyroidism` · `primary hyperparathyroidism` · `normocalcemic primary hyperparathyroidism` · `secondary hyperparathyroidism` · `tertiary hyperparathyroidism` · `parathyroidectomy` · `minimally invasive parathyroidectomy` · `bilateral neck exploration` · `intraoperative PTH monitoring` · `fluorocholine PET/CT` · `hungry bone syndrome` · `familial hypocalciuric hypercalcemia`
@@ -27,14 +27,10 @@ Comprehensive clinical review and surgical management framework for primary, nor
 
 ## Run & Reproduce Locally
 
-This neuro-symbolic AI study and its underlying knowledge module are indexed in the **[YPipe Reasoning Hub](https://ypipe.com/reasoning/?knowledgemodule=https://github.com/neurosymbolic-ai/open-medical-reasoning/blob/main/hyperparathyroidism-diagnosis-surgical-treatment-wang-2026-7bac5e07c4/hyperparathyroidism-diagnosis-surgical-treatment-wang-2026-7bac5e07c4.knowledgemodule.ypipe)**.
+This neuro-symbolic AI study and its underlying knowledge module are indexed on the **[YPipe Reasoning Hub](https://ypipe.com/reasoning/open-medical-reasoning/hyperparathyroidism-diagnosis-surgical-treatment-wang-2026-7bac5e07c4/)**.
 
-- **Direct Launch & Local Execution:** Open **[Hyperparathyroidism: Diagnosis and Surgical Treatment (Wang & Yu, 2026) on ypipe.com/reasoning](https://ypipe.com/reasoning/?knowledgemodule=https://github.com/neurosymbolic-ai/open-medical-reasoning/blob/main/hyperparathyroidism-diagnosis-surgical-treatment-wang-2026-7bac5e07c4/hyperparathyroidism-diagnosis-surgical-treatment-wang-2026-7bac5e07c4.knowledgemodule.ypipe)** to load and run this module directly in the local YPipe desktop runtime (`llama.cpp` + deterministic symbolic verification) without sending data to external cloud APIs.
-- **Reproducibility:** Use the hosted study page to inspect the reasoning trace, compare neurosymbolic AI execution against standard LLM baselines, and reproduce the benchmark results on local hardware.
-
-### Verification Summary
-
-- **Verification Gate:** **VERIFIED** (`17/17` simulation tests passed · `810` ontology triples · `30` symbolic rules)
+- **Study Detail Page & Reasoning Trace:** Browse **[Hyperparathyroidism: Diagnosis and Surgical Treatment (Wang & Yu, 2026) on ypipe.com/reasoning](https://ypipe.com/reasoning/open-medical-reasoning/hyperparathyroidism-diagnosis-surgical-treatment-wang-2026-7bac5e07c4/)** to inspect the hosted study overview, neuro-symbolic reasoning trace, and benchmark reproducibility notes.
+- **Direct Launch & Local Execution:** **[Run Hyperparathyroidism: Diagnosis and Surgical Treatment (Wang & Yu, 2026) locally in YPipe / YAgent](https://ypipe.com/reasoning/?knowledgemodule=https://github.com/neurosymbolic-ai/open-medical-reasoning/blob/main/hyperparathyroidism-diagnosis-surgical-treatment-wang-2026-7bac5e07c4/hyperparathyroidism-diagnosis-surgical-treatment-wang-2026-7bac5e07c4.knowledgemodule.ypipe)** to pre-load and execute this module directly in the local YPipe desktop runtime (`llama.cpp` + deterministic symbolic verification) without sending data to external cloud APIs.
 
 ## Neuro-Symbolic AI Execution in YPipe
 
