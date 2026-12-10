@@ -33,9 +33,11 @@ We believe that publishing structured, machine-verifiable **symbolized medical k
 > **AI-Generated Content Notice:** All KnowledgeModules, symbolic rules, formulas, ontology triples, summaries, and documentation in this repository are **AI-generated** via automated symbolization of published medical studies and clinical guidelines. Always verify outputs against the authoritative primary publication.
 
 <!-- MODULES-TABLE:START -->
-## Modules (0)
+## Modules (1)
 
-_No modules published yet._
+| Study | Areas & Keywords | License | Links |
+| --- | --- | --- | --- |
+| **[Hyperparathyroidism: Diagnosis and Surgical Treatment (Wang & Yu, 2026)](hyperparathyroidism-diagnosis-surgical-treatment-wang-2026-7bac5e07c4/README.md)**<br>[`hyperparathyroidism-diagnosis-surgical-treatment-wang-2026-7bac5e07c4`](hyperparathyroidism-diagnosis-surgical-treatment-wang-2026-7bac5e07c4/) | `endocrinology/hyperparathyroidism`, `surgery/endocrine-surgery`, `nephrology/mineral-metabolism`<details><summary>12 keywords</summary><code>hyperparathyroidism</code>, <code>primary hyperparathyroidism</code>, <code>normocalcemic primary hyperparathyroidism</code>, <code>secondary hyperparathyroidism</code>, <code>tertiary hyperparathyroidism</code>, <code>parathyroidectomy</code>, <code>minimally invasive parathyroidectomy</code>, <code>bilateral neck exploration</code>, <code>intraoperative PTH monitoring</code>, <code>fluorocholine PET/CT</code>, <code>hungry bone syndrome</code>, <code>familial hypocalciuric hypercalcemia</code></details> | `CC-BY-4.0` | [Overview](hyperparathyroidism-diagnosis-surgical-treatment-wang-2026-7bac5e07c4/README.md) · [Details](hyperparathyroidism-diagnosis-surgical-treatment-wang-2026-7bac5e07c4/structureddetails.md) · [NOTICE](hyperparathyroidism-diagnosis-surgical-treatment-wang-2026-7bac5e07c4/NOTICE)<br>[DOI](https://doi.org/10.3389/fendo.2026.1809252) · [Source](https://pmc.ncbi.nlm.nih.gov/articles/PMC13350269/) |
 <!-- MODULES-TABLE:END -->
 
 ## Repository Directory Structure
