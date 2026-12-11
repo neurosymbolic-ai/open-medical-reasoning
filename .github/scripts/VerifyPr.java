@@ -97,40 +97,47 @@ public class VerifyPr {
         List<String> warnings = new ArrayList<>();
         Set<String> slugs = new LinkedHashSet<>();
 
-        for (String relPath : touched) {
-            Path p = Path.of(relPath);
-            String first = p.getName(0).toString();
-            if (p.getNameCount() == 1 && ROOT_RESERVED.contains(first)) {
-                errors.add("Root index file '" + relPath
-                        + "' must NOT be modified in module PRs (rebuilt automatically on main post-merge).");
-                continue;
-            }
-            if (".github".equals(first)) {
-                errors.add("Module PR must not modify workflow/schema files: " + relPath);
-                continue;
-            }
-            if ("LICENSES".equals(first) || "licenses".equals(first)) {
-                continue;
-            }
-            slugs.add(first);
-        }
-
-        if (slugs.isEmpty()) {
-            errors.add("PR did not include any <slug>/ module directory.");
-        } else if (slugs.size() > 1) {
-            errors.add("Each PR must contain exactly ONE KnowledgeModule slug, found: " + slugs);
+        boolean isRootDocsOnlyPr = touched.stream().allMatch(VerifyPr::isAllowedRootDocsPath);
+        if (isRootDocsOnlyPr) {
+            verifyRootDocsPr(repoRoot, touched, errors);
         } else {
-            String slug = slugs.iterator().next();
-            if (!slug.matches("^[a-z0-9][a-z0-9-]*$")) {
-                errors.add("Invalid module slug '" + slug + "' (must match ^[a-z0-9][a-z0-9-]*$).");
+            for (String relPath : touched) {
+                Path p = Path.of(relPath);
+                String first = p.getName(0).toString();
+                if (p.getNameCount() == 1 && ROOT_RESERVED.contains(first)) {
+                    errors.add("Root index file '" + relPath
+                            + "' must NOT be modified in module PRs (rebuilt automatically on main post-merge).");
+                    continue;
+                }
+                if (".github".equals(first)) {
+                    errors.add("Module PR must not modify workflow/schema files: " + relPath);
+                    continue;
+                }
+                if ("LICENSES".equals(first) || "licenses".equals(first)) {
+                    continue;
+                }
+                slugs.add(first);
+            }
+
+            if (slugs.isEmpty()) {
+                errors.add("PR did not include any <slug>/ module directory.");
+            } else if (slugs.size() > 1) {
+                errors.add("Each PR must contain exactly ONE KnowledgeModule slug, found: " + slugs);
             } else {
-                verifyModule(repoRoot, schemasDir, slug, errors, warnings);
+                String slug = slugs.iterator().next();
+                if (!slug.matches("^[a-z0-9][a-z0-9-]*$")) {
+                    errors.add("Invalid module slug '" + slug + "' (must match ^[a-z0-9][a-z0-9-]*$).");
+                } else {
+                    verifyModule(repoRoot, schemasDir, slug, errors, warnings);
+                }
             }
         }
 
         StringBuilder summary = new StringBuilder();
         summary.append("## YPipe KnowledgeModule PR Verification Gate (Java · ypipe.com/v2)\n\n");
-        if (!slugs.isEmpty()) {
+        if (isRootDocsOnlyPr) {
+            summary.append("- **PR Type:** `Root Repository Docs & Assets Update`\n");
+        } else if (!slugs.isEmpty()) {
             summary.append("- **Module Slug(s):** `").append(String.join(", ", slugs)).append("`\n");
         }
         summary.append("- **Files Inspected:** `").append(touched.size()).append("`\n");
@@ -164,6 +171,64 @@ public class VerifyPr {
 
         if (!errors.isEmpty()) {
             System.exit(1);
+        }
+    }
+
+    private static final Set<String> ROOT_DOCS_ALLOWED_EXTENSIONS = Set.of(
+            ".md", ".txt", ".cff");
+
+    private static boolean isAllowedRootDocsPath(String relPath) {
+        if (relPath == null || relPath.isBlank()) {
+            return false;
+        }
+        String normalized = relPath.replace('\\', '/');
+        if (normalized.startsWith("assets/")) {
+            return true;
+        }
+        // Top-level repository documentation/metadata files (e.g. README.md, AGENTS.md, CONTRIBUTING.md, llms.txt, CITATION.cff)
+        // Explicitly excludes auto-generated/legal umbrella files (catalog.jsonld, NOTICE, LICENSE) and .github/
+        if (!normalized.contains("/")) {
+            if ("catalog.jsonld".equals(normalized) || "NOTICE".equals(normalized) || "LICENSE".equals(normalized)) {
+                return false;
+            }
+            String lower = normalized.toLowerCase(Locale.ROOT);
+            return ROOT_DOCS_ALLOWED_EXTENSIONS.stream().anyMatch(lower::endsWith);
+        }
+        return false;
+    }
+
+    private static void verifyRootDocsPr(Path repoRoot, List<String> touched, List<String> errors) throws IOException {
+        Set<String> allowedAssetExts = Set.of(".gif", ".png", ".jpg", ".jpeg", ".webp", ".svg");
+        long maxAssetBytes = 10L * 1024L * 1024L;
+        for (String relPath : touched) {
+            String normalized = relPath.replace('\\', '/');
+            Path full = repoRoot.resolve(normalized);
+            if ("README.md".equals(normalized)) {
+                if (!Files.isRegularFile(full)) {
+                    errors.add("Root README.md must not be deleted.");
+                    continue;
+                }
+                String content = Files.readString(full, StandardCharsets.UTF_8);
+                int startIdx = content.indexOf("<!-- MODULES-TABLE:START -->");
+                int endIdx = startIdx >= 0 ? content.indexOf("<!-- MODULES-TABLE:END -->", startIdx) : -1;
+                if (startIdx < 0 || endIdx < 0) {
+                    errors.add("Root README.md must preserve both <!-- MODULES-TABLE:START --> and <!-- MODULES-TABLE:END --> markers.");
+                }
+            } else if (normalized.startsWith("assets/")) {
+                if (!Files.isRegularFile(full)) {
+                    continue;
+                }
+                String lower = normalized.toLowerCase(Locale.ROOT);
+                boolean extOk = allowedAssetExts.stream().anyMatch(lower::endsWith);
+                if (!extOk) {
+                    errors.add("Disallowed asset file type under assets/: " + normalized
+                            + " (allowed: " + allowedAssetExts + ")");
+                }
+                long size = Files.size(full);
+                if (size > maxAssetBytes) {
+                    errors.add("Asset file exceeds 10 MB GitHub limit: " + normalized + " (" + size + " bytes)");
+                }
+            }
         }
     }
 
