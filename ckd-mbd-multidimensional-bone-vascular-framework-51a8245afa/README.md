@@ -1,4 +1,4 @@
-<!-- Risk & Liability: Automated neuro-symbolic symbolization provided "AS IS" FOR USE AT YOUR OWN RISK without warranty; not medical, legal, financial, or professional advice. | KnowledgeModuleID: a2ac0d09-3b63-3b7f-a8fe-8c74198fc235 | SPDX-FileCopyrightText: 2026 Guanting Chen, Tao Li, Kang Yang et al.. Chronic kidney disease–mineral and bone disorder as multidimensional bone–vascular risk framework: from biochemical control to risk-and context-guided care. Frontiers in Endocrinology (2026). DOI: 10.3389/fendo.2026.1954515. License: CC-BY-4.0 | SPDX-License-Identifier: CC-BY-4.0 | Source Attribution: Guanting Chen, Tao Li, Kang Yang et al.. Chronic kidney disease–mineral and bone disorder as multidimensional bone–vascular risk framework: from biochemical control to risk-and context-guided care. Frontiers in Endocrinology (2026). DOI: 10.3389/fendo.2026.1954515. License: CC-BY-4.0 | License Details: Module: ./LICENSE, ./NOTICE, ./ckd-mbd-multidimensional-bone-vascular-framework-51a8245afa.provenance.ypipe -->
+<!-- Risk & Liability: Automated neuro-symbolic symbolization provided "AS IS" FOR USE AT YOUR OWN RISK without warranty; not medical, legal, financial, or professional advice. | KnowledgeModuleID: a2ac0d09-3b63-3b7f-a8fe-8c74198fc235 | SPDX-FileCopyrightText: 2026 Chronic kidney disease–mineral and bone disorder as multidimensional bone–vascular risk framework: from biochemical control to risk-and context-guided care. Frontiers in Endocrinology (2026). DOI: 10.3389/fendo.2026.1954515. License: CC-BY-4.0 | SPDX-License-Identifier: CC-BY-4.0 | Source Attribution: Chronic kidney disease–mineral and bone disorder as multidimensional bone–vascular risk framework: from biochemical control to risk-and context-guided care. Frontiers in Endocrinology (2026). DOI: 10.3389/fendo.2026.1954515. License: CC-BY-4.0 | License Details: Module: ./LICENSE, ./NOTICE, ./ckd-mbd-multidimensional-bone-vascular-framework-51a8245afa.provenance.ypipe -->
 
 # Chronic Kidney Disease–Mineral and Bone Disorder as Multidimensional Bone–Vascular Risk Framework — Neuro-Symbolic AI KnowledgeModule for YPipe
 
@@ -16,9 +16,10 @@ This repository directory contains the machine-verifiable **neuro-symbolic AI** 
 > [!NOTE]
 > **AI-Generated Content Notice:** All KnowledgeModules, symbolic rules, formulas, ontology triples, summaries, and documentation in this repository are **AI-generated** via automated symbolization of published medical studies and clinical guidelines. Always verify outputs against the authoritative primary publication.
 
-**KnowledgeModuleID:** `a2ac0d09-3b63-3b7f-a8fe-8c74198fc235` · **Slug:** `ckd-mbd-multidimensional-bone-vascular-framework-51a8245afa` · **Domain:** `medicine` · **Document Type:** `research_article` · **PMID:** [43022898](https://pubmed.ncbi.nlm.nih.gov/43022898/) · **DOI:** [10.3389/fendo.2026.1954515](https://doi.org/10.3389/fendo.2026.1954515) · **License:** `CC-BY-4.0` · **Status:** `active` · **Review:** `auto_reviewed` · **Extracted:** `2026-12-22T18:05:19.154533119Z` (v2.0.0)
+**KnowledgeModuleID:** `a2ac0d09-3b63-3b7f-a8fe-8c74198fc235` · **Slug:** `ckd-mbd-multidimensional-bone-vascular-framework-51a8245afa` · **Domain:** `medical/endocrine/hyperparathyroidism` · **Document Type:** `research_article` · **PMID:** [43022898](https://pubmed.ncbi.nlm.nih.gov/43022898/) · **DOI:** [10.3389/fendo.2026.1954515](https://doi.org/10.3389/fendo.2026.1954515) · **License:** `CC-BY-4.0` · **Status:** `active` · **Review:** `auto_reviewed` · **Extracted:** `2026-12-22T18:05:19.154533119Z` (v2.0.0)
 
-- **Classification Areas:** `endocrinology/hyperparathyroidism` · `nephrology/chronic-kidney-disease` · `endocrinology/metabolic-bone-disease`
+- **Domains:** `medical/endocrine/hyperparathyroidism` · `medical/renal/chronic_kidney_disease` · `medical/endocrine/metabolic_bone_disease`
+- **Domain Classifications:** **schemaOrg:** `https://schema.org/Endocrine`, `https://schema.org/Renal`, `https://schema.org/Musculoskeletal` · **mesh:** `http://id.nlm.nih.gov/mesh/D012080`, `http://id.nlm.nih.gov/mesh/D061205`, `http://id.nlm.nih.gov/mesh/D051436`
 - **Keywords:** `CKD-MBD` · `FGF23-Klotho axis` · `secondary hyperparathyroidism` · `vascular calcification` · `renal osteodystrophy` · `bone turnover markers` · `calciphylaxis` · `denosumab hypocalcemia` · `calcimimetics` · `phosphate binders` · `CKD-associated osteoporosis` · `bone biopsy histomorphometry`
 
 > Multidimensional CKD-MBD framework grading evidence for phosphate binders, calcimimetics, denosumab, and SNF472 across five phenotypes with phenotype-directed treatment and trend-based monitoring rules.
@@ -36,7 +37,7 @@ This neuro-symbolic AI study and its underlying knowledge module are indexed on 
 
 ### Verification Summary
 
-- **Verification Gate:** **VERIFIED** (`10/10` simulation tests passed · `2707` ontology triples · `294` symbolic rules)
+- **Verification Gate:** **VERIFIED** (`10/10` simulation tests passed · `2720` ontology triples · `294` symbolic rules)
 
 ## Neuro-Symbolic AI Execution in YPipe
 
@@ -1070,7 +1071,7 @@ Evaluate patient with serum phosphate 5.5 mg/dL, serum calcium 9 mg/dL, pth leve
 | `diagnostic_tool_dxa` | Dual-Energy X-Ray Absorptiometry | — | `sctid:241686001`, `wd:Q27095064` |
 | `diagnostic_tool_hr_pqct` | High-Resolution Peripheral Quantitative Computed Tomography | — | — |
 | `diagnostic_tool_f18_naf_pet_ct` | 18F-NaF PET/CT | — | — |
-| `diagnostic_tool_bone_biopsy` | Bone Biopsy with Histomorphometry | — | `sctid:309105004` |
+| `diagnostic_tool_bone_biopsy` | Bone Biopsy with Histomorphometry | — | `sctid:309105004`, `wd:Q95370697` |
 | `outcome_fracture` | Fracture | `clinical_outcome` | `sctid:72704001`, `wd:Q81841` |
 | `outcome_cardiovascular_events` | Cardiovascular Events and Mortality | `clinical_outcome` | — |
 | `ckd_mbd_framework` | Multidimensional Bone-Vascular Framework for CKD-MBD | — | — |
@@ -1091,14 +1092,14 @@ Evaluate patient with serum phosphate 5.5 mg/dL, serum calcium 9 mg/dL, pth leve
 | [`ckd-mbd-multidimensional-bone-vascular-framework-51a8245afa.knowledgemodule.ypipe`](./ckd-mbd-multidimensional-bone-vascular-framework-51a8245afa.knowledgemodule.ypipe) | Primary deployable KnowledgeModule manifest (`apiVersion: ypipe.com/v2`, `kind: KnowledgeModule`) |
 | [`ckd-mbd-multidimensional-bone-vascular-framework-51a8245afa.rules.ypipe`](./ckd-mbd-multidimensional-bone-vascular-framework-51a8245afa.rules.ypipe) | Prioritized symbolic rules with verbatim source quotes (`kind: KnowledgeModuleRules`) |
 | [`ckd-mbd-multidimensional-bone-vascular-framework-51a8245afa.triples.ypipe`](./ckd-mbd-multidimensional-bone-vascular-framework-51a8245afa.triples.ypipe) | RDF4J-validated SKOS/Schema.org ontology entities & `CoreRelation` mappings (`kind: KnowledgeModuleTriples`) |
-| [`structureddetails.md`](./structureddetails.md) | Structured human-readable index table of identifiers (PMID/DOI), areas, keywords, thresholds, diagnoses & direct `.rules.ypipe` links |
+| [`structureddetails.md`](./structureddetails.md) | Structured human-readable index table of identifiers (PMID/DOI), domains, keywords, thresholds, diagnoses & direct `.rules.ypipe` links |
 | [`ckd-mbd-multidimensional-bone-vascular-framework-51a8245afa.provenance.ypipe`](./ckd-mbd-multidimensional-bone-vascular-framework-51a8245afa.provenance.ypipe) | Machine-readable licensing, citation & multi-source acquisition provenance (`kind: KnowledgeModuleProvenance`) |
 | [`LICENSE`](./LICENSE) | Full verbatim SPDX / custom license text governing this KnowledgeModule |
 | [`NOTICE`](./NOTICE) | Per-module copyright, required source attribution, modifications, no-endorsement & risk notice |
 
 ## Attribution, License & Acquisition Sources
 
-- **Required Source Attribution:** Guanting Chen, Tao Li, Kang Yang et al.. Chronic kidney disease–mineral and bone disorder as multidimensional bone–vascular risk framework: from biochemical control to risk-and context-guided care. Frontiers in Endocrinology (2026). DOI: 10.3389/fendo.2026.1954515. License: CC-BY-4.0
+- **Required Source Attribution:** Chronic kidney disease–mineral and bone disorder as multidimensional bone–vascular risk framework: from biochemical control to risk-and context-guided care. Frontiers in Endocrinology (2026). DOI: 10.3389/fendo.2026.1954515. License: CC-BY-4.0
 - **Source Institutions:** [Henan University of Chinese Medicine](https://ror.org/01tsmvz08) (Zhengzhou, Henan, China) · [First Affiliated Hospital of Henan University of Traditional Chinese Medicine](https://ror.org/059c9vn90) (Zhengzhou, Henan, China)
 - **Study Location:** Zhengzhou, Henan, China
 - **Origin Study Language:** `en`
@@ -1136,4 +1137,4 @@ Use a multimodal model combining serial PTH trend, bone-specific alkaline phosph
 
 ## Index Terms & Topics
 
-`neuro-symbolic AI` · `neurosymbolic AI` · `YPipe` · `ypipe.com` · `Sovereign AI Platform` · `YPipe Manifold Engine` · `local-first AI` · `on-premise AI` · `deterministic AI rules` · `verifiable AI` · `knowledge graph reasoning` · `Chronic Kidney Disease–Mineral and Bone Disorder as Multidimensional Bone–Vascular Risk Framework` · `medicine` · `research article` · `PMID 43022898` · `10.3389/fendo.2026.1954515` · `CKD-MBD` · `FGF23-Klotho axis` · `secondary hyperparathyroidism` · `vascular calcification` · `renal osteodystrophy` · `bone turnover markers` · `calciphylaxis` · `denosumab hypocalcemia` · `calcimimetics` · `phosphate binders` · `CKD-associated osteoporosis` · `bone biopsy histomorphometry` · `serum calcium` · `serum phosphate` · `pth level` · `bone specific alkaline phosphatase` · `vitamin d 25oh` · `fgf23 level` · `phenotype verdict` · `turnover verdict` · `fragility verdict` · `calcification verdict`
+`neuro-symbolic AI` · `neurosymbolic AI` · `YPipe` · `ypipe.com` · `Sovereign AI Platform` · `YPipe Manifold Engine` · `local-first AI` · `on-premise AI` · `deterministic AI rules` · `verifiable AI` · `knowledge graph reasoning` · `Chronic Kidney Disease–Mineral and Bone Disorder as Multidimensional Bone–Vascular Risk Framework` · `medical/endocrine/hyperparathyroidism` · `research article` · `PMID 43022898` · `10.3389/fendo.2026.1954515` · `CKD-MBD` · `FGF23-Klotho axis` · `secondary hyperparathyroidism` · `vascular calcification` · `renal osteodystrophy` · `bone turnover markers` · `calciphylaxis` · `denosumab hypocalcemia` · `calcimimetics` · `phosphate binders` · `CKD-associated osteoporosis` · `bone biopsy histomorphometry` · `serum calcium` · `serum phosphate` · `pth level` · `bone specific alkaline phosphatase` · `vitamin d 25oh` · `fgf23 level` · `phenotype verdict` · `turnover verdict` · `fragility verdict` · `calcification verdict`
