@@ -1,0 +1,46 @@
+<!-- Risk & Liability: Automated neuro-symbolic symbolization provided "AS IS" FOR USE AT YOUR OWN RISK without warranty; not medical, legal, financial, or professional advice. | KnowledgeModuleID: 3f2a1d84-7c4e-4b9a-8e52-91c3a6d4b201 | SPDX-FileCopyrightText: YPipe KnowledgeModules Contributors (compiled from French ANSM Thesaurus Etalab-2.0, Wikidata P267/P769 CC0-1.0, openFDA CC0-1.0, and EMBL-EBI ChEBI CC-BY-4.0; see NOTICE) | SPDX-License-Identifier: CC-BY-4.0 | License Details: Module: ./LICENSE, ./NOTICE, ./clinical-drug-interaction-safety.provenance.ypipe -->
+
+# Structured Details & Threshold Index — Clinical Drug-Drug Interaction & Contraindication Safety Engine
+
+**KnowledgeModuleID:** `3f2a1d84-7c4e-4b9a-8e52-91c3a6d4b201`
+
+## 1. Guideline & Registry Index Table
+
+| Guideline / Registry | Areas | Keywords | Study ID | Source URL | Clinical & Domain Thresholds | Executable Rules & Artifacts |
+| --- | --- | --- | --- | --- | --- | --- |
+| **Multi-Source Open Clinical Drug-Drug Interaction & Contraindication Safety Registry** (ANSM Thesaurus `Etalab-2.0` / Wikidata `CC0-1.0` / openFDA `CC0-1.0` / ChEBI `CC-BY-4.0`) | `pharmacology/drug-interactions`, `pharmacology/pharmacokinetics-renal-dosing`, `allergy-immunology/drug-hypersensitivity`, `toxicology/otc-posology-safety` | `ATC classification`, `drug-drug interactions`, `clinical pharmacology`, `medication safety`, `contraindication screening`, `duplicate NSAID therapy`, `paracetamol hepatotoxicity`, `OTC combination decomposition`, `renal eGFR dosing`, `CYP3A4 inhibition`, `beta-lactam cross-allergy`, `R1 side-chain moiety` | `OPEN-CLINICAL-DDI-ANSM-WIKIDATA-2026` | [ansm.sante.fr](https://ansm.sante.fr/documents/reference/thesaurus-des-interactions-medicamenteuses-1) | `age` (years): `pediatric: [0, 18)`, `adult: [18, 65)`, `geriatric_over_75: [75, 150)` \| `egfr` (ml/min): `under_15: [0, 15)`, `under_30: [0, 30)`, `under_50: [0, 50)`, `under_60: [0, 60)` \| `cumulative_daily_dose_mg_paracetamol` (mg): `normal: [0, 3000)`, `exceeds_threshold: [3000, 4000)`, `toxic_overdose: [4000, 100000)` | [`./clinical-drug-interaction-safety.rules.ypipe`](./clinical-drug-interaction-safety.rules.ypipe) · [`./clinical-drug-interaction-safety.knowledgemodule.ypipe`](./clinical-drug-interaction-safety.knowledgemodule.ypipe) · [`./clinical-drug-interaction-safety.triples.ypipe`](./clinical-drug-interaction-safety.triples.ypipe) · [`./clinical-drug-interaction-safety.decompositions.ypipe`](./clinical-drug-interaction-safety.decompositions.ypipe) · [`./README.md`](./README.md) |
+
+## 2. Structured Clinical Safety Classifications
+
+| Safety Classification / Hazard | Role | Criteria & Threshold Summary | Key Parameters | Ontology Codes |
+| --- | --- | --- | --- | --- |
+| **Severe Multi-Source Drug-Drug Contraindication** (`severe_contraindication`) | `complication` | Co-administration of mutually contraindicated drug classes (`794` pairs) or substances (`10,613` pairs) across French ANSM Thesaurus (`Etalab-2.0`), Wikidata `P769` (`CC0-1.0`), or openFDA SPL (`CC0-1.0`). | `active_medication`, `new_prescription` | `atc:C01DA`, `atc:G04BE`, `atc:C03DA`, `atc:J01EE01` |
+| **Duplicate NSAID / Level-4 Therapeutic Class Overlap** (`duplicate_nsaid_ulceration_risk`) | `complication` | Concurrent active and newly prescribed drugs sharing WHO ATC `M01A` or an identical Level-4 chemical subgroup. | `active_medication`, `new_prescription` | `atc:M01A`, `atc:M01AE01`, `atc:M01AE02` |
+| **Cumulative Multi-Ingredient OTC Paracetamol Hepatotoxicity** (`acute_paracetamol_hepatotoxicity_overdose_risk`) | `complication` | Summed daily paracetamol (`ATC N02BE01`) across single and decomposed multi-ingredient OTC formulations reaching `>= 3,000 mg/day` warning or `>= 4,000 mg/day` acute hepatotoxic overdose. | `active_medication`, `cumulative_daily_dose_mg_paracetamol` | `atc:N02BE01` |
+| **Renal-Impaired DOAC + CYP3A4/P-gp Inhibitor Accumulation** (`fatal_hemorrhage_renal_cyp3a4_accumulation`) | `complication` | Factor Xa inhibitor (`B01AF`) co-administered with macrolide CYP3A4/P-gp inhibitor (`J01FA`) when `egfr` is in `under_30` (`[0, 30)` mL/min). | `active_medication`, `new_prescription`, `egfr` | `atc:B01AF01`, `atc:J01FA09` |
+| **Beta-Lactam R1 Chemical Side-Chain Cross-Hypersensitivity** (`beta_lactam_sidechain_cross_allergy_risk`) | `complication` | Shared `r1_aminobenzyl_sidechain` moiety between documented penicillin/aminopenicillin allergy and cephalosporin order (`Cefalexin`, `Cefadroxil`). | `has_allergy`, `new_prescription` | `atc:J01CA04`, `atc:J01DB01`, `atc:J01DE01` |
+
+## 3. Clinical Thresholds, Parameter Ranges & Quantitative Facets
+
+| Parameter / Artifact | Type & Unit | Half-Open Ranges / Measured Scope | Explicit Rule Cutoffs | Description |
+| --- | --- | --- | --- | --- |
+| `age` | number (years) | `pediatric: [0, 18)`, `adult: [18, 65)`, `geriatric_over_75: [75, 150)` | Half-open age strata | Patient age in years. |
+| `active_medication` | string (`multiValued`) | `4,397` Wikidata (`CC0-1.0`) canonical entities | Transitive `has_atc` & `parent_class` | Ongoing medications and composite OTC products. |
+| `new_prescription` | string (`multiValued`) | `4,397` Wikidata (`CC0-1.0`) canonical entities | `severe_interaction_with`, `severe_substance_interaction` | Newly prescribed medication order(s). |
+| `has_allergy` | string (`multiValued`) | Beta-lactam R1 side-chain ontology | `has_moiety == ?Moiety` | Known patient drug allergies. |
+| `egfr` | number (ml/min) | `under_15: [0, 15)`, `under_30: [0, 30)`, `under_50: [0, 50)`, `under_60: [0, 60)` | `inRange under_30`, `inRange under_60` | Estimated glomerular filtration rate (`eGFR`). |
+| `cumulative_daily_dose_mg_paracetamol` | number (mg) | `normal: [0, 3000)`, `exceeds_threshold: [3000, 4000)`, `toxic_overdose: [4000, 100000)` | `inRange exceeds_threshold`, `inRange toxic_overdose` | Total daily paracetamol intake summed across decomposed products. |
+
+## 4. Representative Symbolic Rules Index ([`./clinical-drug-interaction-safety.rules.ypipe`](./clinical-drug-interaction-safety.rules.ypipe))
+
+| Rule ID | Modality | Priority | IF Conditions / Thresholds | THEN Conclusion | Source Section | Rules File |
+| --- | --- | --- | --- | --- | --- | --- |
+| `active_med_transitive_atc_ancestor` | `AXIOM` | `45` | `in_active_atc_class == ?MidClass` AND `triple(?MidClass, parent_class, ?AncestorClass)` | `in_active_atc_class = ?AncestorClass` | WHO ATC Classification | [`./clinical-drug-interaction-safety.rules.ypipe`](./clinical-drug-interaction-safety.rules.ypipe) |
+| `alert_severe_class_contraindication_active_new` | `CONSTRAINT` | `35` | `in_active_atc_class == ?ClassA` AND `in_new_atc_class == ?ClassB` AND `triple(?ClassA, severe_interaction_with, ?ClassB)` | `prescription_alert = severe_contraindication` | Multi-Source Clinical DDI Class Matrix | [`./clinical-drug-interaction-safety.rules.ypipe`](./clinical-drug-interaction-safety.rules.ypipe) |
+| `derive_pair_pathology_forward` | `INFERENCE` | `35` | `in_active_atc_class == ?ClassA` AND `in_new_atc_class == ?ClassB` AND `triple(?Pair, risk_pathology, ?RiskType)` | `contraindication_pathology = ?RiskType` | Clinical Risk Pathology Registry | [`./clinical-drug-interaction-safety.rules.ypipe`](./clinical-drug-interaction-safety.rules.ypipe) |
+| `alert_duplicate_nsaid_level3` | `CONSTRAINT` | `35` | `in_active_atc_class == m01a` AND `in_new_atc_class == m01a` | `prescription_alert = duplicate_nsaid_ulceration_risk` | Duplicate NSAID Check (M01A) | [`./clinical-drug-interaction-safety.rules.ypipe`](./clinical-drug-interaction-safety.rules.ypipe) |
+| `alert_paracetamol_hepatotoxicity_overdose` | `CONSTRAINT` | `35` | `daily_dose_exceeds_threshold == paracetamol` (`>= 3000 mg/day`) | `prescription_alert = acute_paracetamol_hepatotoxicity_overdose_risk` | OTC Posology Hepatotoxicity Limits | [`./clinical-drug-interaction-safety.rules.ypipe`](./clinical-drug-interaction-safety.rules.ypipe) |
+| `alert_beta_lactam_cross_allergy_by_drug` | `CONSTRAINT` | `35` | `has_allergy_moiety == ?Moiety` AND `new_prescription == ?NewDrug` AND `triple(?NewDrug, has_moiety, ?Moiety)` | `prescription_alert = beta_lactam_sidechain_cross_allergy_risk` | Beta-Lactam Side-Chain Cross-Reactivity | [`./clinical-drug-interaction-safety.rules.ypipe`](./clinical-drug-interaction-safety.rules.ypipe) |
+| `alert_renal_doac_macrolide_forward` | `CONSTRAINT` | `35` | `in_active_atc_class == b01af` AND `in_new_atc_class == j01fa` AND `renal_function == severe_renal_impairment_egfr_under_30` | `prescription_alert = severe_contraindication` | Renal Clearance & CYP3A4 Kinetics | [`./clinical-drug-interaction-safety.rules.ypipe`](./clinical-drug-interaction-safety.rules.ypipe) |
+| `verdict_blocked_unsafe_from_alert` | `NORMATIVE` | `25` | `prescription_alert` present | `prescription_verdict = blocked_unsafe` | Unified Prescription Safety Verdict | [`./clinical-drug-interaction-safety.rules.ypipe`](./clinical-drug-interaction-safety.rules.ypipe) |
+| `blocked_prescription_pharmacist_escalation` | `PROCEDURAL` | `10` | `prescription_verdict == blocked_unsafe` | 3-step hold, pathology documentation & alternative consult | Clinical Pharmacist Safety Protocol | [`./clinical-drug-interaction-safety.rules.ypipe`](./clinical-drug-interaction-safety.rules.ypipe) |
