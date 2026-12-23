@@ -16,9 +16,10 @@ This repository directory contains the machine-verifiable **neuro-symbolic AI** 
 > [!NOTE]
 > **AI-Generated Content Notice:** All KnowledgeModules, symbolic rules, formulas, ontology triples, summaries, and documentation in this repository are **AI-generated** via automated symbolization of published medical studies and clinical guidelines. Always verify outputs against the authoritative primary publication.
 
-**KnowledgeModuleID:** `63a2a741-1cce-41c3-8f47-4b2844714438` · **Slug:** `hpt-jt-cdc73-recurrent-phpt-1012654130` · **Domain:** `medicine` · **Document Type:** `research_article` · **PMID:** [37654924](https://pubmed.ncbi.nlm.nih.gov/37654924/) · **DOI:** [10.7759/cureus.42732](https://doi.org/10.7759/cureus.42732) · **License:** `CC-BY-4.0` · **Status:** `active` · **Review:** `auto_reviewed` · **Extracted:** `2026-12-17T01:21:53.328897169Z` (v2.0.0)
+**KnowledgeModuleID:** `63a2a741-1cce-41c3-8f47-4b2844714438` · **Slug:** `hpt-jt-cdc73-recurrent-phpt-1012654130` · **Domain:** `medical/endocrine/hyperparathyroidism` · **Document Type:** `research_article` · **PMID:** [37654924](https://pubmed.ncbi.nlm.nih.gov/37654924/) · **DOI:** [10.7759/cureus.42732](https://doi.org/10.7759/cureus.42732) · **License:** `CC-BY-4.0` · **Status:** `active` · **Review:** `auto_reviewed` · **Extracted:** `2026-12-17T01:21:53.328897169Z` (v2.0.0)
 
-- **Classification Areas:** `endocrinology/hyperparathyroidism`
+- **Domains:** `medical/endocrine/hyperparathyroidism`
+- **Domain Classifications:** **schemaOrg:** `https://schema.org/Endocrine`
 - **Keywords:** `hyperparathyroid jaw tumor syndrome` · `CDC73 mutation` · `primary hyperparathyroidism` · `normocalcemic hyperparathyroidism` · `parathyroid adenoma` · `genetic screening` · `recurrent hyperparathyroidism` · `atypical parathyroid pathology`
 
 > Case report of 60-year-old male with recurrent PHPT and CDC73 mutation causing HPT-JT; discusses biochemical workup, genetic screening triggers, surgical criteria, and surveillance protocols.
@@ -36,7 +37,7 @@ This neuro-symbolic AI study and its underlying knowledge module are indexed on 
 
 ### Verification Summary
 
-- **Verification Gate:** **VERIFIED** (`28/28` simulation tests passed · `892` ontology triples · `40` symbolic rules)
+- **Verification Gate:** **VERIFIED** (`28/28` simulation tests passed · `900` ontology triples · `40` symbolic rules)
 
 ## Neuro-Symbolic AI Execution in YPipe
 
@@ -279,8 +280,8 @@ Evaluate patient with serum calcium 18.1 mg/dL, gfr 70 mL/min, bmd t score 4.5.
 | `parathyroid_gland` | Parathyroid Gland | — | `wd:Q650401` |
 | `parathyroid_hormone` | Parathyroid Hormone | — | `mesh:D010281`, `sctid:4076007`, `wd:Q202476` |
 | `serum_calcium_concept` | Serum Calcium | — | `loinc:17861-6`, `sctid:166700005`, `wd:Q21028902` |
-| `active_vitamin_d` | Active Vitamin D (1,25-dihydroxycholecalciferol) | — | `sctid:259333003` |
-| `alpha_1_hydroxylase` | 1alpha-Hydroxylase | — | `wd:Q1149122` |
+| `active_vitamin_d` | Active Vitamin D (1,25-dihydroxycholecalciferol) | — | `sctid:259333003`, `wd:Q139195` |
+| `alpha_1_hydroxylase` | 1alpha-Hydroxylase | — | `mesh:D015090`, `wd:Q1149122` |
 | `jaw_tumor_hpt_jt_entity` | Fibro-Osseous Jaw Lesions in HPT-JT | `bone_lesion` | `wd:Q4976425` |
 | `renal_cyst_hpt_jt_entity` | Renal Cysts in HPT-JT | `cystic_lesion` | — |
 | `uterine_tumor_hpt_jt_entity` | Uterine Tumors in HPT-JT | `neoplasm` | — |
@@ -296,7 +297,7 @@ Evaluate patient with serum calcium 18.1 mg/dL, gfr 70 mL/min, bmd t score 4.5.
 | [`hpt-jt-cdc73-recurrent-phpt-1012654130.knowledgemodule.ypipe`](./hpt-jt-cdc73-recurrent-phpt-1012654130.knowledgemodule.ypipe) | Primary deployable KnowledgeModule manifest (`apiVersion: ypipe.com/v2`, `kind: KnowledgeModule`) |
 | [`hpt-jt-cdc73-recurrent-phpt-1012654130.rules.ypipe`](./hpt-jt-cdc73-recurrent-phpt-1012654130.rules.ypipe) | Prioritized symbolic rules with verbatim source quotes (`kind: KnowledgeModuleRules`) |
 | [`hpt-jt-cdc73-recurrent-phpt-1012654130.triples.ypipe`](./hpt-jt-cdc73-recurrent-phpt-1012654130.triples.ypipe) | RDF4J-validated SKOS/Schema.org ontology entities & `CoreRelation` mappings (`kind: KnowledgeModuleTriples`) |
-| [`structureddetails.md`](./structureddetails.md) | Structured human-readable index table of identifiers (PMID/DOI), areas, keywords, thresholds, diagnoses & direct `.rules.ypipe` links |
+| [`structureddetails.md`](./structureddetails.md) | Structured human-readable index table of identifiers (PMID/DOI), domains, keywords, thresholds, diagnoses & direct `.rules.ypipe` links |
 | [`hpt-jt-cdc73-recurrent-phpt-1012654130.provenance.ypipe`](./hpt-jt-cdc73-recurrent-phpt-1012654130.provenance.ypipe) | Machine-readable licensing, citation & multi-source acquisition provenance (`kind: KnowledgeModuleProvenance`) |
 | [`LICENSE`](./LICENSE) | Full verbatim SPDX / custom license text governing this KnowledgeModule |
 | [`NOTICE`](./NOTICE) | Per-module copyright, required source attribution, modifications, no-endorsement & risk notice |
@@ -337,4 +338,4 @@ The median age at diagnosis is 27 years (mean 32-36 years); this case represents
 
 ## Index Terms & Topics
 
-`neuro-symbolic AI` · `neurosymbolic AI` · `YPipe` · `ypipe.com` · `Sovereign AI Platform` · `YPipe Manifold Engine` · `local-first AI` · `on-premise AI` · `deterministic AI rules` · `verifiable AI` · `knowledge graph reasoning` · `Recurrent Primary Hyperparathyroidism in Hyperparathyroid Jaw Tumor Syndrome: A Case Report` · `medicine` · `research article` · `PMID 37654924` · `10.7759/cureus.42732` · `hyperparathyroid jaw tumor syndrome` · `CDC73 mutation` · `primary hyperparathyroidism` · `normocalcemic hyperparathyroidism` · `parathyroid adenoma` · `genetic screening` · `recurrent hyperparathyroidism` · `atypical parathyroid pathology` · `pth level` · `serum calcium` · `gfr` · `serum vitamin d` · `urine calcium 24hr` · `age at diagnosis` · `diagnostic verdict` · `clinical exclusion alert` · `management pathway` · `genetic screening recommendation`
+`neuro-symbolic AI` · `neurosymbolic AI` · `YPipe` · `ypipe.com` · `Sovereign AI Platform` · `YPipe Manifold Engine` · `local-first AI` · `on-premise AI` · `deterministic AI rules` · `verifiable AI` · `knowledge graph reasoning` · `Recurrent Primary Hyperparathyroidism in Hyperparathyroid Jaw Tumor Syndrome: A Case Report` · `medical/endocrine/hyperparathyroidism` · `research article` · `PMID 37654924` · `10.7759/cureus.42732` · `hyperparathyroid jaw tumor syndrome` · `CDC73 mutation` · `primary hyperparathyroidism` · `normocalcemic hyperparathyroidism` · `parathyroid adenoma` · `genetic screening` · `recurrent hyperparathyroidism` · `atypical parathyroid pathology` · `pth level` · `serum calcium` · `gfr` · `serum vitamin d` · `urine calcium 24hr` · `age at diagnosis` · `diagnostic verdict` · `clinical exclusion alert` · `management pathway` · `genetic screening recommendation`
