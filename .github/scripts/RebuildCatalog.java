@@ -6,7 +6,9 @@
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.SerializationFeature;
+import com.fasterxml.jackson.dataformat.yaml.YAMLFactory;
 import com.fasterxml.jackson.dataformat.yaml.YAMLMapper;
+import org.yaml.snakeyaml.LoaderOptions;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
@@ -27,7 +29,13 @@ import java.util.stream.Stream;
 public class RebuildCatalog {
 
     private static final ObjectMapper JSON = new ObjectMapper().enable(SerializationFeature.INDENT_OUTPUT);
-    private static final ObjectMapper YAML = new YAMLMapper();
+    private static final ObjectMapper YAML = createLargeYamlMapper();
+
+    private static ObjectMapper createLargeYamlMapper() {
+        LoaderOptions opts = new LoaderOptions();
+        opts.setCodePointLimit(64 * 1024 * 1024);
+        return new YAMLMapper(YAMLFactory.builder().loaderOptions(opts).build());
+    }
     private static final Set<String> SKIP_DIRS = Set.of(".git", ".github", "LICENSES", "licenses", "assets");
     private static final String MODULES_START_MARKER = "<!-- MODULES-TABLE:START -->";
     private static final String MODULES_END_MARKER = "<!-- MODULES-TABLE:END -->";
@@ -35,11 +43,12 @@ public class RebuildCatalog {
 
     private record ModuleMeta(
             String slug,
+            String relPath,
             String version,
             String sourceVersion,
             String label,
-            String domain,
-            List<String> areas,
+            List<String> domains,
+            Map<String, List<String>> domainClassifications,
             List<String> keywords,
             String extractedAt,
             String applicabilityStatus,
@@ -69,8 +78,8 @@ public class RebuildCatalog {
             String safeLicFile = licId.replaceAll("[^A-Za-z0-9._-]", "-") + ".txt";
             Path targetLic = rootLicensesDir.resolve(safeLicFile);
             if (!Files.isRegularFile(targetLic)) {
-                Path slugCustomLic = repoRoot.resolve(m.slug()).resolve("LICENSE-CUSTOM.txt");
-                Path slugLic = repoRoot.resolve(m.slug()).resolve("LICENSE");
+                Path slugCustomLic = repoRoot.resolve(m.relPath()).resolve("LICENSE-CUSTOM.txt");
+                Path slugLic = repoRoot.resolve(m.relPath()).resolve("LICENSE");
                 boolean isCustomRef = licId.regionMatches(true, 0, "LicenseRef-", 0, "LicenseRef-".length());
                 if (isCustomRef && Files.isRegularFile(slugCustomLic) && Files.size(slugCustomLic) > 0) {
                     copyCanonicalLicenseText(slugCustomLic, targetLic);
@@ -95,21 +104,21 @@ public class RebuildCatalog {
             if (!m.version().isBlank()) item.put("version", m.version());
             if (!m.sourceVersion().isBlank()) item.put("sourceVersion", m.sourceVersion());
             item.put("name", m.label());
-            if (!m.domain().isBlank()) item.put("domain", m.domain());
-            if (!m.areas().isEmpty()) item.put("areas", m.areas());
+            if (!m.domains().isEmpty()) item.put("domains", m.domains());
+            if (!m.domainClassifications().isEmpty()) item.put("domainClassifications", m.domainClassifications());
             if (!m.keywords().isEmpty()) {
                 item.put("keywords", m.keywords());
-            } else if (!m.domain().isBlank()) {
-                item.put("keywords", List.of(m.domain()));
+            } else if (!m.domains().isEmpty()) {
+                item.put("keywords", List.of(m.domains().get(0)));
             }
             if (!m.extractedAt().isBlank()) item.put("dateCreated", m.extractedAt());
             if (!m.applicabilityStatus().isBlank()) item.put("applicabilityStatus", m.applicabilityStatus());
             if (!m.reviewStatus().isBlank()) item.put("reviewStatus", m.reviewStatus());
             if (!m.moduleLicense().isBlank()) item.put("license", m.moduleLicense());
             if (!m.attribution().isBlank()) item.put("creditText", m.attribution());
-            item.put("url", m.slug() + "/README.md");
+            item.put("url", m.relPath() + "/README.md");
             if (!repoSlug.isBlank()) {
-                item.put("sameAs", reasoningBase + "/" + repoSlug + "/" + m.slug() + "/");
+                item.put("sameAs", reasoningBase + "/" + repoSlug + "/" + m.relPath() + "/");
             }
             datasets.add(item);
         }
@@ -128,6 +137,8 @@ public class RebuildCatalog {
         }
 
         Map<String, Object> catalog = new LinkedHashMap<>();
+        catalog.put("apiVersion", "ypipe.com/v2");
+        catalog.put("kind", "KnowledgeModuleCatalog");
         catalog.put("@context", "https://schema.org");
         catalog.put("@type", "DataCatalog");
         catalog.put("name", !ownerRepo.isBlank()
@@ -226,32 +237,32 @@ public class RebuildCatalog {
         if (modules.isEmpty()) {
             block.append("_No modules published yet._\n");
         } else {
-            block.append("| Study | Areas & Keywords | License | Links |\n");
+            block.append("| Study | Domains & Keywords | License | Links |\n");
             block.append("| --- | --- | --- | --- |\n");
             for (ModuleMeta m : modules) {
                 String studyCell = m.label().equals(m.slug())
-                        ? "[`" + m.slug() + "`](" + m.slug() + "/)"
-                        : "**[" + escapeMdCell(m.label()) + "](" + m.slug() + "/README.md)**<br>[`" + m.slug() + "`](" + m.slug() + "/)";
-                String areasText = !m.areas().isEmpty()
-                        ? formatInlineCodeList(m.areas())
-                        : (!m.domain().isBlank() ? formatInlineCodeList(List.of(m.domain())) : "—");
+                        ? "[`" + m.slug() + "`](" + m.relPath() + "/)"
+                        : "**[" + escapeMdCell(m.label()) + "](" + m.relPath() + "/README.md)**<br>[`" + m.slug() + "`](" + m.relPath() + "/)";
+                String domainsText = !m.domains().isEmpty()
+                        ? formatInlineCodeList(m.domains())
+                        : "—";
                 String areasAndKeywordsCell = m.keywords().isEmpty()
-                        ? areasText
-                        : areasText + "<details><summary>" + m.keywords().size()
+                        ? domainsText
+                        : domainsText + "<details><summary>" + m.keywords().size()
                                 + (m.keywords().size() == 1 ? " keyword" : " keywords")
                                 + "</summary>" + formatHtmlCodeList(m.keywords()) + "</details>";
                 String licenseCell = buildLicenseCell(m);
                 List<String> linkItems = new ArrayList<>();
                 if (!ownerRepo.isBlank() && !repoSlug.isBlank()) {
-                    String studyPageUrl = reasoningBase + "/" + repoSlug + "/" + m.slug() + "/";
+                    String studyPageUrl = reasoningBase + "/" + repoSlug + "/" + m.relPath() + "/";
                     String runLocallyUrl = reasoningBase + "/?knowledgemodule=https://github.com/"
-                            + ownerRepo + "/blob/main/" + m.slug() + "/" + m.slug() + ".knowledgemodule.ypipe";
+                            + ownerRepo + "/blob/main/" + m.relPath() + "/" + m.slug() + ".knowledgemodule.ypipe";
                     linkItems.add("**[Run&nbsp;Locally](" + runLocallyUrl + ")**");
                     linkItems.add("**[Study&nbsp;Page](" + studyPageUrl + ")**");
                 }
-                linkItems.add("[Overview](" + m.slug() + "/README.md)");
-                linkItems.add("[Details](" + m.slug() + "/structureddetails.md)");
-                linkItems.add("[NOTICE](" + m.slug() + "/NOTICE)");
+                linkItems.add("[Overview](" + m.relPath() + "/README.md)");
+                linkItems.add("[Details](" + m.relPath() + "/structureddetails.md)");
+                linkItems.add("[NOTICE](" + m.relPath() + "/NOTICE)");
                 linkItems.addAll(buildSourceLinks(m));
                 String linksCell = String.join("<br>", linkItems);
                 block.append("| ").append(studyCell)
@@ -328,71 +339,259 @@ public class RebuildCatalog {
                     .sorted(Comparator.comparing(p -> p.getFileName().toString()))
                     .toList();
             for (Path dir : dirs) {
-                String slug = dir.getFileName().toString();
-                if (slug.startsWith(".") || SKIP_DIRS.contains(slug)) {
+                String topName = dir.getFileName().toString();
+                if (topName.startsWith(".") || SKIP_DIRS.contains(topName)) {
                     continue;
                 }
-                Path manifestPath;
-                try (Stream<Path> files = Files.list(dir)) {
-                    manifestPath = files
-                            .filter(p -> p.getFileName().toString().endsWith(".knowledgemodule.ypipe"))
-                            .findFirst()
-                            .orElse(null);
+                Path directManifest = findManifestInDir(dir);
+                if (directManifest != null) {
+                    modules.add(parseModuleMeta(dir, topName, topName, directManifest));
+                } else {
+                    try (Stream<Path> subEntries = Files.list(dir)) {
+                        List<Path> subDirs = subEntries
+                                .filter(Files::isDirectory)
+                                .sorted(Comparator.comparing(p -> p.getFileName().toString()))
+                                .toList();
+                        for (Path subDir : subDirs) {
+                            String subSlug = subDir.getFileName().toString();
+                            if (subSlug.startsWith(".")) continue;
+                            Path subManifest = findManifestInDir(subDir);
+                            if (subManifest != null) {
+                                modules.add(parseModuleMeta(subDir, subSlug, topName + "/" + subSlug, subManifest));
+                            }
+                        }
+                    }
                 }
-                if (manifestPath == null) {
-                    continue;
-                }
-                JsonNode manifest = YAML.readTree(Files.readString(manifestPath, StandardCharsets.UTF_8));
-                JsonNode meta = manifest.path("metadata");
-                JsonNode spec = manifest.path("spec");
-                Path provPath = dir.resolve(slug + ".provenance.ypipe");
-                JsonNode prov = Files.isRegularFile(provPath)
-                        ? YAML.readTree(Files.readString(provPath, StandardCharsets.UTF_8))
-                        : YAML.createObjectNode();
-                JsonNode cit = prov.has("citation") ? prov.path("citation") : spec.path("citation");
-                JsonNode lic = prov.path("licensing");
-                JsonNode app = spec.path("applicability");
-                JsonNode gov = spec.path("governance");
-
-                String moduleLicense = firstNonBlank(
-                        lic.path("moduleLicense").asText(""),
-                        cit.path("moduleLicense").asText(""),
-                        cit.path("license").asText(""),
-                        "UNKNOWN");
-                String sourceLicense = firstNonBlank(
-                        lic.path("sourceLicense").asText(""),
-                        lic.path("license").asText(""),
-                        cit.path("license").asText(""),
-                        "UNKNOWN");
-                boolean publishAllowed = lic.has("publicPublishAllowed")
-                        ? lic.path("publicPublishAllowed").asBoolean(true)
-                        : true;
-                String attribution = firstNonBlank(
-                        cit.path("attribution").asText(""),
-                        spec.path("label").asText(""),
-                        slug);
-
-                modules.add(new ModuleMeta(
-                        slug,
-                        meta.path("version").asText(""),
-                        app.path("sourceVersion").asText(""),
-                        firstNonBlank(spec.path("label").asText(""), slug),
-                        spec.path("domain").asText(""),
-                        extractStringList(spec.path("areas")),
-                        extractStringList(spec.path("keywords")),
-                        firstNonBlank(spec.path("extractedAt").asText(""), meta.path("extractedAt").asText("")),
-                        app.path("status").asText(""),
-                        gov.path("status").asText(""),
-                        moduleLicense,
-                        sourceLicense,
-                        publishAllowed,
-                        lic.path("copyrightStatement").asText(""),
-                        attribution,
-                        cit.path("doi").asText(""),
-                        cit.path("url").asText("")));
             }
         }
         return modules;
+    }
+
+    private static Path findManifestInDir(Path dir) throws IOException {
+        try (Stream<Path> files = Files.list(dir)) {
+            return files
+                    .filter(p -> p.getFileName().toString().endsWith(".knowledgemodule.ypipe"))
+                    .findFirst()
+                    .orElse(null);
+        }
+    }
+
+    private static ModuleMeta parseModuleMeta(Path dir, String slug, String relPath, Path manifestPath) throws IOException {
+        JsonNode manifest = YAML.readTree(Files.readString(manifestPath, StandardCharsets.UTF_8));
+        JsonNode meta = manifest.path("metadata");
+        JsonNode spec = manifest.path("spec");
+        Path provPath = dir.resolve(slug + ".provenance.ypipe");
+        JsonNode prov = Files.isRegularFile(provPath)
+                ? YAML.readTree(Files.readString(provPath, StandardCharsets.UTF_8))
+                : YAML.createObjectNode();
+        JsonNode cit = prov.has("citation") ? prov.path("citation") : spec.path("citation");
+        JsonNode lic = prov.path("licensing");
+        JsonNode app = spec.path("applicability");
+        JsonNode gov = spec.path("governance");
+
+        String moduleLicense = firstNonBlank(
+                lic.path("moduleLicense").asText(""),
+                cit.path("moduleLicense").asText(""),
+                cit.path("license").asText(""),
+                "UNKNOWN");
+        String sourceLicense = firstNonBlank(
+                lic.path("sourceLicense").asText(""),
+                lic.path("license").asText(""),
+                cit.path("license").asText(""),
+                "UNKNOWN");
+        boolean publishAllowed = lic.has("publicPublishAllowed")
+                ? lic.path("publicPublishAllowed").asBoolean(true)
+                : true;
+        String attribution = firstNonBlank(
+                cit.path("attribution").asText(""),
+                spec.path("label").asText(""),
+                slug);
+
+        return new ModuleMeta(
+                slug,
+                relPath,
+                meta.path("version").asText(""),
+                app.path("sourceVersion").asText(""),
+                firstNonBlank(spec.path("label").asText(""), slug),
+                extractDomainsFromSpec(spec),
+                extractDomainClassifications(spec.path("domainClassifications")),
+                extractStringList(spec.path("keywords")),
+                firstNonBlank(spec.path("extractedAt").asText(""), meta.path("extractedAt").asText("")),
+                app.path("status").asText(""),
+                gov.path("status").asText(""),
+                moduleLicense,
+                sourceLicense,
+                publishAllowed,
+                lic.path("copyrightStatement").asText(""),
+                attribution,
+                cit.path("doi").asText(""),
+                cit.path("url").asText(""));
+    }
+
+    private static List<String> extractDomainsFromSpec(JsonNode spec) {
+        if (spec == null || spec.isMissingNode()) return List.of();
+        Set<String> out = new LinkedHashSet<>();
+        List<String> explicit = extractStringList(spec.path("domains"));
+        for (String d : explicit) {
+            String clean = normalizeDomainPath(d);
+            if (!clean.isBlank()) out.add(clean);
+        }
+        String rawLegacyDomain = normalizeRootAlias(spec.path("domain").asText("").trim());
+        List<String> legacyAreas = extractStringList(spec.path("areas"));
+        if (out.isEmpty() && !legacyAreas.isEmpty()) {
+            String rootOnly = rawLegacyDomain.contains("/")
+                    ? rawLegacyDomain.substring(0, rawLegacyDomain.indexOf('/'))
+                    : rawLegacyDomain;
+            for (String area : legacyAreas) {
+                String combinedRaw = (!rootOnly.isBlank()
+                        && !"general".equals(rootOnly)
+                        && !area.startsWith(rootOnly + "/"))
+                        ? rootOnly + "/" + area
+                        : area;
+                String cleanArea = normalizeDomainPath(combinedRaw);
+                if (!cleanArea.isBlank()) out.add(cleanArea);
+            }
+        }
+        if (out.isEmpty() && !rawLegacyDomain.isBlank()) {
+            out.add(rawLegacyDomain);
+        }
+        if (out.size() > 1) {
+            List<String> snapshot = new ArrayList<>(out);
+            out.removeIf(c -> snapshot.stream().anyMatch(o -> !o.equals(c) && o.startsWith(c + "/")));
+        }
+        return List.copyOf(out);
+    }
+
+    private static String normalizeRootAlias(String raw) {
+        return normalizeDomainPath(raw);
+    }
+
+    private static String normalizeDomainPath(String raw) {
+        if (raw == null || raw.isBlank()) return "";
+        String[] parts = raw.trim().toLowerCase(Locale.ROOT).replace(':', '/').split("/+");
+        List<String> rawParts = new ArrayList<>();
+        for (int i = 0; i < parts.length; i++) {
+            String p = parts[i].trim().replaceAll("[^a-z0-9_]+", "_").replaceAll("^_+|_+$", "");
+            if (p.isBlank()) continue;
+            if (rawParts.isEmpty()) {
+                String head = switch (p) {
+                    case "medicine", "clinical", "healthcare", "health" -> "medical";
+                    case "pharmacology", "clinical_pharmacology", "pharmacy", "pharmacy_specialty" -> "medical/pharmacy_specialty";
+                    case "endocrinology", "clinical_endocrinology", "endocrine" -> "medical/endocrine";
+                    case "nephrology", "renal" -> "medical/renal";
+                    case "toxicology", "clinical_toxicology", "toxicologic" -> "medical/toxicologic";
+                    case "legal", "legislation", "jurisprudence" -> "law";
+                    case "financial", "financial_compliance" -> "finance";
+                    case "computer_science", "software", "it" -> "computing";
+                    case "natural_sciences" -> "science";
+                    case "enterprise_operations", "systems_engineering", "industrial_engineering", "operations" -> "engineering";
+                    case "general_knowledge" -> "general";
+                    case "world_relations" -> "general/world_relations";
+                    case "howto" -> "creative_work/howto";
+                    case "reference", "reference_dataset" -> "creative_work/reference_dataset";
+                    default -> p;
+                };
+                for (String sub : head.split("/")) {
+                    if (!sub.isBlank()) rawParts.add(sub);
+                }
+            } else {
+                rawParts.add(p);
+            }
+        }
+        if (rawParts.isEmpty()) return "";
+        boolean isMedical = "medical".equals(rawParts.get(0));
+        List<String> out = new ArrayList<>();
+        for (int i = 0; i < rawParts.size(); i++) {
+            String seg = rawParts.get(i);
+            String mapped = (isMedical && i >= 1) ? canonicalizeMedicalSegment(seg, i == 1) : seg;
+            for (String sub : mapped.split("/")) {
+                if (!sub.isBlank() && (out.isEmpty() || !out.get(out.size() - 1).equals(sub))) {
+                    out.add(sub);
+                }
+            }
+        }
+        return String.join("/", out);
+    }
+
+    private static String canonicalizeMedicalSegment(String seg, boolean topChild) {
+        return switch (seg) {
+            case "anesthesiology", "anaesthesiology", "anesthetic", "anaesthesia" -> "anesthesia";
+            case "cardiology", "cardiac" -> "cardiovascular";
+            case "vascular_medicine" -> topChild ? "cardiovascular/vascular_medicine" : "vascular_medicine";
+            case "oral_surgery" -> topChild ? "dentistry/oral_surgery" : "oral_surgery";
+            case "oral_maxillofacial_pathology", "oral_pathology" ->
+                    topChild ? "dentistry/oral_maxillofacial_pathology" : "oral_maxillofacial_pathology";
+            case "dermatologic" -> "dermatology";
+            case "nutrition", "dietetics", "clinical_nutrition", "nutritional_science" -> "diet_nutrition";
+            case "emergency_medicine" -> "emergency";
+            case "critical_care", "intensive_care", "icu" -> topChild ? "emergency/critical_care" : "critical_care";
+            case "endocrinology", "clinical_endocrinology" -> "endocrine";
+            case "mineral_metabolism" -> topChild ? "endocrine/mineral_metabolism" : "mineral_metabolism";
+            case "gastroenterology" -> "gastroenterologic";
+            case "hepatology" -> topChild ? "gastroenterologic/hepatology" : "hepatology";
+            case "genetics", "medical_genetics", "clinical_genetics", "genomics" -> "genetic";
+            case "geriatrics", "gerontology" -> "geriatric";
+            case "gynecology", "gynaecology" -> "gynecologic";
+            case "hematology", "haematology" -> "hematologic";
+            case "infectious_disease", "infectious_diseases" -> "infectious";
+            case "laboratory_medicine", "clinical_chemistry" -> "laboratory_science";
+            case "orthopedics", "orthopaedics", "orthopedic", "orthopaedic" -> "musculoskeletal";
+            case "bone_metabolism" -> topChild ? "musculoskeletal/bone_metabolism" : "bone_metabolism";
+            case "neurology", "neurosciences" -> "neurologic";
+            case "obstetrics" -> "obstetric";
+            case "oncology", "cancer_medicine" -> "oncologic";
+            case "ophthalmologic" -> "ophthalmology";
+            case "optometry" -> "optometric";
+            case "otolaryngology", "ent" -> "otolaryngologic";
+            case "immunology" -> topChild ? "pathology/immunology" : "immunology";
+            case "allergy_immunology" -> topChild ? "pathology/allergy_immunology" : "allergy_immunology";
+            case "pediatrics", "paediatrics" -> "pediatric";
+            case "pharmacology", "clinical_pharmacology", "pharmacy" -> "pharmacy_specialty";
+            case "physical_therapy", "rehabilitation" -> "physiotherapy";
+            case "podiatry" -> "podiatric";
+            case "internal_medicine", "family_medicine", "general_practice" -> "primary_care";
+            case "psychiatry", "mental_health" -> "psychiatric";
+            case "healthcare_policy", "health_policy" -> topChild ? "public_health/healthcare_policy" : "healthcare_policy";
+            case "epidemiology" -> topChild ? "public_health/epidemiology" : "epidemiology";
+            case "pulmonology", "respiratory_medicine", "pneumology" -> "pulmonary";
+            case "radiology", "medical_imaging", "diagnostic_imaging" -> "radiography";
+            case "nuclear_medicine" -> topChild ? "radiography/nuclear_medicine" : "nuclear_medicine";
+            case "interventional_radiology" -> topChild ? "radiography/interventional_radiology" : "interventional_radiology";
+            case "optical_imaging" -> topChild ? "radiography/optical_imaging" : "optical_imaging";
+            case "nephrology" -> "renal";
+            case "rheumatology" -> "rheumatologic";
+            case "surgery", "general_surgery" -> "surgical";
+            case "endocrine_surgery" -> topChild ? "surgical/endocrine_surgery" : "endocrine_surgery";
+            case "bariatric_surgery" -> topChild ? "surgical/bariatric_surgery" : "bariatric_surgery";
+            case "surgical_oncology" -> topChild ? "surgical/surgical_oncology" : "surgical_oncology";
+            case "transplant_medicine" -> topChild ? "surgical/transplantation" : "transplantation";
+            case "toxicology", "clinical_toxicology" -> "toxicologic";
+            case "urology" -> "urologic";
+            case "veterinary_medicine", "veterinary" -> "veterinary_care";
+            case "zoological_medicine" -> topChild ? "veterinary_care/zoological_medicine" : "zoological_medicine";
+            case "ckd_mbd", "chronic_kidney_disease_mineral_bone_disorder" -> "ckd_mineral_bone_disorder";
+            case "mineral_bone_disorders", "mineral_disorder" -> "mineral_bone_disorder";
+            case "endocrine_tumours" -> "endocrine_tumors";
+            case "neuroendocrine_tumours" -> "neuroendocrine_tumors";
+            case "kidney_stones" -> "nephrolithiasis";
+            default -> seg;
+        };
+    }
+
+    private static Map<String, List<String>> extractDomainClassifications(JsonNode clsNode) {
+        if (clsNode == null || !clsNode.isObject()) return Map.of();
+        Map<String, List<String>> out = new LinkedHashMap<>();
+        Iterator<Map.Entry<String, JsonNode>> fields = clsNode.fields();
+        while (fields.hasNext()) {
+            Map.Entry<String, JsonNode> e = fields.next();
+            String key = e.getKey() == null ? "" : e.getKey().trim();
+            if (key.isBlank()) continue;
+            List<String> vals = extractStringList(e.getValue());
+            if (!vals.isEmpty()) {
+                out.put(key, vals);
+            }
+        }
+        return out.isEmpty() ? Map.of() : Collections.unmodifiableMap(out);
     }
 
     private static String buildLicenseCell(ModuleMeta m) {
