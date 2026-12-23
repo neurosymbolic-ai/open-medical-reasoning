@@ -16,9 +16,10 @@ This repository directory contains the machine-verifiable **neuro-symbolic AI** 
 > [!NOTE]
 > **AI-Generated Content Notice:** All KnowledgeModules, symbolic rules, formulas, ontology triples, summaries, and documentation in this repository are **AI-generated** via automated symbolization of published medical studies and clinical guidelines. Always verify outputs against the authoritative primary publication.
 
-**KnowledgeModuleID:** `306834c0-4622-33e0-a124-41f1b341aae5` · **Slug:** `phpt-dental-implant-scoping-review-a37be0bb5e` · **Domain:** `medicine` · **Document Type:** `practice_guideline` · **PMID:** [43195993](https://pubmed.ncbi.nlm.nih.gov/43195993/) · **DOI:** [10.4317/jced.64532](https://doi.org/10.4317/jced.64532) · **License:** `CC-BY-4.0` · **Status:** `active` · **Review:** `auto_reviewed` · **Extracted:** `2026-12-19T12:24:01.614655090Z` (v2.0.0)
+**KnowledgeModuleID:** `306834c0-4622-33e0-a124-41f1b341aae5` · **Slug:** `phpt-dental-implant-scoping-review-a37be0bb5e` · **Domain:** `medical/dentistry/oral_surgery` · **Document Type:** `practice_guideline` · **PMID:** [43195993](https://pubmed.ncbi.nlm.nih.gov/43195993/) · **DOI:** [10.4317/jced.64532](https://doi.org/10.4317/jced.64532) · **License:** `CC-BY-4.0` · **Status:** `active` · **Review:** `auto_reviewed` · **Extracted:** `2026-12-19T12:24:01.614655090Z` (v2.0.0)
 
-- **Classification Areas:** `endocrinology/hyperparathyroidism` · `dentistry/implant-dentistry` · `endocrinology/metabolic-bone-disease`
+- **Domains:** `medical/dentistry/oral_surgery` · `medical/endocrine/hyperparathyroidism` · `medical/dentistry/implant_dentistry` · `medical/endocrine/metabolic_bone_disease`
+- **Domain Classifications:** **schemaOrg:** `https://schema.org/Endocrine`, `https://schema.org/Musculoskeletal`, `https://schema.org/Surgical`, `https://schema.org/Dentistry`
 - **Keywords:** `primary hyperparathyroidism` · `dental implant` · `mandibular bone` · `brown tumor` · `lamina dura` · `parathyroidectomy` · `normocalcemic hyperparathyroidism` · `peri-implantitis` · `cortical thinning` · `bone recovery`
 
 > Scoping review on PHPT and dental implants: mandibular cortical thinning, reduced bone density, lamina dura loss, and brown tumors identified; implant placement deferred until post-parathyroidectomy bone recovery documented.
@@ -36,7 +37,7 @@ This neuro-symbolic AI study and its underlying knowledge module are indexed on 
 
 ### Verification Summary
 
-- **Verification Gate:** **VERIFIED** (`27/27` simulation tests passed · `858` ontology triples · `68` symbolic rules)
+- **Verification Gate:** **VERIFIED** (`27/27` simulation tests passed · `859` ontology triples · `68` symbolic rules)
 
 ## Neuro-Symbolic AI Execution in YPipe
 
@@ -381,7 +382,7 @@ A 62-year-old man with confirmed PHPT underwent parathyroidectomy 8 months ago. 
 | [`phpt-dental-implant-scoping-review-a37be0bb5e.knowledgemodule.ypipe`](./phpt-dental-implant-scoping-review-a37be0bb5e.knowledgemodule.ypipe) | Primary deployable KnowledgeModule manifest (`apiVersion: ypipe.com/v2`, `kind: KnowledgeModule`) |
 | [`phpt-dental-implant-scoping-review-a37be0bb5e.rules.ypipe`](./phpt-dental-implant-scoping-review-a37be0bb5e.rules.ypipe) | Prioritized symbolic rules with verbatim source quotes (`kind: KnowledgeModuleRules`) |
 | [`phpt-dental-implant-scoping-review-a37be0bb5e.triples.ypipe`](./phpt-dental-implant-scoping-review-a37be0bb5e.triples.ypipe) | RDF4J-validated SKOS/Schema.org ontology entities & `CoreRelation` mappings (`kind: KnowledgeModuleTriples`) |
-| [`structureddetails.md`](./structureddetails.md) | Structured human-readable index table of identifiers (PMID/DOI), areas, keywords, thresholds, diagnoses & direct `.rules.ypipe` links |
+| [`structureddetails.md`](./structureddetails.md) | Structured human-readable index table of identifiers (PMID/DOI), domains, keywords, thresholds, diagnoses & direct `.rules.ypipe` links |
 | [`phpt-dental-implant-scoping-review-a37be0bb5e.provenance.ypipe`](./phpt-dental-implant-scoping-review-a37be0bb5e.provenance.ypipe) | Machine-readable licensing, citation & multi-source acquisition provenance (`kind: KnowledgeModuleProvenance`) |
 | [`LICENSE`](./LICENSE) | Full verbatim SPDX / custom license text governing this KnowledgeModule |
 | [`NOTICE`](./NOTICE) | Per-module copyright, required source attribution, modifications, no-endorsement & risk notice |
@@ -425,4 +426,4 @@ Higher preoperative parathyroid hormone levels were associated with unfavorable 
 
 ## Index Terms & Topics
 
-`neuro-symbolic AI` · `neurosymbolic AI` · `YPipe` · `ypipe.com` · `Sovereign AI Platform` · `YPipe Manifold Engine` · `local-first AI` · `on-premise AI` · `deterministic AI rules` · `verifiable AI` · `knowledge graph reasoning` · `Primary Hyperparathyroidism and Dental Implants in Adults: Scoping Review of Implant Outcomes, Mandibular Bone Findings, and Preventive Considerations` · `medicine` · `practice guideline` · `PMID 43195993` · `10.4317/jced.64532` · `primary hyperparathyroidism` · `dental implant` · `mandibular bone` · `brown tumor` · `lamina dura` · `parathyroidectomy` · `normocalcemic hyperparathyroidism` · `peri-implantitis` · `cortical thinning` · `bone recovery` · `serum pth` · `serum calcium` · `serum vitamin d` · `egfr` · `phosphorus` · `imaging localization` · `diagnostic verdict` · `metabolic exclusion alert` · `mandibular bone finding` · `management pathway`
+`neuro-symbolic AI` · `neurosymbolic AI` · `YPipe` · `ypipe.com` · `Sovereign AI Platform` · `YPipe Manifold Engine` · `local-first AI` · `on-premise AI` · `deterministic AI rules` · `verifiable AI` · `knowledge graph reasoning` · `Primary Hyperparathyroidism and Dental Implants in Adults: Scoping Review of Implant Outcomes, Mandibular Bone Findings, and Preventive Considerations` · `medical/dentistry/oral surgery` · `practice guideline` · `PMID 43195993` · `10.4317/jced.64532` · `primary hyperparathyroidism` · `dental implant` · `mandibular bone` · `brown tumor` · `lamina dura` · `parathyroidectomy` · `normocalcemic hyperparathyroidism` · `peri-implantitis` · `cortical thinning` · `bone recovery` · `serum pth` · `serum calcium` · `serum vitamin d` · `egfr` · `phosphorus` · `imaging localization` · `diagnostic verdict` · `metabolic exclusion alert` · `mandibular bone finding` · `management pathway`
