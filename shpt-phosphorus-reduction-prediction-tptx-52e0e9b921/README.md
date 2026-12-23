@@ -16,9 +16,10 @@ This repository directory contains the machine-verifiable **neuro-symbolic AI** 
 > [!NOTE]
 > **AI-Generated Content Notice:** All KnowledgeModules, symbolic rules, formulas, ontology triples, summaries, and documentation in this repository are **AI-generated** via automated symbolization of published medical studies and clinical guidelines. Always verify outputs against the authoritative primary publication.
 
-**KnowledgeModuleID:** `3783162e-3717-3444-b35a-c93371464bba` · **Slug:** `shpt-phosphorus-reduction-prediction-tptx-52e0e9b921` · **Domain:** `medical` · **Document Type:** `research_article` · **PMID:** [40510469](https://pubmed.ncbi.nlm.nih.gov/40510469/) · **DOI:** [10.3389/fendo.2025.1584602](https://doi.org/10.3389/fendo.2025.1584602) · **License:** `CC-BY-4.0` · **Status:** `active` · **Review:** `auto_reviewed` · **Extracted:** `2026-12-21T06:07:58.585169608Z` (v2.0.0)
+**KnowledgeModuleID:** `3783162e-3717-3444-b35a-c93371464bba` · **Slug:** `shpt-phosphorus-reduction-prediction-tptx-52e0e9b921` · **Domain:** `medical/endocrine/hyperparathyroidism` · **Document Type:** `research_article` · **PMID:** [40510469](https://pubmed.ncbi.nlm.nih.gov/40510469/) · **DOI:** [10.3389/fendo.2025.1584602](https://doi.org/10.3389/fendo.2025.1584602) · **License:** `CC-BY-4.0` · **Status:** `active` · **Review:** `auto_reviewed` · **Extracted:** `2026-12-21T06:07:58.585169608Z` (v2.0.0)
 
-- **Classification Areas:** `endocrinology/hyperparathyroidism` · `nephrology/ckd-mineral-bone-disorder`
+- **Domains:** `medical/endocrine/hyperparathyroidism` · `medical/renal/ckd_mineral_bone_disorder`
+- **Domain Classifications:** **schemaOrg:** `https://schema.org/Endocrine`, `https://schema.org/Renal`, `https://schema.org/Musculoskeletal` · **mesh:** `http://id.nlm.nih.gov/mesh/D006962`, `http://id.nlm.nih.gov/mesh/D016105`, `http://id.nlm.nih.gov/mesh/D010758`, `http://id.nlm.nih.gov/mesh/D000098412`
 - **Keywords:** `secondary hyperparathyroidism` · `total parathyroidectomy` · `serum phosphorus` · `hyperphosphatemia` · `alkaline phosphatase` · `iPTH` · `FT3` · `predictive scoring model` · `bone pain` · `CKD-MBD`
 
 > Predictive scoring model for serum phosphorus reduction after total parathyroidectomy in SHPT: cutoffs AKP>193.33 U/L, iPTH>1808 pg/mL, FT3>2.825 pg/mL, P>2.285 mmol/L, bone pain; AUC 0.818–0.840.
@@ -36,7 +37,7 @@ This neuro-symbolic AI study and its underlying knowledge module are indexed on 
 
 ### Verification Summary
 
-- **Verification Gate:** **VERIFIED** (`40/40` simulation tests passed · `1635` ontology triples · `120` symbolic rules)
+- **Verification Gate:** **VERIFIED** (`40/40` simulation tests passed · `1648` ontology triples · `120` symbolic rules)
 
 ## Neuro-Symbolic AI Execution in YPipe
 
@@ -513,12 +514,12 @@ A 52-year-old female with CKD-related SHPT undergoes first-time total parathyroi
 | `end_stage_renal_disease` | End-Stage Renal Disease | `chronic_kidney_disease` | `sctid:46177005`, `wd:Q19001011` |
 | `phosphate_binder_class` | Phosphate Binder Class | — | — |
 | `calcium_carbonate` | Calcium Carbonate | `phosphate_binder` | `sctid:55217007` |
-| `sevelamer` | Sevelamer | `phosphate_binder` | `sctid:329195003` |
+| `sevelamer` | Sevelamer | `phosphate_binder` | `sctid:329195003`, `wd:Q904153` |
 | `vitamin_d_analogues_class` | Vitamin D Analogues Class | — | — |
-| `calcitriol` | Calcitriol | `vitamin_d_analogue` | `sctid:259333003` |
-| `paricalcitol` | Paricalcitol | `vitamin_d_analogue` | `sctid:108946001` |
-| `alfacalcidol` | Alfacalcidol | `vitamin_d_analogue` | `sctid:11984007` |
-| `calcimimetics_class` | Calcimimetics Class | — | — |
+| `calcitriol` | Calcitriol | `vitamin_d_analogue` | `sctid:259333003`, `wd:Q139195` |
+| `paricalcitol` | Paricalcitol | `vitamin_d_analogue` | `sctid:108946001`, `wd:Q155746` |
+| `alfacalcidol` | Alfacalcidol | `vitamin_d_analogue` | `sctid:11984007`, `wd:Q155883` |
+| `calcimimetics_class` | Calcimimetics Class | — | `mesh:D057966`, `wd:Q5018775` |
 
 ## Module Files
 
@@ -527,7 +528,7 @@ A 52-year-old female with CKD-related SHPT undergoes first-time total parathyroi
 | [`shpt-phosphorus-reduction-prediction-tptx-52e0e9b921.knowledgemodule.ypipe`](./shpt-phosphorus-reduction-prediction-tptx-52e0e9b921.knowledgemodule.ypipe) | Primary deployable KnowledgeModule manifest (`apiVersion: ypipe.com/v2`, `kind: KnowledgeModule`) |
 | [`shpt-phosphorus-reduction-prediction-tptx-52e0e9b921.rules.ypipe`](./shpt-phosphorus-reduction-prediction-tptx-52e0e9b921.rules.ypipe) | Prioritized symbolic rules with verbatim source quotes (`kind: KnowledgeModuleRules`) |
 | [`shpt-phosphorus-reduction-prediction-tptx-52e0e9b921.triples.ypipe`](./shpt-phosphorus-reduction-prediction-tptx-52e0e9b921.triples.ypipe) | RDF4J-validated SKOS/Schema.org ontology entities & `CoreRelation` mappings (`kind: KnowledgeModuleTriples`) |
-| [`structureddetails.md`](./structureddetails.md) | Structured human-readable index table of identifiers (PMID/DOI), areas, keywords, thresholds, diagnoses & direct `.rules.ypipe` links |
+| [`structureddetails.md`](./structureddetails.md) | Structured human-readable index table of identifiers (PMID/DOI), domains, keywords, thresholds, diagnoses & direct `.rules.ypipe` links |
 | [`shpt-phosphorus-reduction-prediction-tptx-52e0e9b921.provenance.ypipe`](./shpt-phosphorus-reduction-prediction-tptx-52e0e9b921.provenance.ypipe) | Machine-readable licensing, citation & multi-source acquisition provenance (`kind: KnowledgeModuleProvenance`) |
 | [`LICENSE`](./LICENSE) | Full verbatim SPDX / custom license text governing this KnowledgeModule |
 | [`NOTICE`](./NOTICE) | Per-module copyright, required source attribution, modifications, no-endorsement & risk notice |
@@ -572,4 +573,4 @@ Patients must have a preoperative serum phosphorus level >1.45 mmol/L (4.5 mg/dL
 
 ## Index Terms & Topics
 
-`neuro-symbolic AI` · `neurosymbolic AI` · `YPipe` · `ypipe.com` · `Sovereign AI Platform` · `YPipe Manifold Engine` · `local-first AI` · `on-premise AI` · `deterministic AI rules` · `verifiable AI` · `knowledge graph reasoning` · `Construction and validation of a predictive model for the serum phosphorus reduction after total parathyroidectomy in patients with secondary hyperparathyroidism` · `medical` · `research article` · `PMID 40510469` · `10.3389/fendo.2025.1584602` · `secondary hyperparathyroidism` · `total parathyroidectomy` · `serum phosphorus` · `hyperphosphatemia` · `alkaline phosphatase` · `iPTH` · `FT3` · `predictive scoring model` · `bone pain` · `CKD-MBD` · `preoperative serum phosphorus` · `preoperative akp` · `preoperative ipth` · `preoperative ft3` · `bone pain present` · `beta akp` · `eligibility verdict` · `clinical exclusion alert` · `predictor contribution finding` · `risk stratification verdict`
+`neuro-symbolic AI` · `neurosymbolic AI` · `YPipe` · `ypipe.com` · `Sovereign AI Platform` · `YPipe Manifold Engine` · `local-first AI` · `on-premise AI` · `deterministic AI rules` · `verifiable AI` · `knowledge graph reasoning` · `Construction and validation of a predictive model for the serum phosphorus reduction after total parathyroidectomy in patients with secondary hyperparathyroidism` · `medical/endocrine/hyperparathyroidism` · `research article` · `PMID 40510469` · `10.3389/fendo.2025.1584602` · `secondary hyperparathyroidism` · `total parathyroidectomy` · `serum phosphorus` · `hyperphosphatemia` · `alkaline phosphatase` · `iPTH` · `FT3` · `predictive scoring model` · `bone pain` · `CKD-MBD` · `preoperative serum phosphorus` · `preoperative akp` · `preoperative ipth` · `preoperative ft3` · `bone pain present` · `beta akp` · `eligibility verdict` · `clinical exclusion alert` · `predictor contribution finding` · `risk stratification verdict`

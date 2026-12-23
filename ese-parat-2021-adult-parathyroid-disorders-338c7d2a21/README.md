@@ -16,9 +16,10 @@ This repository directory contains the machine-verifiable **neuro-symbolic AI** 
 > [!NOTE]
 > **AI-Generated Content Notice:** All KnowledgeModules, symbolic rules, formulas, ontology triples, summaries, and documentation in this repository are **AI-generated** via automated symbolization of published medical studies and clinical guidelines. Always verify outputs against the authoritative primary publication.
 
-**KnowledgeModuleID:** `2ea47de1-d8a2-4da8-b91f-0e316a21acf1` · **Slug:** `ese-parat-2021-adult-parathyroid-disorders-338c7d2a21` · **Domain:** `medicine` · **Document Type:** `practice_guideline` · **PMID:** [34863037](https://pubmed.ncbi.nlm.nih.gov/34863037/) · **DOI:** [10.1530/EJE-21-1044](https://doi.org/10.1530/EJE-21-1044) · **License:** `CC-BY-4.0` · **Status:** `active` · **Review:** `auto_reviewed` · **Extracted:** `2026-12-17T05:30:10.905936224Z` (v2.0.0)
+**KnowledgeModuleID:** `2ea47de1-d8a2-4da8-b91f-0e316a21acf1` · **Slug:** `ese-parat-2021-adult-parathyroid-disorders-338c7d2a21` · **Domain:** `medical/endocrine/hyperparathyroidism` · **Document Type:** `practice_guideline` · **PMID:** [34863037](https://pubmed.ncbi.nlm.nih.gov/34863037/) · **DOI:** [10.1530/EJE-21-1044](https://doi.org/10.1530/EJE-21-1044) · **License:** `CC-BY-4.0` · **Status:** `active` · **Review:** `auto_reviewed` · **Extracted:** `2026-12-17T05:30:10.905936224Z` (v2.0.0)
 
-- **Classification Areas:** `endocrinology/hyperparathyroidism` · `endocrinology/hypoparathyroidism` · `endocrinology/pregnancy`
+- **Domains:** `medical/endocrine/hyperparathyroidism` · `medical/endocrine/hypoparathyroidism` · `medical/endocrine/pregnancy`
+- **Domain Classifications:** **schemaOrg:** `https://schema.org/Endocrine`, `https://schema.org/Obstetric` · **mesh:** `http://id.nlm.nih.gov/mesh/D006934`, `http://id.nlm.nih.gov/mesh/D049950`, `http://id.nlm.nih.gov/mesh/D007011`, `http://id.nlm.nih.gov/mesh/D010279`
 - **Keywords:** `primary hyperparathyroidism` · `hypoparathyroidism` · `familial hypocalciuric hypercalcemia` · `normocalcemic PHPT` · `recurrent PHPT` · `pregnancy` · `lactation` · `parathyroidectomy` · `PTH replacement therapy` · `hungry bone syndrome` · `calcium metabolism` · `vitamin D`
 
 ESE expert consensus providing recommendations for diagnosis and management of primary hyperparathyroidism (PHPT), chronic hypoparathyroidism (HypoPT), and parathyroid disorders during pregnancy and lactation. Key diagnostic cutoffs include PTH >2-fold ULN suggestive of PHPT over FHH, CCCR <0.01 as an FHH screening tool with limited sensitivity/specificity, and albumin-adjusted calcium >2.85 mmol/L triggering second-trimester surgery in pregnant PHPT patients. Therapeutic pathways encompass active vitamin D analogs and calcium supplements as first-line HypoPT treatment, rhPTH(1-84) or teriparatide as second-line, and minimally invasive PTX with intraoperative PTH monitoring as preferred surgical approach. Monitoring rules specify calcium every 3-6 months at steady state for HypoPT, annual calcium checks after successful PHPT surgery, and biweekly ionized calcium measurements in newborns of mothers with parathyroid disorders.
@@ -34,11 +35,11 @@ This neuro-symbolic AI study and its underlying knowledge module are indexed on 
 
 ### Verification Summary
 
-- **Verification Gate:** **VERIFIED** (`94/94` simulation tests passed · `181` ontology triples · `343` symbolic rules)
+- **Verification Gate:** **VERIFIED** (`94/94` simulation tests passed · `207` ontology triples · `343` symbolic rules)
 
 ## Neuro-Symbolic AI Execution in YPipe
 
-**European Expert Consensus on Practical Management of Parathyroid Disorders in Adults and in Pregnancy (PARAT 2021)** is symbolized as a deterministic **medicine** KnowledgeModule comprising **62 typed parameters** and **343 verifiable symbolic rules** deriving `diagnostic_verdict`, `clinical_exclusion_alert`, `management_pathway`, `therapy_recommendation` inside the neuro-symbolic **[YPipe](https://ypipe.com)** platform.
+**European Expert Consensus on Practical Management of Parathyroid Disorders in Adults and in Pregnancy (PARAT 2021)** is symbolized as a deterministic **medical/endocrine/hyperparathyroidism** KnowledgeModule comprising **62 typed parameters** and **343 verifiable symbolic rules** deriving `diagnostic_verdict`, `clinical_exclusion_alert`, `management_pathway`, `therapy_recommendation` inside the neuro-symbolic **[YPipe](https://ypipe.com)** platform.
 
 Unlike prompt-only RAG pipelines that approximate numeric cutoffs and multi-condition exclusions with token probabilities, **[YPipe](https://ypipe.com)** (*The Sovereign AI Platform*) executes this KnowledgeModule neuro-symbolically:
 
@@ -1205,8 +1206,8 @@ Evaluate patient with serum calcium 6.4 mmol/L, symptomatic status asymptomatic,
 | `vitamin_d_deficiency` | Vitamin D Deficiency | — | `mesh:D014808`, `icd10:E55`, `sctid:34713006`, `wd:Q4138762` |
 | `hypercalciuria_renal` | Hypercalciuria Due to Renal Abnormalities | — | — |
 | `renal_insufficiency` | Renal Insufficiency | — | `mesh:D051436`, `sctid:723188008`, `icd10:N18.9`, `wd:Q736715` |
-| `celiac_disease` | Celiac Disease | — | `sctid:396331005`, `icd10:K90.0`, `wd:Q11088` |
-| `inflammatory_bowel_disease` | Inflammatory Bowel Disease | — | `sctid:24526004` |
+| `celiac_disease` | Celiac Disease | — | `sctid:396331005`, `icd10:K90.0`, `mesh:D002446`, `wd:Q11088` |
+| `inflammatory_bowel_disease` | Inflammatory Bowel Disease | — | `sctid:24526004`, `mesh:D015212`, `wd:Q917447` |
 | `basal_ganglia_calcification` | Basal Ganglia Calcification in HypoPT | `brain_calcification_hyopt_complication` | — |
 | `adult` | Adult | — | `mesh:D000328`, `sctid:133936004` |
 | `sy7_q814_vup` | SY7Q814VUP | — | `mesh:D002118`, `sctid:767113005`, `wd:Q706` |
@@ -1215,13 +1216,18 @@ Evaluate patient with serum calcium 6.4 mmol/L, symptomatic status asymptomatic,
 | `hypercalcemia` | Hypercalcemia | — | `mesh:D006934`, `sctid:66931009`, `wd:Q1474877` |
 | `primary_hyperparathyroidism` | Primary Hyperparathyroidism | — | `mesh:D049950`, `sctid:36348003`, `wd:Q2919083` |
 | `hypoparathyroidism` | Hypoparathyroidism | — | `mesh:D007011`, `sctid:36976004`, `wd:Q1586088` |
-| `newborn_infant` | Newborn Infant | — | `mesh:D007231` |
-| `lactation` | Lactation | — | `mesh:D007774`, `sctid:63158009` |
+| `newborn_infant` | Newborn Infant | — | `mesh:D007231`, `wd:Q576104` |
+| `lactation` | Lactation | — | `mesh:D007774`, `sctid:63158009`, `wd:Q719426` |
 | `parathyroid_diseases` | Parathyroid Diseases | — | `mesh:D010279` |
 | `parathyroid_hormone` | Parathyroid Hormone | — | `mesh:D010281`, `sctid:4076007`, `wd:Q202476` |
-| `pregnancy` | Pregnancy | — | `mesh:D011247`, `sctid:289908002`, `wd:Q11995` |
+| `pregnancy` | Pregnancy | — | `mesh:D011247`, `sctid:289908002`, `icd10:Z33`, `wd:Q11995` |
 | `medicine` | Medicine | — | `mesh:D008511`, `wd:Q11190` |
 | `parathyroid_disorders_and_treatments` | Parathyroid Disorders and Treatments | — | `openalex:T10516` |
+| `calcium_gluconate_iv_emergency` | calcium gluconate iv emergency | — | — |
+| `calcium_gluconate_10pct_ampule` | calcium gluconate 10pct ampule | — | — |
+| `continuous_iv_calcium_infusion` | continuous iv calcium infusion | — | — |
+| `calcium_elemental_continuous` | calcium elemental continuous | — | — |
+| `glucose_5pct_carrier` | glucose 5pct carrier | — | — |
 
 ## Module Files
 
@@ -1230,7 +1236,7 @@ Evaluate patient with serum calcium 6.4 mmol/L, symptomatic status asymptomatic,
 | [`ese-parat-2021-adult-parathyroid-disorders-338c7d2a21.knowledgemodule.ypipe`](./ese-parat-2021-adult-parathyroid-disorders-338c7d2a21.knowledgemodule.ypipe) | Primary deployable KnowledgeModule manifest (`apiVersion: ypipe.com/v2`, `kind: KnowledgeModule`) |
 | [`ese-parat-2021-adult-parathyroid-disorders-338c7d2a21.rules.ypipe`](./ese-parat-2021-adult-parathyroid-disorders-338c7d2a21.rules.ypipe) | Prioritized symbolic rules with verbatim source quotes (`kind: KnowledgeModuleRules`) |
 | [`ese-parat-2021-adult-parathyroid-disorders-338c7d2a21.triples.ypipe`](./ese-parat-2021-adult-parathyroid-disorders-338c7d2a21.triples.ypipe) | RDF4J-validated SKOS/Schema.org ontology entities & `CoreRelation` mappings (`kind: KnowledgeModuleTriples`) |
-| [`structureddetails.md`](./structureddetails.md) | Structured human-readable index table of identifiers (PMID/DOI), areas, keywords, thresholds, diagnoses & direct `.rules.ypipe` links |
+| [`structureddetails.md`](./structureddetails.md) | Structured human-readable index table of identifiers (PMID/DOI), domains, keywords, thresholds, diagnoses & direct `.rules.ypipe` links |
 | [`ese-parat-2021-adult-parathyroid-disorders-338c7d2a21.provenance.ypipe`](./ese-parat-2021-adult-parathyroid-disorders-338c7d2a21.provenance.ypipe) | Machine-readable licensing, citation & multi-source acquisition provenance (`kind: KnowledgeModuleProvenance`) |
 | [`LICENSE`](./LICENSE) | Full verbatim SPDX / custom license text governing this KnowledgeModule |
 | [`NOTICE`](./NOTICE) | Per-module copyright, required source attribution, modifications, no-endorsement & risk notice |
@@ -1276,4 +1282,4 @@ A calcium/creatinine clearance ratio (CCCR) <0.01 (excretion fraction <1%) is a 
 
 ## Index Terms & Topics
 
-`neuro-symbolic AI` · `neurosymbolic AI` · `YPipe` · `ypipe.com` · `Sovereign AI Platform` · `YPipe Manifold Engine` · `local-first AI` · `on-premise AI` · `deterministic AI rules` · `verifiable AI` · `knowledge graph reasoning` · `European Expert Consensus on Practical Management of Parathyroid Disorders in Adults and in Pregnancy (PARAT 2021)` · `medicine` · `practice guideline` · `PMID 34863037` · `10.1530/EJE-21-1044` · `primary hyperparathyroidism` · `hypoparathyroidism` · `familial hypocalciuric hypercalcemia` · `normocalcemic PHPT` · `recurrent PHPT` · `pregnancy` · `lactation` · `parathyroidectomy` · `PTH replacement therapy` · `hungry bone syndrome` · `calcium metabolism` · `vitamin D` · `serum calcium` · `albumin adjusted calcium` · `ionized calcium` · `pth concentration` · `serum phosphate` · `serum magnesium` · `diagnostic verdict` · `clinical exclusion alert` · `management pathway` · `therapy recommendation`
+`neuro-symbolic AI` · `neurosymbolic AI` · `YPipe` · `ypipe.com` · `Sovereign AI Platform` · `YPipe Manifold Engine` · `local-first AI` · `on-premise AI` · `deterministic AI rules` · `verifiable AI` · `knowledge graph reasoning` · `European Expert Consensus on Practical Management of Parathyroid Disorders in Adults and in Pregnancy (PARAT 2021)` · `medical/endocrine/hyperparathyroidism` · `practice guideline` · `PMID 34863037` · `10.1530/EJE-21-1044` · `primary hyperparathyroidism` · `hypoparathyroidism` · `familial hypocalciuric hypercalcemia` · `normocalcemic PHPT` · `recurrent PHPT` · `pregnancy` · `lactation` · `parathyroidectomy` · `PTH replacement therapy` · `hungry bone syndrome` · `calcium metabolism` · `vitamin D` · `serum calcium` · `albumin adjusted calcium` · `ionized calcium` · `pth concentration` · `serum phosphate` · `serum magnesium` · `diagnostic verdict` · `clinical exclusion alert` · `management pathway` · `therapy recommendation`

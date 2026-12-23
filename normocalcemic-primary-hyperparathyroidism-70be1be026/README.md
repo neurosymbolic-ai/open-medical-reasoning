@@ -16,9 +16,10 @@ This repository directory contains the machine-verifiable **neuro-symbolic AI** 
 > [!NOTE]
 > **AI-Generated Content Notice:** All KnowledgeModules, symbolic rules, formulas, ontology triples, summaries, and documentation in this repository are **AI-generated** via automated symbolization of published medical studies and clinical guidelines. Always verify outputs against the authoritative primary publication.
 
-**KnowledgeModuleID:** `8825a4b1-b615-4458-8b61-0c0640b47f02` · **Slug:** `normocalcemic-primary-hyperparathyroidism-70be1be026` · **Domain:** `medicine` · **Document Type:** `research_article` · **PMID:** [36382756](https://pubmed.ncbi.nlm.nih.gov/36382756/) · **DOI:** [10.20945/2359-3997000000556](https://doi.org/10.20945/2359-3997000000556) · **License:** `CC-BY-4.0` · **Status:** `active` · **Review:** `auto_reviewed` · **Extracted:** `2026-12-17T01:46:13.279499358Z` (v2.0.0)
+**KnowledgeModuleID:** `8825a4b1-b615-4458-8b61-0c0640b47f02` · **Slug:** `normocalcemic-primary-hyperparathyroidism-70be1be026` · **Domain:** `medical/endocrine/hyperparathyroidism` · **Document Type:** `research_article` · **PMID:** [36382756](https://pubmed.ncbi.nlm.nih.gov/36382756/) · **DOI:** [10.20945/2359-3997000000556](https://doi.org/10.20945/2359-3997000000556) · **License:** `CC-BY-4.0` · **Status:** `active` · **Review:** `auto_reviewed` · **Extracted:** `2026-12-17T01:46:13.279499358Z` (v2.0.0)
 
-- **Classification Areas:** `endocrinology/hyperparathyroidism`
+- **Domains:** `medical/endocrine/hyperparathyroidism`
+- **Domain Classifications:** **schemaOrg:** `https://schema.org/Endocrine` · **mesh:** `http://id.nlm.nih.gov/mesh/D049950`, `http://id.nlm.nih.gov/mesh/D001851`, `http://id.nlm.nih.gov/mesh/D014808`
 - **Keywords:** `normocalcemic primary hyperparathyroidism` · `PTH` · `serum calcium` · `ionized calcium` · `vitamin D deficiency` · `parathyroidectomy` · `bisphosphonate` · `cinacalcet` · `localization imaging` · `multiglandular disease` · `secondary hyperparathyroidism exclusion` · `bone mineral density`
 
 > Review of normocalcemic PHPT: diagnostic criteria require persistently elevated PTH with normal total/ionized calcium after excluding vitamin D deficiency (<20–30 ng/mL), CKD, and confounding drugs; ~19% progress to hypercalcemia; surgery only with compelling indications.
@@ -36,7 +37,7 @@ This neuro-symbolic AI study and its underlying knowledge module are indexed on 
 
 ### Verification Summary
 
-- **Verification Gate:** **VERIFIED** (`33/33` simulation tests passed · `1054` ontology triples · `67` symbolic rules)
+- **Verification Gate:** **VERIFIED** (`33/33` simulation tests passed · `1063` ontology triples · `67` symbolic rules)
 
 ## Neuro-Symbolic AI Execution in YPipe
 
@@ -361,7 +362,7 @@ Evaluate patient with pth level 105 pg/mL, serum calcium total 9.5 mg/dL, serum 
 - **`medical_endocrinology`** (parent: `medical`) · `schema:MedicalSpecialty` — Endocrinology subspecialty covering parathyroid disorders including primary and secondary hyperparathyroidism.
 - **`endocrinology`** (parent: `medical`) · `schema:MedicalSpecialty` — The branch of medicine concerned with the endocrine system, including parathyroid disorders such as primary and secondary hyperparathyroidism.
 
-### Grounded Entities (Top 25 of 68)
+### Grounded Entities (Top 25 of 70)
 
 | Entity ID | Label | Broader (`skos:broader`) | Verified External Codes / Links |
 | --- | --- | --- | --- |
@@ -369,7 +370,7 @@ Evaluate patient with pth level 105 pg/mL, serum calcium total 9.5 mg/dL, serum 
 | `primary_hyperparathyroidism` | Primary Hyperparathyroidism | — | `mesh:D049950`, `sctid:36348003`, `icd10:E21.0`, `wd:Q2919083`, `wd:Q1344835` |
 | `hypercalcemic_phpt` | Hypercalcemic Primary Hyperparathyroidism | `primary_hyperparathyroidism` | `mesh:D049950` |
 | `secondary_hyperparathyroidism` | Secondary Hyperparathyroidism | `hyperparathyroidism` | `mesh:D006961`, `sctid:91478007`, `wd:Q1344835` |
-| `pth_level` | Parathyroid Hormone Level | — | `mesh:D010281` |
+| `pth_level` | Parathyroid Hormone Level | — | `mesh:D010281`, `wd:Q202476` |
 | `serum_calcium_total` | Total Serum Calcium | — | `mesh:D002118`, `loinc:17861-6`, `sctid:166700005`, `wd:Q21028902` |
 | `serum_calcium_ionized` | Ionized Serum Calcium | — | `mesh:D002118` |
 | `nephrolithiasis` | Nephrolithiasis | — | `mesh:D007669`, `icd10:N20`, `sctid:56491003`, `wd:Q178623` |
@@ -398,7 +399,7 @@ Evaluate patient with pth level 105 pg/mL, serum calcium total 9.5 mg/dL, serum 
 | [`normocalcemic-primary-hyperparathyroidism-70be1be026.knowledgemodule.ypipe`](./normocalcemic-primary-hyperparathyroidism-70be1be026.knowledgemodule.ypipe) | Primary deployable KnowledgeModule manifest (`apiVersion: ypipe.com/v2`, `kind: KnowledgeModule`) |
 | [`normocalcemic-primary-hyperparathyroidism-70be1be026.rules.ypipe`](./normocalcemic-primary-hyperparathyroidism-70be1be026.rules.ypipe) | Prioritized symbolic rules with verbatim source quotes (`kind: KnowledgeModuleRules`) |
 | [`normocalcemic-primary-hyperparathyroidism-70be1be026.triples.ypipe`](./normocalcemic-primary-hyperparathyroidism-70be1be026.triples.ypipe) | RDF4J-validated SKOS/Schema.org ontology entities & `CoreRelation` mappings (`kind: KnowledgeModuleTriples`) |
-| [`structureddetails.md`](./structureddetails.md) | Structured human-readable index table of identifiers (PMID/DOI), areas, keywords, thresholds, diagnoses & direct `.rules.ypipe` links |
+| [`structureddetails.md`](./structureddetails.md) | Structured human-readable index table of identifiers (PMID/DOI), domains, keywords, thresholds, diagnoses & direct `.rules.ypipe` links |
 | [`normocalcemic-primary-hyperparathyroidism-70be1be026.provenance.ypipe`](./normocalcemic-primary-hyperparathyroidism-70be1be026.provenance.ypipe) | Machine-readable licensing, citation & multi-source acquisition provenance (`kind: KnowledgeModuleProvenance`) |
 | [`LICENSE`](./LICENSE) | Full verbatim SPDX / custom license text governing this KnowledgeModule |
 | [`NOTICE`](./NOTICE) | Per-module copyright, required source attribution, modifications, no-endorsement & risk notice |
@@ -443,4 +444,4 @@ In one study, 4D-CT sensitivity was 56% for normocalcemic vs. 75% for hypercalce
 
 ## Index Terms & Topics
 
-`neuro-symbolic AI` · `neurosymbolic AI` · `YPipe` · `ypipe.com` · `Sovereign AI Platform` · `YPipe Manifold Engine` · `local-first AI` · `on-premise AI` · `deterministic AI rules` · `verifiable AI` · `knowledge graph reasoning` · `Normocalcemic Primary Hyperparathyroidism: Diagnosis, Management, and Monitoring` · `medicine` · `research article` · `PMID 36382756` · `10.20945/2359-3997000000556` · `normocalcemic primary hyperparathyroidism` · `PTH` · `serum calcium` · `ionized calcium` · `vitamin D deficiency` · `parathyroidectomy` · `bisphosphonate` · `cinacalcet` · `localization imaging` · `multiglandular disease` · `secondary hyperparathyroidism exclusion` · `bone mineral density` · `pth level` · `serum calcium total` · `serum calcium ionized` · `hydroxyvitamin d 25` · `egfr` · `repeat pth confirmed` · `diagnostic verdict` · `clinical exclusion alert` · `management pathway` · `therapy recommendation`
+`neuro-symbolic AI` · `neurosymbolic AI` · `YPipe` · `ypipe.com` · `Sovereign AI Platform` · `YPipe Manifold Engine` · `local-first AI` · `on-premise AI` · `deterministic AI rules` · `verifiable AI` · `knowledge graph reasoning` · `Normocalcemic Primary Hyperparathyroidism: Diagnosis, Management, and Monitoring` · `medical/endocrine/hyperparathyroidism` · `research article` · `PMID 36382756` · `10.20945/2359-3997000000556` · `normocalcemic primary hyperparathyroidism` · `PTH` · `serum calcium` · `ionized calcium` · `vitamin D deficiency` · `parathyroidectomy` · `bisphosphonate` · `cinacalcet` · `localization imaging` · `multiglandular disease` · `secondary hyperparathyroidism exclusion` · `bone mineral density` · `pth level` · `serum calcium total` · `serum calcium ionized` · `hydroxyvitamin d 25` · `egfr` · `repeat pth confirmed` · `diagnostic verdict` · `clinical exclusion alert` · `management pathway` · `therapy recommendation`

@@ -16,9 +16,10 @@ This repository directory contains the machine-verifiable **neuro-symbolic AI** 
 > [!NOTE]
 > **AI-Generated Content Notice:** All KnowledgeModules, symbolic rules, formulas, ontology triples, summaries, and documentation in this repository are **AI-generated** via automated symbolization of published medical studies and clinical guidelines. Always verify outputs against the authoritative primary publication.
 
-**KnowledgeModuleID:** `34f97949-e48c-4768-98d1-60cd3987f76d` · **Slug:** `pediatric-urolithiasis-diagnostic-approach-829a2f8e0f` · **Domain:** `medicine` · **Document Type:** `practice_guideline` · **PMID:** [41594659](https://pubmed.ncbi.nlm.nih.gov/41594659/) · **DOI:** [10.3390/biom16010119](https://doi.org/10.3390/biom16010119) · **License:** `CC-BY-4.0` · **Status:** `active` · **Review:** `auto_reviewed` · **Extracted:** `2026-12-12T12:53:30.573672745Z` (v2.0.0)
+**KnowledgeModuleID:** `34f97949-e48c-4768-98d1-60cd3987f76d` · **Slug:** `pediatric-urolithiasis-diagnostic-approach-829a2f8e0f` · **Domain:** `medical/pediatric/renal` · **Document Type:** `practice_guideline` · **PMID:** [41594659](https://pubmed.ncbi.nlm.nih.gov/41594659/) · **DOI:** [10.3390/biom16010119](https://doi.org/10.3390/biom16010119) · **License:** `CC-BY-4.0` · **Status:** `active` · **Review:** `auto_reviewed` · **Extracted:** `2026-12-12T12:53:30.573672745Z` (v2.0.0)
 
-- **Classification Areas:** `pediatrics/nephrology` · `nephrology/urolithiasis` · `urology/urolithiasis` · `genetics/inborn-errors-of-metabolism` · `urology/pediatric-urolithiasis` · `genetics/monogenic-nephrolithiasis`
+- **Domains:** `medical/pediatric/renal` · `medical/renal/urolithiasis` · `medical/urologic/urolithiasis` · `medical/genetic/inborn_errors_of_metabolism` · `medical/urologic/pediatric_urolithiasis` · `medical/genetic/monogenic_nephrolithiasis`
+- **Domain Classifications:** **schemaOrg:** `https://schema.org/Renal`, `https://schema.org/Pediatric`, `https://schema.org/Genetic`, `https://schema.org/Urologic` · **mesh:** `http://id.nlm.nih.gov/mesh/D052878`
 - **Keywords:** `pediatric urolithiasis` · `nephrolithiasis` · `nephrocalcinosis` · `idiopathic hypercalciuria` · `primary hyperoxaluria` · `cystinuria` · `renal hypouricemia` · `xanthinuria` · `aprt deficiency` · `hypocitraturia` · `distal renal tubular acidosis` · `struvite stones` · `renal ultrasound` · `24-hour urine collection` · `ultrasonography` · `unenhanced low-dose CT` · `infrared spectroscopy` · `hypercalciuria` · `hyperoxaluria` · `renal tubular acidosis` · `1,25-dihydroxyvitamin D` · `next-generation sequencing` · `cascade genetic testing`
 
 > Pediatric urolithiasis diagnostic framework covering ultrasound/CT imaging, UTI red flags, hypercalciuria, hyperoxaluria, cystinuria, purine & dRTA cutoffs.
@@ -36,7 +37,7 @@ This neuro-symbolic AI study and its underlying knowledge module are indexed on 
 
 ### Verification Summary
 
-- **Verification Gate:** **VERIFIED** (`22/22` simulation tests passed · `2436` ontology triples · `37` symbolic rules)
+- **Verification Gate:** **VERIFIED** (`22/22` simulation tests passed · `2437` ontology triples · `37` symbolic rules)
 
 ## Neuro-Symbolic AI Execution in YPipe
 
@@ -318,7 +319,7 @@ A 6-year-old boy (patient age 6 years) with no active UTI and no residual calcul
 | `hyperoxaluria` | Hyperoxaluria | `metabolic_disturbance` | `sctid:367621000119107`, `icd10:R82.992`, `wd:Q1641060` |
 | `secondary_hyperoxaluria` | Secondary Hyperoxaluria | `hyperoxaluria` | `sctid:56654004`, `icd10:E72.549` |
 | `hyperuricosuria` | Hyperuricosuria | `metabolic_disturbance` | `icd10:R82.993` |
-| `hypocitraturia` | Hypocitraturia | `metabolic_disturbance` | `icd10:R82.991` |
+| `hypocitraturia` | Hypocitraturia | `metabolic_disturbance` | `icd10:R82.991`, `wd:Q12485791` |
 | `distal_renal_tubular_acidosis` | Distal Renal Tubular Acidosis | `renal_tubular_acidosis` | `sctid:236461000` |
 | `monogenic_stone_disorder` | Monogenic Stone Disorder | `metabolic_disturbance` | — |
 | `infantile_hypercalcemia_type_1` | Infantile Hypercalcemia Type 1 | `monogenic_urolithiasis_disorder` | `omim:143880` |
@@ -333,7 +334,7 @@ A 6-year-old boy (patient age 6 years) with no active UTI and no residual calcul
 | [`pediatric-urolithiasis-diagnostic-approach-829a2f8e0f.knowledgemodule.ypipe`](./pediatric-urolithiasis-diagnostic-approach-829a2f8e0f.knowledgemodule.ypipe) | Primary deployable KnowledgeModule manifest (`apiVersion: ypipe.com/v2`, `kind: KnowledgeModule`) |
 | [`pediatric-urolithiasis-diagnostic-approach-829a2f8e0f.rules.ypipe`](./pediatric-urolithiasis-diagnostic-approach-829a2f8e0f.rules.ypipe) | Prioritized symbolic rules with verbatim source quotes (`kind: KnowledgeModuleRules`) |
 | [`pediatric-urolithiasis-diagnostic-approach-829a2f8e0f.triples.ypipe`](./pediatric-urolithiasis-diagnostic-approach-829a2f8e0f.triples.ypipe) | RDF4J-validated SKOS/Schema.org ontology entities & `CoreRelation` mappings (`kind: KnowledgeModuleTriples`) |
-| [`structureddetails.md`](./structureddetails.md) | Structured human-readable index table of identifiers (PMID/DOI), areas, keywords, thresholds, diagnoses & direct `.rules.ypipe` links |
+| [`structureddetails.md`](./structureddetails.md) | Structured human-readable index table of identifiers (PMID/DOI), domains, keywords, thresholds, diagnoses & direct `.rules.ypipe` links |
 | [`pediatric-urolithiasis-diagnostic-approach-829a2f8e0f.provenance.ypipe`](./pediatric-urolithiasis-diagnostic-approach-829a2f8e0f.provenance.ypipe) | Machine-readable licensing, citation & multi-source acquisition provenance (`kind: KnowledgeModuleProvenance`) |
 | [`LICENSE`](./LICENSE) | Full verbatim SPDX / custom license text governing this KnowledgeModule |
 | [`NOTICE`](./NOTICE) | Per-module copyright, required source attribution, modifications, no-endorsement & risk notice |
@@ -403,4 +404,4 @@ Infrared spectroscopy (gold standard) and X-ray diffraction are recommended by t
 
 ## Index Terms & Topics
 
-`neuro-symbolic AI` · `neurosymbolic AI` · `YPipe` · `ypipe.com` · `Sovereign AI Platform` · `YPipe Manifold Engine` · `local-first AI` · `on-premise AI` · `deterministic AI rules` · `verifiable AI` · `knowledge graph reasoning` · `Pediatric Urolithiasis Clinical Picture, Pathogenesis, and Diagnostic Approach` · `medicine` · `practice guideline` · `PMID 41594659` · `10.3390/biom16010119` · `pediatric urolithiasis` · `nephrolithiasis` · `nephrocalcinosis` · `idiopathic hypercalciuria` · `primary hyperoxaluria` · `cystinuria` · `renal hypouricemia` · `xanthinuria` · `aprt deficiency` · `hypocitraturia` · `distal renal tubular acidosis` · `struvite stones` · `renal ultrasound` · `24-hour urine collection` · `ultrasonography` · `unenhanced low-dose CT` · `infrared spectroscopy` · `hypercalciuria` · `hyperoxaluria` · `renal tubular acidosis` · `1,25-dihydroxyvitamin D` · `next-generation sequencing` · `cascade genetic testing` · `patient age years` · `fever present` · `active uti signs` · `obstructing stone suspected` · `ultrasound stone detected` · `high urolithiasis suspicion` · `urgent intervention alert` · `imaging recommendation` · `urine collection method` · `metabolic etiology`
+`neuro-symbolic AI` · `neurosymbolic AI` · `YPipe` · `ypipe.com` · `Sovereign AI Platform` · `YPipe Manifold Engine` · `local-first AI` · `on-premise AI` · `deterministic AI rules` · `verifiable AI` · `knowledge graph reasoning` · `Pediatric Urolithiasis Clinical Picture, Pathogenesis, and Diagnostic Approach` · `medical/pediatric/renal` · `practice guideline` · `PMID 41594659` · `10.3390/biom16010119` · `pediatric urolithiasis` · `nephrolithiasis` · `nephrocalcinosis` · `idiopathic hypercalciuria` · `primary hyperoxaluria` · `cystinuria` · `renal hypouricemia` · `xanthinuria` · `aprt deficiency` · `hypocitraturia` · `distal renal tubular acidosis` · `struvite stones` · `renal ultrasound` · `24-hour urine collection` · `ultrasonography` · `unenhanced low-dose CT` · `infrared spectroscopy` · `hypercalciuria` · `hyperoxaluria` · `renal tubular acidosis` · `1,25-dihydroxyvitamin D` · `next-generation sequencing` · `cascade genetic testing` · `patient age years` · `fever present` · `active uti signs` · `obstructing stone suspected` · `ultrasound stone detected` · `high urolithiasis suspicion` · `urgent intervention alert` · `imaging recommendation` · `urine collection method` · `metabolic etiology`

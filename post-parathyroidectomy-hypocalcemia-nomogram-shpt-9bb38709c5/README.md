@@ -16,9 +16,10 @@ This repository directory contains the machine-verifiable **neuro-symbolic AI** 
 > [!NOTE]
 > **AI-Generated Content Notice:** All KnowledgeModules, symbolic rules, formulas, ontology triples, summaries, and documentation in this repository are **AI-generated** via automated symbolization of published medical studies and clinical guidelines. Always verify outputs against the authoritative primary publication.
 
-**KnowledgeModuleID:** `5d7ec6a0-1f7b-35a6-a1d5-19e480d3c029` · **Slug:** `post-parathyroidectomy-hypocalcemia-nomogram-shpt-9bb38709c5` · **Domain:** `medical:endocrinology` · **Document Type:** `research_article` · **PMID:** [41762092](https://pubmed.ncbi.nlm.nih.gov/41762092/) · **DOI:** [10.31083/BJHM50726](https://doi.org/10.31083/BJHM50726) · **License:** `CC-BY-4.0` · **Status:** `active` · **Review:** `auto_reviewed` · **Extracted:** `2026-12-21T07:04:47.832608891Z` (v2.0.0)
+**KnowledgeModuleID:** `5d7ec6a0-1f7b-35a6-a1d5-19e480d3c029` · **Slug:** `post-parathyroidectomy-hypocalcemia-nomogram-shpt-9bb38709c5` · **Domain:** `medical/endocrine/hyperparathyroidism` · **Document Type:** `research_article` · **PMID:** [41762092](https://pubmed.ncbi.nlm.nih.gov/41762092/) · **DOI:** [10.31083/BJHM50726](https://doi.org/10.31083/BJHM50726) · **License:** `CC-BY-4.0` · **Status:** `active` · **Review:** `auto_reviewed` · **Extracted:** `2026-12-21T07:04:47.832608891Z` (v2.0.0)
 
-- **Classification Areas:** `endocrinology/hyperparathyroidism` · `endocrinology/mineral-metabolism` · `surgery/thyroid-parathyroid`
+- **Domains:** `medical/endocrine/hyperparathyroidism` · `medical/endocrine/mineral_metabolism` · `medical/surgical/thyroid_parathyroid`
+- **Domain Classifications:** **schemaOrg:** `https://schema.org/Endocrine`, `https://schema.org/Surgical` · **mesh:** `http://id.nlm.nih.gov/mesh/D006996`, `http://id.nlm.nih.gov/mesh/D049451`, `http://id.nlm.nih.gov/mesh/D016105`, `http://id.nlm.nih.gov/mesh/D006962`
 - **Keywords:** `secondary hyperparathyroidism` · `parathyroidectomy` · `hypocalcemia` · `nomogram` · `serum calcium` · `PTH` · `CTX` · `alkaline phosphatase` · `hungry bone syndrome` · `risk stratification` · `total parathyroidectomy` · `autotransplantation`
 
 > Five-predictor nomogram (serum Ca, PTH, CTX, ALP, surgical type) predicts POD1 calcium after parathyroidectomy in SHPT; score <106.5 flags severe hypocalcemia risk (Ca <1.9 mmol/L), AUC 0.81.
@@ -36,7 +37,7 @@ This neuro-symbolic AI study and its underlying knowledge module are indexed on 
 
 ### Verification Summary
 
-- **Verification Gate:** **VERIFIED** (`52/52` simulation tests passed · `3865` ontology triples · `149` symbolic rules)
+- **Verification Gate:** **VERIFIED** (`52/52` simulation tests passed · `3872` ontology triples · `149` symbolic rules)
 
 ## Neuro-Symbolic AI Execution in YPipe
 
@@ -633,20 +634,20 @@ A 52-year-old male hemodialysis patient with secondary hyperparathyroidism on di
 | `severe_hypocalcemia` | Severe Hypocalcemia | `hypocalcemia` | — |
 | `parathyroid_hormone` | Parathyroid hormone | `clinical_laboratory_measurement` | `mesh:D010281`, `sctid:4076007`, `wd:Q202476` |
 | `ctx_biomarker` | C-terminal cross-linked telopeptide of type I collagen | `bone_resorption_marker` | `sctid:1222604002`, `wd:Q109911905` |
-| `alkaline_phosphatase` | Alkaline phosphatase | `bone_formation_marker` | `sctid:57056007`, `wd:Q24769688` |
+| `alkaline_phosphatase` | Alkaline phosphatase | `bone_formation_marker` | `sctid:57056007`, `mesh:D000469`, `wd:Q24769688` |
 | `serum_calcium_biomarker` | Serum calcium | `clinical_laboratory_measurement` | `mesh:D002118`, `loinc:17861-6`, `sctid:166700005`, `wd:Q21028902` |
 | `nomogram_model` | Nomogram for Predicting POD1 Calcium After Parathyroidectomy | `clinical_prediction_model` | `mesh:D049451`, `wd:Q721129` |
 | `severe_hypocalcemia_entity` | Severe Hypocalcemia | `hypocalcemia_entity` | `mesh:D006996` |
 | `hypocalcemia_entity` | Hypocalcemia | — | `mesh:D006996`, `icd10:E83.5`, `sctid:5291005`, `wd:Q936382` |
 | `pinp_biomarker` | Procollagen Type I N-terminal Propeptide | `bone_formation_marker` | — |
-| `osteocalcin_biomarker` | Osteocalcin | `bone_turnover_marker` | `sctid:102674001`, `wd:Q59250722` |
+| `osteocalcin_biomarker` | Osteocalcin | `bone_turnover_marker` | `sctid:102674001`, `mesh:D015675`, `wd:Q59250722` |
 | `hungry_bone_syndrome_entity` | Hungry Bone Syndrome | — | `sctid:237883001`, `wd:Q95586686` |
 | `end_stage_renal_disease` | End-stage Renal Disease | — | `sctid:46177005`, `wd:Q19001011` |
 | `vascular_calcification` | Vascular Calcification | — | `sctid:237897009`, `mesh:D061205`, `wd:Q54911504` |
 | `high_turnover_bone_disease` | High-turnover Bone Disease | — | — |
 | `pod1_calcium_formula` | POD1 calcium prediction formula | `clinical_formula` | — |
 | `autotransplantation_particles` | Autotransplantation Particles | — | — |
-| `sternocleidomastoid_implantation_site` | Sternocleidomastoid Muscle | — | — |
+| `sternocleidomastoid_implantation_site` | Sternocleidomastoid Muscle | — | `wd:Q272830` |
 | `intravenous_calcium_gluconate` | Intravenous Calcium Gluconate | — | — |
 | `oral_calcium_carbonate` | Oral Calcium Carbonate | — | — |
 | `technetium_99m_mibi_scintigraphy` | Technetium-99m MIBI Scintigraphy | — | — |
@@ -658,7 +659,7 @@ A 52-year-old male hemodialysis patient with secondary hyperparathyroidism on di
 | [`post-parathyroidectomy-hypocalcemia-nomogram-shpt-9bb38709c5.knowledgemodule.ypipe`](./post-parathyroidectomy-hypocalcemia-nomogram-shpt-9bb38709c5.knowledgemodule.ypipe) | Primary deployable KnowledgeModule manifest (`apiVersion: ypipe.com/v2`, `kind: KnowledgeModule`) |
 | [`post-parathyroidectomy-hypocalcemia-nomogram-shpt-9bb38709c5.rules.ypipe`](./post-parathyroidectomy-hypocalcemia-nomogram-shpt-9bb38709c5.rules.ypipe) | Prioritized symbolic rules with verbatim source quotes (`kind: KnowledgeModuleRules`) |
 | [`post-parathyroidectomy-hypocalcemia-nomogram-shpt-9bb38709c5.triples.ypipe`](./post-parathyroidectomy-hypocalcemia-nomogram-shpt-9bb38709c5.triples.ypipe) | RDF4J-validated SKOS/Schema.org ontology entities & `CoreRelation` mappings (`kind: KnowledgeModuleTriples`) |
-| [`structureddetails.md`](./structureddetails.md) | Structured human-readable index table of identifiers (PMID/DOI), areas, keywords, thresholds, diagnoses & direct `.rules.ypipe` links |
+| [`structureddetails.md`](./structureddetails.md) | Structured human-readable index table of identifiers (PMID/DOI), domains, keywords, thresholds, diagnoses & direct `.rules.ypipe` links |
 | [`post-parathyroidectomy-hypocalcemia-nomogram-shpt-9bb38709c5.provenance.ypipe`](./post-parathyroidectomy-hypocalcemia-nomogram-shpt-9bb38709c5.provenance.ypipe) | Machine-readable licensing, citation & multi-source acquisition provenance (`kind: KnowledgeModuleProvenance`) |
 | [`LICENSE`](./LICENSE) | Full verbatim SPDX / custom license text governing this KnowledgeModule |
 | [`NOTICE`](./NOTICE) | Per-module copyright, required source attribution, modifications, no-endorsement & risk notice |
@@ -702,4 +703,4 @@ Patients must have regular dialysis ≥twice weekly for >3 months, fulfill at le
 
 ## Index Terms & Topics
 
-`neuro-symbolic AI` · `neurosymbolic AI` · `YPipe` · `ypipe.com` · `Sovereign AI Platform` · `YPipe Manifold Engine` · `local-first AI` · `on-premise AI` · `deterministic AI rules` · `verifiable AI` · `knowledge graph reasoning` · `Development and Validation of a Nomogram for Post-Parathyroidectomy Hypocalcemia in Secondary Hyperparathyroidism` · `medical:endocrinology` · `research article` · `PMID 41762092` · `10.31083/BJHM50726` · `secondary hyperparathyroidism` · `parathyroidectomy` · `hypocalcemia` · `nomogram` · `serum calcium` · `PTH` · `CTX` · `alkaline phosphatase` · `hungry bone syndrome` · `risk stratification` · `total parathyroidectomy` · `autotransplantation` · `preoperative serum calcium` · `preoperative pth` · `preoperative ctx` · `preoperative alp` · `surgical procedure type` · `dialysis modality` · `predicted pod1 calcium` · `hypocalcemia risk category` · `severe hypocalcemia alert` · `hypocalcemia alert`
+`neuro-symbolic AI` · `neurosymbolic AI` · `YPipe` · `ypipe.com` · `Sovereign AI Platform` · `YPipe Manifold Engine` · `local-first AI` · `on-premise AI` · `deterministic AI rules` · `verifiable AI` · `knowledge graph reasoning` · `Development and Validation of a Nomogram for Post-Parathyroidectomy Hypocalcemia in Secondary Hyperparathyroidism` · `medical/endocrine/hyperparathyroidism` · `research article` · `PMID 41762092` · `10.31083/BJHM50726` · `secondary hyperparathyroidism` · `parathyroidectomy` · `hypocalcemia` · `nomogram` · `serum calcium` · `PTH` · `CTX` · `alkaline phosphatase` · `hungry bone syndrome` · `risk stratification` · `total parathyroidectomy` · `autotransplantation` · `preoperative serum calcium` · `preoperative pth` · `preoperative ctx` · `preoperative alp` · `surgical procedure type` · `dialysis modality` · `predicted pod1 calcium` · `hypocalcemia risk category` · `severe hypocalcemia alert` · `hypocalcemia alert`

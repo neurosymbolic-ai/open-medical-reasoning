@@ -16,9 +16,10 @@ This repository directory contains the machine-verifiable **neuro-symbolic AI** 
 > [!NOTE]
 > **AI-Generated Content Notice:** All KnowledgeModules, symbolic rules, formulas, ontology triples, summaries, and documentation in this repository are **AI-generated** via automated symbolization of published medical studies and clinical guidelines. Always verify outputs against the authoritative primary publication.
 
-**KnowledgeModuleID:** `8b8bf07e-a569-3e92-bd3c-1f292e79d0a3` · **Slug:** `older-adult-surgical-optimization-67a49cfdbc` · **Domain:** `medicine` · **Document Type:** `practice_guideline` · **PMID:** [43186081](https://pubmed.ncbi.nlm.nih.gov/43186081/) · **DOI:** [10.1186/s13741-025-00593-x](https://doi.org/10.1186/s13741-025-00593-x) · **License:** `CC-BY-4.0` · **Status:** `active` · **Review:** `auto_reviewed` · **Extracted:** `2026-12-20T02:10:13.877276534Z` (v2.0.0)
+**KnowledgeModuleID:** `8b8bf07e-a569-3e92-bd3c-1f292e79d0a3` · **Slug:** `older-adult-surgical-optimization-67a49cfdbc` · **Domain:** `medical/geriatric/perioperative_medicine` · **Document Type:** `practice_guideline` · **PMID:** [43186081](https://pubmed.ncbi.nlm.nih.gov/43186081/) · **DOI:** [10.1186/s13741-025-00593-x](https://doi.org/10.1186/s13741-025-00593-x) · **License:** `CC-BY-4.0` · **Status:** `active` · **Review:** `auto_reviewed` · **Extracted:** `2026-12-20T02:10:13.877276534Z` (v2.0.0)
 
-- **Classification Areas:** `geriatrics/perioperative-medicine` · `anesthesiology/risk-assessment`
+- **Domains:** `medical/geriatric/perioperative_medicine` · `medical/anesthesia/risk_assessment`
+- **Domain Classifications:** **schemaOrg:** `https://schema.org/MedicalGuideline`, `https://schema.org/MedicalScholarlyArticle`, `https://schema.org/Geriatric`, `https://schema.org/Anesthesia`
 - **Keywords:** `frailty` · `prehabilitation` · `comprehensive geriatric assessment` · `postoperative delirium` · `Beers Criteria` · `perioperative optimization` · `older adults` · `surgical risk`
 
 > Perioperative optimization guideline for older adults: frailty screening, cognitive assessment, nutritional optimization, prehabilitation, Beers Criteria medication management, and delirium prevention strategies.
@@ -36,7 +37,7 @@ This neuro-symbolic AI study and its underlying knowledge module are indexed on 
 
 ### Verification Summary
 
-- **Verification Gate:** **VERIFIED** (`44/44` simulation tests passed · `2073` ontology triples · `118` symbolic rules)
+- **Verification Gate:** **VERIFIED** (`44/44` simulation tests passed · `2072` ontology triples · `118` symbolic rules)
 
 ## Neuro-Symbolic AI Execution in YPipe
 
@@ -529,7 +530,7 @@ A 78-year-old male with severe cardiac disease and severe pulmonary disease is s
 | `discharge_to_non_home_location` | Discharge to Non-Home Location | — | — |
 | `reduced_days_alive_out_of_hospital` | Reduced Days Alive and Out of Hospital | — | — |
 | `resilience_and_recovery` | Resilience and Recovery Capacity | — | — |
-| `frailty` | Frailty | `physiological_state` | `sctid:248279007`, `wd:Q7239919` |
+| `frailty` | Frailty | `physiological_state` | `sctid:248279007` |
 | `age_related_drug_metabolism_changes` | Age-Related Drug Metabolism Changes | `physiological_state` | — |
 | `polypharmacy` | Polypharmacy | `physiological_state` | `sctid:129846003`, `wd:Q1895998` |
 | `immune_decline_aging` | Age-Related Immune Function Decline | `physiological_state` | `wd:Q1660191` |
@@ -547,7 +548,7 @@ A 78-year-old male with severe cardiac disease and severe pulmonary disease is s
 | [`older-adult-surgical-optimization-67a49cfdbc.knowledgemodule.ypipe`](./older-adult-surgical-optimization-67a49cfdbc.knowledgemodule.ypipe) | Primary deployable KnowledgeModule manifest (`apiVersion: ypipe.com/v2`, `kind: KnowledgeModule`) |
 | [`older-adult-surgical-optimization-67a49cfdbc.rules.ypipe`](./older-adult-surgical-optimization-67a49cfdbc.rules.ypipe) | Prioritized symbolic rules with verbatim source quotes (`kind: KnowledgeModuleRules`) |
 | [`older-adult-surgical-optimization-67a49cfdbc.triples.ypipe`](./older-adult-surgical-optimization-67a49cfdbc.triples.ypipe) | RDF4J-validated SKOS/Schema.org ontology entities & `CoreRelation` mappings (`kind: KnowledgeModuleTriples`) |
-| [`structureddetails.md`](./structureddetails.md) | Structured human-readable index table of identifiers (PMID/DOI), areas, keywords, thresholds, diagnoses & direct `.rules.ypipe` links |
+| [`structureddetails.md`](./structureddetails.md) | Structured human-readable index table of identifiers (PMID/DOI), domains, keywords, thresholds, diagnoses & direct `.rules.ypipe` links |
 | [`older-adult-surgical-optimization-67a49cfdbc.provenance.ypipe`](./older-adult-surgical-optimization-67a49cfdbc.provenance.ypipe) | Machine-readable licensing, citation & multi-source acquisition provenance (`kind: KnowledgeModuleProvenance`) |
 | [`LICENSE`](./LICENSE) | Full verbatim SPDX / custom license text governing this KnowledgeModule |
 | [`NOTICE`](./NOTICE) | Per-module copyright, required source attribution, modifications, no-endorsement & risk notice |
@@ -587,4 +588,4 @@ The CAM and CAM-ICU have demonstrated high sensitivity (94%) and specificity (89
 
 ## Index Terms & Topics
 
-`neuro-symbolic AI` · `neurosymbolic AI` · `YPipe` · `ypipe.com` · `Sovereign AI Platform` · `YPipe Manifold Engine` · `local-first AI` · `on-premise AI` · `deterministic AI rules` · `verifiable AI` · `knowledge graph reasoning` · `The Older Adult Surgical Patient: Optimization and Gaps in Clinical Practice` · `medicine` · `practice guideline` · `PMID 43186081` · `10.1186/s13741-025-00593-x` · `frailty` · `prehabilitation` · `comprehensive geriatric assessment` · `postoperative delirium` · `Beers Criteria` · `perioperative optimization` · `older adults` · `surgical risk` · `patient age` · `frailty screen result` · `cognitive assessment result` · `nutritional status` · `functional capacity` · `comorbidity index` · `risk stratification verdict` · `delirium risk assessment` · `medication substitution alert` · `prehabilitation recommendation`
+`neuro-symbolic AI` · `neurosymbolic AI` · `YPipe` · `ypipe.com` · `Sovereign AI Platform` · `YPipe Manifold Engine` · `local-first AI` · `on-premise AI` · `deterministic AI rules` · `verifiable AI` · `knowledge graph reasoning` · `The Older Adult Surgical Patient: Optimization and Gaps in Clinical Practice` · `medical/geriatric/perioperative medicine` · `practice guideline` · `PMID 43186081` · `10.1186/s13741-025-00593-x` · `frailty` · `prehabilitation` · `comprehensive geriatric assessment` · `postoperative delirium` · `Beers Criteria` · `perioperative optimization` · `older adults` · `surgical risk` · `patient age` · `frailty screen result` · `cognitive assessment result` · `nutritional status` · `functional capacity` · `comorbidity index` · `risk stratification verdict` · `delirium risk assessment` · `medication substitution alert` · `prehabilitation recommendation`

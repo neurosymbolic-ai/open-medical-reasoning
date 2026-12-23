@@ -16,9 +16,10 @@ This repository directory contains the machine-verifiable **neuro-symbolic AI** 
 > [!NOTE]
 > **AI-Generated Content Notice:** All KnowledgeModules, symbolic rules, formulas, ontology triples, summaries, and documentation in this repository are **AI-generated** via automated symbolization of published medical studies and clinical guidelines. Always verify outputs against the authoritative primary publication.
 
-**KnowledgeModuleID:** `b270a395-542b-3970-9fad-b3199bfe644a` · **Slug:** `opportunistic-osteoporosis-screening-phpt-ct-f393ad1c83` · **Domain:** `medicine:endocrinology` · **Document Type:** `research_article` · **PMID:** [41767397](https://pubmed.ncbi.nlm.nih.gov/41767397/) · **DOI:** [10.3389/fendo.2026.1710379](https://doi.org/10.3389/fendo.2026.1710379) · **License:** `CC-BY-4.0` · **Status:** `active` · **Review:** `auto_reviewed` · **Extracted:** `2026-12-19T12:28:08.317294436Z` (v2.0.0)
+**KnowledgeModuleID:** `b270a395-542b-3970-9fad-b3199bfe644a` · **Slug:** `opportunistic-osteoporosis-screening-phpt-ct-f393ad1c83` · **Domain:** `medical/endocrine/hyperparathyroidism` · **Document Type:** `research_article` · **PMID:** [41767397](https://pubmed.ncbi.nlm.nih.gov/41767397/) · **DOI:** [10.3389/fendo.2026.1710379](https://doi.org/10.3389/fendo.2026.1710379) · **License:** `CC-BY-4.0` · **Status:** `active` · **Review:** `auto_reviewed` · **Extracted:** `2026-12-19T12:28:08.317294436Z` (v2.0.0)
 
-- **Classification Areas:** `endocrinology/hyperparathyroidism` · `radiology/bone-densitometry` · `endocrinology/osteoporosis`
+- **Domains:** `medical/endocrine/hyperparathyroidism` · `medical/radiography/bone_densitometry` · `medical/endocrine/osteoporosis`
+- **Domain Classifications:** **schemaOrg:** `https://schema.org/Endocrine`, `https://schema.org/Musculoskeletal`, `https://schema.org/Radiography` · **mesh:** `http://id.nlm.nih.gov/mesh/D049950`, `http://id.nlm.nih.gov/mesh/D010024`, `http://id.nlm.nih.gov/mesh/D015519`, `http://id.nlm.nih.gov/mesh/D014057`
 - **Keywords:** `primary hyperparathyroidism` · `osteoporosis` · `quantitative CT` · `bone mineral density` · `opportunistic screening` · `parathyroid hormone` · `vertebral attenuation` · `diagnostic accuracy`
 
 > Validation of CT-derived cBMD for osteoporosis screening in PHPT: L2-cBMD achieves AUC 0.992 (100% sensitivity, 92.5% specificity) vs QCT-vBMD reference, with independent PTH association (P=0.010).
@@ -36,7 +37,7 @@ This neuro-symbolic AI study and its underlying knowledge module are indexed on 
 
 ### Verification Summary
 
-- **Verification Gate:** **VERIFIED** (`33/33` simulation tests passed · `2002` ontology triples · `46` symbolic rules)
+- **Verification Gate:** **VERIFIED** (`33/33` simulation tests passed · `2001` ontology triples · `46` symbolic rules)
 
 ## Neuro-Symbolic AI Execution in YPipe
 
@@ -271,7 +272,7 @@ Evaluate patient with qct vbmd l1 l3 average 58.2 mg/cm³, l2 cbmd percentage -8
 | `bone_mineral_density` | Bone Mineral Density | `bone_health_metric` | `mesh:D015519`, `wd:Q2304401` |
 | `quantitative_computed_tomography` | Quantitative Computed Tomography | `computed_tomography` | `wd:Q17083560` |
 | `x_ray_computed_tomography` | X-Ray Computed Tomography | `radiology` | `mesh:D014057`, `wd:Q32566` |
-| `cbmd_index` | Computed Bone Mineral Density Index (cBMD) | `bone_mineral_density` | `mesh:D015415`, `wd:Q864574` |
+| `cbmd_index` | Computed Bone Mineral Density Index (cBMD) | `bone_mineral_density` | `mesh:D015415` |
 | `opportunistic_bone_health_screening` | Opportunistic Bone Health Screening via Routine CT | `mass_screening` | `mesh:D008403`, `sctid:185528003` |
 | `roc_analysis` | Receiver Operating Characteristic Analysis | `statistical_method` | `mesh:D012372`, `wd:Q58642741` |
 | `multivariable_logistic_regression` | Multivariable Logistic Regression | `regression_analysis` | — |
@@ -298,7 +299,7 @@ Evaluate patient with qct vbmd l1 l3 average 58.2 mg/cm³, l2 cbmd percentage -8
 | [`opportunistic-osteoporosis-screening-phpt-ct-f393ad1c83.knowledgemodule.ypipe`](./opportunistic-osteoporosis-screening-phpt-ct-f393ad1c83.knowledgemodule.ypipe) | Primary deployable KnowledgeModule manifest (`apiVersion: ypipe.com/v2`, `kind: KnowledgeModule`) |
 | [`opportunistic-osteoporosis-screening-phpt-ct-f393ad1c83.rules.ypipe`](./opportunistic-osteoporosis-screening-phpt-ct-f393ad1c83.rules.ypipe) | Prioritized symbolic rules with verbatim source quotes (`kind: KnowledgeModuleRules`) |
 | [`opportunistic-osteoporosis-screening-phpt-ct-f393ad1c83.triples.ypipe`](./opportunistic-osteoporosis-screening-phpt-ct-f393ad1c83.triples.ypipe) | RDF4J-validated SKOS/Schema.org ontology entities & `CoreRelation` mappings (`kind: KnowledgeModuleTriples`) |
-| [`structureddetails.md`](./structureddetails.md) | Structured human-readable index table of identifiers (PMID/DOI), areas, keywords, thresholds, diagnoses & direct `.rules.ypipe` links |
+| [`structureddetails.md`](./structureddetails.md) | Structured human-readable index table of identifiers (PMID/DOI), domains, keywords, thresholds, diagnoses & direct `.rules.ypipe` links |
 | [`opportunistic-osteoporosis-screening-phpt-ct-f393ad1c83.provenance.ypipe`](./opportunistic-osteoporosis-screening-phpt-ct-f393ad1c83.provenance.ypipe) | Machine-readable licensing, citation & multi-source acquisition provenance (`kind: KnowledgeModuleProvenance`) |
 | [`LICENSE`](./LICENSE) | Full verbatim SPDX / custom license text governing this KnowledgeModule |
 | [`NOTICE`](./NOTICE) | Per-module copyright, required source attribution, modifications, no-endorsement & risk notice |
@@ -343,4 +344,4 @@ Addition of L2-cBMD to multivariable models increased AUC from 0.937 to 0.996 (�
 
 ## Index Terms & Topics
 
-`neuro-symbolic AI` · `neurosymbolic AI` · `YPipe` · `ypipe.com` · `Sovereign AI Platform` · `YPipe Manifold Engine` · `local-first AI` · `on-premise AI` · `deterministic AI rules` · `verifiable AI` · `knowledge graph reasoning` · `Opportunistic Osteoporosis Screening in Primary Hyperparathyroidism Using Routine CT: Validation of Standardized Vertebral cBMD Index` · `medicine:endocrinology` · `research article` · `PMID 41767397` · `10.3389/fendo.2026.1710379` · `primary hyperparathyroidism` · `osteoporosis` · `quantitative CT` · `bone mineral density` · `opportunistic screening` · `parathyroid hormone` · `vertebral attenuation` · `diagnostic accuracy` · `serum calcium` · `serum pth` · `vitamin d 25oh` · `qct vbmd l1 l3 average` · `ct mean` · `ct ref` · `bone density classification` · `osteoporosis detection alert` · `low bone mass alert` · `phpt phenotype`
+`neuro-symbolic AI` · `neurosymbolic AI` · `YPipe` · `ypipe.com` · `Sovereign AI Platform` · `YPipe Manifold Engine` · `local-first AI` · `on-premise AI` · `deterministic AI rules` · `verifiable AI` · `knowledge graph reasoning` · `Opportunistic Osteoporosis Screening in Primary Hyperparathyroidism Using Routine CT: Validation of Standardized Vertebral cBMD Index` · `medical/endocrine/hyperparathyroidism` · `research article` · `PMID 41767397` · `10.3389/fendo.2026.1710379` · `primary hyperparathyroidism` · `osteoporosis` · `quantitative CT` · `bone mineral density` · `opportunistic screening` · `parathyroid hormone` · `vertebral attenuation` · `diagnostic accuracy` · `serum calcium` · `serum pth` · `vitamin d 25oh` · `qct vbmd l1 l3 average` · `ct mean` · `ct ref` · `bone density classification` · `osteoporosis detection alert` · `low bone mass alert` · `phpt phenotype`

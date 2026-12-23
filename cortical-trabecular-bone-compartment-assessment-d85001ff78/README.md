@@ -16,9 +16,10 @@ This repository directory contains the machine-verifiable **neuro-symbolic AI** 
 > [!NOTE]
 > **AI-Generated Content Notice:** All KnowledgeModules, symbolic rules, formulas, ontology triples, summaries, and documentation in this repository are **AI-generated** via automated symbolization of published medical studies and clinical guidelines. Always verify outputs against the authoritative primary publication.
 
-**KnowledgeModuleID:** `83a39df5-211e-3e0b-a689-8bb6d085aafb` · **Slug:** `cortical-trabecular-bone-compartment-assessment-d85001ff78` · **Domain:** `medicine` · **Document Type:** `practice_guideline` · **PMID:** [43174544](https://pubmed.ncbi.nlm.nih.gov/43174544/) · **DOI:** [10.3390/diagnostics16234148](https://doi.org/10.3390/diagnostics16234148) · **License:** `CC-BY-4.0` · **Status:** `active` · **Review:** `auto_reviewed` · **Extracted:** `2026-12-20T02:12:06.919962664Z` (v2.0.0)
+**KnowledgeModuleID:** `83a39df5-211e-3e0b-a689-8bb6d085aafb` · **Slug:** `cortical-trabecular-bone-compartment-assessment-d85001ff78` · **Domain:** `medical/endocrine/metabolic_bone_disease` · **Document Type:** `practice_guideline` · **PMID:** [43174544](https://pubmed.ncbi.nlm.nih.gov/43174544/) · **DOI:** [10.3390/diagnostics16234148](https://doi.org/10.3390/diagnostics16234148) · **License:** `CC-BY-4.0` · **Status:** `active` · **Review:** `auto_reviewed` · **Extracted:** `2026-12-20T02:12:06.919962664Z` (v2.0.0)
 
-- **Classification Areas:** `endocrinology/metabolic-bone-disease` · `radiology/bone-imaging` · `orthopedics/osteoporosis`
+- **Domains:** `medical/endocrine/metabolic_bone_disease` · `medical/radiography/bone_imaging` · `medical/musculoskeletal/osteoporosis`
+- **Domain Classifications:** **schemaOrg:** `https://schema.org/Endocrine`, `https://schema.org/Musculoskeletal`, `https://schema.org/Radiography`
 - **Keywords:** `cortical bone` · `trabecular bone` · `bone mineral density` · `quantitative computed tomography` · `high-resolution peripheral quantitative computed tomography` · `bone histomorphometry` · `chronic kidney disease` · `type 2 diabetes mellitus` · `hyperparathyroidism` · `fracture risk` · `cortical porosity` · `bone remodeling`
 
 > Compartment-specific bone assessment review covering cortical vs. trabecular structural differences, advanced imaging (QCT, HR-pQCT, 3D-DXA), histomorphometric thresholds (cortical porosity <5%, BFR/BV ranges), and fracture risk underestimation by DXA in CKD, T2DM, and hyperparathyroidism.
@@ -36,7 +37,7 @@ This neuro-symbolic AI study and its underlying knowledge module are indexed on 
 
 ### Verification Summary
 
-- **Verification Gate:** **VERIFIED** (`49/49` simulation tests passed · `2258` ontology triples · `136` symbolic rules)
+- **Verification Gate:** **VERIFIED** (`49/49` simulation tests passed · `2263` ontology triples · `136` symbolic rules)
 
 ## Neuro-Symbolic AI Execution in YPipe
 
@@ -563,17 +564,17 @@ Evaluate patient with age 72 years, sex female, ckd stage stage 3b, serum pth 11
 | `bone_histomorphometry` | Bone Histomorphometry | `bone_assessment_method` | `sctid:84675000` |
 | `bone_imaging_modality` | Bone Imaging Modality | — | — |
 | `bone_assessment_method` | Bone Assessment Method | — | — |
-| `bone_remodeling` | Bone Remodeling | — | `wd:Q952019` |
+| `bone_remodeling` | Bone Remodeling | — | `mesh:D016723`, `wd:Q952019` |
 | `cortical_porosity` | Cortical Porosity | `bone_microarchitecture_parameter` | — |
-| `cortical_thickness` | Cortical Thickness | `bone_microarchitecture_parameter` | `wd:Q47011259` |
+| `cortical_thickness` | Cortical Thickness | `bone_microarchitecture_parameter` | `mesh:D000082642`, `wd:Q47011259` |
 | `bone_microarchitecture_parameter` | Bone Microarchitecture Parameter | — | — |
 | `bone_fragility` | Bone Fragility | — | — |
 | `bone_remodeling_uncoupling` | Bone Remodeling Uncoupling | `bone_remodeling` | — |
 | `osteocyte_apoptosis` | Osteocyte Apoptosis | — | — |
-| `wnt_signaling` | Wnt Signaling Pathway | — | `wd:Q155769` |
+| `wnt_signaling` | Wnt Signaling Pathway | — | `mesh:D060449`, `wd:Q155769` |
 | `micro_computed_tomography` | Micro-Computed Tomography | `bone_imaging_modality` | `wd:Q3042540` |
 | `quantitative_cortical_histomorphometry` | Quantitative Cortical Histomorphometry | `bone_assessment_method` | — |
-| `metabolic_bone_disorder` | Metabolic Bone Disorder | — | `sctid:50279003`, `wd:Q6822340` |
+| `metabolic_bone_disorder` | Metabolic Bone Disorder | — | `sctid:50279003`, `mesh:D001851`, `wd:Q6822340` |
 | `chronic_kidney_disease` | Chronic Kidney Disease | `metabolic_bone_disorder` | `mesh:D051436`, `sctid:709044004`, `icd10:N18.9`, `wd:Q736715` |
 
 ## Module Files
@@ -583,7 +584,7 @@ Evaluate patient with age 72 years, sex female, ckd stage stage 3b, serum pth 11
 | [`cortical-trabecular-bone-compartment-assessment-d85001ff78.knowledgemodule.ypipe`](./cortical-trabecular-bone-compartment-assessment-d85001ff78.knowledgemodule.ypipe) | Primary deployable KnowledgeModule manifest (`apiVersion: ypipe.com/v2`, `kind: KnowledgeModule`) |
 | [`cortical-trabecular-bone-compartment-assessment-d85001ff78.rules.ypipe`](./cortical-trabecular-bone-compartment-assessment-d85001ff78.rules.ypipe) | Prioritized symbolic rules with verbatim source quotes (`kind: KnowledgeModuleRules`) |
 | [`cortical-trabecular-bone-compartment-assessment-d85001ff78.triples.ypipe`](./cortical-trabecular-bone-compartment-assessment-d85001ff78.triples.ypipe) | RDF4J-validated SKOS/Schema.org ontology entities & `CoreRelation` mappings (`kind: KnowledgeModuleTriples`) |
-| [`structureddetails.md`](./structureddetails.md) | Structured human-readable index table of identifiers (PMID/DOI), areas, keywords, thresholds, diagnoses & direct `.rules.ypipe` links |
+| [`structureddetails.md`](./structureddetails.md) | Structured human-readable index table of identifiers (PMID/DOI), domains, keywords, thresholds, diagnoses & direct `.rules.ypipe` links |
 | [`cortical-trabecular-bone-compartment-assessment-d85001ff78.provenance.ypipe`](./cortical-trabecular-bone-compartment-assessment-d85001ff78.provenance.ypipe) | Machine-readable licensing, citation & multi-source acquisition provenance (`kind: KnowledgeModuleProvenance`) |
 | [`LICENSE`](./LICENSE) | Full verbatim SPDX / custom license text governing this KnowledgeModule |
 | [`NOTICE`](./NOTICE) | Per-module copyright, required source attribution, modifications, no-endorsement & risk notice |
@@ -628,4 +629,4 @@ In uremia, trabecular bone develops severe resistance to PTH, while cortical com
 
 ## Index Terms & Topics
 
-`neuro-symbolic AI` · `neurosymbolic AI` · `YPipe` · `ypipe.com` · `Sovereign AI Platform` · `YPipe Manifold Engine` · `local-first AI` · `on-premise AI` · `deterministic AI rules` · `verifiable AI` · `knowledge graph reasoning` · `Cortical and Trabecular Bone: Compartment-Specific Characteristics, Assessment, and Implications for Skeletal Fragility` · `medicine` · `practice guideline` · `PMID 43174544` · `10.3390/diagnostics16234148` · `cortical bone` · `trabecular bone` · `bone mineral density` · `quantitative computed tomography` · `high-resolution peripheral quantitative computed tomography` · `bone histomorphometry` · `chronic kidney disease` · `type 2 diabetes mellitus` · `hyperparathyroidism` · `fracture risk` · `cortical porosity` · `bone remodeling` · `dxa t score` · `age` · `sex` · `serum pth` · `diabetes status` · `ckd stage` · `compartment assessment verdict` · `fracture risk alert` · `imaging modality recommendation` · `surgical planning recommendation`
+`neuro-symbolic AI` · `neurosymbolic AI` · `YPipe` · `ypipe.com` · `Sovereign AI Platform` · `YPipe Manifold Engine` · `local-first AI` · `on-premise AI` · `deterministic AI rules` · `verifiable AI` · `knowledge graph reasoning` · `Cortical and Trabecular Bone: Compartment-Specific Characteristics, Assessment, and Implications for Skeletal Fragility` · `medical/endocrine/metabolic bone disease` · `practice guideline` · `PMID 43174544` · `10.3390/diagnostics16234148` · `cortical bone` · `trabecular bone` · `bone mineral density` · `quantitative computed tomography` · `high-resolution peripheral quantitative computed tomography` · `bone histomorphometry` · `chronic kidney disease` · `type 2 diabetes mellitus` · `hyperparathyroidism` · `fracture risk` · `cortical porosity` · `bone remodeling` · `dxa t score` · `age` · `sex` · `serum pth` · `diabetes status` · `ckd stage` · `compartment assessment verdict` · `fracture risk alert` · `imaging modality recommendation` · `surgical planning recommendation`
