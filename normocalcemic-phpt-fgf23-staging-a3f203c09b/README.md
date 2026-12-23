@@ -16,9 +16,10 @@ This repository directory contains the machine-verifiable **neuro-symbolic AI** 
 > [!NOTE]
 > **AI-Generated Content Notice:** All KnowledgeModules, symbolic rules, formulas, ontology triples, summaries, and documentation in this repository are **AI-generated** via automated symbolization of published medical studies and clinical guidelines. Always verify outputs against the authoritative primary publication.
 
-**KnowledgeModuleID:** `ca7515be-f43d-4e6a-9d89-633af84413a1` · **Slug:** `normocalcemic-phpt-fgf23-staging-a3f203c09b` · **Domain:** `medicine` · **Document Type:** `research_article` · **PMID:** [37065752](https://pubmed.ncbi.nlm.nih.gov/37065752/) · **DOI:** [10.3389/fendo.2023.1152464](https://doi.org/10.3389/fendo.2023.1152464) · **License:** `CC-BY-4.0` · **Status:** `active` · **Review:** `auto_reviewed` · **Extracted:** `2026-12-17T01:42:13.756956947Z` (v2.0.0)
+**KnowledgeModuleID:** `ca7515be-f43d-4e6a-9d89-633af84413a1` · **Slug:** `normocalcemic-phpt-fgf23-staging-a3f203c09b` · **Domain:** `medical/endocrine/hyperparathyroidism` · **Document Type:** `research_article` · **PMID:** [37065752](https://pubmed.ncbi.nlm.nih.gov/37065752/) · **DOI:** [10.3389/fendo.2023.1152464](https://doi.org/10.3389/fendo.2023.1152464) · **License:** `CC-BY-4.0` · **Status:** `active` · **Review:** `auto_reviewed` · **Extracted:** `2026-12-17T01:42:13.756956947Z` (v2.0.0)
 
-- **Classification Areas:** `endocrinology/hyperparathyroidism`
+- **Domains:** `medical/endocrine/hyperparathyroidism`
+- **Domain Classifications:** **schemaOrg:** `https://schema.org/Endocrine` · **mesh:** `http://id.nlm.nih.gov/mesh/D049950`, `http://id.nlm.nih.gov/mesh/D006934`
 - **Keywords:** `FGF-23` · `normocalcemic primary hyperparathyroidism` · `NPHPT` · `HPHPT` · `parathyroid hormone` · `serum calcium` · `phosphate` · `vitamin D` · `bone densitometry` · `osteoporosis` · `eGFR` · `urine calcium/creatinine ratio`
 
 > Study of 105 patients shows FGF-23 rises incrementally from control (47.9 pg/mL) through NPHPT (59.6 pg/mL) to HPHPT (77 pg/mL), supporting NPHPT as early-stage PHPT.
@@ -36,7 +37,7 @@ This neuro-symbolic AI study and its underlying knowledge module are indexed on 
 
 ### Verification Summary
 
-- **Verification Gate:** **VERIFIED** (`22/22` simulation tests passed · `1611` ontology triples · `21` symbolic rules)
+- **Verification Gate:** **VERIFIED** (`22/22` simulation tests passed · `1613` ontology triples · `21` symbolic rules)
 
 ## Neuro-Symbolic AI Execution in YPipe
 
@@ -206,7 +207,7 @@ Evaluate patient with fgf23 level 105.4 pg/mL, pth level 75 pg/mL, serum calcium
 | `phosphate_level` | Serum Inorganic Phosphate | `biomarker` | `sctid:166703007` |
 | `vitamin_d_25oh` | 25-Hydroxyvitamin D | `biomarker` | `mesh:D002112`, `mesh:D014807`, `sctid:707053000`, `wd:Q141504366` |
 | `egfr` | Estimated Glomerular Filtration Rate | `biomarker` | `wd:Q424401` |
-| `ctx_level` | C-Terminal Telopeptide Type I Collagen | `bone_turnover_marker` | `sctid:1222604002`, `wd:Q2602467` |
+| `ctx_level` | C-Terminal Telopeptide Type I Collagen | `bone_turnover_marker` | `sctid:1222604002`, `mesh:D019294`, `icd10:E75.5`, `wd:Q2602467` |
 | `p1np_level` | Procollagen Type 1 N-Terminal Propeptide | `bone_turnover_marker` | — |
 | `bmd_t_score_spine` | BMD T-Score Lumbar Spine | `densitometry_measure` | — |
 | `bmd_t_score_hip` | BMD T-Score Hip | `densitometry_measure` | — |
@@ -233,7 +234,7 @@ Evaluate patient with fgf23 level 105.4 pg/mL, pth level 75 pg/mL, serum calcium
 | [`normocalcemic-phpt-fgf23-staging-a3f203c09b.knowledgemodule.ypipe`](./normocalcemic-phpt-fgf23-staging-a3f203c09b.knowledgemodule.ypipe) | Primary deployable KnowledgeModule manifest (`apiVersion: ypipe.com/v2`, `kind: KnowledgeModule`) |
 | [`normocalcemic-phpt-fgf23-staging-a3f203c09b.rules.ypipe`](./normocalcemic-phpt-fgf23-staging-a3f203c09b.rules.ypipe) | Prioritized symbolic rules with verbatim source quotes (`kind: KnowledgeModuleRules`) |
 | [`normocalcemic-phpt-fgf23-staging-a3f203c09b.triples.ypipe`](./normocalcemic-phpt-fgf23-staging-a3f203c09b.triples.ypipe) | RDF4J-validated SKOS/Schema.org ontology entities & `CoreRelation` mappings (`kind: KnowledgeModuleTriples`) |
-| [`structureddetails.md`](./structureddetails.md) | Structured human-readable index table of identifiers (PMID/DOI), areas, keywords, thresholds, diagnoses & direct `.rules.ypipe` links |
+| [`structureddetails.md`](./structureddetails.md) | Structured human-readable index table of identifiers (PMID/DOI), domains, keywords, thresholds, diagnoses & direct `.rules.ypipe` links |
 | [`normocalcemic-phpt-fgf23-staging-a3f203c09b.provenance.ypipe`](./normocalcemic-phpt-fgf23-staging-a3f203c09b.provenance.ypipe) | Machine-readable licensing, citation & multi-source acquisition provenance (`kind: KnowledgeModuleProvenance`) |
 | [`LICENSE`](./LICENSE) | Full verbatim SPDX / custom license text governing this KnowledgeModule |
 | [`NOTICE`](./NOTICE) | Per-module copyright, required source attribution, modifications, no-endorsement & risk notice |
@@ -278,4 +279,4 @@ No significant differences were found in BMD (hip or spine), CTX, or P1NP levels
 
 ## Index Terms & Topics
 
-`neuro-symbolic AI` · `neurosymbolic AI` · `YPipe` · `ypipe.com` · `Sovereign AI Platform` · `YPipe Manifold Engine` · `local-first AI` · `on-premise AI` · `deterministic AI rules` · `verifiable AI` · `knowledge graph reasoning` · `Normocalcemic Primary Hyperparathyroidism is an Early Stage of Primary Hyperparathyroidism According to Fibroblast Growth Factor 23 Level` · `medicine` · `research article` · `PMID 37065752` · `10.3389/fendo.2023.1152464` · `FGF-23` · `normocalcemic primary hyperparathyroidism` · `NPHPT` · `HPHPT` · `parathyroid hormone` · `serum calcium` · `phosphate` · `vitamin D` · `bone densitometry` · `osteoporosis` · `eGFR` · `urine calcium/creatinine ratio` · `pth level` · `fgf23 level` · `phosphate level` · `vitamin d 25oh` · `egfr` · `diagnostic verdict` · `clinical exclusion alert` · `management pathway` · `fgf23 staging finding`
+`neuro-symbolic AI` · `neurosymbolic AI` · `YPipe` · `ypipe.com` · `Sovereign AI Platform` · `YPipe Manifold Engine` · `local-first AI` · `on-premise AI` · `deterministic AI rules` · `verifiable AI` · `knowledge graph reasoning` · `Normocalcemic Primary Hyperparathyroidism is an Early Stage of Primary Hyperparathyroidism According to Fibroblast Growth Factor 23 Level` · `medical/endocrine/hyperparathyroidism` · `research article` · `PMID 37065752` · `10.3389/fendo.2023.1152464` · `FGF-23` · `normocalcemic primary hyperparathyroidism` · `NPHPT` · `HPHPT` · `parathyroid hormone` · `serum calcium` · `phosphate` · `vitamin D` · `bone densitometry` · `osteoporosis` · `eGFR` · `urine calcium/creatinine ratio` · `pth level` · `fgf23 level` · `phosphate level` · `vitamin d 25oh` · `egfr` · `diagnostic verdict` · `clinical exclusion alert` · `management pathway` · `fgf23 staging finding`
