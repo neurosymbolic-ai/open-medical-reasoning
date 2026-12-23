@@ -16,9 +16,10 @@ This repository directory contains the machine-verifiable **neuro-symbolic AI** 
 > [!NOTE]
 > **AI-Generated Content Notice:** All KnowledgeModules, symbolic rules, formulas, ontology triples, summaries, and documentation in this repository are **AI-generated** via automated symbolization of published medical studies and clinical guidelines. Always verify outputs against the authoritative primary publication.
 
-**KnowledgeModuleID:** `6a827813-5161-313b-a469-19f9665b7b3d` · **Slug:** `parathyroid-adenoma-anatomical-distribution-meta-analysis-fb6795c89c` · **Domain:** `medicine` · **Document Type:** `practice_guideline` · **PMID:** [43214893](https://pubmed.ncbi.nlm.nih.gov/43214893/) · **DOI:** [10.1016/j.sopen.2026.11.003](https://doi.org/10.1016/j.sopen.2026.11.003) · **License:** `CC-BY-4.0` · **Status:** `active` · **Review:** `auto_reviewed` · **Extracted:** `2026-12-22T11:48:47.606355599Z` (v2.0.0)
+**KnowledgeModuleID:** `6a827813-5161-313b-a469-19f9665b7b3d` · **Slug:** `parathyroid-adenoma-anatomical-distribution-meta-analysis-fb6795c89c` · **Domain:** `medical/endocrine/hyperparathyroidism` · **Document Type:** `practice_guideline` · **PMID:** [43214893](https://pubmed.ncbi.nlm.nih.gov/43214893/) · **DOI:** [10.1016/j.sopen.2026.11.003](https://doi.org/10.1016/j.sopen.2026.11.003) · **License:** `CC-BY-4.0` · **Status:** `active` · **Review:** `auto_reviewed` · **Extracted:** `2026-12-22T11:48:47.606355599Z` (v2.0.0)
 
-- **Classification Areas:** `endocrinology/hyperparathyroidism` · `surgery/parathyroid`
+- **Domains:** `medical/endocrine/hyperparathyroidism` · `medical/surgical/parathyroid_surgery`
+- **Domain Classifications:** **schemaOrg:** `https://schema.org/Endocrine`, `https://schema.org/Surgical`
 - **Keywords:** `primary hyperparathyroidism` · `parathyroid adenoma` · `anatomical distribution` · `quadrant proportion` · `minimally invasive parathyroidectomy` · `bilateral exploration` · `inferior gland predominance` · `preoperative localization`
 
 > Meta-analysis of 5153 parathyroid adenomas: inferior glands predominate (RI 33.6%, LI 33.3%) over superior (RS 15.9%, LS 17.1%) with minimal laterality asymmetry, guiding surgical exploration.
@@ -36,7 +37,7 @@ This neuro-symbolic AI study and its underlying knowledge module are indexed on 
 
 ### Verification Summary
 
-- **Verification Gate:** **VERIFIED** (`27/27` simulation tests passed · `894` ontology triples · `34` symbolic rules)
+- **Verification Gate:** **VERIFIED** (`27/27` simulation tests passed · `897` ontology triples · `34` symbolic rules)
 
 ## Neuro-Symbolic AI Execution in YPipe
 
@@ -255,7 +256,7 @@ A 70-year-old man presents with hypercalcemia (serum calcium 11.6 mg/dL) and ele
 | `american_association_of_endocrine_surgeons` | American Association of Endocrine Surgeons | — | — |
 | `diabetes_mellitus` | Diabetes Mellitus | — | `sctid:191044006`, `wd:Q12206` |
 | `thyroid_disease` | Thyroid Disease | — | `sctid:14304000` |
-| `prisma_protocol` | PRISMA Protocol | — | — |
+| `prisma_protocol` | PRISMA Protocol | — | `wd:Q7239841` |
 | `prospero_registration` | PROSPERO Registration | — | — |
 
 ## Module Files
@@ -265,7 +266,7 @@ A 70-year-old man presents with hypercalcemia (serum calcium 11.6 mg/dL) and ele
 | [`parathyroid-adenoma-anatomical-distribution-meta-analysis-fb6795c89c.knowledgemodule.ypipe`](./parathyroid-adenoma-anatomical-distribution-meta-analysis-fb6795c89c.knowledgemodule.ypipe) | Primary deployable KnowledgeModule manifest (`apiVersion: ypipe.com/v2`, `kind: KnowledgeModule`) |
 | [`parathyroid-adenoma-anatomical-distribution-meta-analysis-fb6795c89c.rules.ypipe`](./parathyroid-adenoma-anatomical-distribution-meta-analysis-fb6795c89c.rules.ypipe) | Prioritized symbolic rules with verbatim source quotes (`kind: KnowledgeModuleRules`) |
 | [`parathyroid-adenoma-anatomical-distribution-meta-analysis-fb6795c89c.triples.ypipe`](./parathyroid-adenoma-anatomical-distribution-meta-analysis-fb6795c89c.triples.ypipe) | RDF4J-validated SKOS/Schema.org ontology entities & `CoreRelation` mappings (`kind: KnowledgeModuleTriples`) |
-| [`structureddetails.md`](./structureddetails.md) | Structured human-readable index table of identifiers (PMID/DOI), areas, keywords, thresholds, diagnoses & direct `.rules.ypipe` links |
+| [`structureddetails.md`](./structureddetails.md) | Structured human-readable index table of identifiers (PMID/DOI), domains, keywords, thresholds, diagnoses & direct `.rules.ypipe` links |
 | [`parathyroid-adenoma-anatomical-distribution-meta-analysis-fb6795c89c.provenance.ypipe`](./parathyroid-adenoma-anatomical-distribution-meta-analysis-fb6795c89c.provenance.ypipe) | Machine-readable licensing, citation & multi-source acquisition provenance (`kind: KnowledgeModuleProvenance`) |
 | [`LICENSE`](./LICENSE) | Full verbatim SPDX / custom license text governing this KnowledgeModule |
 | [`NOTICE`](./NOTICE) | Per-module copyright, required source attribution, modifications, no-endorsement & risk notice |
@@ -305,4 +306,4 @@ The American Association of Endocrine Surgeons recommends conversion from MIP to
 
 ## Index Terms & Topics
 
-`neuro-symbolic AI` · `neurosymbolic AI` · `YPipe` · `ypipe.com` · `Sovereign AI Platform` · `YPipe Manifold Engine` · `local-first AI` · `on-premise AI` · `deterministic AI rules` · `verifiable AI` · `knowledge graph reasoning` · `Anatomical Distribution of Parathyroid Adenomas in Primary Hyperparathyroidism: A Systematic Review and Meta-Analysis` · `medicine` · `practice guideline` · `PMID 43214893` · `10.1016/j.sopen.2026.11.003` · `primary hyperparathyroidism` · `parathyroid adenoma` · `anatomical distribution` · `quadrant proportion` · `minimally invasive parathyroidectomy` · `bilateral exploration` · `inferior gland predominance` · `preoperative localization` · `serum calcium` · `intact pth` · `serum phosphorus` · `creatinine` · `concurrent medications` · `imaging modality results` · `diagnostic verdict` · `clinical exclusion alert` · `management pathway` · `quadrant exploration priority`
+`neuro-symbolic AI` · `neurosymbolic AI` · `YPipe` · `ypipe.com` · `Sovereign AI Platform` · `YPipe Manifold Engine` · `local-first AI` · `on-premise AI` · `deterministic AI rules` · `verifiable AI` · `knowledge graph reasoning` · `Anatomical Distribution of Parathyroid Adenomas in Primary Hyperparathyroidism: A Systematic Review and Meta-Analysis` · `medical/endocrine/hyperparathyroidism` · `practice guideline` · `PMID 43214893` · `10.1016/j.sopen.2026.11.003` · `primary hyperparathyroidism` · `parathyroid adenoma` · `anatomical distribution` · `quadrant proportion` · `minimally invasive parathyroidectomy` · `bilateral exploration` · `inferior gland predominance` · `preoperative localization` · `serum calcium` · `intact pth` · `serum phosphorus` · `creatinine` · `concurrent medications` · `imaging modality results` · `diagnostic verdict` · `clinical exclusion alert` · `management pathway` · `quadrant exploration priority`
