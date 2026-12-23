@@ -16,9 +16,10 @@ This repository directory contains the machine-verifiable **neuro-symbolic AI** 
 > [!NOTE]
 > **AI-Generated Content Notice:** All KnowledgeModules, symbolic rules, formulas, ontology triples, summaries, and documentation in this repository are **AI-generated** via automated symbolization of published medical studies and clinical guidelines. Always verify outputs against the authoritative primary publication.
 
-**KnowledgeModuleID:** `fa802653-f1d9-412d-bc4f-745c28006dd4` · **Slug:** `urinary-stone-formation-recurrence-68a34d0c81` · **Domain:** `medicine` · **Document Type:** `practice_guideline` · **PMID:** [38474319](https://pubmed.ncbi.nlm.nih.gov/38474319/) · **DOI:** [10.3390/ijms25053075](https://doi.org/10.3390/ijms25053075) · **License:** `CC-BY-4.0` · **Status:** `active` · **Review:** `auto_reviewed` · **Extracted:** `2026-12-12T12:45:27.118510249Z` (v2.0.0)
+**KnowledgeModuleID:** `fa802653-f1d9-412d-bc4f-745c28006dd4` · **Slug:** `urinary-stone-formation-recurrence-68a34d0c81` · **Domain:** `medical/urologic/nephrolithiasis` · **Document Type:** `practice_guideline` · **PMID:** [38474319](https://pubmed.ncbi.nlm.nih.gov/38474319/) · **DOI:** [10.3390/ijms25053075](https://doi.org/10.3390/ijms25053075) · **License:** `CC-BY-4.0` · **Status:** `active` · **Review:** `auto_reviewed` · **Extracted:** `2026-12-12T12:45:27.118510249Z` (v2.0.0)
 
-- **Classification Areas:** `urology/nephrolithiasis` · `nephrology/urolithiasis` · `endocrinology/mineral-metabolism`
+- **Domains:** `medical/urologic/nephrolithiasis` · `medical/renal/urolithiasis` · `medical/endocrine/mineral_metabolism`
+- **Domain Classifications:** **schemaOrg:** `https://schema.org/Endocrine`, `https://schema.org/Renal`, `https://schema.org/Urologic` · **mesh:** `http://id.nlm.nih.gov/mesh/D007669`, `http://id.nlm.nih.gov/mesh/D001826`
 - **Keywords:** `nephrolithiasis` · `kidney stone disease` · `calcium oxalate stones` · `calcium phosphate stones` · `uric acid stones` · `struvite stones` · `cystine stones` · `hypercalciuria` · `hypomagnesuria` · `hyperuricosuria` · `alkaline citrate` · `thiazide diuretics` · `allopurinol` · `Randall's plaque`
 
 > Deterministic rules for urinary stone pathophysiology, EAU 2023 lab workup, metabolic cutoffs, 5-year recurrence risk, and stone-specific metaphylaxis.
@@ -36,7 +37,7 @@ This neuro-symbolic AI study and its underlying knowledge module are indexed on 
 
 ### Verification Summary
 
-- **Verification Gate:** **VERIFIED** (`10/10` simulation tests passed · `1193` ontology triples · `47` symbolic rules)
+- **Verification Gate:** **VERIFIED** (`10/10` simulation tests passed · `1197` ontology triples · `47` symbolic rules)
 
 ## Neuro-Symbolic AI Execution in YPipe
 
@@ -301,7 +302,7 @@ A patient with cystine stones and 3 prior symptomatic stone episodes has 24-hour
 | `metabolic_risk_factor` | Metabolic Risk Factor | — | — |
 | `hypercalciuria` | Hypercalciuria | `metabolic_risk_factor` | `sctid:71938000`, `icd10:R82.994`, `wd:Q2526358` |
 | `hyperoxaluria` | Hyperoxaluria | `metabolic_risk_factor` | `sctid:367621000119107`, `icd10:R82.992`, `wd:Q1641060` |
-| `hypocitraturia` | Hypocitraturia | `metabolic_risk_factor` | `icd10:R82.991` |
+| `hypocitraturia` | Hypocitraturia | `metabolic_risk_factor` | `icd10:R82.991`, `wd:Q12485791` |
 | `hypomagnesuria` | Hypomagnesuria | `metabolic_risk_factor` | `sctid:762434003` |
 | `hyperuricosuria` | Hyperuricosuria | `metabolic_risk_factor` | `icd10:R82.993` |
 
@@ -312,7 +313,7 @@ A patient with cystine stones and 3 prior symptomatic stone episodes has 24-hour
 | [`urinary-stone-formation-recurrence-68a34d0c81.knowledgemodule.ypipe`](./urinary-stone-formation-recurrence-68a34d0c81.knowledgemodule.ypipe) | Primary deployable KnowledgeModule manifest (`apiVersion: ypipe.com/v2`, `kind: KnowledgeModule`) |
 | [`urinary-stone-formation-recurrence-68a34d0c81.rules.ypipe`](./urinary-stone-formation-recurrence-68a34d0c81.rules.ypipe) | Prioritized symbolic rules with verbatim source quotes (`kind: KnowledgeModuleRules`) |
 | [`urinary-stone-formation-recurrence-68a34d0c81.triples.ypipe`](./urinary-stone-formation-recurrence-68a34d0c81.triples.ypipe) | RDF4J-validated SKOS/Schema.org ontology entities & `CoreRelation` mappings (`kind: KnowledgeModuleTriples`) |
-| [`structureddetails.md`](./structureddetails.md) | Structured human-readable index table of identifiers (PMID/DOI), areas, keywords, thresholds, diagnoses & direct `.rules.ypipe` links |
+| [`structureddetails.md`](./structureddetails.md) | Structured human-readable index table of identifiers (PMID/DOI), domains, keywords, thresholds, diagnoses & direct `.rules.ypipe` links |
 | [`urinary-stone-formation-recurrence-68a34d0c81.provenance.ypipe`](./urinary-stone-formation-recurrence-68a34d0c81.provenance.ypipe) | Machine-readable licensing, citation & multi-source acquisition provenance (`kind: KnowledgeModuleProvenance`) |
 | [`LICENSE`](./LICENSE) | Full verbatim SPDX / custom license text governing this KnowledgeModule |
 | [`NOTICE`](./NOTICE) | Per-module copyright, required source attribution, modifications, no-endorsement & risk notice |
@@ -357,4 +358,4 @@ Estimated 5-year symptomatic recurrence rates rise progressively with each episo
 
 ## Index Terms & Topics
 
-`neuro-symbolic AI` · `neurosymbolic AI` · `YPipe` · `ypipe.com` · `Sovereign AI Platform` · `YPipe Manifold Engine` · `local-first AI` · `on-premise AI` · `deterministic AI rules` · `verifiable AI` · `knowledge graph reasoning` · `Urinary Stone Formation, Recurrence, and EAU 2023 Metaphylaxis` · `medicine` · `practice guideline` · `PMID 38474319` · `10.3390/ijms25053075` · `nephrolithiasis` · `kidney stone disease` · `calcium oxalate stones` · `calcium phosphate stones` · `uric acid stones` · `struvite stones` · `cystine stones` · `hypercalciuria` · `hypomagnesuria` · `hyperuricosuria` · `alkaline citrate` · `thiazide diuretics` · `allopurinol` · `Randall's plaque` · `stone type` · `urine volume 24h` · `fluid intake daily` · `urine ph` · `urinary calcium 24h` · `urinary calcium mg 24h` · `stone classification` · `diagnostic workup plan` · `recurrence risk tier` · `metabolic risk profile`
+`neuro-symbolic AI` · `neurosymbolic AI` · `YPipe` · `ypipe.com` · `Sovereign AI Platform` · `YPipe Manifold Engine` · `local-first AI` · `on-premise AI` · `deterministic AI rules` · `verifiable AI` · `knowledge graph reasoning` · `Urinary Stone Formation, Recurrence, and EAU 2023 Metaphylaxis` · `medical/urologic/nephrolithiasis` · `practice guideline` · `PMID 38474319` · `10.3390/ijms25053075` · `nephrolithiasis` · `kidney stone disease` · `calcium oxalate stones` · `calcium phosphate stones` · `uric acid stones` · `struvite stones` · `cystine stones` · `hypercalciuria` · `hypomagnesuria` · `hyperuricosuria` · `alkaline citrate` · `thiazide diuretics` · `allopurinol` · `Randall's plaque` · `stone type` · `urine volume 24h` · `fluid intake daily` · `urine ph` · `urinary calcium 24h` · `urinary calcium mg 24h` · `stone classification` · `diagnostic workup plan` · `recurrence risk tier` · `metabolic risk profile`
