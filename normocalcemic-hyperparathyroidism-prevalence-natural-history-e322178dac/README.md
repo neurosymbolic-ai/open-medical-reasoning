@@ -16,9 +16,10 @@ This repository directory contains the machine-verifiable **neuro-symbolic AI** 
 > [!NOTE]
 > **AI-Generated Content Notice:** All KnowledgeModules, symbolic rules, formulas, ontology triples, summaries, and documentation in this repository are **AI-generated** via automated symbolization of published medical studies and clinical guidelines. Always verify outputs against the authoritative primary publication.
 
-**KnowledgeModuleID:** `419f9ba4-3d03-4267-ab70-cccabec591c0` · **Slug:** `normocalcemic-hyperparathyroidism-prevalence-natural-history-e322178dac` · **Domain:** `medicine` · **Document Type:** `research_article` · **PMID:** [32072184](https://pubmed.ncbi.nlm.nih.gov/32072184/) · **DOI:** [10.1210/clinem/dgaa084](https://doi.org/10.1210/clinem/dgaa084) · **License:** `CC-BY-4.0` · **Status:** `active` · **Review:** `auto_reviewed` · **Extracted:** `2026-12-17T02:04:52.990753714Z` (v2.0.0)
+**KnowledgeModuleID:** `419f9ba4-3d03-4267-ab70-cccabec591c0` · **Slug:** `normocalcemic-hyperparathyroidism-prevalence-natural-history-e322178dac` · **Domain:** `medical/endocrine/hyperparathyroidism` · **Document Type:** `research_article` · **PMID:** [32072184](https://pubmed.ncbi.nlm.nih.gov/32072184/) · **DOI:** [10.1210/clinem/dgaa084](https://doi.org/10.1210/clinem/dgaa084) · **License:** `CC-BY-4.0` · **Status:** `active` · **Review:** `auto_reviewed` · **Extracted:** `2026-12-17T02:04:52.990753714Z` (v2.0.0)
 
-- **Classification Areas:** `endocrinology/hyperparathyroidism`
+- **Domains:** `medical/endocrine/hyperparathyroidism`
+- **Domain Classifications:** **schemaOrg:** `https://schema.org/Endocrine` · **mesh:** `http://id.nlm.nih.gov/mesh/D015415`, `http://id.nlm.nih.gov/mesh/D015519`, `http://id.nlm.nih.gov/mesh/D002118`, `http://id.nlm.nih.gov/mesh/D006961`
 - **Keywords:** `normocalcemic hyperparathyroidism` · `NPHPT` · `primary hyperparathyroidism` · `PTH` · `adjusted calcium` · `prevalence` · `natural history` · `intermittent hypercalcemia` · `secondary hyperparathyroidism` · `vitamin D` · `eGFR` · `Mahalanobis distance`
 
 > Retrospective study of 6280 patients evaluating NPHPT prevalence (0.18%) and natural history. Diagnostic criteria: normal adjusted Ca (2.20-2.60 mmol/L), high PTH (>65 ng/L), 25(OH)D ≥50 nmol/L, eGFR ≥60 mL/min/1.73m². Intermittent hypercalcemia common in NPHPT.
@@ -36,7 +37,7 @@ This neuro-symbolic AI study and its underlying knowledge module are indexed on 
 
 ### Verification Summary
 
-- **Verification Gate:** **VERIFIED** (`36/36` simulation tests passed · `1248` ontology triples · `103` symbolic rules)
+- **Verification Gate:** **VERIFIED** (`36/36` simulation tests passed · `1249` ontology triples · `103` symbolic rules)
 
 ## Neuro-Symbolic AI Execution in YPipe
 
@@ -504,7 +505,7 @@ Evaluate patient with serum calcium adjusted 3.8 mmol/L, pth level 75 ng/L, calc
 | [`normocalcemic-hyperparathyroidism-prevalence-natural-history-e322178dac.knowledgemodule.ypipe`](./normocalcemic-hyperparathyroidism-prevalence-natural-history-e322178dac.knowledgemodule.ypipe) | Primary deployable KnowledgeModule manifest (`apiVersion: ypipe.com/v2`, `kind: KnowledgeModule`) |
 | [`normocalcemic-hyperparathyroidism-prevalence-natural-history-e322178dac.rules.ypipe`](./normocalcemic-hyperparathyroidism-prevalence-natural-history-e322178dac.rules.ypipe) | Prioritized symbolic rules with verbatim source quotes (`kind: KnowledgeModuleRules`) |
 | [`normocalcemic-hyperparathyroidism-prevalence-natural-history-e322178dac.triples.ypipe`](./normocalcemic-hyperparathyroidism-prevalence-natural-history-e322178dac.triples.ypipe) | RDF4J-validated SKOS/Schema.org ontology entities & `CoreRelation` mappings (`kind: KnowledgeModuleTriples`) |
-| [`structureddetails.md`](./structureddetails.md) | Structured human-readable index table of identifiers (PMID/DOI), areas, keywords, thresholds, diagnoses & direct `.rules.ypipe` links |
+| [`structureddetails.md`](./structureddetails.md) | Structured human-readable index table of identifiers (PMID/DOI), domains, keywords, thresholds, diagnoses & direct `.rules.ypipe` links |
 | [`normocalcemic-hyperparathyroidism-prevalence-natural-history-e322178dac.provenance.ypipe`](./normocalcemic-hyperparathyroidism-prevalence-natural-history-e322178dac.provenance.ypipe) | Machine-readable licensing, citation & multi-source acquisition provenance (`kind: KnowledgeModuleProvenance`) |
 | [`LICENSE`](./LICENSE) | Full verbatim SPDX / custom license text governing this KnowledgeModule |
 | [`NOTICE`](./NOTICE) | Per-module copyright, required source attribution, modifications, no-endorsement & risk notice |
@@ -550,4 +551,4 @@ The study uses 25(OH)D ≥50 nmol/L as the cutoff per Royal Osteoporosis Society
 
 ## Index Terms & Topics
 
-`neuro-symbolic AI` · `neurosymbolic AI` · `YPipe` · `ypipe.com` · `Sovereign AI Platform` · `YPipe Manifold Engine` · `local-first AI` · `on-premise AI` · `deterministic AI rules` · `verifiable AI` · `knowledge graph reasoning` · `Normocalcemic Hyperparathyroidism: Study of its Prevalence and Natural History` · `medicine` · `research article` · `PMID 32072184` · `10.1210/clinem/dgaa084` · `normocalcemic hyperparathyroidism` · `NPHPT` · `primary hyperparathyroidism` · `PTH` · `adjusted calcium` · `prevalence` · `natural history` · `intermittent hypercalcemia` · `secondary hyperparathyroidism` · `vitamin D` · `eGFR` · `Mahalanobis distance` · `serum calcium adjusted` · `measured calcium` · `pth level` · `vitamin d 25oh` · `egfr` · `kappa` · `diagnostic verdict` · `clinical exclusion alert` · `management pathway` · `therapy recommendation`
+`neuro-symbolic AI` · `neurosymbolic AI` · `YPipe` · `ypipe.com` · `Sovereign AI Platform` · `YPipe Manifold Engine` · `local-first AI` · `on-premise AI` · `deterministic AI rules` · `verifiable AI` · `knowledge graph reasoning` · `Normocalcemic Hyperparathyroidism: Study of its Prevalence and Natural History` · `medical/endocrine/hyperparathyroidism` · `research article` · `PMID 32072184` · `10.1210/clinem/dgaa084` · `normocalcemic hyperparathyroidism` · `NPHPT` · `primary hyperparathyroidism` · `PTH` · `adjusted calcium` · `prevalence` · `natural history` · `intermittent hypercalcemia` · `secondary hyperparathyroidism` · `vitamin D` · `eGFR` · `Mahalanobis distance` · `serum calcium adjusted` · `measured calcium` · `pth level` · `vitamin d 25oh` · `egfr` · `kappa` · `diagnostic verdict` · `clinical exclusion alert` · `management pathway` · `therapy recommendation`
