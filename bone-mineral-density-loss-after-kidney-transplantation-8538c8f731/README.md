@@ -1,4 +1,4 @@
-<!-- Risk & Liability: Automated neuro-symbolic symbolization provided "AS IS" FOR USE AT YOUR OWN RISK without warranty; not medical, legal, financial, or professional advice. | KnowledgeModuleID: d055fc1b-f3a4-316d-9f52-59b9c8381892 | SPDX-FileCopyrightText: 2026 Clemens Untersulzner, Markus Pirklbauer, Pieter Evenepoel et al.. Bone Mineral Density Loss After Kidney Transplantation: Metabolic Determinants, Diagnostic Approaches, and Preventive Strategies. Kidney International Reports (2026). DOI: 10.1016/j.ekir.2026.106685. License: CC-BY-4.0 | SPDX-License-Identifier: CC-BY-4.0 | Source Attribution: Clemens Untersulzner, Markus Pirklbauer, Pieter Evenepoel et al.. Bone Mineral Density Loss After Kidney Transplantation: Metabolic Determinants, Diagnostic Approaches, and Preventive Strategies. Kidney International Reports (2026). DOI: 10.1016/j.ekir.2026.106685. License: CC-BY-4.0 | License Details: Module: ./LICENSE, ./NOTICE, ./bone-mineral-density-loss-after-kidney-transplantation-8538c8f731.provenance.ypipe -->
+<!-- Risk & Liability: Automated neuro-symbolic symbolization provided "AS IS" FOR USE AT YOUR OWN RISK without warranty; not medical, legal, financial, or professional advice. | KnowledgeModuleID: d055fc1b-f3a4-316d-9f52-59b9c8381892 | SPDX-FileCopyrightText: 2026 Bone Mineral Density Loss After Kidney Transplantation: Metabolic Determinants, Diagnostic Approaches, and Preventive Strategies. Kidney International Reports (2026). DOI: 10.1016/j.ekir.2026.106685. License: CC-BY-4.0 | SPDX-License-Identifier: CC-BY-4.0 | Source Attribution: Bone Mineral Density Loss After Kidney Transplantation: Metabolic Determinants, Diagnostic Approaches, and Preventive Strategies. Kidney International Reports (2026). DOI: 10.1016/j.ekir.2026.106685. License: CC-BY-4.0 | License Details: Module: ./LICENSE, ./NOTICE, ./bone-mineral-density-loss-after-kidney-transplantation-8538c8f731.provenance.ypipe -->
 
 # Bone Mineral Density Loss After Kidney Transplantation: Metabolic Determinants, Diagnostic Approaches, and Preventive Strategies — Neuro-Symbolic AI KnowledgeModule for YPipe
 
@@ -16,9 +16,10 @@ This repository directory contains the machine-verifiable **neuro-symbolic AI** 
 > [!NOTE]
 > **AI-Generated Content Notice:** All KnowledgeModules, symbolic rules, formulas, ontology triples, summaries, and documentation in this repository are **AI-generated** via automated symbolization of published medical studies and clinical guidelines. Always verify outputs against the authoritative primary publication.
 
-**KnowledgeModuleID:** `d055fc1b-f3a4-316d-9f52-59b9c8381892` · **Slug:** `bone-mineral-density-loss-after-kidney-transplantation-8538c8f731` · **Domain:** `medicine` · **Document Type:** `research_article` · **PMID:** [42534417](https://pubmed.ncbi.nlm.nih.gov/42534417/) · **DOI:** [10.1016/j.ekir.2026.106685](https://doi.org/10.1016/j.ekir.2026.106685) · **License:** `CC-BY-4.0` · **Status:** `active` · **Review:** `auto_reviewed` · **Extracted:** `2026-12-22T21:49:54.520800488Z` (v2.0.0)
+**KnowledgeModuleID:** `d055fc1b-f3a4-316d-9f52-59b9c8381892` · **Slug:** `bone-mineral-density-loss-after-kidney-transplantation-8538c8f731` · **Domain:** `medical/endocrine/bone_metabolism` · **Document Type:** `research_article` · **PMID:** [42534417](https://pubmed.ncbi.nlm.nih.gov/42534417/) · **DOI:** [10.1016/j.ekir.2026.106685](https://doi.org/10.1016/j.ekir.2026.106685) · **License:** `CC-BY-4.0` · **Status:** `active` · **Review:** `auto_reviewed` · **Extracted:** `2026-12-22T21:49:54.520800488Z` (v2.0.0)
 
-- **Classification Areas:** `endocrinology/bone-metabolism` · `nephrology/transplantation` · `rheumatology/osteoporosis`
+- **Domains:** `medical/endocrine/bone_metabolism` · `medical/renal/kidney_transplantation` · `medical/rheumatologic/osteoporosis`
+- **Domain Classifications:** **schemaOrg:** `https://schema.org/Endocrine`, `https://schema.org/Renal`, `https://schema.org/Musculoskeletal`, `https://schema.org/Surgical`
 - **Keywords:** `bone mineral density` · `kidney transplantation` · `CKD-MBD` · `glucocorticoid-induced osteoporosis` · `denosumab` · `bisphosphonates` · `HR-pQCT` · `FGF23` · `persistent hyperparathyroidism` · `FRAX` · `bone turnover markers` · `antiresorptive therapy`
 
 > BMD declines 4–10% at lumbar spine within 6–12 months post-kidney transplant due to glucocorticoids and persistent CKD-MBD. Diagnosis integrates DXA, HR-pQCT, and nonkidney-cleared markers (P1NP, BALP, TRAP5b). Antiresorptive therapy guided by FRAX reduces fracture risk.
@@ -36,7 +37,7 @@ This neuro-symbolic AI study and its underlying knowledge module are indexed on 
 
 ### Verification Summary
 
-- **Verification Gate:** **VERIFIED** (`34/34` simulation tests passed · `1680` ontology triples · `96` symbolic rules)
+- **Verification Gate:** **VERIFIED** (`34/34` simulation tests passed · `1685` ontology triples · `96` symbolic rules)
 
 ## Neuro-Symbolic AI Execution in YPipe
 
@@ -478,14 +479,14 @@ Evaluate patient with age 48 years, sex male, months post transplant 30 months, 
 | [`bone-mineral-density-loss-after-kidney-transplantation-8538c8f731.knowledgemodule.ypipe`](./bone-mineral-density-loss-after-kidney-transplantation-8538c8f731.knowledgemodule.ypipe) | Primary deployable KnowledgeModule manifest (`apiVersion: ypipe.com/v2`, `kind: KnowledgeModule`) |
 | [`bone-mineral-density-loss-after-kidney-transplantation-8538c8f731.rules.ypipe`](./bone-mineral-density-loss-after-kidney-transplantation-8538c8f731.rules.ypipe) | Prioritized symbolic rules with verbatim source quotes (`kind: KnowledgeModuleRules`) |
 | [`bone-mineral-density-loss-after-kidney-transplantation-8538c8f731.triples.ypipe`](./bone-mineral-density-loss-after-kidney-transplantation-8538c8f731.triples.ypipe) | RDF4J-validated SKOS/Schema.org ontology entities & `CoreRelation` mappings (`kind: KnowledgeModuleTriples`) |
-| [`structureddetails.md`](./structureddetails.md) | Structured human-readable index table of identifiers (PMID/DOI), areas, keywords, thresholds, diagnoses & direct `.rules.ypipe` links |
+| [`structureddetails.md`](./structureddetails.md) | Structured human-readable index table of identifiers (PMID/DOI), domains, keywords, thresholds, diagnoses & direct `.rules.ypipe` links |
 | [`bone-mineral-density-loss-after-kidney-transplantation-8538c8f731.provenance.ypipe`](./bone-mineral-density-loss-after-kidney-transplantation-8538c8f731.provenance.ypipe) | Machine-readable licensing, citation & multi-source acquisition provenance (`kind: KnowledgeModuleProvenance`) |
 | [`LICENSE`](./LICENSE) | Full verbatim SPDX / custom license text governing this KnowledgeModule |
 | [`NOTICE`](./NOTICE) | Per-module copyright, required source attribution, modifications, no-endorsement & risk notice |
 
 ## Attribution, License & Acquisition Sources
 
-- **Required Source Attribution:** Clemens Untersulzner, Markus Pirklbauer, Pieter Evenepoel et al.. Bone Mineral Density Loss After Kidney Transplantation: Metabolic Determinants, Diagnostic Approaches, and Preventive Strategies. Kidney International Reports (2026). DOI: 10.1016/j.ekir.2026.106685. License: CC-BY-4.0
+- **Required Source Attribution:** Bone Mineral Density Loss After Kidney Transplantation: Metabolic Determinants, Diagnostic Approaches, and Preventive Strategies. Kidney International Reports (2026). DOI: 10.1016/j.ekir.2026.106685. License: CC-BY-4.0
 - **Source Institutions:** [Innsbruck Medical University](https://ror.org/03pt86f80) (Innsbruck, Tyrol, Austria) · [KU Leuven](https://ror.org/05f950310) (Leuven, Flanders, Belgium) · [Universitair Ziekenhuis Leuven](https://ror.org/0424bsv16) (Leuven, Flanders, Belgium)
 - **Study Location:** Innsbruck, Tyrol, Austria
 - **Origin Study Language:** `en`
@@ -522,4 +523,4 @@ Initiation of a bisphosphonate before the next missed dose is strongly recommend
 
 ## Index Terms & Topics
 
-`neuro-symbolic AI` · `neurosymbolic AI` · `YPipe` · `ypipe.com` · `Sovereign AI Platform` · `YPipe Manifold Engine` · `local-first AI` · `on-premise AI` · `deterministic AI rules` · `verifiable AI` · `knowledge graph reasoning` · `Bone Mineral Density Loss After Kidney Transplantation: Metabolic Determinants, Diagnostic Approaches, and Preventive Strategies` · `medicine` · `research article` · `PMID 42534417` · `10.1016/j.ekir.2026.106685` · `bone mineral density` · `kidney transplantation` · `CKD-MBD` · `glucocorticoid-induced osteoporosis` · `denosumab` · `bisphosphonates` · `HR-pQCT` · `FGF23` · `persistent hyperparathyroidism` · `FRAX` · `bone turnover markers` · `antiresorptive therapy` · `age` · `sex` · `months post transplant` · `egfr` · `serum calcium` · `serum phosphate` · `bmd loss risk stratum` · `skeletal pathology classification` · `fracture risk category` · `management pathway`
+`neuro-symbolic AI` · `neurosymbolic AI` · `YPipe` · `ypipe.com` · `Sovereign AI Platform` · `YPipe Manifold Engine` · `local-first AI` · `on-premise AI` · `deterministic AI rules` · `verifiable AI` · `knowledge graph reasoning` · `Bone Mineral Density Loss After Kidney Transplantation: Metabolic Determinants, Diagnostic Approaches, and Preventive Strategies` · `medical/endocrine/bone metabolism` · `research article` · `PMID 42534417` · `10.1016/j.ekir.2026.106685` · `bone mineral density` · `kidney transplantation` · `CKD-MBD` · `glucocorticoid-induced osteoporosis` · `denosumab` · `bisphosphonates` · `HR-pQCT` · `FGF23` · `persistent hyperparathyroidism` · `FRAX` · `bone turnover markers` · `antiresorptive therapy` · `age` · `sex` · `months post transplant` · `egfr` · `serum calcium` · `serum phosphate` · `bmd loss risk stratum` · `skeletal pathology classification` · `fracture risk category` · `management pathway`
