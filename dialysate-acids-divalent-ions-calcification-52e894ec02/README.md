@@ -1,4 +1,4 @@
-<!-- Risk & Liability: Automated neuro-symbolic symbolization provided "AS IS" FOR USE AT YOUR OWN RISK without warranty; not medical, legal, financial, or professional advice. | KnowledgeModuleID: 0889df59-0c7d-3fda-9656-ddbdffc246a4 | SPDX-FileCopyrightText: 2026 Jeroen P Kooman, Karlien J Ter Meulen, Peter Kotanko et al.. The effects of dialysate acids and divalent ions on calcification and cardiovascular outcomes: old wisdom and new developments. Clinical Kidney Journal (2026). DOI: 10.1093/ckj/sfag313. License: CC-BY-4.0 | SPDX-License-Identifier: CC-BY-4.0 | Source Attribution: Jeroen P Kooman, Karlien J Ter Meulen, Peter Kotanko et al.. The effects of dialysate acids and divalent ions on calcification and cardiovascular outcomes: old wisdom and new developments. Clinical Kidney Journal (2026). DOI: 10.1093/ckj/sfag313. License: CC-BY-4.0 | License Details: Module: ./LICENSE, ./NOTICE, ./dialysate-acids-divalent-ions-calcification-52e894ec02.provenance.ypipe -->
+<!-- Risk & Liability: Automated neuro-symbolic symbolization provided "AS IS" FOR USE AT YOUR OWN RISK without warranty; not medical, legal, financial, or professional advice. | KnowledgeModuleID: 0889df59-0c7d-3fda-9656-ddbdffc246a4 | SPDX-FileCopyrightText: 2026 The effects of dialysate acids and divalent ions on calcification and cardiovascular outcomes: old wisdom and new developments. Clinical Kidney Journal (2026). DOI: 10.1093/ckj/sfag313. License: CC-BY-4.0 | SPDX-License-Identifier: CC-BY-4.0 | Source Attribution: The effects of dialysate acids and divalent ions on calcification and cardiovascular outcomes: old wisdom and new developments. Clinical Kidney Journal (2026). DOI: 10.1093/ckj/sfag313. License: CC-BY-4.0 | License Details: Module: ./LICENSE, ./NOTICE, ./dialysate-acids-divalent-ions-calcification-52e894ec02.provenance.ypipe -->
 
 # The effects of dialysate acids and divalent ions on calcification and cardiovascular outcomes: old wisdom and new developments — Neuro-Symbolic AI KnowledgeModule for YPipe
 
@@ -16,9 +16,10 @@ This repository directory contains the machine-verifiable **neuro-symbolic AI** 
 > [!NOTE]
 > **AI-Generated Content Notice:** All KnowledgeModules, symbolic rules, formulas, ontology triples, summaries, and documentation in this repository are **AI-generated** via automated symbolization of published medical studies and clinical guidelines. Always verify outputs against the authoritative primary publication.
 
-**KnowledgeModuleID:** `0889df59-0c7d-3fda-9656-ddbdffc246a4` · **Slug:** `dialysate-acids-divalent-ions-calcification-52e894ec02` · **Domain:** `medicine` · **Document Type:** `research_article` · **PMID:** [42824366](https://pubmed.ncbi.nlm.nih.gov/42824366/) · **DOI:** [10.1093/ckj/sfag313](https://doi.org/10.1093/ckj/sfag313) · **License:** `CC-BY-4.0` · **Status:** `active` · **Review:** `auto_reviewed` · **Extracted:** `2026-12-22T18:15:44.862197112Z` (v2.0.0)
+**KnowledgeModuleID:** `0889df59-0c7d-3fda-9656-ddbdffc246a4` · **Slug:** `dialysate-acids-divalent-ions-calcification-52e894ec02` · **Domain:** `medical/renal/dialysis` · **Document Type:** `research_article` · **PMID:** [42824366](https://pubmed.ncbi.nlm.nih.gov/42824366/) · **DOI:** [10.1093/ckj/sfag313](https://doi.org/10.1093/ckj/sfag313) · **License:** `CC-BY-4.0` · **Status:** `active` · **Review:** `auto_reviewed` · **Extracted:** `2026-12-22T18:15:44.862197112Z` (v2.0.0)
 
-- **Classification Areas:** `nephrology/dialysis` · `endocrinology/mineral-bone-disorder` · `cardiology/cardiovascular-calcification`
+- **Domains:** `medical/renal/dialysis` · `medical/endocrine/mineral_bone_disorder` · `medical/cardiovascular/cardiovascular_calcification`
+- **Domain Classifications:** **schemaOrg:** `https://schema.org/Endocrine`, `https://schema.org/Renal`, `https://schema.org/Cardiovascular`, `https://schema.org/Musculoskeletal`
 - **Keywords:** `dialysate calcium` · `dialysate magnesium` · `calcium mass balance` · `vascular calcification` · `citrate dialysate` · `acetate dialysate` · `sudden cardiac death` · `secondary hyperparathyroidism` · `CKD-MBD` · `calcification propensity` · `T50 test` · `intradialytic hypotension`
 
 > Review of dialysate calcium (1.25–1.50 mmol/l), magnesium (0.50–0.75 mmol/l), and acid choice (acetate vs citrate) effects on vascular calcification, calcium mass balance, and cardiovascular outcomes in HD/HDF patients per KDIGO guidance.
@@ -36,7 +37,7 @@ This neuro-symbolic AI study and its underlying knowledge module are indexed on 
 
 ### Verification Summary
 
-- **Verification Gate:** **VERIFIED** (`34/34` simulation tests passed · `1305` ontology triples · `78` symbolic rules)
+- **Verification Gate:** **VERIFIED** (`34/34` simulation tests passed · `1311` ontology triples · `78` symbolic rules)
 
 ## Neuro-Symbolic AI Execution in YPipe
 
@@ -399,7 +400,7 @@ A 65-year-old female on citrate dialysate (Cit-D) with DCa 1.50 mmol/l has docum
 | `citric_acid` | Citric Acid | `acidifying_agent` | `sctid:116545009` |
 | `sodium_diacetate` | Sodium Diacetate | — | — |
 | `regional_citrate_anticoagulation` | Regional Citrate Anticoagulation | — | — |
-| `hemodialysis` | Hemodialysis | — | — |
+| `hemodialysis` | Hemodialysis | — | `wd:Q391744` |
 | `hemodiafiltration` | Hemodiafiltration | — | — |
 | `vascular_calcification_entity` | Vascular Calcification | — | `mesh:D061205`, `sctid:237897009`, `wd:Q54911504` |
 | `valvular_calcification` | Valvular Calcification | — | — |
@@ -413,14 +414,14 @@ A 65-year-old female on citrate dialysate (Cit-D) with DCa 1.50 mmol/l has docum
 | [`dialysate-acids-divalent-ions-calcification-52e894ec02.knowledgemodule.ypipe`](./dialysate-acids-divalent-ions-calcification-52e894ec02.knowledgemodule.ypipe) | Primary deployable KnowledgeModule manifest (`apiVersion: ypipe.com/v2`, `kind: KnowledgeModule`) |
 | [`dialysate-acids-divalent-ions-calcification-52e894ec02.rules.ypipe`](./dialysate-acids-divalent-ions-calcification-52e894ec02.rules.ypipe) | Prioritized symbolic rules with verbatim source quotes (`kind: KnowledgeModuleRules`) |
 | [`dialysate-acids-divalent-ions-calcification-52e894ec02.triples.ypipe`](./dialysate-acids-divalent-ions-calcification-52e894ec02.triples.ypipe) | RDF4J-validated SKOS/Schema.org ontology entities & `CoreRelation` mappings (`kind: KnowledgeModuleTriples`) |
-| [`structureddetails.md`](./structureddetails.md) | Structured human-readable index table of identifiers (PMID/DOI), areas, keywords, thresholds, diagnoses & direct `.rules.ypipe` links |
+| [`structureddetails.md`](./structureddetails.md) | Structured human-readable index table of identifiers (PMID/DOI), domains, keywords, thresholds, diagnoses & direct `.rules.ypipe` links |
 | [`dialysate-acids-divalent-ions-calcification-52e894ec02.provenance.ypipe`](./dialysate-acids-divalent-ions-calcification-52e894ec02.provenance.ypipe) | Machine-readable licensing, citation & multi-source acquisition provenance (`kind: KnowledgeModuleProvenance`) |
 | [`LICENSE`](./LICENSE) | Full verbatim SPDX / custom license text governing this KnowledgeModule |
 | [`NOTICE`](./NOTICE) | Per-module copyright, required source attribution, modifications, no-endorsement & risk notice |
 
 ## Attribution, License & Acquisition Sources
 
-- **Required Source Attribution:** Jeroen P Kooman, Karlien J Ter Meulen, Peter Kotanko et al.. The effects of dialysate acids and divalent ions on calcification and cardiovascular outcomes: old wisdom and new developments. Clinical Kidney Journal (2026). DOI: 10.1093/ckj/sfag313. License: CC-BY-4.0
+- **Required Source Attribution:** The effects of dialysate acids and divalent ions on calcification and cardiovascular outcomes: old wisdom and new developments. Clinical Kidney Journal (2026). DOI: 10.1093/ckj/sfag313. License: CC-BY-4.0
 - **Source Institutions:** [Maastricht University Medical Centre](https://ror.org/02d9ce178) (Maastricht, Limburg, The Netherlands) · [Maastricht University](https://ror.org/02jz4aj89) (Maastricht, Limburg, The Netherlands) · [Renal Research Institute](https://ror.org/032g46r36) (New York, United States) · [Icahn School of Medicine at Mount Sinai](https://ror.org/04a9tmd77) (New York, United States) · [Université de Montpellier](https://ror.org/051escj72) (Montpellier, Occitanie, France)
 - **Study Location:** Maastricht, Limburg, The Netherlands
 - **Origin Study Language:** `en`
@@ -457,4 +458,4 @@ Increasing DMg from 0.50 to 0.75 mmol/l may improve surrogate cardiovascular out
 
 ## Index Terms & Topics
 
-`neuro-symbolic AI` · `neurosymbolic AI` · `YPipe` · `ypipe.com` · `Sovereign AI Platform` · `YPipe Manifold Engine` · `local-first AI` · `on-premise AI` · `deterministic AI rules` · `verifiable AI` · `knowledge graph reasoning` · `The effects of dialysate acids and divalent ions on calcification and cardiovascular outcomes: old wisdom and new developments` · `medicine` · `research article` · `PMID 42824366` · `10.1093/ckj/sfag313` · `dialysate calcium` · `dialysate magnesium` · `calcium mass balance` · `vascular calcification` · `citrate dialysate` · `acetate dialysate` · `sudden cardiac death` · `secondary hyperparathyroidism` · `CKD-MBD` · `calcification propensity` · `T50 test` · `intradialytic hypotension` · `predialysis pica` · `postdialysis pica` · `pth level` · `qtc interval ms` · `plasma magnesium` · `selected dca` · `mineral risk verdict` · `dca recommendation` · `acid recommendation` · `dmga recommendation`
+`neuro-symbolic AI` · `neurosymbolic AI` · `YPipe` · `ypipe.com` · `Sovereign AI Platform` · `YPipe Manifold Engine` · `local-first AI` · `on-premise AI` · `deterministic AI rules` · `verifiable AI` · `knowledge graph reasoning` · `The effects of dialysate acids and divalent ions on calcification and cardiovascular outcomes: old wisdom and new developments` · `medical/renal/dialysis` · `research article` · `PMID 42824366` · `10.1093/ckj/sfag313` · `dialysate calcium` · `dialysate magnesium` · `calcium mass balance` · `vascular calcification` · `citrate dialysate` · `acetate dialysate` · `sudden cardiac death` · `secondary hyperparathyroidism` · `CKD-MBD` · `calcification propensity` · `T50 test` · `intradialytic hypotension` · `predialysis pica` · `postdialysis pica` · `pth level` · `qtc interval ms` · `plasma magnesium` · `selected dca` · `mineral risk verdict` · `dca recommendation` · `acid recommendation` · `dmga recommendation`
