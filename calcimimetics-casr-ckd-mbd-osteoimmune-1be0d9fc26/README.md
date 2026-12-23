@@ -1,4 +1,4 @@
-<!-- Risk & Liability: Automated neuro-symbolic symbolization provided "AS IS" FOR USE AT YOUR OWN RISK without warranty; not medical, legal, financial, or professional advice. | KnowledgeModuleID: 7bbf3c33-c56c-355b-88ad-0788270cc0d3 | SPDX-FileCopyrightText: 2026 Cai-Mei Zheng, Hsuan-Chu Hsu, Yi-Chou Hou et al.. Calcimimetics and CaSR signaling in CKD-MBD: bone–immune–vascular crosstalk and therapeutic potential. Frontiers in Immunology (2026). DOI: 10.3389/fimmu.2026.1912252. License: CC-BY-4.0 | SPDX-License-Identifier: CC-BY-4.0 | Source Attribution: Cai-Mei Zheng, Hsuan-Chu Hsu, Yi-Chou Hou et al.. Calcimimetics and CaSR signaling in CKD-MBD: bone–immune–vascular crosstalk and therapeutic potential. Frontiers in Immunology (2026). DOI: 10.3389/fimmu.2026.1912252. License: CC-BY-4.0 | License Details: Module: ./LICENSE, ./NOTICE, ./calcimimetics-casr-ckd-mbd-osteoimmune-1be0d9fc26.provenance.ypipe -->
+<!-- Risk & Liability: Automated neuro-symbolic symbolization provided "AS IS" FOR USE AT YOUR OWN RISK without warranty; not medical, legal, financial, or professional advice. | KnowledgeModuleID: 7bbf3c33-c56c-355b-88ad-0788270cc0d3 | SPDX-FileCopyrightText: 2026 Calcimimetics and CaSR signaling in CKD-MBD: bone–immune–vascular crosstalk and therapeutic potential. Frontiers in Immunology (2026). DOI: 10.3389/fimmu.2026.1912252. License: CC-BY-4.0 | SPDX-License-Identifier: CC-BY-4.0 | Source Attribution: Calcimimetics and CaSR signaling in CKD-MBD: bone–immune–vascular crosstalk and therapeutic potential. Frontiers in Immunology (2026). DOI: 10.3389/fimmu.2026.1912252. License: CC-BY-4.0 | License Details: Module: ./LICENSE, ./NOTICE, ./calcimimetics-casr-ckd-mbd-osteoimmune-1be0d9fc26.provenance.ypipe -->
 
 # Calcimimetics and CaSR Signaling in CKD-MBD: Bone-Immune-Vascular Crosstalk and Therapeutic Potential — Neuro-Symbolic AI KnowledgeModule for YPipe
 
@@ -16,9 +16,10 @@ This repository directory contains the machine-verifiable **neuro-symbolic AI** 
 > [!NOTE]
 > **AI-Generated Content Notice:** All KnowledgeModules, symbolic rules, formulas, ontology triples, summaries, and documentation in this repository are **AI-generated** via automated symbolization of published medical studies and clinical guidelines. Always verify outputs against the authoritative primary publication.
 
-**KnowledgeModuleID:** `7bbf3c33-c56c-355b-88ad-0788270cc0d3` · **Slug:** `calcimimetics-casr-ckd-mbd-osteoimmune-1be0d9fc26` · **Domain:** `medicine` · **Document Type:** `research_article` · **PMID:** [42643962](https://pubmed.ncbi.nlm.nih.gov/42643962/) · **DOI:** [10.3389/fimmu.2026.1912252](https://doi.org/10.3389/fimmu.2026.1912252) · **License:** `CC-BY-4.0` · **Status:** `active` · **Review:** `auto_reviewed` · **Extracted:** `2026-12-22T23:36:59.315638555Z` (v2.0.0)
+**KnowledgeModuleID:** `7bbf3c33-c56c-355b-88ad-0788270cc0d3` · **Slug:** `calcimimetics-casr-ckd-mbd-osteoimmune-1be0d9fc26` · **Domain:** `medical/endocrine/hyperparathyroidism` · **Document Type:** `research_article` · **PMID:** [42643962](https://pubmed.ncbi.nlm.nih.gov/42643962/) · **DOI:** [10.3389/fimmu.2026.1912252](https://doi.org/10.3389/fimmu.2026.1912252) · **License:** `CC-BY-4.0` · **Status:** `active` · **Review:** `auto_reviewed` · **Extracted:** `2026-12-22T23:36:59.315638555Z` (v2.0.0)
 
-- **Classification Areas:** `endocrinology/hyperparathyroidism` · `nephrology/chronic-kidney-disease` · `immunology/osteoimmunology`
+- **Domains:** `medical/endocrine/hyperparathyroidism` · `medical/renal/chronic_kidney_disease` · `medical/pathology/immunology/osteoimmunology`
+- **Domain Classifications:** **schemaOrg:** `https://schema.org/Endocrine`, `https://schema.org/Renal`, `https://schema.org/Pathology` · **mesh:** `http://id.nlm.nih.gov/mesh/D044169`, `http://id.nlm.nih.gov/mesh/D057966`, `http://id.nlm.nih.gov/mesh/D001842`, `http://id.nlm.nih.gov/mesh/D012080`
 - **Keywords:** `calcimimetic` · `CaSR` · `CKD-MBD` · `secondary hyperparathyroidism` · `FGF23` · `NLRP3 inflammasome` · `osteoprotegerin` · `RANKL` · `cinacalcet` · `etelcalcetide` · `evocalcet` · `vascular calcification` · `Th17/Treg balance` · `calciprotein particles`
 
 > Review of calcimimetic pharmacology in CKD-MBD covering CaSR signaling, PTH suppression, FGF23 reduction, vascular calcification, and investigational osteoimmune mechanisms including NLRP3 and Th17/Treg pathways.
@@ -36,7 +37,7 @@ This neuro-symbolic AI study and its underlying knowledge module are indexed on 
 
 ### Verification Summary
 
-- **Verification Gate:** **VERIFIED** (`35/35` simulation tests passed · `3329` ontology triples · `104` symbolic rules)
+- **Verification Gate:** **VERIFIED** (`35/35` simulation tests passed · `3333` ontology triples · `104` symbolic rules)
 
 ## Neuro-Symbolic AI Execution in YPipe
 
@@ -462,16 +463,16 @@ Evaluate patient with serum pth 380 pg/mL, serum phosphate 4.9 mg/dL, egfr 10 mL
 | --- | --- | --- | --- |
 | `calcium_sensing_receptor` | Calcium-Sensing Receptor | `g_protein_coupled_receptor` | `mesh:D044169`, `wd:Q417801` |
 | `calcimimetic_agent` | Calcimimetic Agent | `drug_class` | `mesh:D057966`, `wd:Q5018775` |
-| `cinacalcet` | Cinacalcet | `calcimimetic_agent` | `sctid:409391006`, `wd:Q193978` |
+| `cinacalcet` | Cinacalcet | `calcimimetic_agent` | `sctid:409391006`, `mesh:D000069449`, `atc:H05BX01`, `wd:Q193978` |
 | `etelcalcetide` | Etelcalcetide | `calcimimetic_agent` | `sctid:723539000`, `wd:Q21098973` |
 | `evocalcet` | Evocalcet | `calcimimetic_agent` | `wd:Q27077250` |
 | `osteoimmunology` | Osteoimmunology | `interdisciplinary_field` | `wd:Q7107616` |
-| `fgf23` | Fibroblast Growth Factor 23 | `growth_factor` | `mesh:D000089703`, `sctid:709148004`, `wd:Q14887295` |
+| `fgf23` | Fibroblast Growth Factor 23 | `growth_factor` | `mesh:D000089703`, `sctid:709148004`, `wd:Q14897899` |
 | `parathyroid_hormone` | Parathyroid Hormone | `hormone` | `mesh:D010281`, `sctid:4076007`, `wd:Q202476` |
 | `ckd_mbd_syndrome` | Chronic Kidney Disease–Mineral and Bone Disorder | `chronic_kidney_disease` | `mesh:D012080`, `sctid:713313000`, `wd:Q25339734` |
 | `nlrp3_inflammasome` | NLRP3 Inflammasome | `multiprotein_complex` | `wd:Q412405` |
 | `rankl_opg_axis` | RANKL-RANK-OPG Axis | `signaling_pathway` | — |
-| `wnt_beta_catenin_pathway` | Wnt/Beta-Catenin Signaling Pathway | `signaling_pathway` | `wd:Q155769` |
+| `wnt_beta_catenin_pathway` | Wnt/Beta-Catenin Signaling Pathway | `signaling_pathway` | `mesh:D060449`, `wd:Q155769` |
 | `sclerostin` | Sclerostin | `wnt_inhibitor` | `wd:Q14887295` |
 | `vascular_smooth_muscle_cell` | Vascular Smooth Muscle Cell | `muscle_cell` | `wd:Q101062544` |
 | `macrophage` | Macrophage | `immune_cell` | `sctid:58986001` |
@@ -493,14 +494,14 @@ Evaluate patient with serum pth 380 pg/mL, serum phosphate 4.9 mg/dL, egfr 10 mL
 | [`calcimimetics-casr-ckd-mbd-osteoimmune-1be0d9fc26.knowledgemodule.ypipe`](./calcimimetics-casr-ckd-mbd-osteoimmune-1be0d9fc26.knowledgemodule.ypipe) | Primary deployable KnowledgeModule manifest (`apiVersion: ypipe.com/v2`, `kind: KnowledgeModule`) |
 | [`calcimimetics-casr-ckd-mbd-osteoimmune-1be0d9fc26.rules.ypipe`](./calcimimetics-casr-ckd-mbd-osteoimmune-1be0d9fc26.rules.ypipe) | Prioritized symbolic rules with verbatim source quotes (`kind: KnowledgeModuleRules`) |
 | [`calcimimetics-casr-ckd-mbd-osteoimmune-1be0d9fc26.triples.ypipe`](./calcimimetics-casr-ckd-mbd-osteoimmune-1be0d9fc26.triples.ypipe) | RDF4J-validated SKOS/Schema.org ontology entities & `CoreRelation` mappings (`kind: KnowledgeModuleTriples`) |
-| [`structureddetails.md`](./structureddetails.md) | Structured human-readable index table of identifiers (PMID/DOI), areas, keywords, thresholds, diagnoses & direct `.rules.ypipe` links |
+| [`structureddetails.md`](./structureddetails.md) | Structured human-readable index table of identifiers (PMID/DOI), domains, keywords, thresholds, diagnoses & direct `.rules.ypipe` links |
 | [`calcimimetics-casr-ckd-mbd-osteoimmune-1be0d9fc26.provenance.ypipe`](./calcimimetics-casr-ckd-mbd-osteoimmune-1be0d9fc26.provenance.ypipe) | Machine-readable licensing, citation & multi-source acquisition provenance (`kind: KnowledgeModuleProvenance`) |
 | [`LICENSE`](./LICENSE) | Full verbatim SPDX / custom license text governing this KnowledgeModule |
 | [`NOTICE`](./NOTICE) | Per-module copyright, required source attribution, modifications, no-endorsement & risk notice |
 
 ## Attribution, License & Acquisition Sources
 
-- **Required Source Attribution:** Cai-Mei Zheng, Hsuan-Chu Hsu, Yi-Chou Hou et al.. Calcimimetics and CaSR signaling in CKD-MBD: bone–immune–vascular crosstalk and therapeutic potential. Frontiers in Immunology (2026). DOI: 10.3389/fimmu.2026.1912252. License: CC-BY-4.0
+- **Required Source Attribution:** Calcimimetics and CaSR signaling in CKD-MBD: bone–immune–vascular crosstalk and therapeutic potential. Frontiers in Immunology (2026). DOI: 10.3389/fimmu.2026.1912252. License: CC-BY-4.0
 - **Source Institutions:** [Taipei Medical University-Shuang Ho Hospital](https://ror.org/04k9dce70) (Taipei, Taiwan, Taiwan) · [Taipei Medical University](https://ror.org/05031qk94) (Taipei, Taiwan, Taiwan) · [National Yang Ming Chiao Tung University](https://ror.org/00se2k293) (Hsinchu, Taiwan, Taiwan) · [Taipei City Hospital](https://ror.org/02gzfb532) (Taipei, Taiwan, Taiwan) · [Fu Jen Catholic University](https://ror.org/04je98850) (Taipei, Taiwan, Taiwan) · [Cardinal Tien Hospital](https://ror.org/04ksqpz49) (Taipei, Taiwan, Taiwan) · [Tri-Service General Hospital](https://ror.org/007h4qe29) (Taipei, Taiwan, Taiwan) · [Tzu Chi University](https://ror.org/04ss1bw11) (Hualien City, Taiwan, Taiwan) · [Tzu Chi Foundation](https://ror.org/022mrwt29) (Hualien City, Taiwan, Taiwan) · [Taipei Tzu Chi Hospital](https://ror.org/00q017g63) (Taipei, Taiwan, Taiwan) · [National Defense Medical Center](https://ror.org/02bn97g32) (Taipei, Taiwan, Taiwan)
 - **Study Location:** Taipei, Taiwan, Taiwan
 - **Origin Study Language:** `en`
@@ -538,4 +539,4 @@ The unadjusted intention-to-treat analysis did not significantly reduce the prim
 
 ## Index Terms & Topics
 
-`neuro-symbolic AI` · `neurosymbolic AI` · `YPipe` · `ypipe.com` · `Sovereign AI Platform` · `YPipe Manifold Engine` · `local-first AI` · `on-premise AI` · `deterministic AI rules` · `verifiable AI` · `knowledge graph reasoning` · `Calcimimetics and CaSR Signaling in CKD-MBD: Bone-Immune-Vascular Crosstalk and Therapeutic Potential` · `medicine` · `research article` · `PMID 42643962` · `10.3389/fimmu.2026.1912252` · `calcimimetic` · `CaSR` · `CKD-MBD` · `secondary hyperparathyroidism` · `FGF23` · `NLRP3 inflammasome` · `osteoprotegerin` · `RANKL` · `cinacalcet` · `etelcalcetide` · `evocalcet` · `vascular calcification` · `Th17/Treg balance` · `calciprotein particles` · `serum pth` · `serum phosphate` · `egfr` · `serum fgf23` · `dialysis modality` · `concurrent lithium` · `diagnostic verdict` · `clinical exclusion alert` · `management pathway` · `therapy recommendation`
+`neuro-symbolic AI` · `neurosymbolic AI` · `YPipe` · `ypipe.com` · `Sovereign AI Platform` · `YPipe Manifold Engine` · `local-first AI` · `on-premise AI` · `deterministic AI rules` · `verifiable AI` · `knowledge graph reasoning` · `Calcimimetics and CaSR Signaling in CKD-MBD: Bone-Immune-Vascular Crosstalk and Therapeutic Potential` · `medical/endocrine/hyperparathyroidism` · `research article` · `PMID 42643962` · `10.3389/fimmu.2026.1912252` · `calcimimetic` · `CaSR` · `CKD-MBD` · `secondary hyperparathyroidism` · `FGF23` · `NLRP3 inflammasome` · `osteoprotegerin` · `RANKL` · `cinacalcet` · `etelcalcetide` · `evocalcet` · `vascular calcification` · `Th17/Treg balance` · `calciprotein particles` · `serum pth` · `serum phosphate` · `egfr` · `serum fgf23` · `dialysis modality` · `concurrent lithium` · `diagnostic verdict` · `clinical exclusion alert` · `management pathway` · `therapy recommendation`
