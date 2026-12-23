@@ -1,0 +1,390 @@
+# Risk & Liability: Automated neuro-symbolic symbolization provided "AS IS" FOR USE AT YOUR OWN RISK without warranty; not medical, legal, financial, or professional advice.
+# KnowledgeModuleID: 6da6aa4c-2067-5e81-903d-8357853f3551
+# SPDX-FileCopyrightText: YPipe KnowledgeModules Contributors (compiled from EMBL-EBI ChEBI CC-BY-4.0, Wikidata CC0-1.0, NIH PubChem Public Domain, and clinical allergy guidelines; see NOTICE)
+# SPDX-License-Identifier: CC-BY-4.0
+# License Details: Module: ./LICENSE, ./NOTICE, ./clinical-drug-allergy-cross-reactivity.provenance.ypipe, ./README.md, ./structureddetails.md | Repo root: ../LICENSE, ../NOTICE, ../LICENSES/CC-BY-4.0.txt
+apiVersion: "ypipe.com/v2"
+kind: "KnowledgeModuleRules"
+module: "clinical-drug-allergy-cross-reactivity"
+knowledgeModuleId: "6da6aa4c-2067-5e81-903d-8357853f3551"
+schemaVersion: 2
+
+rules:
+  # ── Tier 50: Intake Normalization Aliases ──
+  - id: "alias_allergy_to_has_allergy"
+    modality: "AXIOM"
+    priority: 50
+    when:
+      all:
+        - { subject: "?Patient", predicate: "allergy", value: "?Drug" }
+    then:
+      subject: "?Patient"
+      predicate: "has_allergy"
+      value: "?Drug"
+      confidence: 1.0
+    evidence:
+      section: "Allergy Intake Normalization"
+      quote: "Maps 'allergy' input slot alias to 'has_allergy'."
+
+  - id: "alias_has_new_prescription"
+    modality: "AXIOM"
+    priority: 50
+    when:
+      all:
+        - { subject: "?Patient", predicate: "has_new_prescription", value: "?Drug" }
+    then:
+      subject: "?Patient"
+      predicate: "new_prescription"
+      value: "?Drug"
+      confidence: 1.0
+    evidence:
+      section: "Prescription Intake Normalization"
+      quote: "Maps 'has_new_prescription' slot alias to 'new_prescription'."
+
+  - id: "alias_doctor_new_prescription"
+    modality: "AXIOM"
+    priority: 50
+    when:
+      any:
+        - { subject: "doctor", predicate: "new_prescription", value: "?Drug" }
+        - { subject: "arzt", predicate: "new_prescription", value: "?Drug" }
+    then:
+      subject: "patient"
+      predicate: "new_prescription"
+      value: "?Drug"
+      confidence: 1.0
+    evidence:
+      section: "Prescription Intake Normalization"
+      quote: "Prescriptions ordered by physician/doctor apply to the patient."
+
+  # ── Tier 45: Anchor Direct Allergy Code + Transitive WHO ATC Hierarchy + R1 Side-Chain Resolution ──
+  - id: "direct_allergy_from_drug_name"
+    modality: "AXIOM"
+    priority: 45
+    when:
+      all:
+        - { subject: "?Patient", predicate: "has_allergy", value: "?Drug" }
+        - { tripleSubject: "?Drug", triplePredicate: "has_atc", tripleObject: "?Code" }
+    then:
+      subject: "?Patient"
+      predicate: "direct_allergy_atc"
+      value: "?Code"
+      confidence: 1.0
+    evidence:
+      section: "Direct Drug Allergy Resolution"
+      quote: "Resolves documented drug or class allergy directly to its anchored WHO ATC code before upward hierarchy climbing."
+
+  - id: "direct_allergy_from_atc_code"
+    modality: "AXIOM"
+    priority: 45
+    when:
+      all:
+        - { subject: "?Patient", predicate: "has_allergy", value: "?Code" }
+      any:
+        - { tripleSubject: "?Code", triplePredicate: "parent_class", tripleObject: "_" }
+        - { tripleSubject: "_", triplePredicate: "parent_class", tripleObject: "?Code" }
+    then:
+      subject: "?Patient"
+      predicate: "direct_allergy_atc"
+      value: "?Code"
+      confidence: 1.0
+    evidence:
+      section: "Direct Drug Allergy Resolution"
+      quote: "Direct WHO ATC allergy codes anchor reflexively as direct_allergy_atc."
+
+  - id: "seed_in_allergy_atc_from_direct"
+    modality: "AXIOM"
+    priority: 45
+    when:
+      all:
+        - { subject: "?Patient", predicate: "direct_allergy_atc", value: "?Code" }
+    then:
+      subject: "?Patient"
+      predicate: "in_allergy_atc_class"
+      value: "?Code"
+      confidence: 1.0
+    evidence:
+      section: "WHO ATC Allergy Hierarchy"
+      quote: "Seeds transitive allergy class closure from anchored direct_allergy_atc."
+
+  - id: "allergy_transitive_atc_ancestor"
+    modality: "AXIOM"
+    priority: 45
+    when:
+      all:
+        - { subject: "?Patient", predicate: "in_allergy_atc_class", value: "?MidClass" }
+        - { tripleSubject: "?MidClass", triplePredicate: "parent_class", tripleObject: "?AncestorClass" }
+    then:
+      subject: "?Patient"
+      predicate: "in_allergy_atc_class"
+      value: "?AncestorClass"
+      confidence: 1.0
+    evidence:
+      section: "WHO ATC Allergy Hierarchy"
+      quote: "Propagates allergy WHO ATC class membership transitively from Level 5 to Level 1."
+
+  - id: "new_rx_has_atc_class"
+    modality: "AXIOM"
+    priority: 45
+    when:
+      all:
+        - { subject: "?Patient", predicate: "new_prescription", value: "?Drug" }
+        - { tripleSubject: "?Drug", triplePredicate: "has_atc", tripleObject: "?Class" }
+    then:
+      subject: "?Patient"
+      predicate: "in_new_atc_class"
+      value: "?Class"
+      confidence: 1.0
+    evidence:
+      section: "WHO ATC Prescription Resolution"
+      quote: "Maps newly prescribed medications (including unpacked combination ingredients from imported decomposition modules) to WHO ATC codes."
+
+  - id: "new_rx_reflexive_atc_code"
+    modality: "AXIOM"
+    priority: 45
+    when:
+      all:
+        - { subject: "?Patient", predicate: "new_prescription", value: "?Code" }
+      any:
+        - { tripleSubject: "?Code", triplePredicate: "parent_class", tripleObject: "_" }
+        - { tripleSubject: "_", triplePredicate: "parent_class", tripleObject: "?Code" }
+    then:
+      subject: "?Patient"
+      predicate: "in_new_atc_class"
+      value: "?Code"
+      confidence: 1.0
+    evidence:
+      section: "WHO ATC Prescription Resolution"
+      quote: "Direct WHO ATC codes on new prescriptions (including unpacked atc:* decomposition components) belong reflexively to in_new_atc_class."
+
+  - id: "new_rx_transitive_atc_ancestor"
+    modality: "AXIOM"
+    priority: 45
+    when:
+      all:
+        - { subject: "?Patient", predicate: "in_new_atc_class", value: "?MidClass" }
+        - { tripleSubject: "?MidClass", triplePredicate: "parent_class", tripleObject: "?AncestorClass" }
+    then:
+      subject: "?Patient"
+      predicate: "in_new_atc_class"
+      value: "?AncestorClass"
+      confidence: 1.0
+    evidence:
+      section: "WHO ATC Prescription Resolution"
+      quote: "Propagates new prescription WHO ATC class membership transitively from Level 5 to Level 1."
+
+  - id: "derive_allergy_r1_sidechain_from_specific_code"
+    modality: "INFERENCE"
+    priority: 45
+    when:
+      all:
+        - { subject: "?Patient", predicate: "direct_allergy_atc", value: "?Code" }
+        - { tripleSubject: "?Code", triplePredicate: "has_r1_sidechain", tripleObject: "?Cluster" }
+    then:
+      subject: "?Patient"
+      predicate: "has_allergy_r1_sidechain"
+      value: "?Cluster"
+      confidence: 1.0
+    evidence:
+      section: "Beta-Lactam R1 Side-Chain Structural Ontology (AAAAI / EAACI / SWAB)"
+      quote: "Specific beta-lactam allergies resolve to their exact R1 chemical side-chain cluster via has_r1_sidechain."
+
+  - id: "derive_allergy_r1_sidechain_from_unspecified_penicillin"
+    modality: "INFERENCE"
+    priority: 45
+    when:
+      any:
+        - { subject: "?Patient", predicate: "direct_allergy_atc", value: "j01c" }
+        - { subject: "?Patient", predicate: "has_allergy", value: "penicillin" }
+    then:
+      subject: "?Patient"
+      predicate: "has_allergy_r1_sidechain"
+      value: "r1_aminobenzyl_cluster"
+      confidence: 1.0
+    evidence:
+      section: "Conservative Unspecified Penicillin Allergy Screening (AAAAI / SWAB)"
+      quote: "When an unspecified 'penicillin' (J01C) allergy is reported without substance identification, conservatively screen against the high-prevalence aminopenicillin R1 aminobenzyl cluster (Cefalexin, Cefadroxil, Cefaclor) while permitting distinct-R1 cephalosporins (Cefazolin, Cefepime, Ceftriaxone)."
+
+  - id: "derive_sulfonamide_antimicrobial_allergy"
+    modality: "INFERENCE"
+    priority: 45
+    when:
+      all:
+        - { subject: "?Patient", predicate: "in_allergy_atc_class", value: "?SulfaClass" }
+        - { tripleSubject: "?SulfaClass", triplePredicate: "allergy_group", tripleObject: "arylamine_sulfonamide_antimicrobial" }
+    then:
+      subject: "?Patient"
+      predicate: "has_allergy_group"
+      value: "arylamine_sulfonamide_antimicrobial"
+      confidence: 1.0
+    evidence:
+      section: "Sulfonamide Arylamine Structural Allergy (AAAAI 2022)"
+      quote: "Antimicrobial sulfonamides (J01EA-J01EE) share the immunogenic N4-arylamine + N1-heterocyclic substituent absent from non-antimicrobial sulfonamide diuretics."
+
+  # ── Tier 35: Direct Substance/Subclass, Penam Core (J01C x J01C), R1 Side-Chain, & Class Allergy Alerts ──
+  - id: "alert_direct_drug_or_subclass_allergy"
+    modality: "CONSTRAINT"
+    priority: 35
+    when:
+      all:
+        - { subject: "?Patient", predicate: "direct_allergy_atc", value: "?AllergyCode" }
+        - { subject: "?Patient", predicate: "in_new_atc_class", value: "?AllergyCode" }
+    then:
+      subject: "?Patient"
+      predicate: "allergy_alert"
+      value: "direct_active_ingredient_or_class_allergy_contraindication"
+      confidence: 1.0
+    evidence:
+      section: "Direct Active Ingredient & Subclass Allergy Screening"
+      quote: "Prescribing a medication or multi-ingredient combination containing the exact active substance or WHO ATC subclass to which the patient is allergic is strictly contraindicated."
+
+  - id: "alert_penicillin_j01c_class_allergy"
+    modality: "CONSTRAINT"
+    priority: 35
+    when:
+      all:
+        - { subject: "?Patient", predicate: "in_allergy_atc_class", value: "j01c" }
+        - { subject: "?Patient", predicate: "in_new_atc_class", value: "j01c" }
+    then:
+      subject: "?Patient"
+      predicate: "allergy_alert"
+      value: "penicillin_j01c_core_ring_allergy_contraindication"
+      confidence: 1.0
+    evidence:
+      section: "Penicillin 6-APA Bicyclic Penam Core Cross-Reactivity (AAAAI / EAACI / SWAB)"
+      quote: "All WHO ATC J01C penicillins and penicillin/beta-lactamase-inhibitor combinations (including amoxicillin J01CA04, Augmentin J01CR02, flucloxacillin J01CF05, and piperacillin-tazobactam J01CR05) share the 6-aminopenicillanic acid (6-APA) bicyclic penam nucleus; any documented penicillin/amoxicillin (J01C) allergy contraindicates prescribing any J01C agent."
+
+  - id: "alert_beta_lactam_r1_sidechain_cross_allergy"
+    modality: "CONSTRAINT"
+    priority: 35
+    when:
+      all:
+        - { subject: "?Patient", predicate: "has_allergy_r1_sidechain", value: "?Cluster" }
+        - { subject: "?Patient", predicate: "in_new_atc_class", value: "?NewCode" }
+        - { tripleSubject: "?NewCode", triplePredicate: "has_r1_sidechain", tripleObject: "?Cluster" }
+    then:
+      subject: "?Patient"
+      predicate: "allergy_alert"
+      value: "beta_lactam_r1_sidechain_cross_allergy_risk"
+      confidence: 1.0
+    evidence:
+      section: "Beta-Lactam R1 Side-Chain Cross-Hypersensitivity (AAAAI 2022 / Dutch SWAB)"
+      quote: "Beta-lactams sharing an identical or closely homologous R1 side-chain (e.g., amoxicillin/ampicillin with cefalexin/cefadroxil/cefaclor; ceftazidime with aztreonam) exhibit clinically significant IgE/T-cell cross-reactivity."
+
+  - id: "alert_sulfonamide_antimicrobial_cross_allergy"
+    modality: "CONSTRAINT"
+    priority: 35
+    when:
+      all:
+        - { subject: "?Patient", predicate: "has_allergy_group", value: "arylamine_sulfonamide_antimicrobial" }
+        - { subject: "?Patient", predicate: "in_new_atc_class", value: "?NewSulfa" }
+        - { tripleSubject: "?NewSulfa", triplePredicate: "allergy_group", tripleObject: "arylamine_sulfonamide_antimicrobial" }
+    then:
+      subject: "?Patient"
+      predicate: "allergy_alert"
+      value: "sulfonamide_antimicrobial_cross_allergy_risk"
+      confidence: 1.0
+    evidence:
+      section: "Antimicrobial Sulfonamide Cross-Reactivity (AAAAI 2022)"
+      quote: "Patients allergic to an antimicrobial sulfonamide (e.g., sulfamethoxazole / cotrimoxazole J01EE01) cross-react across J01EA-J01EE antimicrobial sulfonamides."
+
+  # ── Tier 30: Pathophysiological Mechanism & Non-Cross-Reactive Alternatives ──
+  - id: "mechanism_penicillin_j01c_core"
+    modality: "INFERENCE"
+    priority: 30
+    when:
+      all:
+        - { subject: "?Patient", predicate: "allergy_alert", value: "penicillin_j01c_core_ring_allergy_contraindication" }
+    then:
+      subject: "?Patient"
+      predicate: "allergy_mechanism"
+      value: "shared_6_apa_penam_thiazolidine_core_and_penicilloyl_determinants"
+      confidence: 1.0
+    evidence:
+      section: "Penicillin 6-APA Core Immunology"
+      quote: "6-APA penam ring opening forms major (benzylpenicilloyl) and minor antigenic determinants shared across J01C penicillins and J01CR combinations."
+
+  - id: "mechanism_r1_sidechain"
+    modality: "INFERENCE"
+    priority: 30
+    when:
+      all:
+        - { subject: "?Patient", predicate: "allergy_alert", value: "beta_lactam_r1_sidechain_cross_allergy_risk" }
+    then:
+      subject: "?Patient"
+      predicate: "allergy_mechanism"
+      value: "shared_immunogenic_r1_acyl_sidechain_epitope"
+      confidence: 1.0
+    evidence:
+      section: "Beta-Lactam R1 Side-Chain Immunology"
+      quote: "Cross-class beta-lactam hypersensitivity (penicillin <-> cephalosporin; ceftazidime <-> aztreonam) is mediated primarily by identical R1 acyl side-chain structures."
+
+  - id: "alternative_penicillin_allergy_distinct_r1_or_monobactam"
+    modality: "NORMATIVE"
+    priority: 25
+    when:
+      all:
+        - { subject: "?Patient", predicate: "in_allergy_atc_class", value: "j01c" }
+        - { subject: "?Patient", predicate: "allergy_alert" }
+      none:
+        - { subject: "?Patient", predicate: "has_allergy_r1_sidechain", value: "r1_unique_tetrazolyl_cefazolin" }
+        - { subject: "?Patient", predicate: "has_allergy_r1_sidechain", value: "r1_methoxyimino_aminothiazolyl_cluster" }
+    then:
+      subject: "?Patient"
+      predicate: "allergy_clinical_alternative"
+      value: "cefazolin_j01db04_cefepime_j01de01_aztreonam_j01df01_or_non_beta_lactam"
+      confidence: 1.0
+    evidence:
+      section: "AAAAI 2022 / Dutch SWAB Beta-Lactam Alternatives"
+      quote: "In penicillin-allergic patients (non-SCAR), structurally dissimilar R1 cephalosporins (Cefazolin J01DB04, Ceftriaxone J01DD04, Cefepime J01DE01), monobactam Aztreonam (J01DF01), or non-beta-lactam antibacterials avoid R1 and 6-APA cross-reactivity."
+
+  # ── Tier 25 & Tier 20: Explicit Allergy Verdict (Stratified Negation — Zero 'exclusive' Flag Needed) ──
+  - id: "verdict_allergy_blocked_unsafe"
+    modality: "NORMATIVE"
+    priority: 25
+    when:
+      all:
+        - { subject: "?Patient", predicate: "allergy_alert" }
+    then:
+      subject: "?Patient"
+      predicate: "allergy_verdict"
+      value: "blocked_unsafe"
+      confidence: 1.0
+    evidence:
+      section: "Clinical Drug Allergy Safety Gate"
+      quote: "Any triggered direct, class, or R1 side-chain allergy_alert enforces an explicit blocked_unsafe allergy_verdict."
+
+  - id: "verdict_allergy_verified_safe"
+    modality: "NORMATIVE"
+    priority: 20
+    when:
+      all:
+        - { subject: "?Patient", predicate: "in_allergy_atc_class" }
+        - { subject: "?Patient", predicate: "in_new_atc_class" }
+      none:
+        - { subject: "?Patient", predicate: "allergy_alert" }
+    then:
+      subject: "?Patient"
+      predicate: "allergy_verdict"
+      value: "verified_safe"
+      confidence: 1.0
+    evidence:
+      section: "Clinical Drug Allergy Safety Clearance"
+      quote: "When both patient allergy and proposed prescription resolve within the WHO ATC ontology and zero direct, penam-core, or R1 side-chain allergy_alerts fire, allergy_verdict is verified_safe."
+
+  # ── Tier 15: Goal Induction for Clinical Allergy Safety Memo ──
+  - id: "trigger_allergy_safety_memo"
+    modality: "REACTIVE"
+    priority: 15
+    when:
+      all:
+        - { subject: "?Patient", predicate: "has_allergy" }
+        - { subject: "?Patient", predicate: "new_prescription" }
+    then:
+      subject: "?Patient"
+      predicate: "requires_allergy_assessment"
+      value: "synthesize_allergy_safety_memo"
+      confidence: 1.0
+    evidence:
+      section: "Clinical Allergy Memo Goal Induction"
+      quote: "Co-presence of documented drug allergy and new prescription triggers structured allergy cross-reactivity assessment."
