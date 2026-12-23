@@ -16,9 +16,10 @@ This repository directory contains the machine-verifiable **neuro-symbolic AI** 
 > [!NOTE]
 > **AI-Generated Content Notice:** All KnowledgeModules, symbolic rules, formulas, ontology triples, summaries, and documentation in this repository are **AI-generated** via automated symbolization of published medical studies and clinical guidelines. Always verify outputs against the authoritative primary publication.
 
-**KnowledgeModuleID:** `a3a4520f-6dd6-49ca-a081-76a9a2e891af` · **Slug:** `fch-pet-ct-one-stop-shop-cost-effectiveness-phpt-3b39eca198` · **Domain:** `medicine` · **Document Type:** `research_article` · **PMID:** [38837058](https://pubmed.ncbi.nlm.nih.gov/38837058/) · **DOI:** [10.1007/s00259-024-06771-1](https://doi.org/10.1007/s00259-024-06771-1) · **License:** `CC-BY-4.0` · **Status:** `active` · **Review:** `auto_reviewed` · **Extracted:** `2026-12-17T01:30:26.047279097Z` (v2.0.0)
+**KnowledgeModuleID:** `a3a4520f-6dd6-49ca-a081-76a9a2e891af` · **Slug:** `fch-pet-ct-one-stop-shop-cost-effectiveness-phpt-3b39eca198` · **Domain:** `medical/endocrine/hyperparathyroidism` · **Document Type:** `research_article` · **PMID:** [38837058](https://pubmed.ncbi.nlm.nih.gov/38837058/) · **DOI:** [10.1007/s00259-024-06771-1](https://doi.org/10.1007/s00259-024-06771-1) · **License:** `CC-BY-4.0` · **Status:** `active` · **Review:** `auto_reviewed` · **Extracted:** `2026-12-17T01:30:26.047279097Z` (v2.0.0)
 
-- **Classification Areas:** `endocrinology/hyperparathyroidism` · `endocrinology/parathyroid-imaging` · `radiology/nuclear-medicine`
+- **Domains:** `medical/endocrine/hyperparathyroidism` · `medical/endocrine/parathyroid_imaging` · `medical/radiography/nuclear_medicine`
+- **Domain Classifications:** **schemaOrg:** `https://schema.org/Endocrine`, `https://schema.org/Radiography` · **mesh:** `http://id.nlm.nih.gov/mesh/D002794`, `http://id.nlm.nih.gov/mesh/D003362`, `http://id.nlm.nih.gov/mesh/D000072078`, `http://id.nlm.nih.gov/mesh/D049950`
 - **Keywords:** `primary hyperparathyroidism` · `fluorocholine PET/CT` · `cost-effectiveness` · `one-stop-shop imaging` · `MIBI SPECT/CT` · `minimally invasive parathyroidectomy` · `ioPTH monitoring` · `quality-adjusted life years` · `parathyroid adenoma` · `preoperative localisation`
 
 > Cost-effectiveness model comparing one-stop-shop [18F]FCH PET/CT vs sequential US/MIBI SPECT/CT for PHPT; both strategies yield ~12.65 QALYs at €3,822–€4,535; tariff threshold €885 required for one-stop-shop cost-effectiveness.
@@ -36,7 +37,7 @@ This neuro-symbolic AI study and its underlying knowledge module are indexed on 
 
 ### Verification Summary
 
-- **Verification Gate:** **VERIFIED** (`33/33` simulation tests passed · `1463` ontology triples · `68` symbolic rules)
+- **Verification Gate:** **VERIFIED** (`33/33` simulation tests passed · `1466` ontology triples · `68` symbolic rules)
 
 ## Neuro-Symbolic AI Execution in YPipe
 
@@ -379,7 +380,7 @@ Evaluate patient with serum calcium 17.6 mg/dL, intact pth 75 pg/mL, imaging loc
 | [`fch-pet-ct-one-stop-shop-cost-effectiveness-phpt-3b39eca198.knowledgemodule.ypipe`](./fch-pet-ct-one-stop-shop-cost-effectiveness-phpt-3b39eca198.knowledgemodule.ypipe) | Primary deployable KnowledgeModule manifest (`apiVersion: ypipe.com/v2`, `kind: KnowledgeModule`) |
 | [`fch-pet-ct-one-stop-shop-cost-effectiveness-phpt-3b39eca198.rules.ypipe`](./fch-pet-ct-one-stop-shop-cost-effectiveness-phpt-3b39eca198.rules.ypipe) | Prioritized symbolic rules with verbatim source quotes (`kind: KnowledgeModuleRules`) |
 | [`fch-pet-ct-one-stop-shop-cost-effectiveness-phpt-3b39eca198.triples.ypipe`](./fch-pet-ct-one-stop-shop-cost-effectiveness-phpt-3b39eca198.triples.ypipe) | RDF4J-validated SKOS/Schema.org ontology entities & `CoreRelation` mappings (`kind: KnowledgeModuleTriples`) |
-| [`structureddetails.md`](./structureddetails.md) | Structured human-readable index table of identifiers (PMID/DOI), areas, keywords, thresholds, diagnoses & direct `.rules.ypipe` links |
+| [`structureddetails.md`](./structureddetails.md) | Structured human-readable index table of identifiers (PMID/DOI), domains, keywords, thresholds, diagnoses & direct `.rules.ypipe` links |
 | [`fch-pet-ct-one-stop-shop-cost-effectiveness-phpt-3b39eca198.provenance.ypipe`](./fch-pet-ct-one-stop-shop-cost-effectiveness-phpt-3b39eca198.provenance.ypipe) | Machine-readable licensing, citation & multi-source acquisition provenance (`kind: KnowledgeModuleProvenance`) |
 | [`LICENSE`](./LICENSE) | Full verbatim SPDX / custom license text governing this KnowledgeModule |
 | [`NOTICE`](./NOTICE) | Per-module copyright, required source attribution, modifications, no-endorsement & risk notice |
@@ -425,4 +426,4 @@ Incorporating a fixed disutility of 0.01 for challenging logistics resulted in a
 
 ## Index Terms & Topics
 
-`neuro-symbolic AI` · `neurosymbolic AI` · `YPipe` · `ypipe.com` · `Sovereign AI Platform` · `YPipe Manifold Engine` · `local-first AI` · `on-premise AI` · `deterministic AI rules` · `verifiable AI` · `knowledge graph reasoning` · `Cost-Effectiveness of One-Stop-Shop [18F]Fluorocholine PET/CT for Parathyroid Adenoma Localisation in Primary Hyperparathyroidism` · `medicine` · `research article` · `PMID 38837058` · `10.1007/s00259-024-06771-1` · `primary hyperparathyroidism` · `fluorocholine PET/CT` · `cost-effectiveness` · `one-stop-shop imaging` · `MIBI SPECT/CT` · `minimally invasive parathyroidectomy` · `ioPTH monitoring` · `quality-adjusted life years` · `parathyroid adenoma` · `preoperative localisation` · `serum calcium` · `intact pth` · `serum vitamin d` · `urinary calcium creatinine ratio` · `renal function status` · `concurrent medications` · `diagnostic verdict` · `clinical exclusion alert` · `imaging strategy recommendation` · `surgical pathway verdict`
+`neuro-symbolic AI` · `neurosymbolic AI` · `YPipe` · `ypipe.com` · `Sovereign AI Platform` · `YPipe Manifold Engine` · `local-first AI` · `on-premise AI` · `deterministic AI rules` · `verifiable AI` · `knowledge graph reasoning` · `Cost-Effectiveness of One-Stop-Shop [18F]Fluorocholine PET/CT for Parathyroid Adenoma Localisation in Primary Hyperparathyroidism` · `medical/endocrine/hyperparathyroidism` · `research article` · `PMID 38837058` · `10.1007/s00259-024-06771-1` · `primary hyperparathyroidism` · `fluorocholine PET/CT` · `cost-effectiveness` · `one-stop-shop imaging` · `MIBI SPECT/CT` · `minimally invasive parathyroidectomy` · `ioPTH monitoring` · `quality-adjusted life years` · `parathyroid adenoma` · `preoperative localisation` · `serum calcium` · `intact pth` · `serum vitamin d` · `urinary calcium creatinine ratio` · `renal function status` · `concurrent medications` · `diagnostic verdict` · `clinical exclusion alert` · `imaging strategy recommendation` · `surgical pathway verdict`
