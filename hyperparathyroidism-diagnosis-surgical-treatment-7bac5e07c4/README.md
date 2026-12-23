@@ -16,9 +16,10 @@ This repository directory contains the machine-verifiable **neuro-symbolic AI** 
 > [!NOTE]
 > **AI-Generated Content Notice:** All KnowledgeModules, symbolic rules, formulas, ontology triples, summaries, and documentation in this repository are **AI-generated** via automated symbolization of published medical studies and clinical guidelines. Always verify outputs against the authoritative primary publication.
 
-**KnowledgeModuleID:** `0ac043ca-f5c4-4ada-bac9-7cf2da3089cf` · **Slug:** `hyperparathyroidism-diagnosis-surgical-treatment-7bac5e07c4` · **Domain:** `medicine` · **Document Type:** `research_article` · **PMID:** [42434307](https://pubmed.ncbi.nlm.nih.gov/42434307/) · **DOI:** [10.3389/fendo.2026.1809252](https://doi.org/10.3389/fendo.2026.1809252) · **License:** `CC-BY-4.0` · **Status:** `active` · **Review:** `auto_reviewed` · **Extracted:** `2026-12-17T02:42:56.129788950Z` (v2.0.0)
+**KnowledgeModuleID:** `0ac043ca-f5c4-4ada-bac9-7cf2da3089cf` · **Slug:** `hyperparathyroidism-diagnosis-surgical-treatment-7bac5e07c4` · **Domain:** `medical/endocrine/hyperparathyroidism` · **Document Type:** `research_article` · **PMID:** [42434307](https://pubmed.ncbi.nlm.nih.gov/42434307/) · **DOI:** [10.3389/fendo.2026.1809252](https://doi.org/10.3389/fendo.2026.1809252) · **License:** `CC-BY-4.0` · **Status:** `active` · **Review:** `auto_reviewed` · **Extracted:** `2026-12-17T02:42:56.129788950Z` (v2.0.0)
 
-- **Classification Areas:** `endocrinology/hyperparathyroidism`
+- **Domains:** `medical/endocrine/hyperparathyroidism`
+- **Domain Classifications:** **schemaOrg:** `https://schema.org/Endocrine` · **mesh:** `http://id.nlm.nih.gov/mesh/D016105`, `http://id.nlm.nih.gov/mesh/D006961`
 - **Keywords:** `hyperparathyroidism` · `parathyroidectomy` · `parathyroid hormone` · `hypercalcemia` · `intraoperative PTH monitoring` · `minimally invasive parathyroidectomy` · `secondary hyperparathyroidism` · `tertiary hyperparathyroidism` · `normocalcemic primary hyperparathyroidism` · `hungry bone syndrome` · `calcimimetics` · `bilateral neck exploration`
 
 > Review of HPT diagnosis and surgery: biochemical criteria for PHPT/SHPT/THPT, surgical thresholds (Ca >1 mg/dL above ULN, eGFR <60, T-score ≤ -2.5), IOPTH ≥50% drop, cure at 6 months.
@@ -36,7 +37,7 @@ This neuro-symbolic AI study and its underlying knowledge module are indexed on 
 
 ### Verification Summary
 
-- **Verification Gate:** **VERIFIED** (`41/41` simulation tests passed · `1507` ontology triples · `89` symbolic rules)
+- **Verification Gate:** **VERIFIED** (`41/41` simulation tests passed · `1509` ontology triples · `89` symbolic rules)
 
 ## Neuro-Symbolic AI Execution in YPipe
 
@@ -421,7 +422,7 @@ Evaluate patient with serum calcium 17.6 mg/dL, pth level 75 pg/mL, egfr 70 mL/m
 | `technetium_sestamibi_scintigraphy` | Technetium-99m Sestamibi Scintigraphy | `nuclear_medicine_imaging` | — |
 | `ultrasonography` | High-Resolution Ultrasonography | `diagnostic_imaging` | — |
 | `fluorocholine_pet_ct` | Fluorocholine PET/CT | `pet_imaging` | — |
-| `bone_resorption` | Bone Resorption | `bone_metabolism` | `sctid:22200009`, `wd:Q4941581` |
+| `bone_resorption` | Bone Resorption | `bone_metabolism` | `sctid:22200009`, `mesh:D001862`, `icd10:M80`, `wd:Q4941581` |
 | `intestinal_calcium_absorption` | Intestinal Calcium Absorption | `mineral_absorption` | — |
 | `renal_tubular_calcium_reabsorption` | Renal Tubular Calcium Reabsorption | `renal_transport` | — |
 | `calcitriol` | Calcitriol | `active_vitamin_d` | `sctid:259333003`, `wd:Q141504318` |
@@ -436,7 +437,7 @@ Evaluate patient with serum calcium 17.6 mg/dL, pth level 75 pg/mL, egfr 70 mL/m
 | [`hyperparathyroidism-diagnosis-surgical-treatment-7bac5e07c4.knowledgemodule.ypipe`](./hyperparathyroidism-diagnosis-surgical-treatment-7bac5e07c4.knowledgemodule.ypipe) | Primary deployable KnowledgeModule manifest (`apiVersion: ypipe.com/v2`, `kind: KnowledgeModule`) |
 | [`hyperparathyroidism-diagnosis-surgical-treatment-7bac5e07c4.rules.ypipe`](./hyperparathyroidism-diagnosis-surgical-treatment-7bac5e07c4.rules.ypipe) | Prioritized symbolic rules with verbatim source quotes (`kind: KnowledgeModuleRules`) |
 | [`hyperparathyroidism-diagnosis-surgical-treatment-7bac5e07c4.triples.ypipe`](./hyperparathyroidism-diagnosis-surgical-treatment-7bac5e07c4.triples.ypipe) | RDF4J-validated SKOS/Schema.org ontology entities & `CoreRelation` mappings (`kind: KnowledgeModuleTriples`) |
-| [`structureddetails.md`](./structureddetails.md) | Structured human-readable index table of identifiers (PMID/DOI), areas, keywords, thresholds, diagnoses & direct `.rules.ypipe` links |
+| [`structureddetails.md`](./structureddetails.md) | Structured human-readable index table of identifiers (PMID/DOI), domains, keywords, thresholds, diagnoses & direct `.rules.ypipe` links |
 | [`hyperparathyroidism-diagnosis-surgical-treatment-7bac5e07c4.provenance.ypipe`](./hyperparathyroidism-diagnosis-surgical-treatment-7bac5e07c4.provenance.ypipe) | Machine-readable licensing, citation & multi-source acquisition provenance (`kind: KnowledgeModuleProvenance`) |
 | [`LICENSE`](./LICENSE) | Full verbatim SPDX / custom license text governing this KnowledgeModule |
 | [`NOTICE`](./NOTICE) | Per-module copyright, required source attribution, modifications, no-endorsement & risk notice |
@@ -481,4 +482,4 @@ Operative intervention for THPT is indicated when autonomous PTH secretion persi
 
 ## Index Terms & Topics
 
-`neuro-symbolic AI` · `neurosymbolic AI` · `YPipe` · `ypipe.com` · `Sovereign AI Platform` · `YPipe Manifold Engine` · `local-first AI` · `on-premise AI` · `deterministic AI rules` · `verifiable AI` · `knowledge graph reasoning` · `Hyperparathyroidism: Current Concepts in Diagnosis and Surgical Treatment` · `medicine` · `research article` · `PMID 42434307` · `10.3389/fendo.2026.1809252` · `hyperparathyroidism` · `parathyroidectomy` · `parathyroid hormone` · `hypercalcemia` · `intraoperative PTH monitoring` · `minimally invasive parathyroidectomy` · `secondary hyperparathyroidism` · `tertiary hyperparathyroidism` · `normocalcemic primary hyperparathyroidism` · `hungry bone syndrome` · `calcimimetics` · `bilateral neck exploration` · `serum calcium` · `pth level` · `phosphate` · `egfr` · `creatinine` · `serum creatinine` · `diagnostic verdict` · `clinical exclusion alert` · `management pathway` · `surgical approach recommendation`
+`neuro-symbolic AI` · `neurosymbolic AI` · `YPipe` · `ypipe.com` · `Sovereign AI Platform` · `YPipe Manifold Engine` · `local-first AI` · `on-premise AI` · `deterministic AI rules` · `verifiable AI` · `knowledge graph reasoning` · `Hyperparathyroidism: Current Concepts in Diagnosis and Surgical Treatment` · `medical/endocrine/hyperparathyroidism` · `research article` · `PMID 42434307` · `10.3389/fendo.2026.1809252` · `hyperparathyroidism` · `parathyroidectomy` · `parathyroid hormone` · `hypercalcemia` · `intraoperative PTH monitoring` · `minimally invasive parathyroidectomy` · `secondary hyperparathyroidism` · `tertiary hyperparathyroidism` · `normocalcemic primary hyperparathyroidism` · `hungry bone syndrome` · `calcimimetics` · `bilateral neck exploration` · `serum calcium` · `pth level` · `phosphate` · `egfr` · `creatinine` · `serum creatinine` · `diagnostic verdict` · `clinical exclusion alert` · `management pathway` · `surgical approach recommendation`
