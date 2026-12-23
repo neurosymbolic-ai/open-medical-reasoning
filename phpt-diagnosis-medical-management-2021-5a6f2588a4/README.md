@@ -16,9 +16,10 @@ This repository directory contains the machine-verifiable **neuro-symbolic AI** 
 > [!NOTE]
 > **AI-Generated Content Notice:** All KnowledgeModules, symbolic rules, formulas, ontology triples, summaries, and documentation in this repository are **AI-generated** via automated symbolization of published medical studies and clinical guidelines. Always verify outputs against the authoritative primary publication.
 
-**KnowledgeModuleID:** `58a8a3a5-f209-4659-abdd-bbe78ee8d55a` · **Slug:** `phpt-diagnosis-medical-management-2021-5a6f2588a4` · **Domain:** `medicine` · **Document Type:** `research_article` · **PMID:** [33918966](https://pubmed.ncbi.nlm.nih.gov/33918966/) · **DOI:** [10.3390/jcm10081604](https://doi.org/10.3390/jcm10081604) · **License:** `CC-BY-4.0` · **Status:** `active` · **Review:** `auto_reviewed` · **Extracted:** `2026-12-17T02:43:29.369537291Z` (v2.0.0)
+**KnowledgeModuleID:** `58a8a3a5-f209-4659-abdd-bbe78ee8d55a` · **Slug:** `phpt-diagnosis-medical-management-2021-5a6f2588a4` · **Domain:** `medical/endocrine/hyperparathyroidism` · **Document Type:** `research_article` · **PMID:** [33918966](https://pubmed.ncbi.nlm.nih.gov/33918966/) · **DOI:** [10.3390/jcm10081604](https://doi.org/10.3390/jcm10081604) · **License:** `CC-BY-4.0` · **Status:** `active` · **Review:** `auto_reviewed` · **Extracted:** `2026-12-17T02:43:29.369537291Z` (v2.0.0)
 
-- **Classification Areas:** `endocrinology/hyperparathyroidism` · `endocrinology/calcium-metabolism` · `nephrology/nephrolithiasis`
+- **Domains:** `medical/endocrine/hyperparathyroidism` · `medical/endocrine/calcium_metabolism` · `medical/renal/nephrolithiasis`
+- **Domain Classifications:** **schemaOrg:** `https://schema.org/Endocrine`, `https://schema.org/Renal`
 - **Keywords:** `primary_hyperparathyroidism` · `hypercalcemia` · `parathyroid_hormone` · `cinacalcet` · `parathyroidectomy` · `familial_hypocalciuric_hypercalcemia` · `bone_mineral_density` · `denosumab` · `bisphosphonate` · `vitamin_D` · `nephrolithiasis` · `osteoporosis`
 
 > PHPT diagnosis requires hypercalcemia plus elevated/inappropriately normal PTH after excluding FHH (CCCR<0.01) and drug confounders (3-month lithium/thiazide washout); surgery indicated if age<50, eGFR<60, stones, or osteoporosis; cinacalcet normalizes calcium in 75–90%; denosumab raises LS BMD 6.9%.
@@ -36,7 +37,7 @@ This neuro-symbolic AI study and its underlying knowledge module are indexed on 
 
 ### Verification Summary
 
-- **Verification Gate:** **VERIFIED** (`38/38` simulation tests passed · `1825` ontology triples · `70` symbolic rules)
+- **Verification Gate:** **VERIFIED** (`38/38` simulation tests passed · `1839` ontology triples · `70` symbolic rules)
 
 ## Neuro-Symbolic AI Execution in YPipe
 
@@ -109,7 +110,7 @@ Evaluate patient with age years 60 years, serum calcium 13 mmol/L, egfr 70 mL/mi
 | **PHPT as Part of MEN4 Syndrome** (`syndromic_phpt_men4`) | `complication` | PHPT may arise as part of MEN4; patients presenting with features or family history consistent with MEN need further evaluation and gene analysis. | — | — |
 | **PHPT as Part of Hyperparathyroidism-Jaw Tumor Syndrome** (`syndromic_phpt_hpt_jt`) | `complication` | PHPT may arise as part of HPT-JT syndrome; patients presenting with features or family history consistent with HPT-JT need further evaluation and gene analysis. | — | — |
 | **Osteoporosis** (`osteoporosis`) | `target_state` | Defined as BMD T-score ≤−2.5 at any measured site (lumbar spine, femoral neck, total hip, or distal radius) or presence of fragility fracture. Constitutes a surgical indication in PHPT and triggers antiresorptive therapy consideration when surgery is not pursued. | `lowest_bmd_t_score`, `bmd_t_score_distal_radius`, `fracture_history`, `osteoporosis_present` | `mesh:D010024`, `sctid:64859006`, `wd:Q165328` |
-| **Fragility Fracture** (`fragility_fracture`) | `complication` | PHPT is associated with increased risk of both vertebral and non-vertebral fractures. Post-parathyroidectomy, significant decrease in fracture incidence is seen as early as one year. Five new vertebral fractures were found in the observation group versus none in the surgical group in the longest RCT, though not statistically significant due to low event rates. | `fracture_history`, `bmd_t_score_distal_radius` | `sctid:1003733007` |
+| **Fragility Fracture** (`fragility_fracture`) | `complication` | PHPT is associated with increased risk of both vertebral and non-vertebral fractures. Post-parathyroidectomy, significant decrease in fracture incidence is seen as early as one year. Five new vertebral fractures were found in the observation group versus none in the surgical group in the longest RCT, though not statistically significant due to low event rates. | `fracture_history`, `bmd_t_score_distal_radius` | `sctid:1003733007`, `wd:Q56217799` |
 | **Osteitis Fibrosa Cystica** (`osteitis_fibrosa_cystica`) | `differential_exclusion` | Classical radiological features including salt-and-pepper skull appearance, distal clavicle tapering, subperiosteal bone resorption, bone cysts, and brown tumors. Now seldom encountered in developed countries but represents the severe end of skeletal PHPT spectrum. | — | `mesh:D010002`, `icd10:E21.0`, `wd:Q799615` |
 | **Chronic Kidney Disease in PHPT** (`chronic_kidney_disease_phpt`) | `complication` | eGFR <60 mL/min constitutes a surgical indication; eGFR <70 mL/min associated with more severe BMD declines supports surgical indication in PHPT patients with CKD. Up to 17% of asymptomatic PHPT patients present with eGFR <60 mL/min. Renal impairment appears related to severity and duration of hypercalcemia. Parathyroidectomy prevents further decline in renal function in patients with preexisting renal impairment. | `egfr`, `serum_calcium` | — |
 | **Nephrolithiasis in PHPT** (`nephrolithiasis_phpt`) | `complication` | Most common complication of PHPT; prevalence decreased from ~80% in older series to 15–20% in modern era. Hypercalciuria is a contributing factor but less than one third of hypercalciuric PHPT patients develop stones. Post-parathyroidectomy risk of recurrent stones decreases significantly but remains elevated versus euparathyroid population. | `nephrolithiasis_present`, `hypercalciuria_present` | — |
@@ -406,8 +407,8 @@ Evaluate patient with age years 60 years, serum calcium 13 mmol/L, egfr 70 mL/mi
 | `fhh1` | FHH Type 1 | `familial_hypocalciuric_hypercalcemia` | `wd:Q28024518` |
 | `fhh2` | FHH Type 2 | `familial_hypocalciuric_hypercalcemia` | `wd:Q28024519` |
 | `fhh3` | FHH Type 3 | `familial_hypocalciuric_hypercalcemia` | `wd:Q28024520` |
-| `cinacalcet` | Cinacalcet | `calcimimetic_agent` | `sctid:409391006`, `wd:Q193978` |
-| `calcimimetic_agent` | Calcimimetic Agent | — | `wd:Q5018775` |
+| `cinacalcet` | Cinacalcet | `calcimimetic_agent` | `sctid:409391006`, `mesh:D000069449`, `atc:H05BX01`, `wd:Q193978` |
+| `calcimimetic_agent` | Calcimimetic Agent | — | `mesh:D057966`, `wd:Q5018775` |
 | `parathyroidectomy` | Parathyroidectomy | `surgical_procedure` | `sctid:53304009`, `mesh:D016105`, `wd:Q7136153` |
 | `calcium_sensing_receptor` | Calcium-Sensing Receptor | `g_protein_coupled_receptor` | `mesh:D044169`, `wd:Q417801` |
 | `parathyroid_hormone` | Parathyroid Hormone | `hormone` | `mesh:D010281`, `sctid:4076007`, `wd:Q202476` |
@@ -416,10 +417,10 @@ Evaluate patient with age years 60 years, serum calcium 13 mmol/L, egfr 70 mL/mi
 | `nephrocalcinosis` | Nephrocalcinosis | `renal_disorder` | `mesh:D009397`, `icd10:E83.5`, `sctid:48638002`, `wd:Q1527711` |
 | `osteoporosis` | Osteoporosis | `skeletal_condition` | `mesh:D010024`, `sctid:64859006`, `wd:Q165328` |
 | `antiresorptive_therapy` | Antiresorptive Therapy | `pharmacotherapy` | — |
-| `bisphosphonate` | Bisphosphonate | `antiresorptive_therapy` | `sctid:372907000`, `wd:Q412205` |
-| `denosumab` | Denosumab | `antiresorptive_therapy` | `sctid:446321003`, `wd:Q408283` |
+| `bisphosphonate` | Bisphosphonate | `antiresorptive_therapy` | `sctid:372907000`, `mesh:D004164`, `wd:Q412205` |
+| `denosumab` | Denosumab | `antiresorptive_therapy` | `sctid:446321003`, `mesh:D000069448`, `atc:M05BX04`, `wd:Q408283` |
 | `hormone_replacement_therapy` | Hormone Replacement Therapy | `antiresorptive_therapy` | `sctid:266717002`, `wd:Q3354346` |
-| `selective_estrogen_receptor_modulator` | Selective Estrogen Receptor Modulator | `antiresorptive_therapy` | `sctid:415515000` |
+| `selective_estrogen_receptor_modulator` | Selective Estrogen Receptor Modulator | `antiresorptive_therapy` | `sctid:415515000`, `wd:Q903917` |
 | `multiple_endocrine_neoplasia_type_1` | Multiple Endocrine Neoplasia Type 1 | `syndromic_hyperparathyroidism` | `mesh:D018761`, `sctid:30664006`, `wd:Q3347154` |
 | `hyperparathyroidism_jaw_tumor_syndrome` | Hyperparathyroidism-Jaw Tumor Syndrome | `syndromic_hyperparathyroidism` | `wd:Q9390545` |
 | `parathyroid_carcinoma` | Parathyroid Carcinoma | `parathyroid_neoplasm` | `sctid:255037004`, `wd:Q40301` |
@@ -433,7 +434,7 @@ Evaluate patient with age years 60 years, serum calcium 13 mmol/L, egfr 70 mL/mi
 | [`phpt-diagnosis-medical-management-2021-5a6f2588a4.knowledgemodule.ypipe`](./phpt-diagnosis-medical-management-2021-5a6f2588a4.knowledgemodule.ypipe) | Primary deployable KnowledgeModule manifest (`apiVersion: ypipe.com/v2`, `kind: KnowledgeModule`) |
 | [`phpt-diagnosis-medical-management-2021-5a6f2588a4.rules.ypipe`](./phpt-diagnosis-medical-management-2021-5a6f2588a4.rules.ypipe) | Prioritized symbolic rules with verbatim source quotes (`kind: KnowledgeModuleRules`) |
 | [`phpt-diagnosis-medical-management-2021-5a6f2588a4.triples.ypipe`](./phpt-diagnosis-medical-management-2021-5a6f2588a4.triples.ypipe) | RDF4J-validated SKOS/Schema.org ontology entities & `CoreRelation` mappings (`kind: KnowledgeModuleTriples`) |
-| [`structureddetails.md`](./structureddetails.md) | Structured human-readable index table of identifiers (PMID/DOI), areas, keywords, thresholds, diagnoses & direct `.rules.ypipe` links |
+| [`structureddetails.md`](./structureddetails.md) | Structured human-readable index table of identifiers (PMID/DOI), domains, keywords, thresholds, diagnoses & direct `.rules.ypipe` links |
 | [`phpt-diagnosis-medical-management-2021-5a6f2588a4.provenance.ypipe`](./phpt-diagnosis-medical-management-2021-5a6f2588a4.provenance.ypipe) | Machine-readable licensing, citation & multi-source acquisition provenance (`kind: KnowledgeModuleProvenance`) |
 | [`LICENSE`](./LICENSE) | Full verbatim SPDX / custom license text governing this KnowledgeModule |
 | [`NOTICE`](./NOTICE) | Per-module copyright, required source attribution, modifications, no-endorsement & risk notice |
@@ -478,4 +479,4 @@ The Fourth International Workshop recommends cautious cholecalciferol supplement
 
 ## Index Terms & Topics
 
-`neuro-symbolic AI` · `neurosymbolic AI` · `YPipe` · `ypipe.com` · `Sovereign AI Platform` · `YPipe Manifold Engine` · `local-first AI` · `on-premise AI` · `deterministic AI rules` · `verifiable AI` · `knowledge graph reasoning` · `Primary Hyperparathyroidism: A Narrative Review of Diagnosis and Medical Management` · `medicine` · `research article` · `PMID 33918966` · `10.3390/jcm10081604` · `primary_hyperparathyroidism` · `hypercalcemia` · `parathyroid_hormone` · `cinacalcet` · `parathyroidectomy` · `familial_hypocalciuric_hypercalcemia` · `bone_mineral_density` · `denosumab` · `bisphosphonate` · `vitamin_D` · `nephrolithiasis` · `osteoporosis` · `serum calcium` · `pth level` · `egfr` · `urinary calcium` · `serum creatinine` · `urinary creatinine` · `diagnostic verdict` · `clinical exclusion alert` · `management pathway` · `therapy recommendation`
+`neuro-symbolic AI` · `neurosymbolic AI` · `YPipe` · `ypipe.com` · `Sovereign AI Platform` · `YPipe Manifold Engine` · `local-first AI` · `on-premise AI` · `deterministic AI rules` · `verifiable AI` · `knowledge graph reasoning` · `Primary Hyperparathyroidism: A Narrative Review of Diagnosis and Medical Management` · `medical/endocrine/hyperparathyroidism` · `research article` · `PMID 33918966` · `10.3390/jcm10081604` · `primary_hyperparathyroidism` · `hypercalcemia` · `parathyroid_hormone` · `cinacalcet` · `parathyroidectomy` · `familial_hypocalciuric_hypercalcemia` · `bone_mineral_density` · `denosumab` · `bisphosphonate` · `vitamin_D` · `nephrolithiasis` · `osteoporosis` · `serum calcium` · `pth level` · `egfr` · `urinary calcium` · `serum creatinine` · `urinary creatinine` · `diagnostic verdict` · `clinical exclusion alert` · `management pathway` · `therapy recommendation`
