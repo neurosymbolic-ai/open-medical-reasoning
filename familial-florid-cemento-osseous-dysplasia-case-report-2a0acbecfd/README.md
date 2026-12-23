@@ -1,4 +1,4 @@
-<!-- Risk & Liability: Automated neuro-symbolic symbolization provided "AS IS" FOR USE AT YOUR OWN RISK without warranty; not medical, legal, financial, or professional advice. | KnowledgeModuleID: 60150ccb-fd10-3122-936c-b787cce7a2b1 | SPDX-FileCopyrightText: 2026 Luiz Pedro Mendes de Azevedo, Isis Raquel Ghelardi, Verônica Caroline Brito Reia et al.. Familial florid cemento-osseous dysplasia in two young sisters: case report and literature review. BDJ (2026). DOI: 10.1038/s41415-026-9952-8. License: CC-BY-4.0 | SPDX-License-Identifier: CC-BY-4.0 | Source Attribution: Luiz Pedro Mendes de Azevedo, Isis Raquel Ghelardi, Verônica Caroline Brito Reia et al.. Familial florid cemento-osseous dysplasia in two young sisters: case report and literature review. BDJ (2026). DOI: 10.1038/s41415-026-9952-8. License: CC-BY-4.0 | License Details: Module: ./LICENSE, ./NOTICE, ./familial-florid-cemento-osseous-dysplasia-case-report-2a0acbecfd.provenance.ypipe -->
+<!-- Risk & Liability: Automated neuro-symbolic symbolization provided "AS IS" FOR USE AT YOUR OWN RISK without warranty; not medical, legal, financial, or professional advice. | KnowledgeModuleID: 60150ccb-fd10-3122-936c-b787cce7a2b1 | SPDX-FileCopyrightText: 2026 Familial florid cemento-osseous dysplasia in two young sisters: case report and literature review. BDJ (2026). DOI: 10.1038/s41415-026-9952-8. License: CC-BY-4.0 | SPDX-License-Identifier: CC-BY-4.0 | Source Attribution: Familial florid cemento-osseous dysplasia in two young sisters: case report and literature review. BDJ (2026). DOI: 10.1038/s41415-026-9952-8. License: CC-BY-4.0 | License Details: Module: ./LICENSE, ./NOTICE, ./familial-florid-cemento-osseous-dysplasia-case-report-2a0acbecfd.provenance.ypipe -->
 
 # Familial Florid Cemento-Osseous Dysplasia in Two Young Sisters: Case Report and Literature Review — Neuro-Symbolic AI KnowledgeModule for YPipe
 
@@ -16,9 +16,10 @@ This repository directory contains the machine-verifiable **neuro-symbolic AI** 
 > [!NOTE]
 > **AI-Generated Content Notice:** All KnowledgeModules, symbolic rules, formulas, ontology triples, summaries, and documentation in this repository are **AI-generated** via automated symbolization of published medical studies and clinical guidelines. Always verify outputs against the authoritative primary publication.
 
-**KnowledgeModuleID:** `60150ccb-fd10-3122-936c-b787cce7a2b1` · **Slug:** `familial-florid-cemento-osseous-dysplasia-case-report-2a0acbecfd` · **Domain:** `medicine` · **Document Type:** `research_article` · **PMID:** [42791296](https://pubmed.ncbi.nlm.nih.gov/42791296/) · **DOI:** [10.1038/s41415-026-9952-8](https://doi.org/10.1038/s41415-026-9952-8) · **License:** `CC-BY-4.0` · **Status:** `active` · **Review:** `auto_reviewed` · **Extracted:** `2026-12-22T21:15:14.602636398Z` (v2.0.0)
+**KnowledgeModuleID:** `60150ccb-fd10-3122-936c-b787cce7a2b1` · **Slug:** `familial-florid-cemento-osseous-dysplasia-case-report-2a0acbecfd` · **Domain:** `medical/dentistry/oral_maxillofacial_pathology/fibro_osseous_lesions` · **Document Type:** `research_article` · **PMID:** [42791296](https://pubmed.ncbi.nlm.nih.gov/42791296/) · **DOI:** [10.1038/s41415-026-9952-8](https://doi.org/10.1038/s41415-026-9952-8) · **License:** `CC-BY-4.0` · **Status:** `active` · **Review:** `auto_reviewed` · **Extracted:** `2026-12-22T21:15:14.602636398Z` (v2.0.0)
 
-- **Classification Areas:** `oral-maxillofacial-pathology/fibro-osseous-lesions`
+- **Domains:** `medical/dentistry/oral_maxillofacial_pathology/fibro_osseous_lesions`
+- **Domain Classifications:** **schemaOrg:** `https://schema.org/Dentistry` · **mesh:** `http://id.nlm.nih.gov/mesh/D005357`, `http://id.nlm.nih.gov/mesh/D010019`, `http://id.nlm.nih.gov/mesh/D002485`
 - **Keywords:** `familial florid cemento-osseous dysplasia` · `FFCOD` · `fibro-osseous lesions` · `unerupted teeth` · `osteomyelitis` · `autosomal dominant inheritance` · `differential diagnosis` · `conservative management`
 
 > Case report of two sisters with familial florid cemento-osseous dysplasia (FFCOD): early onset, rapid maturation, unerupted teeth, conservative management preferred except for infection-driven surgery due to osteomyelitis risk.
@@ -36,7 +37,7 @@ This neuro-symbolic AI study and its underlying knowledge module are indexed on 
 
 ### Verification Summary
 
-- **Verification Gate:** **VERIFIED** (`37/37` simulation tests passed · `934` ontology triples · `87` symbolic rules)
+- **Verification Gate:** **VERIFIED** (`37/37` simulation tests passed · `936` ontology triples · `87` symbolic rules)
 
 ## Neuro-Symbolic AI Execution in YPipe
 
@@ -99,7 +100,7 @@ Evaluate patient with patient age 19 years, family history ffcod present, radiog
 | **Hyperparathyroidism-Jaw Tumour Syndrome** (`hyperparathyroidism_jaw_tumour_syndrome`) | `differential_exclusion` | Autosomal dominant condition caused by HRPT2 gene mutation encoding parafibromin, most commonly diagnosed between second and fourth decades. Characterized by hyperparathyroidism, multiple parathyroid adenomas, renal and uterine tumours, and multiple ossifying fibromas in the jaws. | `serum_pth`, `family_history_ffcod` | — |
 | **Cemento-Osseous Dysplasia (COD)** (`cemento_osseous_dysplasia`) | `primary` | Benign fibro-osseous lesion characterised by replacement of normal bone with dysplastic fibrous connective tissue intermixed with immature bony trabeculae and cementum-like mineralised material. Four WHO-recognised variants: periapical, focal, florid, and familial florid. | `radiographic_density_pattern`, `quadrant_involvement` | `mesh:D002485`, `sctid:278389000`, `wd:Q5058671` |
 | **Periapical Cemento-Osseous Dysplasia** (`periapical_cod`) | `subtype` | Variant affecting the apical region of vital anterior teeth. | `radiographic_density_pattern` | — |
-| **Focal Cemento-Osseous Dysplasia** (`focal_cod`) | `subtype` | Variant presenting as a solitary lesion typically confined to the posterior mandible. | `quadrant_involvement`, `radiographic_density_pattern` | `sctid:699228001` |
+| **Focal Cemento-Osseous Dysplasia** (`focal_cod`) | `subtype` | Variant presenting as a solitary lesion typically confined to the posterior mandible. | `quadrant_involvement`, `radiographic_density_pattern` | `sctid:699228001`, `wd:Q56014291` |
 | **Sporadic Florid Cemento-Osseous Dysplasia** (`sporadic_florid_cod`) | `subtype` | Variant involving multiple quadrants, more common in middle-aged Black women, without hereditary component. | `quadrant_involvement`, `patient_age`, `radiographic_density_pattern`, `histopathological_findings`, `family_history_ffcod`, `unerupted_teeth_count` | `mesh:D002485` |
 | **Familial Florid Cemento-Osseous Dysplasia (FFCOD)** (`familial_florid_cod`) | `subtype` | Fourth WHO variant with autosomal dominant inheritance, affecting younger individuals, less marked female predilection, frequent in white patients, associated with impacted teeth, rapid lesion maturation, and increased osteomyelitis risk. | `family_history_ffcod`, `patient_age`, `radiographic_density_pattern`, `unerupted_teeth_count`, `quadrant_involvement` | `mesh:D002485` |
 | **Chronic Sclerosing Osteomyelitis** (`chronic_sclerosing_osteomyelitis`) | `differential_exclusion` | Must be distinguished from FFCOD; may be asymptomatic but generally associated with odontogenic infection. | `infection_episodes`, `previous_infection_history` | — |
@@ -227,7 +228,7 @@ Evaluate patient with patient age 19 years, family history ffcod present, radiog
 - **`exclude_hpt_jt_normal_serum_pth`** (`CONSTRAINT`, priority `30`) → `clinical_exclusion_alert = hpt_jt_syndrome_excluded_normal_pth` — **✓ Approved (1):** YPipe Auto-Review
   - _Section:_ Case 1 (Part 2/2)
   > "Laboratory tests confirmed normal serum levels of alkaline phosphatase, osteocalcin, triiodothyronine, thyroxine, thyroid-stimulating hormone, and parathyroid hormone."
-- **`cbct_mixed_density_all_quadrants_florid_staging`** (`REACTIVE`, priority `22`) → `lesion_maturity_stage = intermediate_transitional_phase_florid` — **✓ Approved (1):** YPipe Auto-Review
+- **`cbct_mixed_density_all_quadrants_florid_staging`** (`REACTIVE`, priority `22`) → `therapy_recommendation = intermediate_transitional_phase_florid` — **✓ Approved (1):** YPipe Auto-Review
   - _Section:_ Case 1 (Part 2/2)
   > "Cone beam computed tomography (CBCT) showed mixed radiolucent and radiopaque lesions associated with buccolingual bone expansion in all four quadrants"
 - **`no_progression_supports_conservative_management`** (`NORMATIVE`, priority `20`) → `management_pathway = conservative_management` — **✓ Approved (1):** YPipe Auto-Review
@@ -424,7 +425,7 @@ Evaluate patient with patient age 19 years, family history ffcod present, radiog
 | `familial_florid_cemento_osseous_dysplasia` | Familial Florid Cemento-Osseous Dysplasia | `cemento_osseous_dysplasia` | — |
 | `sporadic_florid_cod` | Sporadic Florid Cemento-Osseous Dysplasia | `cemento_osseous_dysplasia` | — |
 | `periapical_cod` | Periapical Cemento-Osseous Dysplasia | `cemento_osseous_dysplasia` | — |
-| `focal_cod` | Focal Cemento-Osseous Dysplasia | `cemento_osseous_dysplasia` | `sctid:699228001` |
+| `focal_cod` | Focal Cemento-Osseous Dysplasia | `cemento_osseous_dysplasia` | `sctid:699228001`, `wd:Q56014291` |
 | `benign_fibro_osseous_lesion` | Benign Fibro-Osseous Lesion | — | — |
 | `osteomyelitis_risk` | Osteomyelitis Risk | — | `mesh:D010019` |
 | `surgical_intervention_contraindication` | Surgical Intervention Contraindication | — | — |
@@ -449,14 +450,14 @@ Evaluate patient with patient age 19 years, family history ffcod present, radiog
 | [`familial-florid-cemento-osseous-dysplasia-case-report-2a0acbecfd.knowledgemodule.ypipe`](./familial-florid-cemento-osseous-dysplasia-case-report-2a0acbecfd.knowledgemodule.ypipe) | Primary deployable KnowledgeModule manifest (`apiVersion: ypipe.com/v2`, `kind: KnowledgeModule`) |
 | [`familial-florid-cemento-osseous-dysplasia-case-report-2a0acbecfd.rules.ypipe`](./familial-florid-cemento-osseous-dysplasia-case-report-2a0acbecfd.rules.ypipe) | Prioritized symbolic rules with verbatim source quotes (`kind: KnowledgeModuleRules`) |
 | [`familial-florid-cemento-osseous-dysplasia-case-report-2a0acbecfd.triples.ypipe`](./familial-florid-cemento-osseous-dysplasia-case-report-2a0acbecfd.triples.ypipe) | RDF4J-validated SKOS/Schema.org ontology entities & `CoreRelation` mappings (`kind: KnowledgeModuleTriples`) |
-| [`structureddetails.md`](./structureddetails.md) | Structured human-readable index table of identifiers (PMID/DOI), areas, keywords, thresholds, diagnoses & direct `.rules.ypipe` links |
+| [`structureddetails.md`](./structureddetails.md) | Structured human-readable index table of identifiers (PMID/DOI), domains, keywords, thresholds, diagnoses & direct `.rules.ypipe` links |
 | [`familial-florid-cemento-osseous-dysplasia-case-report-2a0acbecfd.provenance.ypipe`](./familial-florid-cemento-osseous-dysplasia-case-report-2a0acbecfd.provenance.ypipe) | Machine-readable licensing, citation & multi-source acquisition provenance (`kind: KnowledgeModuleProvenance`) |
 | [`LICENSE`](./LICENSE) | Full verbatim SPDX / custom license text governing this KnowledgeModule |
 | [`NOTICE`](./NOTICE) | Per-module copyright, required source attribution, modifications, no-endorsement & risk notice |
 
 ## Attribution, License & Acquisition Sources
 
-- **Required Source Attribution:** Luiz Pedro Mendes de Azevedo, Isis Raquel Ghelardi, Verônica Caroline Brito Reia et al.. Familial florid cemento-osseous dysplasia in two young sisters: case report and literature review. BDJ (2026). DOI: 10.1038/s41415-026-9952-8. License: CC-BY-4.0
+- **Required Source Attribution:** Familial florid cemento-osseous dysplasia in two young sisters: case report and literature review. BDJ (2026). DOI: 10.1038/s41415-026-9952-8. License: CC-BY-4.0
 - **Source Institutions:** [Universidade de São Paulo](https://ror.org/036rp1748) (São Paulo, Brazil)
 - **Study Location:** São Paulo, Brazil
 - **Origin Study Language:** `en`
@@ -494,4 +495,4 @@ Fibrous dysplasia, familial gigantiform cementoma, gnathodiaphyseal dysplasia, P
 
 ## Index Terms & Topics
 
-`neuro-symbolic AI` · `neurosymbolic AI` · `YPipe` · `ypipe.com` · `Sovereign AI Platform` · `YPipe Manifold Engine` · `local-first AI` · `on-premise AI` · `deterministic AI rules` · `verifiable AI` · `knowledge graph reasoning` · `Familial Florid Cemento-Osseous Dysplasia in Two Young Sisters: Case Report and Literature Review` · `medicine` · `research article` · `PMID 42791296` · `10.1038/s41415-026-9952-8` · `familial florid cemento-osseous dysplasia` · `FFCOD` · `fibro-osseous lesions` · `unerupted teeth` · `osteomyelitis` · `autosomal dominant inheritance` · `differential diagnosis` · `conservative management` · `patient age` · `family history ffcod` · `radiographic density pattern` · `quadrant involvement` · `bone expansion` · `unerupted teeth count` · `diagnostic verdict` · `clinical exclusion alert` · `lesion maturity stage` · `management pathway`
+`neuro-symbolic AI` · `neurosymbolic AI` · `YPipe` · `ypipe.com` · `Sovereign AI Platform` · `YPipe Manifold Engine` · `local-first AI` · `on-premise AI` · `deterministic AI rules` · `verifiable AI` · `knowledge graph reasoning` · `Familial Florid Cemento-Osseous Dysplasia in Two Young Sisters: Case Report and Literature Review` · `medical/dentistry/oral maxillofacial pathology/fibro osseous lesions` · `research article` · `PMID 42791296` · `10.1038/s41415-026-9952-8` · `familial florid cemento-osseous dysplasia` · `FFCOD` · `fibro-osseous lesions` · `unerupted teeth` · `osteomyelitis` · `autosomal dominant inheritance` · `differential diagnosis` · `conservative management` · `patient age` · `family history ffcod` · `radiographic density pattern` · `quadrant involvement` · `bone expansion` · `unerupted teeth count` · `diagnostic verdict` · `clinical exclusion alert` · `lesion maturity stage` · `management pathway`
