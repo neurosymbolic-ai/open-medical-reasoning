@@ -6,11 +6,13 @@
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.dataformat.yaml.YAMLFactory;
 import com.fasterxml.jackson.dataformat.yaml.YAMLMapper;
 import com.networknt.schema.JsonSchema;
 import com.networknt.schema.JsonSchemaFactory;
 import com.networknt.schema.SpecVersion;
 import com.networknt.schema.ValidationMessage;
+import org.yaml.snakeyaml.LoaderOptions;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
@@ -33,7 +35,13 @@ import java.util.stream.Stream;
 public class VerifyPr {
 
     private static final ObjectMapper JSON = new ObjectMapper();
-    private static final ObjectMapper YAML = new YAMLMapper();
+    private static final ObjectMapper YAML = createLargeYamlMapper();
+
+    private static ObjectMapper createLargeYamlMapper() {
+        LoaderOptions opts = new LoaderOptions();
+        opts.setCodePointLimit(64 * 1024 * 1024);
+        return new YAMLMapper(YAMLFactory.builder().loaderOptions(opts).build());
+    }
     private static final JsonSchemaFactory SCHEMA_FACTORY =
             JsonSchemaFactory.getInstance(SpecVersion.VersionFlag.V202012);
 
@@ -96,7 +104,7 @@ public class VerifyPr {
 
         List<String> errors = new ArrayList<>();
         List<String> warnings = new ArrayList<>();
-        Set<String> slugs = new LinkedHashSet<>();
+        Set<String> moduleRelDirs = new LinkedHashSet<>();
 
         boolean isRootDocsOnlyPr = touched.stream().allMatch(VerifyPr::isAllowedRootDocsPath);
         boolean isGithubSchemasOnlyPr = !isRootDocsOnlyPr
@@ -121,19 +129,32 @@ public class VerifyPr {
                 if ("LICENSES".equals(first) || "licenses".equals(first)) {
                     continue;
                 }
-                slugs.add(first);
+                if (p.getNameCount() >= 3
+                        && !Files.isRegularFile(repoRoot.resolve(first).resolve(first + ".knowledgemodule.ypipe"))) {
+                    moduleRelDirs.add(first + "/" + p.getName(1).toString());
+                } else {
+                    moduleRelDirs.add(first);
+                }
             }
 
-            if (slugs.isEmpty()) {
+            if (moduleRelDirs.isEmpty()) {
                 errors.add("PR did not include any <slug>/ module directory.");
-            } else if (slugs.size() > 1) {
-                errors.add("Each PR must contain exactly ONE KnowledgeModule slug, found: " + slugs);
+            } else if (moduleRelDirs.size() > 1) {
+                errors.add("Each PR must contain exactly ONE KnowledgeModule slug, found: " + moduleRelDirs);
             } else {
-                String slug = slugs.iterator().next();
-                if (!slug.matches("^[a-z0-9][a-z0-9-]*$")) {
-                    errors.add("Invalid module slug '" + slug + "' (must match ^[a-z0-9][a-z0-9-]*$).");
-                } else {
-                    verifyModule(repoRoot, schemasDir, slug, errors, warnings);
+                String moduleRelDir = moduleRelDirs.iterator().next();
+                Path relDirPath = Path.of(moduleRelDir);
+                boolean segmentsValid = true;
+                for (int i = 0; i < relDirPath.getNameCount(); i++) {
+                    String seg = relDirPath.getName(i).toString();
+                    if (!seg.matches("^[a-z0-9][a-z0-9-]*$")) {
+                        errors.add("Invalid module path segment '" + seg + "' in '" + moduleRelDir
+                                + "' (must match ^[a-z0-9][a-z0-9-]*$).");
+                        segmentsValid = false;
+                    }
+                }
+                if (segmentsValid) {
+                    verifyModule(repoRoot, schemasDir, moduleRelDir, errors, warnings);
                 }
             }
         }
@@ -144,8 +165,8 @@ public class VerifyPr {
             summary.append("- **PR Type:** `Root Repository Docs & Assets Update`\n");
         } else if (isGithubSchemasOnlyPr) {
             summary.append("- **PR Type:** `Repository Schemas & Verification Scripts Sync`\n");
-        } else if (!slugs.isEmpty()) {
-            summary.append("- **Module Slug(s):** `").append(String.join(", ", slugs)).append("`\n");
+        } else if (!moduleRelDirs.isEmpty()) {
+            summary.append("- **Module Slug(s):** `").append(String.join(", ", moduleRelDirs)).append("`\n");
         }
         summary.append("- **Files Inspected:** `").append(touched.size()).append("`\n");
         if (!warnings.isEmpty()) {
@@ -292,25 +313,37 @@ public class VerifyPr {
     private static void verifyModule(
             Path repoRoot,
             Path schemasDir,
-            String slug,
+            String moduleRelDir,
             List<String> errors,
             List<String> warnings) throws IOException {
-        Path packDir = repoRoot.resolve(slug);
+        Path packDir = repoRoot.resolve(moduleRelDir);
+        String slug = packDir.getFileName().toString();
         if (!Files.isDirectory(packDir)) {
-            errors.add("Module directory '" + slug + "/' does not exist.");
+            errors.add("Module directory '" + moduleRelDir + "/' does not exist.");
             return;
         }
 
         Path manifestPath = packDir.resolve(slug + ".knowledgemodule.ypipe");
         Path triplesPath = packDir.resolve(slug + ".triples.ypipe");
         Path rulesPath = packDir.resolve(slug + ".rules.ypipe");
+        Path decompPath = packDir.resolve(slug + ".decompositions.ypipe");
+        Path mappingsPath = packDir.resolve(slug + ".canonicalmappings.ypipe");
+        Path extractionPath = packDir.resolve(slug + ".extraction.ypipe");
         Path provPath = packDir.resolve(slug + ".provenance.ypipe");
         Path licPath = packDir.resolve("LICENSE");
         Path noticePath = packDir.resolve("NOTICE");
         Path readmePath = packDir.resolve("README.md");
         Path detailsPath = packDir.resolve("structureddetails.md");
 
-        if (!checkRequiredFiles(repoRoot, List.of(manifestPath, rulesPath, provPath, licPath, noticePath, readmePath, detailsPath), errors)) {
+        if (!checkRequiredFiles(repoRoot, List.of(manifestPath, provPath, licPath, noticePath, readmePath, detailsPath), errors)) {
+            return;
+        }
+        boolean hasRules = Files.isRegularFile(rulesPath);
+        boolean hasTriples = Files.isRegularFile(triplesPath);
+        boolean hasDecomp = Files.isRegularFile(decompPath);
+        if (!hasRules && !hasTriples && !hasDecomp) {
+            errors.add("Module '" + moduleRelDir + "' must include at least one of "
+                    + slug + ".rules.ypipe, " + slug + ".triples.ypipe, or " + slug + ".decompositions.ypipe.");
             return;
         }
 
@@ -318,8 +351,8 @@ public class VerifyPr {
 
         JsonNode prov = YAML.readTree(Files.readString(provPath, StandardCharsets.UTF_8));
         String moduleLicense = verifyLicensing(repoRoot, packDir, slug, prov, licPath, noticePath, errors);
-        verifySpdxHeaders(repoRoot, slug, moduleLicense, manifestPath, rulesPath, provPath, triplesPath, errors);
-        verifyJsonSchemas(schemasDir, slug, manifestPath, rulesPath, provPath, triplesPath, prov, errors);
+        verifySpdxHeaders(repoRoot, moduleLicense, manifestPath, rulesPath, provPath, triplesPath, decompPath, mappingsPath, extractionPath, errors);
+        verifyJsonSchemas(schemasDir, slug, manifestPath, rulesPath, provPath, triplesPath, decompPath, mappingsPath, extractionPath, prov, errors);
     }
 
     private static boolean checkRequiredFiles(Path repoRoot, List<Path> required, List<String> errors) {
@@ -437,18 +470,21 @@ public class VerifyPr {
 
     private static void verifySpdxHeaders(
             Path repoRoot,
-            String slug,
             String moduleLicense,
             Path manifestPath,
             Path rulesPath,
             Path provPath,
             Path triplesPath,
+            Path decompPath,
+            Path mappingsPath,
+            Path extractionPath,
             List<String> errors) throws IOException {
         checkSpdxHeader(repoRoot, manifestPath, moduleLicense, errors);
-        checkSpdxHeader(repoRoot, rulesPath, moduleLicense, errors);
         checkSpdxHeader(repoRoot, provPath, moduleLicense, errors);
-        if (Files.isRegularFile(triplesPath) && !Files.readString(triplesPath, StandardCharsets.UTF_8).isBlank()) {
-            checkSpdxHeader(repoRoot, triplesPath, moduleLicense, errors);
+        for (Path optionalFacet : List.of(rulesPath, triplesPath, decompPath, mappingsPath, extractionPath)) {
+            if (Files.isRegularFile(optionalFacet) && !Files.readString(optionalFacet, StandardCharsets.UTF_8).isBlank()) {
+                checkSpdxHeader(repoRoot, optionalFacet, moduleLicense, errors);
+            }
         }
     }
 
@@ -459,13 +495,18 @@ public class VerifyPr {
             Path rulesPath,
             Path provPath,
             Path triplesPath,
+            Path decompPath,
+            Path mappingsPath,
+            Path extractionPath,
             JsonNode provDoc,
             List<String> errors) throws IOException {
         JsonNode manifestDoc = YAML.readTree(Files.readString(manifestPath, StandardCharsets.UTF_8));
-        JsonNode rulesDoc = YAML.readTree(Files.readString(rulesPath, StandardCharsets.UTF_8));
 
         validateAgainstSchema(schemasDir.resolve("knowledgemodule.schema.json"), manifestDoc, slug + ".knowledgemodule.ypipe", errors);
-        validateAgainstSchema(schemasDir.resolve("rules.schema.json"), rulesDoc, slug + ".rules.ypipe", errors);
+        if (Files.isRegularFile(rulesPath) && !Files.readString(rulesPath, StandardCharsets.UTF_8).isBlank()) {
+            JsonNode rulesDoc = YAML.readTree(Files.readString(rulesPath, StandardCharsets.UTF_8));
+            validateAgainstSchema(schemasDir.resolve("rules.schema.json"), rulesDoc, slug + ".rules.ypipe", errors);
+        }
         if (Files.isRegularFile(schemasDir.resolve("provenance.schema.json"))) {
             validateAgainstSchema(schemasDir.resolve("provenance.schema.json"), provDoc, slug + ".provenance.ypipe", errors);
         }
@@ -481,6 +522,21 @@ public class VerifyPr {
             if (Files.isRegularFile(schemasDir.resolve("triples.schema.json"))) {
                 validateAgainstSchema(schemasDir.resolve("triples.schema.json"), triplesDoc, slug + ".triples.ypipe", errors);
             }
+        }
+        if (Files.isRegularFile(decompPath) && !Files.readString(decompPath, StandardCharsets.UTF_8).isBlank()
+                && Files.isRegularFile(schemasDir.resolve("decompositions.schema.json"))) {
+            JsonNode decompDoc = YAML.readTree(Files.readString(decompPath, StandardCharsets.UTF_8));
+            validateAgainstSchema(schemasDir.resolve("decompositions.schema.json"), decompDoc, slug + ".decompositions.ypipe", errors);
+        }
+        if (Files.isRegularFile(mappingsPath) && !Files.readString(mappingsPath, StandardCharsets.UTF_8).isBlank()
+                && Files.isRegularFile(schemasDir.resolve("canonicalmappings.schema.json"))) {
+            JsonNode mappingsDoc = YAML.readTree(Files.readString(mappingsPath, StandardCharsets.UTF_8));
+            validateAgainstSchema(schemasDir.resolve("canonicalmappings.schema.json"), mappingsDoc, slug + ".canonicalmappings.ypipe", errors);
+        }
+        if (Files.isRegularFile(extractionPath) && !Files.readString(extractionPath, StandardCharsets.UTF_8).isBlank()
+                && Files.isRegularFile(schemasDir.resolve("extraction.schema.json"))) {
+            JsonNode extractionDoc = YAML.readTree(Files.readString(extractionPath, StandardCharsets.UTF_8));
+            validateAgainstSchema(schemasDir.resolve("extraction.schema.json"), extractionDoc, slug + ".extraction.ypipe", errors);
         }
 
         String metaName = manifestDoc.path("metadata").path("name").asText("");
