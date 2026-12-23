@@ -129,12 +129,14 @@ public class VerifyPr {
                 if ("LICENSES".equals(first) || "licenses".equals(first)) {
                     continue;
                 }
-                if (p.getNameCount() >= 3
-                        && !Files.isRegularFile(repoRoot.resolve(first).resolve(first + ".knowledgemodule.ypipe"))) {
-                    moduleRelDirs.add(first + "/" + p.getName(1).toString());
-                } else {
-                    moduleRelDirs.add(first);
+                String candidateRelDir = (p.getNameCount() >= 3
+                        && !Files.isRegularFile(repoRoot.resolve(first).resolve(first + ".knowledgemodule.ypipe")))
+                        ? (first + "/" + p.getName(1).toString())
+                        : first;
+                if (!Files.exists(repoRoot.resolve(candidateRelDir))) {
+                    continue;
                 }
+                moduleRelDirs.add(candidateRelDir);
             }
 
             if (moduleRelDirs.isEmpty()) {
