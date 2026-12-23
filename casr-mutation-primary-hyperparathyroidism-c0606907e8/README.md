@@ -16,9 +16,10 @@ This repository directory contains the machine-verifiable **neuro-symbolic AI** 
 > [!NOTE]
 > **AI-Generated Content Notice:** All KnowledgeModules, symbolic rules, formulas, ontology triples, summaries, and documentation in this repository are **AI-generated** via automated symbolization of published medical studies and clinical guidelines. Always verify outputs against the authoritative primary publication.
 
-**KnowledgeModuleID:** `27d914da-a34a-46de-82fc-6fb0dcfefdf4` · **Slug:** `casr-mutation-primary-hyperparathyroidism-c0606907e8` · **Domain:** `medicine` · **Document Type:** `research_article` · **PMID:** [38021951](https://pubmed.ncbi.nlm.nih.gov/38021951/) · **DOI:** [10.7759/cureus.46980](https://doi.org/10.7759/cureus.46980) · **License:** `CC-BY-4.0` · **Status:** `active` · **Review:** `auto_reviewed` · **Extracted:** `2026-12-16T16:29:24.100923153Z` (v2.0.0)
+**KnowledgeModuleID:** `27d914da-a34a-46de-82fc-6fb0dcfefdf4` · **Slug:** `casr-mutation-primary-hyperparathyroidism-c0606907e8` · **Domain:** `medical/endocrine/hyperparathyroidism` · **Document Type:** `research_article` · **PMID:** [38021951](https://pubmed.ncbi.nlm.nih.gov/38021951/) · **DOI:** [10.7759/cureus.46980](https://doi.org/10.7759/cureus.46980) · **License:** `CC-BY-4.0` · **Status:** `active` · **Review:** `auto_reviewed` · **Extracted:** `2026-12-16T16:29:24.100923153Z` (v2.0.0)
 
-- **Classification Areas:** `endocrinology/hyperparathyroidism` · `endocrinology/genetic-disorders` · `nephrology/nephrolithiasis`
+- **Domains:** `medical/endocrine/hyperparathyroidism` · `medical/endocrine/genetic_disorders` · `medical/renal/nephrolithiasis`
+- **Domain Classifications:** **schemaOrg:** `https://schema.org/Endocrine`, `https://schema.org/Renal`, `https://schema.org/Genetic`
 - **Keywords:** `primary hyperparathyroidism` · `CaSR mutation` · `familial hypocalciuric hypercalcemia` · `parathyroid adenoma` · `calcium-to-creatinine clearance ratio` · `PTH-mediated hypercalcemia` · `nephrolithiasis` · `osteoporosis` · `parathyroidectomy` · `sestamibi scan` · `dexa t-score` · `genetic testing`
 
 > Rare case of inactivating CaSR mutation (p.Q926R) coexisting with PHPT from single parathyroid adenoma; diagnostic thresholds include serum calcium >10.0 mg/dL, PTH >65 pg/mL, CCCR <0.01, and DEXA T-score ≤−2.5.
@@ -36,7 +37,7 @@ This neuro-symbolic AI study and its underlying knowledge module are indexed on 
 
 ### Verification Summary
 
-- **Verification Gate:** **VERIFIED** (`34/34` simulation tests passed · `969` ontology triples · `62` symbolic rules)
+- **Verification Gate:** **VERIFIED** (`34/34` simulation tests passed · `970` ontology triples · `62` symbolic rules)
 
 ## Neuro-Symbolic AI Execution in YPipe
 
@@ -356,7 +357,7 @@ Evaluate patient with serum calcium 17.5 mg/dL, intact pth 75 pg/mL, imaging loc
 | [`casr-mutation-primary-hyperparathyroidism-c0606907e8.knowledgemodule.ypipe`](./casr-mutation-primary-hyperparathyroidism-c0606907e8.knowledgemodule.ypipe) | Primary deployable KnowledgeModule manifest (`apiVersion: ypipe.com/v2`, `kind: KnowledgeModule`) |
 | [`casr-mutation-primary-hyperparathyroidism-c0606907e8.rules.ypipe`](./casr-mutation-primary-hyperparathyroidism-c0606907e8.rules.ypipe) | Prioritized symbolic rules with verbatim source quotes (`kind: KnowledgeModuleRules`) |
 | [`casr-mutation-primary-hyperparathyroidism-c0606907e8.triples.ypipe`](./casr-mutation-primary-hyperparathyroidism-c0606907e8.triples.ypipe) | RDF4J-validated SKOS/Schema.org ontology entities & `CoreRelation` mappings (`kind: KnowledgeModuleTriples`) |
-| [`structureddetails.md`](./structureddetails.md) | Structured human-readable index table of identifiers (PMID/DOI), areas, keywords, thresholds, diagnoses & direct `.rules.ypipe` links |
+| [`structureddetails.md`](./structureddetails.md) | Structured human-readable index table of identifiers (PMID/DOI), domains, keywords, thresholds, diagnoses & direct `.rules.ypipe` links |
 | [`casr-mutation-primary-hyperparathyroidism-c0606907e8.provenance.ypipe`](./casr-mutation-primary-hyperparathyroidism-c0606907e8.provenance.ypipe) | Machine-readable licensing, citation & multi-source acquisition provenance (`kind: KnowledgeModuleProvenance`) |
 | [`LICENSE`](./LICENSE) | Full verbatim SPDX / custom license text governing this KnowledgeModule |
 | [`NOTICE`](./NOTICE) | Per-module copyright, required source attribution, modifications, no-endorsement & risk notice |
@@ -401,4 +402,4 @@ Genetic testing for CaSR mutations is indicated when PHPT presents before age 45
 
 ## Index Terms & Topics
 
-`neuro-symbolic AI` · `neurosymbolic AI` · `YPipe` · `ypipe.com` · `Sovereign AI Platform` · `YPipe Manifold Engine` · `local-first AI` · `on-premise AI` · `deterministic AI rules` · `verifiable AI` · `knowledge graph reasoning` · `Coexistence of a Calcium-Sensing Receptor Mutation and Primary Hyperparathyroidism` · `medicine` · `research article` · `PMID 38021951` · `10.7759/cureus.46980` · `primary hyperparathyroidism` · `CaSR mutation` · `familial hypocalciuric hypercalcemia` · `parathyroid adenoma` · `calcium-to-creatinine clearance ratio` · `PTH-mediated hypercalcemia` · `nephrolithiasis` · `osteoporosis` · `parathyroidectomy` · `sestamibi scan` · `dexa t-score` · `genetic testing` · `serum calcium` · `intact pth` · `vitamin d3 level` · `serum phosphorus` · `urine calcium 24h` · `urine creatinine 24h` · `diagnostic verdict` · `clinical exclusion alert` · `organ damage severity` · `management pathway`
+`neuro-symbolic AI` · `neurosymbolic AI` · `YPipe` · `ypipe.com` · `Sovereign AI Platform` · `YPipe Manifold Engine` · `local-first AI` · `on-premise AI` · `deterministic AI rules` · `verifiable AI` · `knowledge graph reasoning` · `Coexistence of a Calcium-Sensing Receptor Mutation and Primary Hyperparathyroidism` · `medical/endocrine/hyperparathyroidism` · `research article` · `PMID 38021951` · `10.7759/cureus.46980` · `primary hyperparathyroidism` · `CaSR mutation` · `familial hypocalciuric hypercalcemia` · `parathyroid adenoma` · `calcium-to-creatinine clearance ratio` · `PTH-mediated hypercalcemia` · `nephrolithiasis` · `osteoporosis` · `parathyroidectomy` · `sestamibi scan` · `dexa t-score` · `genetic testing` · `serum calcium` · `intact pth` · `vitamin d3 level` · `serum phosphorus` · `urine calcium 24h` · `urine creatinine 24h` · `diagnostic verdict` · `clinical exclusion alert` · `organ damage severity` · `management pathway`
