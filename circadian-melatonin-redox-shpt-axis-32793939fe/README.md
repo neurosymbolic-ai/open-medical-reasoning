@@ -1,4 +1,4 @@
-<!-- Risk & Liability: Automated neuro-symbolic symbolization provided "AS IS" FOR USE AT YOUR OWN RISK without warranty; not medical, legal, financial, or professional advice. | KnowledgeModuleID: ceff727a-e9da-324c-a09c-400a7751a9c4 | SPDX-FileCopyrightText: 2026 Hsuan-Chu Hsu, Chia-Chao Wu, Kuo-Cheng Lu. Redox Chronobiology of Secondary Hyperparathyroidism in Chronic Kidney Disease: Exploring the Circadian-Melatonin-PTH Axis. Antioxidants (2026). DOI: 10.3390/antiox15101235. License: CC-BY-4.0 | SPDX-License-Identifier: CC-BY-4.0 | Source Attribution: Hsuan-Chu Hsu, Chia-Chao Wu, Kuo-Cheng Lu. Redox Chronobiology of Secondary Hyperparathyroidism in Chronic Kidney Disease: Exploring the Circadian-Melatonin-PTH Axis. Antioxidants (2026). DOI: 10.3390/antiox15101235. License: CC-BY-4.0 | License Details: Module: ./LICENSE, ./NOTICE, ./circadian-melatonin-redox-shpt-axis-32793939fe.provenance.ypipe -->
+<!-- Risk & Liability: Automated neuro-symbolic symbolization provided "AS IS" FOR USE AT YOUR OWN RISK without warranty; not medical, legal, financial, or professional advice. | KnowledgeModuleID: ceff727a-e9da-324c-a09c-400a7751a9c4 | SPDX-FileCopyrightText: 2026 Redox Chronobiology of Secondary Hyperparathyroidism in Chronic Kidney Disease: Exploring the Circadian-Melatonin-PTH Axis. Antioxidants (2026). DOI: 10.3390/antiox15101235. License: CC-BY-4.0 | SPDX-License-Identifier: CC-BY-4.0 | Source Attribution: Redox Chronobiology of Secondary Hyperparathyroidism in Chronic Kidney Disease: Exploring the Circadian-Melatonin-PTH Axis. Antioxidants (2026). DOI: 10.3390/antiox15101235. License: CC-BY-4.0 | License Details: Module: ./LICENSE, ./NOTICE, ./circadian-melatonin-redox-shpt-axis-32793939fe.provenance.ypipe -->
 
 # Redox Chronobiology of Secondary Hyperparathyroidism in Chronic Kidney Disease: Exploring the Circadian-Melatonin-PTH Axis — Neuro-Symbolic AI KnowledgeModule for YPipe
 
@@ -16,9 +16,10 @@ This repository directory contains the machine-verifiable **neuro-symbolic AI** 
 > [!NOTE]
 > **AI-Generated Content Notice:** All KnowledgeModules, symbolic rules, formulas, ontology triples, summaries, and documentation in this repository are **AI-generated** via automated symbolization of published medical studies and clinical guidelines. Always verify outputs against the authoritative primary publication.
 
-**KnowledgeModuleID:** `ceff727a-e9da-324c-a09c-400a7751a9c4` · **Slug:** `circadian-melatonin-redox-shpt-axis-32793939fe` · **Domain:** `medicine` · **Document Type:** `research_article` · **PMID:** [42939810](https://pubmed.ncbi.nlm.nih.gov/42939810/) · **DOI:** [10.3390/antiox15101235](https://doi.org/10.3390/antiox15101235) · **License:** `CC-BY-4.0` · **Status:** `active` · **Review:** `auto_reviewed` · **Extracted:** `2026-12-22T19:12:36.499619127Z` (v2.0.0)
+**KnowledgeModuleID:** `ceff727a-e9da-324c-a09c-400a7751a9c4` · **Slug:** `circadian-melatonin-redox-shpt-axis-32793939fe` · **Domain:** `medical/endocrine/hyperparathyroidism` · **Document Type:** `research_article` · **PMID:** [42939810](https://pubmed.ncbi.nlm.nih.gov/42939810/) · **DOI:** [10.3390/antiox15101235](https://doi.org/10.3390/antiox15101235) · **License:** `CC-BY-4.0` · **Status:** `active` · **Review:** `auto_reviewed` · **Extracted:** `2026-12-22T19:12:36.499619127Z` (v2.0.0)
 
-- **Classification Areas:** `endocrinology/hyperparathyroidism` · `nephrology/chronic-kidney-disease` · `endocrinology/bone-metabolism`
+- **Domains:** `medical/endocrine/hyperparathyroidism` · `medical/renal/chronic_kidney_disease` · `medical/endocrine/bone_metabolism`
+- **Domain Classifications:** **schemaOrg:** `https://schema.org/Endocrine`, `https://schema.org/Renal`, `https://schema.org/Musculoskeletal`
 - **Keywords:** `secondary hyperparathyroidism` · `CKD-MBD` · `melatonin` · `circadian rhythm` · `oxidative stress` · `NRF2-KEAP1` · `NADPH oxidase` · `RANKL` · `FGF23` · `parathyroid clock` · `redox balance` · `chronotherapy`
 
 > Mechanistic review linking circadian disruption, melatonin loss, NRF2/ROS imbalance, and bidirectional PTH-immune crosstalk in CKD-SHPT with four falsifiable predictions and investigational chronotherapy directions.
@@ -36,7 +37,7 @@ This neuro-symbolic AI study and its underlying knowledge module are indexed on 
 
 ### Verification Summary
 
-- **Verification Gate:** **VERIFIED** (`43/43` simulation tests passed · `2589` ontology triples · `134` symbolic rules)
+- **Verification Gate:** **VERIFIED** (`43/43` simulation tests passed · `2593` ontology triples · `134` symbolic rules)
 
 ## Neuro-Symbolic AI Execution in YPipe
 
@@ -544,7 +545,7 @@ A 62-year-old male with CKD stage G5D on maintenance haemodialysis (three times 
 - **`medical:chronobiology`** (parent: `medical`) · `schema:MedicalSpecialty` — Study of circadian and temporal organisation of physiological processes including PTH secretion rhythms, melatonin signalling, and clock-gene regulation relevant to CKD-MBD.
 - **`medical:redox_biology`** (parent: `medical`) · `schema:MedicalSpecialty` — Study of reactive oxygen species generation, NRF2-KEAP1 antioxidant defence, and compartment-specific redox signalling in CKD-associated tissue injury.
 
-### Grounded Entities (Top 25 of 186)
+### Grounded Entities (Top 25 of 187)
 
 | Entity ID | Label | Broader (`skos:broader`) | Verified External Codes / Links |
 | --- | --- | --- | --- |
@@ -581,14 +582,14 @@ A 62-year-old male with CKD stage G5D on maintenance haemodialysis (three times 
 | [`circadian-melatonin-redox-shpt-axis-32793939fe.knowledgemodule.ypipe`](./circadian-melatonin-redox-shpt-axis-32793939fe.knowledgemodule.ypipe) | Primary deployable KnowledgeModule manifest (`apiVersion: ypipe.com/v2`, `kind: KnowledgeModule`) |
 | [`circadian-melatonin-redox-shpt-axis-32793939fe.rules.ypipe`](./circadian-melatonin-redox-shpt-axis-32793939fe.rules.ypipe) | Prioritized symbolic rules with verbatim source quotes (`kind: KnowledgeModuleRules`) |
 | [`circadian-melatonin-redox-shpt-axis-32793939fe.triples.ypipe`](./circadian-melatonin-redox-shpt-axis-32793939fe.triples.ypipe) | RDF4J-validated SKOS/Schema.org ontology entities & `CoreRelation` mappings (`kind: KnowledgeModuleTriples`) |
-| [`structureddetails.md`](./structureddetails.md) | Structured human-readable index table of identifiers (PMID/DOI), areas, keywords, thresholds, diagnoses & direct `.rules.ypipe` links |
+| [`structureddetails.md`](./structureddetails.md) | Structured human-readable index table of identifiers (PMID/DOI), domains, keywords, thresholds, diagnoses & direct `.rules.ypipe` links |
 | [`circadian-melatonin-redox-shpt-axis-32793939fe.provenance.ypipe`](./circadian-melatonin-redox-shpt-axis-32793939fe.provenance.ypipe) | Machine-readable licensing, citation & multi-source acquisition provenance (`kind: KnowledgeModuleProvenance`) |
 | [`LICENSE`](./LICENSE) | Full verbatim SPDX / custom license text governing this KnowledgeModule |
 | [`NOTICE`](./NOTICE) | Per-module copyright, required source attribution, modifications, no-endorsement & risk notice |
 
 ## Attribution, License & Acquisition Sources
 
-- **Required Source Attribution:** Hsuan-Chu Hsu, Chia-Chao Wu, Kuo-Cheng Lu. Redox Chronobiology of Secondary Hyperparathyroidism in Chronic Kidney Disease: Exploring the Circadian-Melatonin-PTH Axis. Antioxidants (2026). DOI: 10.3390/antiox15101235. License: CC-BY-4.0
+- **Required Source Attribution:** Redox Chronobiology of Secondary Hyperparathyroidism in Chronic Kidney Disease: Exploring the Circadian-Melatonin-PTH Axis. Antioxidants (2026). DOI: 10.3390/antiox15101235. License: CC-BY-4.0
 - **Source Institutions:** [National Yang Ming Chiao Tung University](https://ror.org/00se2k293) (Hsinchu, Taiwan, Taiwan) · [Taipei Municipal YangMing Hospital](https://ror.org/047n4ns40) (Taipei, Taiwan, Taiwan) · [Taipei City Hospital](https://ror.org/02gzfb532) (Taipei, Taiwan, Taiwan) · [Tri-Service General Hospital](https://ror.org/007h4qe29) (Taipei, Taiwan, Taiwan) · [National Defense Medical Center](https://ror.org/02bn97g32) (Taipei, Taiwan, Taiwan) · [Fu Jen Catholic University](https://ror.org/04je98850) (Taipei, Taiwan, Taiwan) · [Taipei Tzu Chi Hospital](https://ror.org/00q017g63) (Taipei, Taiwan, Taiwan)
 - **Study Location:** Hsinchu, Taiwan, Taiwan
 - **Origin Study Language:** `en`
@@ -625,4 +626,4 @@ EVOLVE randomised 3883 haemodialysis patients with moderate-to-severe SHPT to ci
 
 ## Index Terms & Topics
 
-`neuro-symbolic AI` · `neurosymbolic AI` · `YPipe` · `ypipe.com` · `Sovereign AI Platform` · `YPipe Manifold Engine` · `local-first AI` · `on-premise AI` · `deterministic AI rules` · `verifiable AI` · `knowledge graph reasoning` · `Redox Chronobiology of Secondary Hyperparathyroidism in Chronic Kidney Disease: Exploring the Circadian-Melatonin-PTH Axis` · `medicine` · `research article` · `PMID 42939810` · `10.3390/antiox15101235` · `secondary hyperparathyroidism` · `CKD-MBD` · `melatonin` · `circadian rhythm` · `oxidative stress` · `NRF2-KEAP1` · `NADPH oxidase` · `RANKL` · `FGF23` · `parathyroid clock` · `redox balance` · `chronotherapy` · `ckd stage` · `serum pth` · `serum phosphate` · `serum calcium` · `serum calcitriol` · `fgf23 level` · `axis status verdict` · `parathyroid redox phenotype` · `immune crosstalk confidence` · `investigational therapy route`
+`neuro-symbolic AI` · `neurosymbolic AI` · `YPipe` · `ypipe.com` · `Sovereign AI Platform` · `YPipe Manifold Engine` · `local-first AI` · `on-premise AI` · `deterministic AI rules` · `verifiable AI` · `knowledge graph reasoning` · `Redox Chronobiology of Secondary Hyperparathyroidism in Chronic Kidney Disease: Exploring the Circadian-Melatonin-PTH Axis` · `medical/endocrine/hyperparathyroidism` · `research article` · `PMID 42939810` · `10.3390/antiox15101235` · `secondary hyperparathyroidism` · `CKD-MBD` · `melatonin` · `circadian rhythm` · `oxidative stress` · `NRF2-KEAP1` · `NADPH oxidase` · `RANKL` · `FGF23` · `parathyroid clock` · `redox balance` · `chronotherapy` · `ckd stage` · `serum pth` · `serum phosphate` · `serum calcium` · `serum calcitriol` · `fgf23 level` · `axis status verdict` · `parathyroid redox phenotype` · `immune crosstalk confidence` · `investigational therapy route`
