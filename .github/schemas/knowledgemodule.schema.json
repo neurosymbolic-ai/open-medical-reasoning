@@ -432,7 +432,60 @@
               "capability": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
               "description": { "type": "string" },
               "expectedInputs": { "type": "array", "items": { "type": "string" } },
-              "outputType": { "type": "string", "description": "Ontology class ID produced by this capability for symbolic synthesis." }
+              "outputType": { "type": "string", "description": "Ontology class ID produced by this capability for symbolic synthesis." },
+              "sideEffect": {
+                "type": "string",
+                "enum": ["READ_SENSOR", "REVERSIBLE_WRITE", "IRREVERSIBLE_WRITE"],
+                "description": "Execution side-effect signature (D15) governing dynamic MCP discovery and mandatory HITL approval gates."
+              },
+              "idempotent": {
+                "type": "boolean",
+                "description": "True if repeated invocation with identical inputs produces no additional state mutation."
+              },
+              "compensatingProcessId": {
+                "type": "string",
+                "description": "Optional compensating action/capability identifier for saga rollback of REVERSIBLE_WRITE actions."
+              },
+              "consumesResourceMimeType": {
+                "type": "string",
+                "description": "Optional IANA RFC 6838 media type pattern (e.g. 'video/*', 'audio/wav', 'application/pdf') consumed from CanonicalResourceRegistry."
+              },
+              "producesResourceMimeType": {
+                "type": "string",
+                "description": "Optional IANA RFC 6838 media type produced by this capability when returning a D2=object ResourceDescriptor."
+              },
+              "streamContract": {
+                "type": "object",
+                "description": "Out-of-band DataFeed media/telemetry stream contract bypassing JVM/H2 text serialization via STREAM_LOCATOR resource bindings.",
+                "additionalProperties": true,
+                "properties": {
+                  "mediaMimeType": { "type": "string" },
+                  "transport": { "type": "string", "enum": ["whip", "whep", "webrtc", "ws", "rtsp", "unix", "shm", "sse", "mcp"] },
+                  "windowMs": { "type": "integer", "minimum": 1 },
+                  "cooldownMs": { "type": "integer", "minimum": 0 },
+                  "hysteresisMargin": { "type": "number", "minimum": 0 }
+                }
+              }
+            }
+          }
+        },
+        "requiredResources": {
+          "type": "array",
+          "description": "Declarative D2=object Resource inputs (files, IETF RFC 9725 WHIP/WHEP streams, RTSP/WS feeds, or UI snapshots) separated cleanly from D2=process tools and models.",
+          "items": {
+            "type": "object",
+            "required": ["resource"],
+            "additionalProperties": true,
+            "properties": {
+              "resource": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+              "description": { "type": "string" },
+              "uri": { "type": "string", "format": "uri" },
+              "mediaMimeType": { "type": "string", "description": "IANA RFC 6838 media type or wildcard (e.g. 'video/H264', 'audio/*', 'application/pdf')." },
+              "protocol": { "type": "string", "enum": ["whip", "whep", "rtsp", "ws", "https", "file"] },
+              "requiresConsent": { "type": "boolean", "default": true },
+              "windowMs": { "type": "integer", "minimum": 1 },
+              "cooldownMs": { "type": "integer", "minimum": 0 },
+              "hysteresisMargin": { "type": "number", "minimum": 0 }
             }
           }
         },
@@ -556,6 +609,13 @@
             "codes": { "type": "array", "items": { "type": "string" } }
           }
         },
+        "qualifiers": {
+          "$ref": "#/$defs/parameterQualifiersSpec"
+        },
+        "contextClues": {
+          "$ref": "#/$defs/stringOrStringArray",
+          "description": "Optional disambiguating context keywords or phrases distinguishing sibling parameters (e.g. baseline vs 10-min post-excision)."
+        },
         "synonyms": {
           "type": "array",
           "items": { "type": "string" }
@@ -576,6 +636,72 @@
         }
       },
       "not": { "required": ["aliases"] }
+    },
+    "parameterQualifiersSpec": {
+      "type": "object",
+      "description": "Ontological Schema.org/OWL-Time observation qualifiers disambiguating multi-timepoint, multi-compartment, multi-site, ordinal, multi-modality, and role-specific parameters.",
+      "additionalProperties": true,
+      "properties": {
+        "phase": {
+          "type": "string",
+          "enum": [
+            "prior_history",
+            "baseline_initial",
+            "intra_event",
+            "post_event",
+            "follow_up_horizon",
+            "target_forecast"
+          ],
+          "description": "Universal CoreLifecyclePhase governing when the observation is captured."
+        },
+        "temporalOffset": {
+          "type": "string",
+          "description": "Optional quantitative time offset within the phase (e.g. '10 min', '6 mo', '24 h')."
+        },
+        "validPeriod": {
+          "type": "string",
+          "description": "Calendar, fiscal, or ISO-8601 validity interval coordinate (D7, e.g. 'FY2025', '2026-Q1')."
+        },
+        "sample": {
+          "$ref": "#/$defs/stringOrStringArray",
+          "description": "Specimen, biological compartment, chemical fraction, or organizational partition hierarchy (D9, e.g. 'serum', ['blood', 'serum', 'ionized'], ['consolidated', 'data_center'])."
+        },
+        "procedure": {
+          "$ref": "#/$defs/stringOrStringArray",
+          "description": "Conjunctive assay, diagnostic modality, measurement method, or accounting standard facets (D10, e.g. '3d_dxa', ['us_gaap', 'constant_currency'])."
+        },
+        "role": {
+          "type": "string",
+          "description": "Contextual participation role of the entity (e.g. 'active_medication', 'new_prescription', 'donor', 'recipient')."
+        },
+        "perspective": {
+          "type": "string",
+          "description": "Directional attribution perspective or reference frame (D11, e.g. 'bill_to' vs 'ship_to', 'nominal_rated' vs 'empirical_measured', 'world_frame' vs 'ego_body_frame')."
+        },
+        "site": {
+          "$ref": "#/$defs/stringOrStringArray",
+          "description": "Hierarchical anatomical, geographic, or topological spatial locus chain (D8, e.g. 'lumbar_spine', ['germany', 'charite', 'lumbar_spine'], ['singapore', 'dc_jurong'])."
+        },
+        "ordinal": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Sequential sample draw, dose, or step index (e.g. 1 for draw #1, 2 for draw #2)."
+        },
+        "epistemicStatus": {
+          "type": "string",
+          "enum": [
+            "reported_actual",
+            "historical_prior",
+            "forecast_guidance",
+            "conditional_scenario",
+            "uncertain_estimate",
+            "negated_absent",
+            "missing_pending",
+            "conflicting_contradictory"
+          ],
+          "description": "Expected SystemEpistemicStatus governing observations bound to this parameter."
+        }
+      }
     },
     "enumValueSpec": {
       "type": "object",
@@ -605,7 +731,7 @@
         },
         "specializationOf": {
           "type": "string",
-          "description": "Core fact supertype from core_fact_base.json (e.g. verdict, alert, status, condition, property, metric, measurement, capability)."
+          "description": "Core semantic primitive supertype from core_semantic_primitives.json (e.g. verdict, alert, finding, remedy, recommendation, goal_trigger, event, provenance, contradiction, ambiguous_qualifier)."
         },
         "exclusive": {
           "type": "boolean",
