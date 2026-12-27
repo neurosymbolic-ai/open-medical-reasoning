@@ -18,558 +18,627 @@
 apiVersion: "ypipe.com/v2"
 kind: "KnowledgeModuleRules"
 module: "kidney-transplant-musculoskeletal-metabolic-prevalence-d29ed6dab9"
-knowledgeModuleId: "16dd37cc-a4f1-3213-aad0-7e5e0ba08c68"
 rules:
-- id: "axiom_musculoskeletal_disorder_scope"
-  modality: "AXIOM"
-  priority: 28
-  intent: "assess_musculoskeletal_disorder_prevalence"
+- id: "exclude_non_renal_transplant_history"
+  modality: "CONSTRAINT"
+  priority: 30
+  intent: "assess_post_transplant_disorder_risk"
   when:
-    any:
-    - param: "bmd_t_score_lumbar"
-      op: "lt"
-      value: -1.0
-    - param: "bmd_t_score_femoral"
-      op: "lt"
-      value: -1.0
-    - param: "muscle_strength_grip_kg"
-      op: "lt"
-      value: 0
-    - param: "lean_mass_index"
-      op: "lt"
+    all:
+    - param: "time_since_transplant_months"
+      op: "gte"
       value: 0
   then:
     subject: "patient"
-    predicate: "musculoskeletal_disorder_verdict"
-    value: "present"
+    predicate: "metabolic_disorder_risk_alert"
+    value: "excluded_non_renal_transplant"
+    confidence: 1.0
+  evidence:
+    section: "Methods"
+    quote: "Exclusion criteria were as follows: 1) ineligible publication types (clinical\
+      \ trials, literature reviews, commentaries, or letters to the editor); 2) patients\
+      \ with other previous nonrenal transplants; 3) pregnant or breastfeeding women;\
+      \ and 4) no access to full text."
+    line: "45"
+- id: "exclude_pregnancy_or_breastfeeding"
+  modality: "CONSTRAINT"
+  priority: 30
+  intent: "classify_vitamin_d_status"
+  then:
+    subject: "patient"
+    predicate: "vitamin_d_classification"
+    value: "excluded_pregnancy_lactation"
+    confidence: 1.0
+  evidence:
+    section: "Methods"
+    quote: "Exclusion criteria were as follows: 1) ineligible publication types (clinical\
+      \ trials, literature reviews, commentaries, or letters to the editor); 2) patients\
+      \ with other previous nonrenal transplants; 3) pregnant or breastfeeding women;\
+      \ and 4) no access to full text."
+    line: "45"
+- id: "exclude_pediatric_age_under_18"
+  modality: "CONSTRAINT"
+  priority: 30
+  intent: "evaluate_bone_mineral_density_status"
+  when:
+    all:
+    - param: "age_years"
+      op: "lt"
+      value: 18
+  then:
+    subject: "patient"
+    predicate: "bone_health_verdict"
+    value: "excluded_pediatric_patient"
+    confidence: 1.0
+  evidence:
+    section: "Methods"
+    quote: "The inclusion criteria were as follows: 1) population: adult patients\
+      \ over 18 years of age"
+    line: "45"
+- id: "glucocorticoid_drives_bmd_loss"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "evaluate_bone_mineral_density_status"
+  when:
+    all:
+    - param: "glucocorticoid_current_use"
+      op: "eq"
+      value: true
+    none:
+    - param: "age_years"
+      op: "lt"
+      value: 18
+    - param: "serum_calcium"
+      inRange: "elevated"
+  then:
+    subject: "patient"
+    predicate: "bone_health_verdict"
+    value: "elevated_bmd_loss_risk_glucocorticoid"
+    confidence: 0.9
+  evidence:
+    section: "Introduction"
+    quote: "there are several metabolic disorders, such as hypercalcemia, hypophosphatemia,\
+      \ hyperparathyroidism, and hypovitaminosis D, among others, which are common\
+      \ in these patients and have the potential to cause loss of bone mineral density\
+      \ (BMD), as occurs with the use of glucocorticoids, whose doses are higher immediately\
+      \ after transplantation"
+    line: "34"
+- id: "metabolic_disorders_cause_bmd_loss"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "prioritize_metabolic_screening"
+  when:
+    all:
+    - param: "pth_status"
+      op: "eq"
+      value: "elevated"
+    none:
+    - param: "age_years"
+      op: "lt"
+      value: 18
+  then:
+    subject: "patient"
+    predicate: "screening_priority_finding"
+    value: "metabolic_disorders_bmd_loss_pathway"
+    confidence: 0.9
+  evidence:
+    section: "Introduction"
+    quote: "there are several metabolic disorders, such as hypercalcemia, hypophosphatemia,\
+      \ hyperparathyroidism, and hypovitaminosis D, among others, which are common\
+      \ in these patients and have the potential to cause loss of bone mineral density\
+      \ (BMD)"
+    line: "34"
+- id: "early_post_transplant_musculoskeletal_risk_peak"
+  modality: "REACTIVE"
+  priority: 22
+  intent: "recommend_monitoring_schedule"
+  when:
+    all:
+    - param: "transplant_time_horizon"
+      op: "eq"
+      value: "within_first_year"
+    none:
+    - param: "age_years"
+      op: "lt"
+      value: 18
+  then:
+    subject: "patient"
+    predicate: "monitoring_recommendation"
+    value: "intensified_monitoring_first_months"
+    confidence: 0.9
+  evidence:
+    section: "Introduction"
+    quote: "Although it is a common complication in these patients, involving the\
+      \ loss of bone and muscle mass, especially in the first months after transplantation,\
+      \ both diagnosis and treatment to prevent these pathologies are still inadequate"
+    line: "36"
+- id: "hypovitaminosis_d_top_metabolic_screening_priority"
+  modality: "NORMATIVE"
+  priority: 18
+  intent: "prioritize_metabolic_screening"
+  when:
+    all:
+    - param: "serum_25_hydroxyvitamin_d"
+      op: "lt"
+      value: 30
+    none:
+    - param: "age_years"
+      op: "lt"
+      value: 18
+  then:
+    subject: "patient"
+    predicate: "screening_priority_finding"
+    value: "hypovitaminosis_d_top_priority"
     confidence: 0.95
   evidence:
-    section: "Introduction"
-    quote: "Musculoskeletal disorders include a group of pathologies suffered by many\
-      \ patients after surgery, the exact prevalence of which is not yet well known\
-      \ [6]. This group includes disorders such as osteopenia, osteoporosis, and sarcopenia,\
-      \ which involve both a reduction in bone density and a reduction in strength\
-      \ and muscle mass, respectively [7]."
-    line: "36"
-    cites:
-    - "ref_6"
-    - "ref_7"
-- id: "inference_metabolic_drives_bmd_loss"
-  modality: "INFERENCE"
-  priority: 22
-  intent: "classify_metabolic_disturbance"
+    section: "Conclusion:"
+    quote: "Hypovitaminosis D, hyperparathyroidism, and hyperuricemia were also the\
+      \ most common metabolic disorders."
+    line: "10"
+- id: "low_muscle_strength_top_musculoskeletal_priority"
+  modality: "NORMATIVE"
+  priority: 18
+  intent: "identify_musculoskeletal_complication_predisposition"
   when:
     all:
-    - param: "serum_pth"
-      op: "gt"
-      value: 65.0
-  then:
-    subject: "patient"
-    predicate: "metabolic_disturbance_verdict"
-    value: "hyperparathyroidism_present"
-    confidence: 0.85
-  evidence:
-    section: "Introduction"
-    quote: "In relation to the above, there are several metabolic disorders, such\
-      \ as hypercalcemia, hypophosphatemia, hyperparathyroidism, and hypovitaminosis\
-      \ D, among others, which are common in these patients and have the potential\
-      \ to cause loss of bone mineral density (BMD), as occurs with the use of glucocorticoids,\
-      \ whose doses are higher immediately after transplantation [2, 4, 5]."
-    line: "34"
-    cites:
-    - "ref_2"
-    - "ref_4"
-    - "ref_5"
-- id: "reactive_glucocorticoid_early_bmd_risk"
-  modality: "REACTIVE"
-  priority: 23
-  intent: "stage_bone_mineral_density_status"
-  when:
-    all:
-    - param: "months_since_transplant"
-      op: "lte"
-      value: 6
-    - param: "glucocorticoid_dose"
-      op: "gt"
+    - param: "time_since_transplant_months"
+      op: "gte"
       value: 0
-  then:
-    subject: "patient"
-    predicate: "bone_health_stage"
-    value: "high_risk_early_bmd_loss"
-    confidence: 0.85
-  evidence:
-    section: "Introduction"
-    quote: "In relation to the above, there are several metabolic disorders, such\
-      \ as hypercalcemia, hypophosphatemia, hyperparathyroidism, and hypovitaminosis\
-      \ D, among others, which are common in these patients and have the potential\
-      \ to cause loss of bone mineral density (BMD), as occurs with the use of glucocorticoids,\
-      \ whose doses are higher immediately after transplantation [2, 4, 5]."
-    line: "34"
-    cites:
-    - "ref_2"
-    - "ref_4"
-    - "ref_5"
-- id: "inference_low_muscle_strength_most_common"
-  modality: "INFERENCE"
-  priority: 20
-  intent: "assess_musculoskeletal_disorder_prevalence"
-  when:
-    all:
-    - param: "muscle_strength_grip_kg"
+    none:
+    - param: "age_years"
       op: "lt"
-      value: 0
+      value: 18
   then:
     subject: "patient"
-    predicate: "musculoskeletal_disorder_verdict"
-    value: "low_muscle_strength_present"
+    predicate: "musculoskeletal_risk_alert"
+    value: "low_muscle_strength_top_priority"
+    confidence: 0.95
+  evidence:
+    section: "Conclusion:"
+    quote: "The most common musculoskeletal disorders were low muscle strength, femoral\
+      \ osteopenia, and low muscle mass."
+    line: "10"
+- id: "femoral_osteopenia_second_musculoskeletal_priority"
+  modality: "NORMATIVE"
+  priority: 17
+  intent: "evaluate_bone_mineral_density_status"
+  when:
+    all:
+    - param: "bmd_t_score_femoral"
+      inRange: "osteopenia"
+    none:
+    - param: "age_years"
+      op: "lt"
+      value: 18
+    - param: "serum_calcium"
+      inRange: "elevated"
+  then:
+    subject: "patient"
+    predicate: "bone_health_verdict"
+    value: "femoral_osteopenia_high_priority"
     confidence: 0.9
   evidence:
-    section: "Results:"
-    quote: "The overall proportion of kidney transplant patients with musculoskeletal\
-      \ disorders was 27.2% (95% CI: 18.4–36.0), with low muscle strength (64.5%;\
-      \ 95% CI: 43.1–81.3) being the most common disorder."
-    line: "8"
-- id: "inference_hypovitaminosis_d_most_prevalent"
-  modality: "INFERENCE"
-  priority: 20
-  intent: "classify_metabolic_disturbance"
+    section: "Conclusion:"
+    quote: "The most common musculoskeletal disorders were low muscle strength, femoral\
+      \ osteopenia, and low muscle mass."
+    line: "10"
+- id: "hyperparathyroidism_second_metabolic_priority"
+  modality: "NORMATIVE"
+  priority: 17
+  intent: "prioritize_metabolic_screening"
   when:
     all:
-    - param: "serum_25oh_vitamin_d"
+    - param: "pth_status"
+      op: "eq"
+      value: "elevated"
+    none:
+    - param: "age_years"
       op: "lt"
-      value: 30.0
+      value: 18
   then:
     subject: "patient"
-    predicate: "metabolic_disturbance_verdict"
-    value: "hypovitaminosis_d_present"
-    confidence: 0.9
-  evidence:
-    section: "Results:"
-    quote: "Otherwise, the overall proportion of kidney transplant patients with metabolic\
-      \ disorders was 37.6% (95% CI: 21.9–53.2), with hypovitaminosis D (81.8%; 95%\
-      \ CI: 67.2–90.8) being the most prevalent disorder."
-    line: "8"
-- id: "inference_hyperuricemia_common_metabolic"
-  modality: "INFERENCE"
-  priority: 20
-  intent: "classify_metabolic_disturbance"
-  when:
-    all:
-    - param: "serum_uric_acid"
-      op: "gt"
-      value: 7.0
-  then:
-    subject: "patient"
-    predicate: "metabolic_disturbance_verdict"
-    value: "hyperuricemia_present"
+    predicate: "screening_priority_finding"
+    value: "hyperparathyroidism_second_priority"
     confidence: 0.9
   evidence:
     section: "Conclusion:"
     quote: "Hypovitaminosis D, hyperparathyroidism, and hyperuricemia were also the\
       \ most common metabolic disorders."
     line: "10"
-- id: "inference_femoral_osteopenia_common_msd"
-  modality: "INFERENCE"
-  priority: 20
-  intent: "stage_bone_mineral_density_status"
+- id: "hyperuricemia_third_metabolic_priority"
+  modality: "NORMATIVE"
+  priority: 16
+  intent: "prioritize_metabolic_screening"
   when:
     all:
-    - param: "bmd_t_score_femoral"
-      op: "gte"
-      value: -2.5
-    - param: "bmd_t_score_femoral"
-      op: "lt"
-      value: -1.0
-  then:
-    subject: "patient"
-    predicate: "bone_health_stage"
-    value: "femoral_osteopenia"
-    confidence: 0.9
-  evidence:
-    section: "Conclusion:"
-    quote: "The most common musculoskeletal disorders were low muscle strength, femoral\
-      \ osteopenia, and low muscle mass."
-    line: "10"
-- id: "inference_low_muscle_mass_common_msd"
-  modality: "INFERENCE"
-  priority: 20
-  intent: "assess_musculoskeletal_disorder_prevalence"
-  when:
-    all:
-    - param: "lean_mass_index"
-      op: "lt"
-      value: 0
-  then:
-    subject: "patient"
-    predicate: "musculoskeletal_disorder_verdict"
-    value: "low_muscle_mass_present"
-    confidence: 0.9
-  evidence:
-    section: "Conclusion:"
-    quote: "The most common musculoskeletal disorders were low muscle strength, femoral\
-      \ osteopenia, and low muscle mass."
-    line: "10"
-- id: "inference_metabolic_disorders_affect_qol"
-  modality: "INFERENCE"
-  priority: 20
-  intent: "route_post_transplant_monitoring"
-  when:
-    any:
-    - param: "serum_25oh_vitamin_d"
-      op: "lt"
-      value: 30.0
-    - param: "serum_pth"
-      op: "gt"
-      value: 65.0
     - param: "serum_uric_acid"
       op: "gt"
       value: 7.0
+    none:
+    - param: "age_years"
+      op: "lt"
+      value: 18
   then:
     subject: "patient"
-    predicate: "risk_stratification_alert"
-    value: "quality_of_life_risk_elevated"
-    confidence: 0.8
+    predicate: "screening_priority_finding"
+    value: "hyperuricemia_third_priority"
+    confidence: 0.9
   evidence:
     section: "Conclusion:"
-    quote: "These disorders could be associated with poorer quality of life in kidney\
-      \ transplant recipients."
+    quote: "Hypovitaminosis D, hyperparathyroidism, and hyperuricemia were also the\
+      \ most common metabolic disorders."
     line: "10"
-- id: "fallthrough_no_musculoskeletal_disorder_detected"
+- id: "no_metabolic_disorder_conservative_baseline"
   modality: "INFERENCE"
   priority: 10
-  intent: "assess_musculoskeletal_disorder_prevalence"
+  intent: "assess_post_transplant_disorder_risk"
   when:
     all:
-    - param: "bmd_t_score_lumbar"
+    - param: "pth_status"
+      op: "eq"
+      value: "normal"
+    - param: "serum_calcium"
       op: "gte"
-      value: -1.0
-    - param: "bmd_t_score_femoral"
+      value: 8.5
+    - param: "serum_phosphorus"
       op: "gte"
-      value: -1.0
+      value: 2.7
+    - param: "serum_25_hydroxyvitamin_d"
+      op: "gte"
+      value: 30
+    - param: "serum_uric_acid"
+      op: "lte"
+      value: 7.0
     none:
-    - param: "muscle_strength_grip_kg"
+    - param: "age_years"
       op: "lt"
-      value: 0
-    - param: "lean_mass_index"
-      op: "lt"
-      value: 0
+      value: 18
   then:
     subject: "patient"
-    predicate: "musculoskeletal_disorder_verdict"
-    value: "no_musculoskeletal_disorder_detected"
-    confidence: 0.75
+    predicate: "metabolic_disorder_risk_alert"
+    value: "no_active_metabolic_alert_baseline"
+    confidence: 0.8
   evidence:
-    section: "Introduction"
-    quote: "Musculoskeletal disorders include a group of pathologies suffered by many\
-      \ patients after surgery, the exact prevalence of which is not yet well known\
-      \ [6]. This group includes disorders such as osteopenia, osteoporosis, and sarcopenia,\
-      \ which involve both a reduction in bone density and a reduction in strength\
-      \ and muscle mass, respectively [7]."
-    line: "36"
-    cites:
-    - "ref_6"
-    - "ref_7"
-- id: "compute_vitamin_d_insufficiency_threshold"
-  modality: "COMPUTE"
-  priority: 24
-  intent: "classify_metabolic_disturbance"
+    section: "Results:"
+    quote: "the overall proportion of kidney transplant patients with metabolic disorders\
+      \ was 37.6% (95% CI: 21.9–53.2), with hypovitaminosis D (81.8%; 95% CI: 67.2–\
+      90.8) being the most prevalent disorder."
+    line: "8"
+- id: "classify_study_low_risk_of_bias"
+  modality: "AXIOM"
+  priority: 25
+  intent: "assess_post_transplant_disorder_risk"
   when:
     all:
-    - param: "serum_25oh_vitamin_d"
+    - param: "study_quality_score"
+      op: "gt"
+      value: 7
+  then:
+    subject: "patient"
+    predicate: "risk_of_bias_classification"
+    value: "low_risk_of_bias"
+    confidence: 1.0
+  evidence:
+    section: "Methodological Quality Assessment"
+    quote: "Depending on this score, each study was classified as having a low (>7),\
+      \ moderate (4–6) or high (1–3) risk of bias [49, 50]."
+    line: "53"
+    cites:
+    - "ref_49"
+    - "ref_50"
+- id: "classify_study_moderate_risk_of_bias"
+  modality: "AXIOM"
+  priority: 25
+  intent: "assess_post_transplant_disorder_risk"
+  when:
+    all:
+    - param: "study_quality_score"
       op: "gte"
-      value: 15.0
-    - param: "serum_25oh_vitamin_d"
+      value: 4
+    - param: "study_quality_score"
+      op: "lte"
+      value: 6
+  then:
+    subject: "patient"
+    predicate: "risk_of_bias_classification"
+    value: "moderate_risk_of_bias"
+    confidence: 1.0
+  evidence:
+    section: "Methodological Quality Assessment"
+    quote: "Depending on this score, each study was classified as having a low (>7),\
+      \ moderate (4–6) or high (1–3) risk of bias [49, 50]."
+    line: "53"
+    cites:
+    - "ref_49"
+    - "ref_50"
+- id: "classify_study_high_risk_of_bias"
+  modality: "AXIOM"
+  priority: 25
+  intent: "assess_post_transplant_disorder_risk"
+  when:
+    all:
+    - param: "study_quality_score"
+      op: "gte"
+      value: 1
+    - param: "study_quality_score"
+      op: "lte"
+      value: 3
+  then:
+    subject: "patient"
+    predicate: "risk_of_bias_classification"
+    value: "high_risk_of_bias"
+    confidence: 1.0
+  evidence:
+    section: "Methodological Quality Assessment"
+    quote: "Depending on this score, each study was classified as having a low (>7),\
+      \ moderate (4–6) or high (1–3) risk of bias [49, 50]."
+    line: "53"
+    cites:
+    - "ref_49"
+    - "ref_50"
+- id: "classify_cross_sectional_study_design"
+  modality: "AXIOM"
+  priority: 25
+  intent: "assess_post_transplant_disorder_risk"
+  when:
+    all:
+    - param: "study_design_type"
+      op: "eq"
+      value: "cross_sectional"
+  then:
+    subject: "patient"
+    predicate: "risk_of_bias_classification"
+    value: "jbi_prevalence_checklist_applied"
+    confidence: 1.0
+  evidence:
+    section: "Methodological Quality Assessment"
+    quote: "we used the Joanna Briggs Institute (JBI) tool \"Checklist for prevalence\
+      \ studies\" scale by Munn et al [49] for cross-sectional descriptive studies\
+      \ and the JBI tool \"Checklist for cohort studies\" scale by Moola et al [50]\
+      \ for longitudinal cohort studies."
+    line: "53"
+    cites:
+    - "ref_49"
+    - "ref_50"
+- id: "classify_longitudinal_cohort_study_design"
+  modality: "AXIOM"
+  priority: 25
+  intent: "assess_post_transplant_disorder_risk"
+  when:
+    all:
+    - param: "study_design_type"
+      op: "eq"
+      value: "longitudinal_cohort"
+  then:
+    subject: "patient"
+    predicate: "risk_of_bias_classification"
+    value: "jbi_cohort_checklist_applied"
+    confidence: 1.0
+  evidence:
+    section: "Methodological Quality Assessment"
+    quote: "we used the Joanna Briggs Institute (JBI) tool \"Checklist for prevalence\
+      \ studies\" scale by Munn et al [49] for cross-sectional descriptive studies\
+      \ and the JBI tool \"Checklist for cohort studies\" scale by Moola et al [50]\
+      \ for longitudinal cohort studies."
+    line: "53"
+    cites:
+    - "ref_49"
+    - "ref_50"
+- id: "hypovitaminosis_d_divided_insufficiency_deficiency"
+  modality: "DECOMPOSITION"
+  priority: 15
+  intent: "classify_vitamin_d_status"
+  when:
+    all:
+    - param: "serum_25_hydroxyvitamin_d"
       op: "lt"
       value: 30.0
-  then:
-    subject: "patient"
-    predicate: "metabolic_disturbance_verdict"
-    value: "vitamin_d_insufficiency_present"
-    confidence: 0.95
-  evidence:
-    section: "Main Results"
-    quote: "This alteration was divided into vitamin D insufficiency and vitamin D\
-      \ deficiency. For the former, the prevalence was 44.9% (95% CI: 40.1–49.7; I\
-      \ 2 = 80.7), and for vitamin D deficiency, it was 32.9% (95% CI: 23.1–44.4;\
-      \ I 2 = 96.3)"
-    line: "78"
-- id: "compute_vitamin_d_deficiency_threshold"
-  modality: "COMPUTE"
-  priority: 24
-  intent: "classify_metabolic_disturbance"
-  when:
-    all:
-    - param: "serum_25oh_vitamin_d"
-      op: "lt"
-      value: 15.0
-  then:
-    subject: "patient"
-    predicate: "metabolic_disturbance_verdict"
-    value: "vitamin_d_deficiency_present"
-    confidence: 0.95
-  evidence:
-    section: "Main Results"
-    quote: "This alteration was divided into vitamin D insufficiency and vitamin D\
-      \ deficiency. For the former, the prevalence was 44.9% (95% CI: 40.1–49.7; I\
-      \ 2 = 80.7), and for vitamin D deficiency, it was 32.9% (95% CI: 23.1–44.4;\
-      \ I 2 = 96.3)"
-    line: "78"
-- id: "stage_lumbar_bmd_normal"
-  modality: "COMPUTE"
-  priority: 23
-  intent: "stage_bone_mineral_density_status"
-  when:
-    all:
-    - param: "bmd_t_score_lumbar"
-      op: "gt"
-      value: -1.0
-  then:
-    subject: "patient"
-    predicate: "bone_health_stage"
-    value: "lumbar_bmd_normal"
-    confidence: 0.92
-  evidence:
-    section: "Main Results"
-    quote: "The prevalence of osteopenia in the lumbar area was 30.7% (95% CI: 23.3–\
-      39.3; I 2 = 95.1). In the femoral area, it was 42.6% (95% CI: 36.5–48.8; I 2\
-      \ = 91.9)"
-    line: "78"
-- id: "stage_lumbar_bmd_osteopenia"
-  modality: "COMPUTE"
-  priority: 23
-  intent: "stage_bone_mineral_density_status"
-  when:
-    all:
-    - param: "bmd_t_score_lumbar"
-      op: "lte"
-      value: -1.0
-    - param: "bmd_t_score_lumbar"
-      op: "gt"
-      value: -2.5
-  then:
-    subject: "patient"
-    predicate: "bone_health_stage"
-    value: "lumbar_osteopenia_present"
-    confidence: 0.92
-  evidence:
-    section: "Main Results"
-    quote: "The prevalence of osteopenia in the lumbar area was 30.7% (95% CI: 23.3–\
-      39.3; I 2 = 95.1). In the femoral area, it was 42.6% (95% CI: 36.5–48.8; I 2\
-      \ = 91.9)"
-    line: "78"
-- id: "stage_lumbar_bmd_osteoporosis"
-  modality: "COMPUTE"
-  priority: 23
-  intent: "stage_bone_mineral_density_status"
-  when:
-    all:
-    - param: "bmd_t_score_lumbar"
-      op: "lte"
-      value: -2.5
-  then:
-    subject: "patient"
-    predicate: "bone_health_stage"
-    value: "lumbar_osteoporosis_present"
-    confidence: 0.92
-  evidence:
-    section: "Main Results"
-    quote: "For lumbar osteoporosis, the prevalence was 13.8% (95% CI: 10.4–17.9;\
-      \ I 2 = 88.2). Finally, for the femoral area, the prevalence was 19.2% (95%\
-      \ CI: 13.4–26.7; I 2 = 95.6)"
-    line: "78"
-- id: "stage_femoral_bmd_osteopenia"
-  modality: "COMPUTE"
-  priority: 23
-  intent: "stage_bone_mineral_density_status"
-  when:
-    all:
-    - param: "bmd_t_score_femoral"
-      op: "lte"
-      value: -1.0
-    - param: "bmd_t_score_femoral"
-      op: "gt"
-      value: -2.5
-  then:
-    subject: "patient"
-    predicate: "bone_health_stage"
-    value: "femoral_osteopenia_present"
-    confidence: 0.92
-  evidence:
-    section: "Main Results"
-    quote: "The prevalence of osteopenia in the lumbar area was 30.7% (95% CI: 23.3–\
-      39.3; I 2 = 95.1). In the femoral area, it was 42.6% (95% CI: 36.5–48.8; I 2\
-      \ = 91.9)"
-    line: "78"
-- id: "stage_femoral_bmd_osteoporosis"
-  modality: "COMPUTE"
-  priority: 23
-  intent: "stage_bone_mineral_density_status"
-  when:
-    all:
-    - param: "bmd_t_score_femoral"
-      op: "lte"
-      value: -2.5
-  then:
-    subject: "patient"
-    predicate: "bone_health_stage"
-    value: "femoral_osteoporosis_present"
-    confidence: 0.92
-  evidence:
-    section: "Main Results"
-    quote: "For lumbar osteoporosis, the prevalence was 13.8% (95% CI: 10.4–17.9;\
-      \ I 2 = 88.2). Finally, for the femoral area, the prevalence was 19.2% (95%\
-      \ CI: 13.4–26.7; I 2 = 95.6)"
-    line: "78"
-- id: "inference_fracture_history_complication"
-  modality: "INFERENCE"
-  priority: 20
-  intent: "assess_musculoskeletal_disorder_prevalence"
-  when:
-    any:
-    - param: "fracture_history"
-      op: "eq"
-      value: "single_fracture"
-    - param: "fracture_history"
-      op: "eq"
-      value: "multiple_fractures"
     none:
-    - param: "months_since_transplant"
-      op: "lt"
-      value: 18.0
+    - subject: "patient"
+      predicate: "vitamin_d_classification"
   then:
     subject: "patient"
-    predicate: "musculoskeletal_disorder_verdict"
-    value: "post_transplant_fracture_present"
-    confidence: 0.88
+    predicate: "vitamin_d_classification"
+    value: "hypovitaminosis_d_subclassified"
+    confidence: 0.95
   evidence:
     section: "Main Results"
-    quote: "(c) Fractures: Eleven articles [15, 17, 19, 21, 23, 36, 39, 42–45] assessed\
-      \ this outcome. The prevalence in 3,736 patients was 13.1% (95% CI: 9.6–18.5;\
-      \ I 2 = 93.1)"
+    quote: "This alteration was divided into vitamin D insufficiency and vitamin D\
+      \ deficiency."
     line: "78"
-    cites:
-    - "ref_15"
-    - "ref_17"
-    - "ref_19"
-    - "ref_21"
-    - "ref_23"
-    - "ref_36"
-    - "ref_39"
-    - "ref_42"
-    - "ref_43"
-    - "ref_44"
-    - "ref_45"
-- id: "inference_hypercalcemia_elevated_calcium"
+- id: "femoral_osteopenia_exceeds_lumbar_prevalence"
   modality: "INFERENCE"
   priority: 20
-  intent: "classify_metabolic_disturbance"
+  intent: "evaluate_bone_mineral_density_status"
   when:
     all:
+    - param: "bmd_t_score_femoral"
+      inRange: "osteopenia"
+    none:
+    - param: "age_years"
+      op: "lt"
+      value: 18
     - param: "serum_calcium"
       inRange: "elevated"
   then:
     subject: "patient"
-    predicate: "metabolic_disturbance_verdict"
-    value: "hypercalcemia_present"
-    confidence: 0.9
+    predicate: "bone_health_verdict"
+    value: "femoral_osteopenia_higher_prevalence_site"
+    confidence: 0.88
   evidence:
     section: "Main Results"
-    quote: "(a) Hypercalcaemia: Seven studies [11, 12, 22, 33, 42, 45, 47] provided\
-      \ data on this disorder, with a total of 3,165 subjects analysed. The overall\
-      \ prevalence in this population was 15.7% (95% CI: 14.5–17.0; I 2 = 91.3)"
+    quote: "The prevalence of osteopenia in the lumbar area was 30.7% (95% CI: 23.3–\
+      39.3; I 2 = 95.1). In the femoral area, it was 42.6% (95% CI: 36.5–48.8; I 2\
+      \ = 91.9)"
     line: "78"
-    cites:
-    - "ref_11"
-    - "ref_12"
-    - "ref_22"
-    - "ref_33"
-    - "ref_42"
-    - "ref_45"
-    - "ref_47"
-- id: "inference_hypophosphatemia_low_phosphate"
-  modality: "INFERENCE"
-  priority: 20
-  intent: "classify_metabolic_disturbance"
+- id: "fracture_prevalence_increased_hospitalization_mortality"
+  modality: "NORMATIVE"
+  priority: 16
+  intent: "identify_musculoskeletal_complication_predisposition"
   when:
     all:
-    - param: "serum_phosphate"
-      inRange: "low"
+    - param: "time_since_transplant_months"
+      op: "gte"
+      value: 0
+    none:
+    - subject: "patient"
+      predicate: "musculoskeletal_risk_alert"
   then:
     subject: "patient"
-    predicate: "metabolic_disturbance_verdict"
-    value: "hypophosphatemia_present"
+    predicate: "musculoskeletal_risk_alert"
+    value: "fracture_associated_hospitalization_mortality"
+    confidence: 0.85
+  evidence:
+    section: "Main Results"
+    quote: "Fractures are associated with increased hospitalization and mortality\
+      \ in kidney transplant recipients, with hip, ankle, and foot fractures being\
+      \ the most common, suggesting a large economic impact"
+    line: "102"
+- id: "metabolic_disorders_simultaneously_occur_post_transplant"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "prioritize_metabolic_screening"
+  when:
+    all:
+    - param: "time_since_transplant_months"
+      op: "gte"
+      value: 0
+    none:
+    - param: "age_years"
+      op: "lt"
+      value: 18
+  then:
+    subject: "patient"
+    predicate: "screening_priority_finding"
+    value: "simultaneous_metabolic_disturbances_common"
+    confidence: 0.87
+  evidence:
+    section: "Discussion"
+    quote: "Hyperparathyroidism, hypercalcemia, hypophosphatemia, hypovitaminosis\
+      \ D, and hyperuricemia are common after transplantation, and they often occur\
+      \ simultaneously."
+    line: "90"
+- id: "transplant_population_metabolic_disorder_elevated_vs_general"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "assess_post_transplant_disorder_risk"
+  when:
+    all:
+    - param: "time_since_transplant_months"
+      op: "gte"
+      value: 0
+    none:
+    - subject: "patient"
+      predicate: "metabolic_disorder_risk_alert"
+  then:
+    subject: "patient"
+    predicate: "metabolic_disorder_risk_alert"
+    value: "elevated_prevalence_vs_general_population"
     confidence: 0.9
   evidence:
     section: "Main Results"
-    quote: "(b) Hypophosphatemia: Four studies [11, 42, 45, 47] analysed the prevalence\
-      \ of hypophosphatemia among kidney transplant recipients. The overall prevalence\
-      \ of 1,365 individuals was 12.4% (95% CI: 4.3–31.2; I 2 = 98.1)"
-    line: "78"
-    cites:
-    - "ref_11"
-    - "ref_42"
-    - "ref_45"
-    - "ref_47"
-- id: "inference_hyperuricemia_elevated_uric_acid"
+    quote: "Among metabolic disturbances, the comparison is as follows: 14.9% vs.\
+      \ 0.8% (general population) for hypercalcemia, 58.0% vs. 0.8% for hyperparathyroidism,\
+      \ 31.2% vs. 13.3% for hyperuricemia, and 81.8% vs. 15.7% for hypovitaminosis\
+      \ D."
+    line: "80"
+- id: "transplant_population_musculoskeletal_disorder_elevated_vs_general"
   modality: "INFERENCE"
   priority: 20
-  intent: "classify_metabolic_disturbance"
+  intent: "identify_musculoskeletal_complication_predisposition"
+  when:
+    all:
+    - param: "time_since_transplant_months"
+      op: "gte"
+      value: 0
+    - param: "age_years"
+      op: "gte"
+      value: 18
+  then:
+    subject: "patient"
+    predicate: "musculoskeletal_risk_alert"
+    value: "elevated_prevalence_vs_general_population"
+    confidence: 0.9
+  evidence:
+    section: "Main Results"
+    quote: "Regarding musculoskeletal disorders, the differences are as follows: 23.6%\
+      \ vs. 15.5% for sarcopenia, 39.5% vs. 27.0% for low muscle mass, 30.7/42.6%\
+      \ (lumbar/femoral area) vs. 40.4% for osteopenia, 13.8/19.2% (lumbar/femoral\
+      \ area) vs. 18.3% for osteoporosis, 14.2% vs. 1.1% for fractures, and 15.4%\
+      \ vs. 1.1% for gout."
+    line: "80"
+- id: "gout_hyperuricemia_causal_linkage"
+  modality: "AXIOM"
+  priority: 25
+  intent: "prioritize_metabolic_screening"
   when:
     all:
     - param: "serum_uric_acid"
       inRange: "elevated"
-  then:
-    subject: "patient"
-    predicate: "metabolic_disturbance_verdict"
-    value: "hyperuricemia_confirmed_by_lab"
-    confidence: 0.9
-  evidence:
-    section: "Main Results"
-    quote: "(d) Hyperuricemia: Hyperuricemia was analysed in five studies [18, 26,\
-      \ 30, 46, 48], with a total of 6,328 subjects, with metabolic disorders having\
-      \ the largest population. The overall prevalence was 29.8% (95% CI: 23.8–36.7;\
-      \ I 2 = 96.8)"
-    line: "78"
-    cites:
-    - "ref_18"
-    - "ref_26"
-    - "ref_30"
-    - "ref_46"
-    - "ref_48"
-- id: "fallthrough_no_metabolic_disturbance_detected"
-  modality: "INFERENCE"
-  priority: 10
-  intent: "classify_metabolic_disturbance"
-  when:
     none:
     - subject: "patient"
-      predicate: "metabolic_disturbance_verdict"
+      predicate: "screening_priority_finding"
   then:
     subject: "patient"
-    predicate: "metabolic_disturbance_verdict"
-    value: "no_metabolic_disturbance_detected"
-    confidence: 0.75
+    predicate: "screening_priority_finding"
+    value: "hyperuricemia_gout_causal_pathway"
+    confidence: 0.92
+  evidence:
+    section: "Discussion"
+    quote: "The main cause for this disorder is hyperuricemia, a metabolic disturbance\
+      \ that is common after renal transplantation."
+    line: "106"
+- id: "no_individual_diagnostic_cutoffs_in_results_section"
+  modality: "CONSTRAINT"
+  priority: 30
+  intent: "assess_post_transplant_disorder_risk"
+  then:
+    subject: "patient"
+    predicate: "metabolic_disorder_risk_alert"
+    value: "population_benchmarks_not_individual_cutoffs"
+    confidence: 1.0
   evidence:
     section: "Main Results"
-    quote: "The overall proportion of kidney transplant patients with musculoskeletal\
-      \ disorders was 27.2 (95% CI: 18.4–36.0; I 2 = 92.3%) (Figure 2), and that with\
-      \ metabolic disorders was 37.6% (95% CI: 21.9–53.2; I 2 = 97.8%)"
+    quote: "A general estimate of the outcomes regarding both musculoskeletal and\
+      \ metabolic disorders is shown in Figures 2, 3, respectively."
     line: "78"
-- id: "reactive_pth_persistence_one_year_post_transplant"
-  modality: "REACTIVE"
-  priority: 23
-  intent: "classify_metabolic_disturbance"
+- id: "meta_regression_covariates_influence_prevalence"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "assess_post_transplant_disorder_risk"
   when:
     all:
-    - param: "months_since_transplant"
+    - param: "time_since_transplant_months"
       op: "gte"
-      value: 12
-    - param: "serum_pth"
-      inRange: "elevated"
+      value: 0
   then:
     subject: "patient"
-    predicate: "metabolic_disturbance_verdict"
-    value: "persistent_hyperparathyroidism_at_1yr"
+    predicate: "meta_regression_influence_finding"
+    value: "age_sex_time_dialysis_influence_prevalence"
+    confidence: 0.9
+  evidence:
+    section: "Sensitivity and Meta-Regression Analysis"
+    quote: "Meta-regression models showed that all the variables considered (age,\
+      \ %females, time since transplant and time on haemodialysis prior to transplant)\
+      \ influenced the prevalence estimates of the outcome variables analysed (Supplementary\
+      \ Table S8)."
+    line: "85"
+- id: "hyperparathyroidism_persists_one_year_post_transplant"
+  modality: "REACTIVE"
+  priority: 22
+  intent: "prioritize_metabolic_screening"
+  when:
+    all:
+    - param: "pth_status"
+      op: "eq"
+      value: "elevated"
+    - param: "time_since_transplant_months"
+      op: "lte"
+      value: 12
+  then:
+    subject: "patient"
+    predicate: "metabolic_disorder_risk_alert"
+    value: "hyperparathyroidism_persistent_first_year"
     confidence: 0.9
   evidence:
     section: "Discussion (Part 1/3)"
@@ -579,25 +648,64 @@ rules:
     line: "92"
     cites:
     - "ref_6"
-- id: "reactive_hypercalcemia_peak_window_3_to_6_months"
-  modality: "REACTIVE"
-  priority: 23
-  intent: "classify_metabolic_disturbance"
+- id: "hyperparathyroidism_associated_hypercalcemia_hypophosphatemia_bmd_loss"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "prioritize_metabolic_screening"
   when:
     all:
-    - param: "months_since_transplant"
-      op: "gte"
-      value: 3
-    - param: "months_since_transplant"
-      op: "lte"
-      value: 6
+    - param: "pth_status"
+      op: "eq"
+      value: "elevated"
+  then:
+    subject: "patient"
+    predicate: "screening_priority_finding"
+    value: "elevated_ptx_associated_ca_phos_bmd_loss"
+    confidence: 0.9
+  evidence:
+    section: "Discussion (Part 1/3)"
+    quote: "This alteration is also associated with hypercalcemia and hypophosphatemia,\
+      \ among others, which could lead to loss of BMD [2]."
+    line: "92"
+    cites:
+    - "ref_2"
+- id: "hypercalcemia_consequence_not_cause_bmd_loss"
+  modality: "CONSTRAINT"
+  priority: 30
+  intent: "evaluate_bone_mineral_density_status"
+  when:
+    all:
     - param: "serum_calcium"
       inRange: "elevated"
   then:
     subject: "patient"
-    predicate: "metabolic_disturbance_verdict"
-    value: "hypercalcemia_peak_window_active"
-    confidence: 0.9
+    predicate: "bone_health_verdict"
+    value: "hypercalcemia_consequence_not_cause_bmd_loss"
+    confidence: 0.95
+  evidence:
+    section: "Discussion (Part 1/3)"
+    quote: "It is important to emphasize that hypercalcaemia is not a cause of BMD\
+      \ loss but rather a consequence [62]."
+    line: "94"
+    cites:
+    - "ref_62"
+- id: "hypercalcemia_peak_3_to_6_months_higher_ptx"
+  modality: "REACTIVE"
+  priority: 22
+  intent: "recommend_monitoring_schedule"
+  when:
+    all:
+    - param: "transplant_time_horizon"
+      op: "eq"
+      value: "within_first_year"
+    - param: "pth_status"
+      op: "eq"
+      value: "elevated"
+  then:
+    subject: "patient"
+    predicate: "monitoring_recommendation"
+    value: "intensified_calcium_monitoring_months_3_to_6"
+    confidence: 0.85
   evidence:
     section: "Discussion (Part 1/3)"
     quote: "This alteration is reported in 5%–15% of the transplanted population after\
@@ -607,27 +715,21 @@ rules:
     line: "94"
     cites:
     - "ref_9"
-- id: "reactive_hypercalcemia_resolution_phase_6_to_8_months"
+- id: "hypercalcemia_resolution_timeline_6_to_8_months_or_years"
   modality: "REACTIVE"
   priority: 22
-  intent: "route_post_transplant_monitoring"
+  intent: "recommend_monitoring_schedule"
   when:
     all:
-    - param: "months_since_transplant"
-      op: "gte"
-      value: 6
-    - param: "months_since_transplant"
-      op: "lte"
-      value: 8
-    - param: "serum_calcium"
-      inRange: "normal"
-    none:
     - param: "serum_calcium"
       inRange: "elevated"
+    - param: "time_since_transplant_months"
+      op: "gt"
+      value: 8
   then:
     subject: "patient"
-    predicate: "monitoring_schedule_recommendation"
-    value: "hypercalcemia_resolution_monitoring_phase"
+    predicate: "monitoring_recommendation"
+    value: "continued_calcium_surveillance_beyond_8_months"
     confidence: 0.8
   evidence:
     section: "Discussion (Part 1/3)"
@@ -636,18 +738,18 @@ rules:
     line: "94"
     cites:
     - "ref_64"
-- id: "inference_hypercalcemia_complication_risk_alert"
+- id: "hypercalcemia_triggers_nephrolithiasis_rejection_dysfunction"
   modality: "INFERENCE"
   priority: 20
-  intent: "route_post_transplant_monitoring"
+  intent: "assess_post_transplant_disorder_risk"
   when:
     all:
     - param: "serum_calcium"
       inRange: "elevated"
   then:
     subject: "patient"
-    predicate: "risk_stratification_alert"
-    value: "nephrolithiasis_rejection_dysfunction_risk"
+    predicate: "metabolic_disorder_risk_alert"
+    value: "hypercalcemia_nephrolithiasis_rejection_dysfunction_risk"
     confidence: 0.85
   evidence:
     section: "Discussion (Part 1/3)"
@@ -656,261 +758,324 @@ rules:
     line: "94"
     cites:
     - "ref_65"
-- id: "reactive_hypophosphatemia_early_window_first_3_months"
-  modality: "REACTIVE"
-  priority: 23
-  intent: "classify_metabolic_disturbance"
-  when:
-    all:
-    - param: "months_since_transplant"
-      op: "lte"
-      value: 3
-    - param: "serum_phosphate"
-      inRange: "low"
-  then:
-    subject: "patient"
-    predicate: "metabolic_disturbance_verdict"
-    value: "hypophosphatemia_early_post_transplant"
-    confidence: 0.9
-  evidence:
-    section: "Discussion (Part 1/3)"
-    quote: "This alteration is common during the first 3 months after transplantation,\
-      \ and according to the study by Bouquegneau et al [9], it occurs in 50% of transplant\
-      \ recipients and stabilizes after 6–12 months [9, 67]."
-    line: "96"
-    cites:
-    - "ref_9"
-    - "ref_67"
-- id: "reactive_hypophosphatemia_stabilization_phase_6_to_12_months"
+- id: "hypophosphatemia_common_first_3_months_stabilizes_6_to_12"
   modality: "REACTIVE"
   priority: 22
-  intent: "route_post_transplant_monitoring"
+  intent: "recommend_monitoring_schedule"
   when:
     all:
-    - param: "months_since_transplant"
-      op: "gte"
-      value: 6
-    - param: "months_since_transplant"
-      op: "lte"
-      value: 12
-  then:
-    subject: "patient"
-    predicate: "monitoring_schedule_recommendation"
-    value: "hypophosphatemia_stabilization_monitoring_phase"
-    confidence: 0.8
-  evidence:
-    section: "Discussion (Part 1/3)"
-    quote: "This alteration is common during the first 3 months after transplantation,\
-      \ and according to the study by Bouquegneau et al [9], it occurs in 50% of transplant\
-      \ recipients and stabilizes after 6–12 months [9, 67]."
-    line: "96"
-    cites:
-    - "ref_9"
-    - "ref_67"
-- id: "inference_prolonged_dialysis_hpt_risk_factor"
-  modality: "INFERENCE"
-  priority: 20
-  intent: "classify_metabolic_disturbance"
-  when:
-    all:
-    - param: "months_on_dialysis_prior"
-      op: "gt"
-      value: 36
-    - param: "serum_pth"
-      inRange: "elevated"
-  then:
-    subject: "patient"
-    predicate: "metabolic_disturbance_verdict"
-    value: "hpt_risk_prolonged_predialysis"
-    confidence: 0.8
-  evidence:
-    section: "Discussion (Part 1/3)"
-    quote: "Despite the improvement in renal function after transplantation, hyperparathyroidism\
-      \ may develop due to a number of factors, including the high levels of parathyroid\
-      \ hormone (PTH) prior to transplantation, the prolonged period of renal disease\
-      \ and dialysis, the degree of hyperplasia of the parathyroid gland or the decrease\
-      \ in vitamin D [2, 62–64]."
-    line: "92"
-    cites:
-    - "ref_2"
-    - "ref_62"
-    - "ref_63"
-    - "ref_64"
-- id: "inference_coexisting_metabolic_disturbances_elevated_risk"
-  modality: "INFERENCE"
-  priority: 20
-  intent: "route_post_transplant_monitoring"
-  when:
-    any:
-    - param: "serum_pth"
-      inRange: "elevated"
-    - param: "serum_calcium"
-      inRange: "elevated"
-    - param: "serum_phosphate"
+    - param: "transplant_time_horizon"
+      op: "eq"
+      value: "within_first_year"
+    - param: "serum_phosphorus"
       inRange: "low"
-    - param: "serum_25oh_vitamin_d"
-      inRange: "deficient"
-    - param: "serum_uric_acid"
-      inRange: "elevated"
   then:
     subject: "patient"
-    predicate: "risk_stratification_alert"
-    value: "coexisting_metabolic_disturbances_present"
+    predicate: "monitoring_recommendation"
+    value: "phosphorus_monitoring_first_3_months_stabilize_6_to_12"
     confidence: 0.85
   evidence:
     section: "Discussion (Part 1/3)"
-    quote: "Hyperparathyroidism, hypercalcemia, hypophosphatemia, hypovitaminosis\
-      \ D, and hyperuricemia are common after transplantation, and they often occur\
-      \ simultaneously."
-    line: "90"
-- id: "inference_meta_regression_time_since_transplant_influences_prevalence"
+    quote: "This alteration is common during the first 3 months after transplantation,\
+      \ and according to the study by Bouquegneau et al [9], it occurs in 50% of transplant\
+      \ recipients and stabilizes after 6–12 months [9, 67]."
+    line: "96"
+    cites:
+    - "ref_9"
+    - "ref_67"
+- id: "hypophosphatemia_osteoblast_decrease_deficient_mineralization"
   modality: "INFERENCE"
   priority: 20
-  intent: "route_post_transplant_monitoring"
+  intent: "evaluate_bone_mineral_density_status"
   when:
     all:
-    - param: "months_since_transplant"
+    - param: "serum_phosphorus"
+      inRange: "low"
+    none:
+    - param: "age_years"
       op: "lt"
-      value: 12
+      value: 18
   then:
     subject: "patient"
-    predicate: "monitoring_schedule_recommendation"
-    value: "intensified_early_post_transplant_surveillance"
-    confidence: 0.8
+    predicate: "bone_health_verdict"
+    value: "hypophosphatemia_osteoblast_decrease_mineralization_risk"
+    confidence: 0.85
   evidence:
-    section: "Sensitivity and Meta-Regression Analysis"
-    quote: "Meta-regression models showed that all the variables considered (age,\
-      \ %females, time since transplant and time on haemodialysis prior to transplant)\
-      \ influenced the prevalence estimates of the outcome variables analysed (Supplementary\
-      \ Table S8)."
-    line: "85"
-- id: "inference_glucocorticoid_primary_bmd_loss_factor"
-  modality: "INFERENCE"
-  priority: 20
-  intent: "stage_bone_mineral_density_status"
+    section: "Discussion (Part 1/3)"
+    quote: "This alteration is associated with a decrease in osteoblast activity,\
+      \ resulting in deficient bone mineralization [9]."
+    line: "96"
+    cites:
+    - "ref_9"
+- id: "vitamin_d_deficiency_threshold_below_15_ngml"
+  modality: "COMPUTE"
+  priority: 25
+  intent: "classify_vitamin_d_status"
   when:
     all:
-    - param: "glucocorticoid_dose"
-      op: "gt"
-      value: 0
+    - param: "serum_25_hydroxyvitamin_d"
+      op: "lt"
+      value: 15
   then:
     subject: "patient"
-    predicate: "bone_health_stage"
-    value: "glucocorticoid_driven_bmd_loss_risk"
+    predicate: "vitamin_d_classification"
+    value: "deficient"
     confidence: 0.95
   evidence:
-    section: "Discussion (Part 2/3)"
-    quote: "Although there are also several risk factors, such as advanced age, sex,\
-      \ and ethnicity of the patient [4, 6], the main underlying factor for BMD loss\
-      \ is treatment with glucocorticoids after transplantation."
-    line: "100"
+    section: "Discussion (Part 1/3)"
+    quote: "The vitamin D status of the body is tested by blood levels of calcidiol,\
+      \ a precursor of this vitamin; hypovitaminosis D is therefore understood to\
+      \ be a blood level of calcidiol of less than 30 ng/mL, with vitamin D insufficiency\
+      \ being between 15 and 30 ng/mL and vitamin D deficiency being less than 15\
+      \ ng/mL [44, 68]."
+    line: "98"
     cites:
-    - "ref_4"
-    - "ref_6"
-- id: "reactive_bmd_loss_peak_first_6_months"
-  modality: "REACTIVE"
-  priority: 23
-  intent: "stage_bone_mineral_density_status"
+    - "ref_44"
+    - "ref_68"
+- id: "vitamin_d_insufficiency_threshold_15_to_30_ngml"
+  modality: "COMPUTE"
+  priority: 25
+  intent: "classify_vitamin_d_status"
   when:
     all:
-    - param: "months_since_transplant"
+    - param: "serum_25_hydroxyvitamin_d"
+      op: "gte"
+      value: 15
+    - param: "serum_25_hydroxyvitamin_d"
+      op: "lt"
+      value: 30
+  then:
+    subject: "patient"
+    predicate: "vitamin_d_classification"
+    value: "insufficient"
+    confidence: 0.95
+  evidence:
+    section: "Discussion (Part 1/3)"
+    quote: "The vitamin D status of the body is tested by blood levels of calcidiol,\
+      \ a precursor of this vitamin; hypovitaminosis D is therefore understood to\
+      \ be a blood level of calcidiol of less than 30 ng/mL, with vitamin D insufficiency\
+      \ being between 15 and 30 ng/mL and vitamin D deficiency being less than 15\
+      \ ng/mL [44, 68]."
+    line: "98"
+    cites:
+    - "ref_44"
+    - "ref_68"
+- id: "vitamin_d_replete_threshold_above_30_ngml"
+  modality: "COMPUTE"
+  priority: 25
+  intent: "classify_vitamin_d_status"
+  when:
+    all:
+    - param: "serum_25_hydroxyvitamin_d"
+      op: "gte"
+      value: 30
+  then:
+    subject: "patient"
+    predicate: "vitamin_d_classification"
+    value: "replete"
+    confidence: 0.95
+  evidence:
+    section: "Discussion (Part 1/3)"
+    quote: "The vitamin D status of the body is tested by blood levels of calcidiol,\
+      \ a precursor of this vitamin; hypovitaminosis D is therefore understood to\
+      \ be a blood level of calcidiol of less than 30 ng/mL, with vitamin D insufficiency\
+      \ being between 15 and 30 ng/mL and vitamin D deficiency being less than 15\
+      \ ng/mL [44, 68]."
+    line: "98"
+    cites:
+    - "ref_44"
+    - "ref_68"
+- id: "hypovitaminosis_d_prevalence_78pct_third_month_post_transplant"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "classify_vitamin_d_status"
+  when:
+    all:
+    - param: "time_since_transplant_months"
+      op: "lte"
+      value: 3
+    - param: "serum_25_hydroxyvitamin_d"
+      op: "lt"
+      value: 30
+  then:
+    subject: "patient"
+    predicate: "vitamin_d_classification"
+    value: "hypovitaminosis_d_high_prevalence_early_post_transplant"
+    confidence: 0.85
+  evidence:
+    section: "Discussion (Part 1/3)"
+    quote: "According to the article published by Evenepoel et al, [68] the prevalence\
+      \ of hypovitaminosis D in the third month after renal transplantation is 78%,\
+      \ and according to the articles by Bouquegneau et al [9] and Alshayeb et al,\
+      \ [64] vitamin D deficiency would be present in 30% of the operated patients."
+    line: "98"
+    cites:
+    - "ref_68"
+    - "ref_9"
+    - "ref_64"
+- id: "hypovitaminosis_d_associated_lower_tolerance_infections_bmd_upset"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "identify_musculoskeletal_complication_predisposition"
+  when:
+    all:
+    - param: "serum_25_hydroxyvitamin_d"
+      op: "lt"
+      value: 30
+  then:
+    subject: "patient"
+    predicate: "musculoskeletal_risk_alert"
+    value: "hypovitaminosis_d_bmd_upset_infection_risk"
+    confidence: 0.8
+  evidence:
+    section: "Discussion (Part 1/3)"
+    quote: "Hypovitaminosis D may be associated with lower transplant tolerance, worsening\
+      \ infections, and an upset in BMD [5]."
+    line: "98"
+    cites:
+    - "ref_5"
+- id: "bmd_loss_peaks_first_6_months_glucocorticoid_driven"
+  modality: "REACTIVE"
+  priority: 22
+  intent: "recommend_monitoring_schedule"
+  when:
+    all:
+    - param: "glucocorticoid_current_use"
+      op: "eq"
+      value: true
+    - param: "time_since_transplant_months"
       op: "lte"
       value: 6
   then:
     subject: "patient"
-    predicate: "bone_health_stage"
-    value: "peak_bmd_loss_window_active"
-    confidence: 0.95
+    predicate: "monitoring_recommendation"
+    value: "intensified_bmd_monitoring_first_6_months"
+    confidence: 0.9
   evidence:
-    section: "Discussion (Part 2/3)"
+    section: "Discussion (Part 1/3)"
     quote: "These disorders occur most frequently in the first 6–12 months after transplantation,\
       \ with the greatest loss of BMD in the first 6 months [70]."
     line: "100"
     cites:
     - "ref_70"
-- id: "reactive_bmd_loss_deceleration_after_6_months"
+- id: "bmd_loss_slows_after_6_months_glucocorticoid_reduction"
   modality: "REACTIVE"
   priority: 22
-  intent: "route_post_transplant_monitoring"
+  intent: "recommend_monitoring_schedule"
   when:
     all:
-    - param: "months_since_transplant"
+    - param: "time_since_transplant_months"
       op: "gt"
       value: 6
+    - param: "glucocorticoid_current_use"
+      op: "eq"
+      value: false
   then:
     subject: "patient"
-    predicate: "monitoring_schedule_recommendation"
-    value: "bmd_loss_deceleration_phase"
-    confidence: 0.9
+    predicate: "monitoring_recommendation"
+    value: "reduced_bmd_monitoring_frequency_after_6_months"
+    confidence: 0.85
   evidence:
-    section: "Discussion (Part 2/3)"
+    section: "Discussion (Part 1/3)"
     quote: "After 6 months, this loss of bone mineral slows down, probably due to\
       \ the decrease in glucocorticoid use and the gradual correction of the various\
       \ metabolic disturbances associated with these disorders."
     line: "100"
-- id: "inference_fracture_risk_advanced_age"
+- id: "negative_correlation_time_transplant_osteoporosis_osteopenia_prevalence"
   modality: "INFERENCE"
   priority: 20
-  intent: "assess_musculoskeletal_disorder_prevalence"
+  intent: "evaluate_bone_mineral_density_status"
   when:
     all:
-    - param: "months_since_transplant"
-      op: "gte"
-      value: 0
-  then:
-    subject: "patient"
-    predicate: "musculoskeletal_disorder_verdict"
-    value: "fracture_risk_elevated_by_age"
-    confidence: 0.85
-  evidence:
-    section: "Discussion (Part 2/3)"
-    quote: "The main consequence of BMD loss is an increased risk of fractures [2],\
-      \ although there are several factors, such as advanced age, loss of muscle mass\
-      \ and reduced physical activity, that may increase the risk of this adverse\
-      \ event [4]."
-    line: "102"
-    cites:
-    - "ref_2"
-    - "ref_4"
-- id: "inference_fracture_risk_low_muscle_mass"
-  modality: "INFERENCE"
-  priority: 20
-  intent: "assess_musculoskeletal_disorder_prevalence"
-  when:
-    all:
-    - param: "lean_mass_index"
+    - param: "time_since_transplant_months"
+      op: "gt"
+      value: 6
+    none:
+    - param: "age_years"
       op: "lt"
-      value: 7.0
+      value: 18
+    - param: "serum_calcium"
+      inRange: "elevated"
   then:
     subject: "patient"
-    predicate: "musculoskeletal_disorder_verdict"
-    value: "fracture_risk_elevated_by_low_muscle_mass"
-    confidence: 0.85
+    predicate: "bone_health_verdict"
+    value: "decreasing_osteoporosis_osteopenia_prevalence_with_time"
+    confidence: 0.8
   evidence:
-    section: "Discussion (Part 2/3)"
+    section: "Discussion (Part 1/3)"
+    quote: "In our meta-regression analysis, we have also shown a negative correlation\
+      \ between the time of transplantation and the prevalence of osteoporosis and\
+      \ osteopenia [20, 70]."
+    line: "100"
+    cites:
+    - "ref_20"
+    - "ref_70"
+- id: "fracture_risk_factors_age_muscle_mass_physical_activity"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "identify_musculoskeletal_complication_predisposition"
+  when:
+    any:
+    - param: "physical_activity_level"
+      op: "eq"
+      value: "sedentary"
+  then:
+    subject: "patient"
+    predicate: "musculoskeletal_risk_alert"
+    value: "elevated_fracture_risk_age_activity_muscle_loss"
+    confidence: 0.8
+  evidence:
+    section: "Discussion (Part 1/3)"
     quote: "The main consequence of BMD loss is an increased risk of fractures [2],\
       \ although there are several factors, such as advanced age, loss of muscle mass\
       \ and reduced physical activity, that may increase the risk of this adverse\
       \ event [4]."
     line: "102"
-    cites:
-    - "ref_2"
-    - "ref_4"
-- id: "inference_sarcopenia_vitamin_d_deficiency_risk"
+- id: "fracture_incidence_4x_general_population_first_5_years"
   modality: "INFERENCE"
   priority: 20
-  intent: "classify_metabolic_disturbance"
+  intent: "identify_musculoskeletal_complication_predisposition"
   when:
     all:
-    - param: "serum_25oh_vitamin_d"
-      inRange: "deficient"
+    - param: "time_since_transplant_months"
+      op: "lte"
+      value: 60
   then:
     subject: "patient"
-    predicate: "metabolic_disturbance_verdict"
-    value: "sarcopenia_risk_vitamin_d_deficiency"
+    predicate: "musculoskeletal_risk_alert"
+    value: "fracture_incidence_4x_general_population_5yr_window"
     confidence: 0.85
   evidence:
-    section: "Discussion (Part 2/3)"
+    section: "Discussion (Part 1/3)"
+    quote: "Approximately 22.5% of patients suffer at least one fracture in the first\
+      \ 5 years after transplantation, which means an incidence 4 times higher than\
+      \ that for the general population but lower than that in patients who remain\
+      \ on dialysis (Supplementary Table S5) [9]."
+    line: "102"
+    cites:
+    - "ref_9"
+- id: "sarcopenia_risk_factors_vitamin_d_deficiency_inactivity_hospitalization"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "identify_musculoskeletal_complication_predisposition"
+  when:
+    any:
+    - param: "serum_25_hydroxyvitamin_d"
+      op: "lt"
+      value: 15
+    - param: "physical_activity_level"
+      op: "eq"
+      value: "sedentary"
+    - param: "hospitalization_duration_days"
+      op: "gt"
+      value: 14
+  then:
+    subject: "patient"
+    predicate: "musculoskeletal_risk_alert"
+    value: "sarcopenia_risk_vitamin_d_inactivity_hospitalization"
+    confidence: 0.8
+  evidence:
+    section: "Discussion (Part 1/3)"
     quote: "The main risk factors for sarcopenia in kidney transplant recipients are\
       \ vitamin D deficiency, physical inactivity, prolonged hospitalization, nutritional\
       \ deficiencies, hyperparathyroidism, and proteinuria [7, 74]."
@@ -918,21 +1083,22 @@ rules:
     cites:
     - "ref_7"
     - "ref_74"
-- id: "inference_sarcopenia_hyperparathyroidism_risk"
+- id: "sarcopenia_risk_factor_proteinuria"
   modality: "INFERENCE"
   priority: 20
-  intent: "classify_metabolic_disturbance"
+  intent: "identify_musculoskeletal_complication_predisposition"
   when:
     all:
-    - param: "serum_pth"
-      inRange: "elevated"
+    - param: "proteinuria_present"
+      op: "eq"
+      value: true
   then:
     subject: "patient"
-    predicate: "metabolic_disturbance_verdict"
-    value: "sarcopenia_risk_hyperparathyroidism"
-    confidence: 0.85
+    predicate: "musculoskeletal_risk_alert"
+    value: "sarcopenia_risk_proteinuria_present"
+    confidence: 0.8
   evidence:
-    section: "Discussion (Part 2/3)"
+    section: "Discussion (Part 1/3)"
     quote: "The main risk factors for sarcopenia in kidney transplant recipients are\
       \ vitamin D deficiency, physical inactivity, prolonged hospitalization, nutritional\
       \ deficiencies, hyperparathyroidism, and proteinuria [7, 74]."
@@ -940,67 +1106,71 @@ rules:
     cites:
     - "ref_7"
     - "ref_74"
-- id: "inference_gout_hyperuricemia_pathophysiology"
+- id: "sarcopenia_risk_factor_hyperparathyroidism"
   modality: "INFERENCE"
   priority: 20
-  intent: "assess_musculoskeletal_disorder_prevalence"
+  intent: "identify_musculoskeletal_complication_predisposition"
   when:
     all:
-    - param: "serum_uric_acid"
-      inRange: "elevated"
+    - param: "pth_status"
+      op: "eq"
+      value: "elevated"
   then:
     subject: "patient"
-    predicate: "musculoskeletal_disorder_verdict"
-    value: "gout_risk_hyperuricemia_confirmed"
-    confidence: 0.9
+    predicate: "musculoskeletal_risk_alert"
+    value: "sarcopenia_risk_hyperparathyroidism_elevated"
+    confidence: 0.8
   evidence:
-    section: "Discussion (Part 2/3)"
-    quote: "On the other hand, gout, which is a type of arthritis that occurs after\
-      \ the deposition of uric acid crystals in the joints, causing attacks of pain\
-      \ and inflammation, is another disorder that could be associated with kidney\
-      \ transplantation [76]. The main cause for this disorder is hyperuricemia, a\
-      \ metabolic disturbance that is common after renal transplantation."
-    line: "106"
+    section: "Discussion (Part 1/3)"
+    quote: "The main risk factors for sarcopenia in kidney transplant recipients are\
+      \ vitamin D deficiency, physical inactivity, prolonged hospitalization, nutritional\
+      \ deficiencies, hyperparathyroidism, and proteinuria [7, 74]."
+    line: "104"
     cites:
-    - "ref_76"
-- id: "inference_combined_osteopenia_osteoporosis_fracture_risk"
+    - "ref_7"
+    - "ref_74"
+- id: "sarcopenia_osteopenia_osteoporosis_coexistence_increases_fracture_risk"
   modality: "INFERENCE"
   priority: 20
-  intent: "assess_musculoskeletal_disorder_prevalence"
+  intent: "identify_musculoskeletal_complication_predisposition"
   when:
     any:
     - param: "bmd_t_score_lumbar"
       inRange: "osteopenia"
+    - param: "bmd_t_score_lumbar"
+      inRange: "osteoporosis"
     - param: "bmd_t_score_femoral"
       inRange: "osteopenia"
+    - param: "bmd_t_score_femoral"
+      inRange: "osteoporosis"
   then:
     subject: "patient"
-    predicate: "musculoskeletal_disorder_verdict"
-    value: "fracture_risk_increased_by_bmd_loss"
-    confidence: 0.9
+    predicate: "musculoskeletal_risk_alert"
+    value: "sarcopenia_bone_disorder_coexistence_fracture_risk"
+    confidence: 0.8
   evidence:
-    section: "Discussion (Part 2/3)"
+    section: "Discussion (Part 1/3)"
     quote: "In addition, together with osteopenia and osteoporosis, the risk of fracture\
       \ in these patients increases considerably [7]."
     line: "104"
     cites:
     - "ref_7"
-- id: "inference_fracture_hospitalization_mortality_association"
+- id: "hip_ankle_foot_most_common_fracture_sites"
   modality: "INFERENCE"
   priority: 20
-  intent: "route_post_transplant_monitoring"
+  intent: "identify_musculoskeletal_complication_predisposition"
   when:
     all:
-    - param: "fracture_history"
-      op: "ne"
-      value: "none"
+    - param: "time_since_transplant_months"
+      op: "lte"
+      value: 60
   then:
     subject: "patient"
-    predicate: "risk_stratification_alert"
-    value: "hospitalization_mortality_risk_elevated"
-    confidence: 0.9
+    predicate: "musculoskeletal_risk_alert"
+    value: "hip_ankle_foot_fracture_sites_monitor"
+    confidence: 0.8
   evidence:
-    section: "Discussion (Part 2/3)"
+    section: "Discussion (Part 1/3)"
     quote: "Fractures are associated with increased hospitalization and mortality\
       \ in kidney transplant recipients, with hip, ankle, and foot fractures being\
       \ the most common, suggesting a large economic impact [9, 72, 73]."
@@ -1009,73 +1179,487 @@ rules:
     - "ref_9"
     - "ref_72"
     - "ref_73"
-- id: "inference_sarcopenia_falls_disability_qol_risk"
+- id: "no_active_metabolic_alert_baseline_fallthrough"
   modality: "INFERENCE"
-  priority: 20
-  intent: "route_post_transplant_monitoring"
+  priority: 10
+  intent: "assess_post_transplant_disorder_risk"
   when:
-    all:
-    - param: "muscle_strength_grip_kg"
+    none:
+    - param: "pth_status"
+      op: "eq"
+      value: "elevated"
+    - param: "serum_calcium"
+      inRange: "elevated"
+    - param: "serum_phosphorus"
+      inRange: "low"
+    - param: "serum_uric_acid"
+      inRange: "elevated"
+    - param: "serum_25_hydroxyvitamin_d"
       op: "lt"
-      value: 16
-    - param: "lean_mass_index"
-      op: "lt"
-      value: 7.0
+      value: 30
   then:
     subject: "patient"
-    predicate: "risk_stratification_alert"
-    value: "falls_disability_quality_life_risk"
+    predicate: "metabolic_disorder_risk_alert"
+    value: "no_active_metabolic_alert_baseline"
+    confidence: 0.75
+  evidence:
+    section: "Discussion (Part 1/3)"
+    quote: "Renal transplantation solves many problems of end-stage renal disease;\
+      \ however, certain metabolic disturbances may persist for some time. Hyperparathyroidism,\
+      \ hypercalcemia, hypophosphatemia, hypovitaminosis D, and hyperuricemia are\
+      \ common after transplantation, and they often occur simultaneously."
+    line: "90"
+- id: "osteoporosis_severity_exceeds_osteopenia"
+  modality: "AXIOM"
+  priority: 25
+  intent: "evaluate_bone_mineral_density_status"
+  when:
+    any:
+    - param: "bmd_t_score_lumbar"
+      op: "lte"
+      value: -2.5
+    - param: "bmd_t_score_femoral"
+      op: "lte"
+      value: -2.5
+    none:
+    - param: "age_years"
+      op: "lt"
+      value: 18
+    - param: "serum_calcium"
+      inRange: "elevated"
+  then:
+    subject: "patient"
+    predicate: "bone_health_verdict"
+    value: "osteoporosis_more_severe_than_osteopenia"
+    confidence: 0.95
+  evidence:
+    section: "Discussion (Part 2/3)"
+    quote: "The difference between osteopenia and osteoporosis is the amount of BMD\
+      \ lost, with osteoporosis considered a more severe pathology than osteopenia."
+    line: "100"
+- id: "no_universal_sarcopenia_diagnostic_criteria"
+  modality: "CONSTRAINT"
+  priority: 30
+  intent: "identify_musculoskeletal_complication_predisposition"
+  when:
+    all:
+    - param: "serum_25_hydroxyvitamin_d"
+      inRange: "deficient"
+  then:
+    subject: "patient"
+    predicate: "musculoskeletal_risk_alert"
+    value: "sarcopenia_no_universal_diagnostic_criteria"
+    confidence: 0.95
+  evidence:
+    section: "Discussion (Part 2/3)"
+    quote: "The prevalence of this condition, whose occurrence in kidney transplant\
+      \ recipients is estimated at a younger age in comparison with the general population\
+      \ [75], varies greatly because there are no universal diagnostic criteria."
+    line: "104"
+    cites:
+    - "ref_75"
+- id: "sarcopenia_risk_factor_nutritional_deficiency"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "identify_musculoskeletal_complication_predisposition"
+  when:
+    all:
+    - param: "serum_25_hydroxyvitamin_d"
+      inRange: "insufficient"
+    any:
+    - param: "physical_activity_level"
+      op: "eq"
+      value: "sedentary"
+    - param: "proteinuria_present"
+      op: "eq"
+      value: true
+    - param: "pth_status"
+      op: "eq"
+      value: "elevated"
+    - param: "hospitalization_duration_days"
+      op: "gt"
+      value: 14
+  then:
+    subject: "patient"
+    predicate: "musculoskeletal_risk_alert"
+    value: "sarcopenia_risk_nutritional_deficiency_present"
     confidence: 0.85
   evidence:
     section: "Discussion (Part 2/3)"
-    quote: "Another factor that could increase the risk of fractures in transplant\
-      \ recipients is the loss of muscle mass and muscle strength associated with\
-      \ sarcopenia, which is associated with an increased risk of falls, physical\
-      \ disability, lower quality of life and greater morbidity and mortality [73]."
+    quote: "The main risk factors for sarcopenia in kidney transplant recipients are\
+      \ vitamin D deficiency, physical inactivity, prolonged hospitalization, nutritional\
+      \ deficiencies, hyperparathyroidism, and proteinuria [7, 74]."
     line: "104"
-    cites:
-    - "ref_73"
-- id: "constraint_pediatric_age_exclusion"
-  modality: "CONSTRAINT"
-  priority: 30
-  intent: "assess_musculoskeletal_disorder_prevalence"
+- id: "sarcopenia_occurs_at_younger_age_kt_vs_general"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "identify_musculoskeletal_complication_predisposition"
+  when:
+    any:
+    - param: "serum_25_hydroxyvitamin_d"
+      inRange: "deficient"
+  then:
+    subject: "patient"
+    predicate: "musculoskeletal_risk_alert"
+    value: "sarcopenia_younger_age_onset_kt_recipients"
+    confidence: 0.8
+  evidence:
+    section: "Discussion (Part 2/3)"
+    quote: "The prevalence of this condition, whose occurrence in kidney transplant\
+      \ recipients is estimated at a younger age in comparison with the general population\
+      \ [75], varies greatly because there are no universal diagnostic criteria."
+    line: "104"
+- id: "hyperuricemia_prevalence_range_10_to_84_pct"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "prioritize_metabolic_screening"
   when:
     all:
-    - param: "months_since_transplant"
+    - param: "serum_uric_acid"
+      inRange: "elevated"
+  then:
+    subject: "patient"
+    predicate: "metabolic_disorder_risk_alert"
+    value: "hyperuricemia_prevalence_10_to_84_pct_kt"
+    confidence: 0.82
+  evidence:
+    section: "Discussion (Part 2/3)"
+    quote: "According to the article by Gupta et al, [77] hyperuricemia could reach\
+      \ a prevalence of 10%–84%, while gout could be present in 2%–28% of transplant\
+      \ recipients."
+    line: "106"
+    cites:
+    - "ref_77"
+- id: "gout_prevalence_range_2_to_28_pct_kt"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "assess_post_transplant_disorder_risk"
+  when:
+    all:
+    - param: "serum_uric_acid"
+      inRange: "elevated"
+  then:
+    subject: "patient"
+    predicate: "metabolic_disorder_risk_alert"
+    value: "gout_prevalence_2_to_28_pct_kt_recipients"
+    confidence: 0.82
+  evidence:
+    section: "Discussion (Part 2/3)"
+    quote: "According to the article by Gupta et al, [77] hyperuricemia could reach\
+      \ a prevalence of 10%–84%, while gout could be present in 2%–28% of transplant\
+      \ recipients."
+    line: "106"
+    cites:
+    - "ref_77"
+- id: "osteopenia_osteoporosis_small_prevalence_gap_vs_general"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "evaluate_bone_mineral_density_status"
+  when:
+    any:
+    - param: "bmd_t_score_lumbar"
+      inRange: "osteopenia"
+    - param: "bmd_t_score_femoral"
+      inRange: "osteopenia"
+    none:
+    - param: "age_years"
+      op: "lt"
+      value: 18
+    - param: "serum_calcium"
+      inRange: "elevated"
+  then:
+    subject: "patient"
+    predicate: "bone_health_verdict"
+    value: "osteopenia_osteoporosis_small_gap_vs_general_pop"
+    confidence: 0.78
+  evidence:
+    section: "Discussion (Part 2/3)"
+    quote: "In the case of osteopenia and osteoporosis, the difference in prevalence\
+      \ between the two populations is small, although it is true that in the studies\
+      \ [60, 61] we have found in the general population, it is not divided into zones,\
+      \ as it is in the studies [13, 15, 19–21, 24, 25, 29, 35–37, 39, 43] in the\
+      \ transplanted population, which divide the prevalence into lumbar and femoral\
+      \ areas, so that no conclusions could be drawn when comparing the two populations\
+      \ with regard to these two variables analysed."
+    line: "108"
+    cites:
+    - "ref_60"
+    - "ref_61"
+    - "ref_13"
+    - "ref_15"
+    - "ref_19"
+    - "ref_20"
+    - "ref_21"
+    - "ref_24"
+    - "ref_25"
+    - "ref_29"
+    - "ref_35"
+    - "ref_36"
+    - "ref_37"
+    - "ref_39"
+    - "ref_43"
+- id: "glucocorticoid_inhibits_osteoblast_formation_increases_osteoclast"
+  modality: "AXIOM"
+  priority: 25
+  intent: "evaluate_bone_mineral_density_status"
+  when:
+    all:
+    - param: "glucocorticoid_current_use"
+      op: "eq"
+      value: true
+    none:
+    - param: "age_years"
+      op: "lt"
+      value: 18
+    - param: "serum_calcium"
+      inRange: "elevated"
+  then:
+    subject: "patient"
+    predicate: "bone_health_verdict"
+    value: "glucocorticoid_osteoblast_inhibition_osteoclast_activation"
+    confidence: 0.95
+  evidence:
+    section: "Discussion (Part 2/3)"
+    quote: "Glucocorticoids inhibit bone tissue formation and increase osteoclast\
+      \ activity by decreasing the formation and differentiation of osteoblasts [69]."
+    line: "100"
+    cites:
+    - "ref_69"
+- id: "fracture_risk_lower_than_dialysis_patients"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "identify_musculoskeletal_complication_predisposition"
+  when:
+    all:
+    - param: "transplant_time_horizon"
+      op: "eq"
+      value: "within_first_year"
+  then:
+    subject: "patient"
+    predicate: "musculoskeletal_risk_alert"
+    value: "fracture_risk_4x_general_lower_than_dialysis"
+    confidence: 0.82
+  evidence:
+    section: "Discussion (Part 2/3)"
+    quote: "Approximately 22.5% of patients suffer at least one fracture in the first\
+      \ 5 years after transplantation, which means an incidence 4 times higher than\
+      \ that for the general population but lower than that in patients who remain\
+      \ on dialysis (Supplementary Table S5) [9]."
+    line: "102"
+    cites:
+    - "ref_9"
+- id: "musculoskeletal_meta_analysis_considerable_heterogeneity"
+  modality: "AXIOM"
+  priority: 25
+  intent: "assess_post_transplant_disorder_risk"
+  when:
+    all:
+    - param: "i_squared_heterogeneity"
+      op: "gte"
+      value: 75.0
+  then:
+    subject: "patient"
+    predicate: "screening_priority_finding"
+    value: "musculoskeletal_meta_considerable_heterogeneity"
+    confidence: 0.95
+  evidence:
+    section: "Transcribed Flowchart Figures (Part 1/2)"
+    quote: "Heterogeneity (Overall): $I^2 = 92.3\\%$, $p = 0.000$"
+    line: "325"
+- id: "metabolic_meta_analysis_considerable_heterogeneity"
+  modality: "AXIOM"
+  priority: 25
+  intent: "assess_post_transplant_disorder_risk"
+  when:
+    all:
+    - param: "i_squared_heterogeneity"
+      op: "gte"
+      value: 75.0
+  then:
+    subject: "patient"
+    predicate: "screening_priority_finding"
+    value: "metabolic_meta_considerable_heterogeneity"
+    confidence: 0.95
+  evidence:
+    section: "Transcribed Flowchart Figures (Part 1/2)"
+    quote: "**Overall** (I-squared = 97.8%, p = 0.000)"
+    line: "341"
+- id: "overall_musculoskeletal_prevalence_benchmark_screening"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "assess_post_transplant_disorder_risk"
+  when:
+    all:
+    - param: "time_since_transplant_months"
+      op: "gt"
+      value: 0
+    none:
+    - param: "age_years"
+      op: "lt"
+      value: 18
+  then:
+    subject: "patient"
+    predicate: "screening_priority_finding"
+    value: "overall_musculoskeletal_prevalence_27_pct"
+    confidence: 0.9
+  evidence:
+    section: "Transcribed Flowchart Figures (Part 1/2)"
+    quote: "| Pooled prevalence of musculoskeletal disorders | 27.2% |"
+    line: "247"
+- id: "overall_metabolic_prevalence_benchmark_screening"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "prioritize_metabolic_screening"
+  when:
+    all:
+    - param: "time_since_transplant_months"
+      op: "gt"
+      value: 0
+    none:
+    - param: "age_years"
+      op: "lt"
+      value: 18
+  then:
+    subject: "patient"
+    predicate: "screening_priority_finding"
+    value: "overall_metabolic_prevalence_38_pct"
+    confidence: 0.9
+  evidence:
+    section: "Transcribed Flowchart Figures (Part 1/2)"
+    quote: "| Pooled prevalence of metabolic disorders | 37.6% |"
+    line: "248"
+- id: "graphical_abstract_most_common_disorders_confirmed"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "assess_post_transplant_disorder_risk"
+  when:
+    all:
+    - param: "time_since_transplant_months"
+      op: "gt"
+      value: 0
+    none:
+    - param: "age_years"
+      op: "lt"
+      value: 18
+  then:
+    subject: "patient"
+    predicate: "screening_priority_finding"
+    value: "low_muscle_strength_hypovitaminosis_d_top_disorders"
+    confidence: 0.9
+  evidence:
+    section: "Transcribed Flowchart Figures (Part 1/2)"
+    quote: "Low muscle strength (64.5%) and hypovitaminosis D (81.8%) were the most\
+      \ common disorders."
+    line: "262"
+- id: "metabolic_disorder_weight_distribution_screening_burden"
+  modality: "DECOMPOSITION"
+  priority: 15
+  intent: "prioritize_metabolic_screening"
+  when:
+    all:
+    - param: "time_since_transplant_months"
       op: "gte"
       value: 0
   then:
     subject: "patient"
-    predicate: "musculoskeletal_disorder_verdict"
-    value: "excluded_pediatric_under_18"
-    confidence: 1.0
+    predicate: "screening_priority_finding"
+    value: "metabolic_disorders_weighted_screening_hierarchy"
+    confidence: 0.9
   evidence:
-    section: "Transcribed Flowchart Figures (Part 1/2)"
-    quote: "Age `< 18 years old`: `n = 14`"
-    line: "286"
-- id: "constraint_nonrenal_transplant_exclusion"
-  modality: "CONSTRAINT"
-  priority: 30
-  intent: "classify_metabolic_disturbance"
+    section: "Transcribed Flowchart Figures (Part 2/2)"
+    quote: "Hypercalcemia | 15.70 (14.50, 17.00) | 15.22 | 7 | Hypophosphatemia |\
+      \ 12.40 (4.30, 31.20) | 13.68 | 4 | Hyperparathyroidism | 47.60 (31.30, 64.50)\
+      \ | 12.99 | 7 | Hyperuricemia | 29.80 (23.80, 36.70) | 14.85 | 5 | Hypovitaminosis\
+      \ D | 81.80 (67.20, 90.80) | 14.01 | 8"
+    line: "334-338"
+- id: "vitamin_d_subtypes_separate_prevalence_benchmarks"
+  modality: "DECOMPOSITION"
+  priority: 15
+  intent: "classify_vitamin_d_status"
+  when:
+    all:
+    - param: "serum_25_hydroxyvitamin_d"
+      op: "lt"
+      value: 30
   then:
     subject: "patient"
-    predicate: "metabolic_disturbance_verdict"
-    value: "excluded_nonrenal_transplant_history"
-    confidence: 1.0
+    predicate: "vitamin_d_classification"
+    value: "hypovitaminosis_d_subtype_benchmark_applies"
+    confidence: 0.9
   evidence:
-    section: "Transcribed Flowchart Figures (Part 1/2)"
-    quote: "Nonrenal transplantation: `n = 25`"
-    line: "288"
-- id: "constraint_ineligible_publication_type_exclusion"
-  modality: "CONSTRAINT"
-  priority: 30
-  intent: "assess_musculoskeletal_disorder_prevalence"
+    section: "Transcribed Flowchart Figures (Part 2/2)"
+    quote: "Vitamin D insufficiency | 44.90 (40.10, 49.70) | 15.02 | 8 | Vitamin D\
+      \ deficiency | 32.90 (23.10, 44.40) | 14.22 | 9"
+    line: "339-340"
+- id: "metabolic_overall_pooled_prevalence_37_pct_forest_plot"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "assess_post_transplant_disorder_risk"
+  when:
+    all:
+    - param: "time_since_transplant_months"
+      op: "gte"
+      value: 0
+    none:
+    - param: "age_years"
+      op: "lt"
+      value: 18
   then:
     subject: "patient"
-    predicate: "musculoskeletal_disorder_verdict"
-    value: "excluded_ineligible_study_design"
-    confidence: 1.0
+    predicate: "metabolic_disorder_risk_alert"
+    value: "overall_metabolic_prevalence_37_58_pct_forest_confirmed"
+    confidence: 0.9
   evidence:
-    section: "Transcribed Flowchart Figures (Part 1/2)"
-    quote: "Ineligible publication types: `n = 35`"
-    line: "287"
+    section: "Transcribed Flowchart Figures (Part 2/2)"
+    quote: "**Overall** (I-squared = 97.8%, p = 0.000) | **37.58 (21.99, 53.17)**\
+      \ | **100.00** | —"
+    line: "341"
+- id: "metabolic_forest_plot_random_effects_model_confirmed"
+  modality: "AXIOM"
+  priority: 25
+  intent: "assess_post_transplant_disorder_risk"
+  when:
+    all:
+    - param: "i_squared_heterogeneity"
+      inRange: "considerable"
+  then:
+    subject: "patient"
+    predicate: "screening_priority_finding"
+    value: "random_effects_model_required_high_heterogeneity"
+    confidence: 0.95
+  evidence:
+    section: "Transcribed Flowchart Figures (Part 2/2)"
+    quote: "**Model / Analysis Note:** Weights are from random effects analysis."
+    line: "343"
+- id: "sarcopenia_risk_nutritional_deficiency_present"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "identify_musculoskeletal_complication_predisposition"
+  when:
+    any:
+    - param: "serum_25_hydroxyvitamin_d"
+      op: "lt"
+      value: 30
+    - param: "physical_activity_level"
+      op: "eq"
+      value: "sedentary"
+    - param: "proteinuria_present"
+      op: "eq"
+      value: true
+    - param: "pth_status"
+      op: "eq"
+      value: "elevated"
+    - param: "hospitalization_duration_days"
+      op: "gt"
+      value: 14
+  then:
+    subject: "patient"
+    predicate: "musculoskeletal_risk_alert"
+    value: "sarcopenia_risk_nutritional_deficiency_present"
+    confidence: 0.85
+  evidence:
+    section: "Discussion (Part 2/3)"
+    quote: "The main risk factors for sarcopenia in kidney transplant recipients are\
+      \ vitamin D deficiency, physical inactivity, prolonged hospitalization, nutritional\
+      \ deficiencies, hyperparathyroidism, and proteinuria [7, 74]."
+    line: "104"

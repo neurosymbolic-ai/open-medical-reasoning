@@ -16,15 +16,15 @@ This repository directory contains the machine-verifiable **neuro-symbolic AI** 
 > [!NOTE]
 > **AI-Generated Content Notice:** All KnowledgeModules, symbolic rules, formulas, ontology triples, summaries, and documentation in this repository are **AI-generated** via automated symbolization of published medical studies and clinical guidelines. Always verify outputs against the authoritative primary publication.
 
-**KnowledgeModuleID:** `16dd37cc-a4f1-3213-aad0-7e5e0ba08c68` · **Slug:** `kidney-transplant-musculoskeletal-metabolic-prevalence-d29ed6dab9` · **Domain:** `medical/renal/kidney_transplantation` · **Document Type:** `research_article` · **PMID:** [38720821](https://pubmed.ncbi.nlm.nih.gov/38720821/) · **DOI:** [10.3389/ti.2024.12312](https://doi.org/10.3389/ti.2024.12312) · **License:** `CC-BY-4.0` · **Status:** `active` · **Review:** `auto_reviewed` · **Extracted:** `2026-12-24T00:47:06.178735396Z` (v2.0.0)
+**KnowledgeModuleID:** `16dd37cc-a4f1-3213-aad0-7e5e0ba08c68` · **Slug:** `kidney-transplant-musculoskeletal-metabolic-prevalence-d29ed6dab9` · **Domain:** `medical/renal/kidney_transplantation` · **Document Type:** `research_article` · **PMID:** [38720821](https://pubmed.ncbi.nlm.nih.gov/38720821/) · **DOI:** [10.3389/ti.2024.12312](https://doi.org/10.3389/ti.2024.12312) · **License:** `CC-BY-4.0` · **Status:** `active` · **Review:** `auto_reviewed` · **Extracted:** `2026-12-25T00:45:07.007952868Z` (v2.0.0)
 
-- **Domains:** `medical/renal/kidney_transplantation` · `medical/endocrine/metabolic_bone_disease` · `medical/musculoskeletal/sarcopenia` · `medical/endocrine/hyperparathyroidism`
+- **Domains:** `medical/renal/kidney_transplantation` · `medical/endocrine/metabolic_bone_disease` · `medical/musculoskeletal/sarcopenia` · `medical/endocrine/vitamin_d_deficiency`
 - **Domain Classifications:** **schemaOrg:** `https://schema.org/Renal`, `https://schema.org/Endocrine`, `https://schema.org/Musculoskeletal`, `https://schema.org/Surgical` · **mesh:** `http://id.nlm.nih.gov/mesh/D016030`, `http://id.nlm.nih.gov/mesh/D009140`, `http://id.nlm.nih.gov/mesh/D008659`
-- **Keywords:** `kidney transplant` · `musculoskeletal disorders` · `metabolic disorders` · `prevalence` · `vitamin D deficiency` · `hyperparathyroidism` · `osteopenia` · `sarcopenia` · `bone mineral density` · `post-transplant complications`
+- **Keywords:** `kidney transplant` · `musculoskeletal disorders` · `metabolic disorders` · `prevalence` · `hypovitaminosis D` · `hyperparathyroidism` · `osteopenia` · `sarcopenia` · `bone mineral density` · `hyperuricemia` · `post-transplant complications` · `meta-analysis`
 
-> Meta-analysis of 38 studies (n=21,879) showing pooled prevalence of musculoskeletal disorders (27.2%) and metabolic disorders (37.6%) in kidney transplant recipients, with hypovitaminosis D (81.8%), low muscle strength (64.5%), and hyperparathyroidism (47.6%) as most common.
+> Meta-analysis of 38 studies (n=21,879) reporting pooled prevalence of musculoskeletal (27.2%) and metabolic (37.6%) disorders in kidney transplant recipients, with hypovitaminosis D (81.8%), low muscle strength (64.5%), and hyperparathyroidism (47.6%) most common.
 
-Systematic review and meta-analysis of 38 studies (n=21,879 kidney transplant recipients) quantifying pooled prevalence of musculoskeletal disorders (low muscle strength 64.5%, femoral osteopenia 42.6%, sarcopenia 23.6%) and metabolic disorders (hypovitaminosis D 81.8%, hyperparathyroidism 47.6%, hyperuricemia 29.8%). Establishes diagnostic thresholds for vitamin D status (insufficiency 15-30 ng/mL, deficiency <15 ng/mL) and temporal patterns of post-transplant metabolic derangements including glucocorticoid-driven BMD loss peaking at 6 months.
+Systematic review and meta-analysis of 38 observational studies (21,879 kidney transplant recipients) establishing pooled prevalence estimates for musculoskeletal disorders (overall 27.2%) and metabolic disorders (overall 37.6%). Key findings include hypovitaminosis D at 81.8% (cutoff: 25-hydroxyvitamin D <30 ng/mL), low muscle strength at 64.5%, hyperparathyroidism at 47.6%, femoral osteopenia at 42.6%, and hyperuricemia at 29.8%. These prevalence benchmarks inform screening priorities, monitoring timelines, and risk stratification in post-transplant care.
 
 ## Run & Reproduce Locally
 
@@ -37,11 +37,11 @@ This neuro-symbolic AI study and its underlying knowledge module are indexed on 
 
 ### Verification Summary
 
-- **Verification Gate:** **VERIFIED** (`16/16` simulation tests passed · `1572` ontology triples · `45` symbolic rules)
+- **Verification Gate:** **VERIFIED** (`28/28` simulation tests passed · `1370` ontology triples · `68` symbolic rules)
 
 ## Neuro-Symbolic AI Execution in YPipe
 
-This systematic review and meta-analysis quantifies the burden of musculoskeletal and metabolic complications in kidney transplant recipients across 38 observational studies. Pooled prevalence estimates establish that hypovitaminosis D affects 81.8% of patients, low muscle strength 64.5%, and hyperparathyroidism 47.6%, with significant heterogeneity (I² >90%) reflecting variability in transplant timing, immunosuppressive regimens, and geographic distribution. These findings support targeted screening protocols for bone mineral density, vitamin D status, and muscle function in post-transplant care.
+This systematic review and meta-analysis quantifies the burden of musculoskeletal and metabolic complications in adult kidney transplant recipients across 38 observational studies encompassing 21,879 patients. Pooled prevalence estimates using DerSimonian-Laird random-effects models establish benchmark rates for hypovitaminosis D (81.8%), low muscle strength (64.5%), hyperparathyroidism (47.6%), femoral osteopenia (42.6%), and other disorders, providing evidence-based targets for post-transplant screening and monitoring protocols.
 
 Unlike prompt-only RAG pipelines that approximate numeric cutoffs and multi-condition exclusions with token probabilities, **[YPipe](https://ypipe.com)** (*The Sovereign AI Platform*) executes this KnowledgeModule neuro-symbolically:
 
@@ -64,256 +64,339 @@ Download **[YPipe Free (macOS, Windows, Linux)](https://ypipe.com/download)** or
 
 Use these example prompts in **[YPipe](https://ypipe.com)** (`YAgent` or `SmartPipes`) with `kidney-transplant-musculoskeletal-metabolic-prevalence-d29ed6dab9.knowledgemodule.ypipe` loaded to test deterministic rule firing and verbatim source citations:
 
-### 1. Classify Metabolic Disturbance
+### 1. Assess Post Transplant Disorder Risk
 
 ```text
-A 52-year-old kidney transplant recipient presents for routine follow-up 14 months after transplantation. Pre-transplant dialysis duration was 48 months. Laboratory results show: serum 25-hydroxyvitamin D 12 ng/mL, intact PTH 80 pg/mL, serum calcium 9.5 mg/dL, serum phosphate 3.2 mg/dL, serum uric acid 8.5 mg/dL. DXA T-scores: lumbar -1.3, femoral -1.8. Handgrip strength 22 kg, lean mass index 6.8 kg/m². No fracture history. Current glucocorticoid dose 5 mg/day prednisone equivalent.
+A research team is evaluating the methodological quality of two studies included in the meta-analysis. Study A is a cross-sectional prevalence study with a JBI checklist score of 9 out of 9. Study B is a longitudinal cohort study with a JBI checklist score of 5 out of 11. Classify the risk of bias for each study and identify which JBI tool was applied.
 ```
 
-### 2. Stage Bone Mineral Density Status
+### 2. Classify Vitamin D Status
 
 ```text
-A 52-year-old kidney transplant recipient presents 4 months after transplantation. Current prednisone dose is 15 mg/day. DXA scan shows a lumbar T-score of -1.8 and a femoral neck T-score of -2.7. Serum calcium is 9.5 mg/dL, serum PTH is 45 pg/mL, and serum 25-hydroxyvitamin D is 22 ng/mL. The patient has no prior fracture history and was on dialysis for 24 months before transplant.
+Evaluate patient with pth status elevated, serum 25 hydroxyvitamin d 18 ng/mL, serum calcium 9.5 mg/dL, serum phosphorus 3.8 mg/dL, serum uric acid 8.2 mg/dL, bmd t score lumbar -1.8, bmd t score femoral -2.1, age years 52 years, glucocorticoid current use present, time since transplant months 12 months.
 ```
 
-### 3. Route Post Transplant Monitoring
+### 3. Evaluate Bone Mineral Density Status
 
 ```text
-A 52-year-old kidney transplant recipient presents 4 months post-transplant. Labs show serum 25-hydroxyvitamin D of 12 ng/mL, serum PTH of 88 pg/mL, and serum uric acid of 8.2 mg/dL. Serum calcium is 9.1 mg/dL (normal), serum phosphate is 3.5 mg/dL (normal). DXA T-scores: lumbar -0.8, femoral -0.9. Grip strength is 28 kg, lean mass index is 8.1 kg/m². No fracture history. Glucocorticoid dose is 10 mg/day prednisone equivalent. Pre-transplant dialysis duration was 42 months.
+Evaluate patient with time since transplant months 6 months, age years 52 years, glucocorticoid current use present, bmd t score lumbar -1.8, bmd t score femoral -2.1, serum 25 hydroxyvitamin d 18 ng/mL, serum calcium 9.5 mg/dL, serum phosphorus 3.5 mg/dL, serum uric acid 5.8 mg/dL, pth status normal, physical activity level physically active, no proteinuria present, transplant time horizon within first year.
 ```
 
-### 4. Classify Metabolic Disturbance — Vitamin D Insufficiency Present
+### 4. Prioritize Metabolic Screening
 
 ```text
-A 44-year-old patient who received a combined liver-kidney transplant 8 months ago presents with abnormal metabolic labs: serum 25-hydroxyvitamin D 18 ng/mL, intact PTH 75 pg/mL, serum calcium 10.8 mg/dL, serum phosphate 2.5 mg/dL, serum uric acid 9.0 mg/dL. The patient has a documented history of prior liver transplantation before the kidney transplant. No fracture history. Glucocorticoid dose 7.5 mg/day.
+Evaluate patient with time since transplant months 18 months, serum 25 hydroxyvitamin d 12 ng/mL, pth status elevated, serum uric acid 8.5 mg/dL, serum calcium 9.8 mg/dL, serum phosphorus 3.2 mg/dL, age years 52 years, no glucocorticoid current use, bmd t score lumbar -1.5, bmd t score femoral -1.8.
 ```
 
 ## Diagnoses & Clinical Classifications
 
 | Condition / Classification | Role | Criteria & Threshold Summary | Key Parameters | Verified Codes |
 | --- | --- | --- | --- | --- |
-| **Low Muscle Strength** (`low_muscle_strength`) | `primary` | Identified as the most common musculoskeletal disorder in kidney transplant recipients with pooled prevalence of 64.5% (95% CI: 43.1-81.3). | `muscle_strength_grip_kg` | — |
-| **Femoral Osteopenia** (`femoral_osteopenia`) | `primary` | One of the most common musculoskeletal disorders identified; reduced bone mineral density at femoral site with T-score between -1.0 and -2.5. | `bmd_t_score_femoral` | — |
-| **Low Muscle Mass** (`low_muscle_mass`) | `primary` | Among the most common musculoskeletal disorders in kidney transplant recipients with pooled prevalence of 39.5% (95% CI: 20.3-62.6). | `lean_mass_index` | — |
-| **Hypovitaminosis D** (`hypovitaminosis_d`) | `primary` | Most prevalent metabolic disorder with pooled prevalence of 81.8% (95% CI: 67.2-90.8); defined as serum calcidiol <30 ng/mL encompassing both insufficiency (15-30 ng/mL) and deficiency (<15 ng/mL). | `serum_25oh_vitamin_d` | — |
-| **Hyperparathyroidism** (`hyperparathyroidism`) | `primary` | Among the most common metabolic disorders in kidney transplant recipients with pooled prevalence of 47.6% (95% CI: 31.3-64.5). | `serum_pth`, `serum_calcium`, `serum_25oh_vitamin_d`, `months_on_dialysis_prior` | — |
-| **Hyperuricemia** (`hyperuricemia`) | `primary` | Among the most common metabolic disorders with pooled prevalence of 29.8% (95% CI: 23.8-36.7); associated with gout risk. | `serum_uric_acid` | — |
-| **Sarcopenia** (`sarcopenia`) | `primary` | Combination of low muscle strength and low muscle mass; no universal diagnostic criteria exist for kidney transplant recipients; occurrence estimated at younger age compared to general population. | `muscle_strength_grip_kg`, `lean_mass_index`, `serum_25oh_vitamin_d`, `serum_pth` | — |
-| **Osteopenia** (`osteopenia`) | `primary` | Bone mineral density T-score between -1.0 and -2.5 by DXA; assessed separately in lumbar and femoral areas; most frequent in first 6-12 months after transplantation. | `bmd_t_score_lumbar`, `bmd_t_score_femoral`, `glucocorticoid_dose`, `months_since_transplant` | `mesh:D018488`, `icd10:M85.8`, `sctid:312894000`, `wd:Q1367706` |
-| **Osteoporosis** (`osteoporosis`) | `primary` | Bone mineral density T-score ≤-2.5 by DXA; considered more severe pathology than osteopenia; prevalence 13.8% lumbar and 19.2% femoral in transplant recipients. | `bmd_t_score_lumbar`, `bmd_t_score_femoral`, `glucocorticoid_dose`, `months_since_transplant` | — |
-| **Post-Transplant Fractures** (`fractures_post_transplant`) | `complication` | Fragility fractures occurring after kidney transplantation; approximately 22.5% incidence in first 5 years; hip, ankle, and foot fractures most common. | `fracture_history`, `bmd_t_score_lumbar`, `bmd_t_score_femoral` | — |
-| **Gout** (`gout`) | `primary` | Arthritis caused by deposition of uric acid crystals in joints causing pain and inflammation; main cause is hyperuricemia; prevalence 2%-28% in transplant recipients. | `serum_uric_acid` | — |
-| **Hypercalcemia** (`hypercalcemia`) | `primary` | Elevated serum calcium; reported in 5%-15% of transplanted population; more common at 3-6 months especially with higher PTH levels; consequence rather than cause of BMD loss. | `serum_calcium`, `serum_pth`, `months_since_transplant` | — |
-| **Hypophosphatemia** (`hypophosphatemia`) | `primary` | Low serum phosphate; occurs in ~50% of transplant recipients during first 3 months; stabilizes after 6-12 months; associated with decreased osteoblast activity and deficient bone mineralization. | `serum_phosphate`, `serum_pth`, `fgf23_level` | — |
-| **Vitamin D Insufficiency** (`vitamin_d_insufficiency`) | `subtype` | Serum calcidiol level between 15 and 30 ng/mL; pooled prevalence 44.9% in kidney transplant recipients. | `serum_25oh_vitamin_d` | — |
-| **Vitamin D Deficiency** (`vitamin_d_deficiency`) | `subtype` | Serum calcidiol level <15 ng/mL; pooled prevalence 32.9% in kidney transplant recipients; associated with lower transplant tolerance, worsening infections, and BMD upset. | `serum_25oh_vitamin_d` | — |
-| **Osteopenia (Lumbar Area)** (`osteopenia_lumbar`) | `primary` | Bone mineral density T-score between -1.0 and -2.5 at lumbar spine by DXA; less severe than osteoporosis. | `bmd_t_score_lumbar` | — |
-| **Osteopenia (Femoral Area)** (`osteopenia_femoral`) | `primary` | Bone mineral density T-score between -1.0 and -2.5 at femoral neck or total hip by DXA. | `bmd_t_score_femoral` | — |
-| **Osteoporosis (Lumbar Area)** (`osteoporosis_lumbar`) | `primary` | Bone mineral density T-score ≤ -2.5 at lumbar spine by DXA; more severe BMD loss than osteopenia. | `bmd_t_score_lumbar` | — |
-| **Osteoporosis (Femoral Area)** (`osteoporosis_femoral`) | `primary` | Bone mineral density T-score ≤ -2.5 at femoral neck or total hip by DXA. | `bmd_t_score_femoral` | — |
-| **Post-Transplant Fracture** (`fracture_post_transplant`) | `complication` | Fragility fracture occurring after kidney transplantation; hip, ankle, and foot fractures most common; associated with increased hospitalization and mortality. | `fracture_history`, `bmd_t_score_lumbar`, `bmd_t_score_femoral` | — |
-| **Gout (Post-Transplant)** (`gout_post_transplant`) | `primary` | Arthritis caused by uric acid crystal deposition in joints following kidney transplantation; associated with hyperuricemia. | `serum_uric_acid` | — |
-| **Hypercalcemia (Post-Transplant)** (`hypercalcemia_post_transplant`) | `primary` | Elevated serum calcium concentration after kidney transplantation; consequence rather than cause of BMD loss; more common at 3–6 months post-transplant. | `serum_calcium`, `serum_pth`, `months_since_transplant` | — |
-| **Hypophosphatemia (Post-Transplant)** (`hypophosphatemia_post_transplant`) | `primary` | Low serum phosphate concentration after kidney transplantation; occurs in ~50% of recipients during first 3 months; associated with decreased osteoblast activity and deficient bone mineralization. | `serum_phosphate`, `months_since_transplant` | — |
-| **Hyperparathyroidism (Post-Transplant)** (`hyperparathyroidism_post_transplant`) | `primary` | Elevated parathyroid hormone levels persisting after kidney transplantation; may develop due to high pre-transplant PTH, prolonged renal disease, parathyroid hyperplasia, or vitamin D decrease; high PTH found in 30%–60% of patients 1 year post-transplant. | `serum_pth`, `months_since_transplant`, `months_on_dialysis_prior` | — |
-| **Hyperuricemia (Post-Transplant)** (`hyperuricemia_post_transplant`) | `primary` | Elevated serum uric acid after kidney transplantation; main cause of gout; prevalence range 10%–84% reported in literature. | `serum_uric_acid` | — |
-| **Hypovitaminosis D (Post-Transplant)** (`hypovitaminosis_d_post_transplant`) | `primary` | Serum calcidiol level < 30 ng/mL after kidney transplantation; encompasses both vitamin D insufficiency (15–30 ng/mL) and vitamin D deficiency (< 15 ng/mL); associated with immunosuppressive therapy, residual renal function, malabsorption, poor diet, or reduced sunlight exposure. | `serum_25oh_vitamin_d`, `months_since_transplant` | — |
-| **Post-Transplant Fracture** (`post_transplant_fracture`) | `complication` | Fragility fracture occurring after kidney transplantation, associated with bone mineral density loss, muscle weakness, and metabolic disturbances. | `fracture_history`, `bmd_t_score_lumbar`, `bmd_t_score_femoral` | — |
+| **Hypovitaminosis D** (`hypovitaminosis_d`) | `primary` | Serum calcidiol (25-hydroxyvitamin D) level below 30 ng/mL; encompasses both vitamin D insufficiency (15–30 ng/mL) and vitamin D deficiency (<15 ng/mL). Most prevalent metabolic disorder in kidney transplant recipients at 81.8% pooled prevalence. | `serum_25_hydroxyvitamin_d` | `mesh:D014808` |
+| **Hyperparathyroidism** (`hyperparathyroidism`) | `primary` | Elevated parathyroid hormone levels post-transplantation; second most common metabolic disorder with 47.6% pooled prevalence in kidney transplant recipients. | `pth_status`, `serum_calcium`, `serum_phosphorus` | `mesh:D006961`, `wd:Q1344835` |
+| **Hyperuricemia** (`hyperuricemia`) | `primary` | Elevated serum uric acid levels; third most common metabolic disorder with 29.8% pooled prevalence in kidney transplant recipients. | `serum_uric_acid` | — |
+| **Low Muscle Strength** (`low_muscle_strength`) | `primary` | Reduced muscle strength measured by dynamometry; most common musculoskeletal disorder with 64.5% pooled prevalence in kidney transplant recipients. | — | `mesh:D053580` |
+| **Femoral Osteopenia** (`femoral_osteopenia`) | `primary` | Bone mineral density T-score between -1.0 and -2.5 at the femoral site; 42.6% pooled prevalence in kidney transplant recipients. | `bmd_t_score_femoral` | `mesh:D001851` |
+| **Low Muscle Mass** (`low_muscle_mass`) | `primary` | Reduced muscle mass measured by imaging or anthropometry; 39.5% pooled prevalence in kidney transplant recipients. | — | — |
+| **Sarcopenia** (`sarcopenia`) | `subtype` | Combined syndrome of low muscle strength and/or low muscle mass; 23.6% pooled prevalence in kidney transplant recipients. | `serum_25_hydroxyvitamin_d`, `physical_activity_level`, `hospitalization_duration_days`, `proteinuria_present` | — |
+| **Hypercalcemia** (`hypercalcemia`) | `primary` | Elevated serum calcium levels post-transplantation; 15.7% pooled prevalence in kidney transplant recipients. | `serum_calcium` | — |
+| **Hypophosphatemia** (`hypophosphatemia`) | `primary` | Low serum phosphorus levels post-transplantation; 12.4% pooled prevalence in kidney transplant recipients. | `serum_phosphorus` | — |
+| **Post-Transplant Fractures** (`fractures_post_transplant`) | `complication` | Bone fractures occurring after kidney transplantation; 13.1% pooled prevalence. Associated with increased hospitalization and mortality. | `bmd_t_score_lumbar`, `bmd_t_score_femoral` | `mesh:D011183` |
+| **Gout** (`gout_post_transplant`) | `complication` | Inflammatory arthritis due to uric acid crystal deposition in joints after kidney transplantation; 15.4% pooled prevalence. | `serum_uric_acid`, `time_since_transplant_months` | `wd:Q133087` |
+| **Lumbar Osteopenia** (`lumbar_osteopenia`) | `primary` | Bone mineral density T-score between -1.0 and -2.5 at the lumbar spine; 30.7% pooled prevalence in kidney transplant recipients. | `bmd_t_score_lumbar` | `mesh:D001851` |
+| **Lumbar Osteoporosis** (`lumbar_osteoporosis`) | `primary` | Bone mineral density T-score ≤ -2.5 at the lumbar spine; 13.8% pooled prevalence in kidney transplant recipients. | `bmd_t_score_lumbar` | — |
+| **Femoral Osteoporosis** (`femoral_osteoporosis`) | `primary` | Bone mineral density T-score ≤ -2.5 at the femoral neck or total hip; 19.2% pooled prevalence in kidney transplant recipients. | `bmd_t_score_femoral` | — |
+| **Hypercalcemia in Kidney Transplant Recipients** (`hypercalcemia_post_transplant`) | `complication` | Elevated serum calcium levels occurring after kidney transplantation, reported in 5-15% of transplanted population, most common at 3-6 months post-transplant, associated with higher blood PTH levels. | `serum_calcium`, `pth_status`, `time_since_transplant_months` | — |
+| **Hypophosphatemia in Kidney Transplant Recipients** (`hypophosphatemia_post_transplant`) | `complication` | Low serum phosphorus levels after transplantation, common during first 3 months, occurs in ~50% of transplant recipients, stabilizes after 6-12 months, associated with decreased osteoblast activity and deficient bone mineralization. | `serum_phosphorus`, `pth_status`, `time_since_transplant_months` | — |
+| **Hyperparathyroidism in Kidney Transplant Recipients** (`hyperparathyroidism_post_transplant`) | `complication` | Elevated PTH levels persisting after transplantation due to high pre-transplant PTH, prolonged renal disease/dialysis, parathyroid gland hyperplasia, or decreased vitamin D. High PTH found in 30-60% of patients 1 year post-transplant. | `pth_status`, `serum_25_hydroxyvitamin_d`, `time_since_transplant_months` | — |
+| **Hypovitaminosis D in Kidney Transplant Recipients** (`hypovitaminosis_d_post_transplant`) | `complication` | Serum calcidiol <30 ng/mL post-transplantation, associated with immunosuppressive therapy, residual renal function, malabsorption, poor diet, or reduced sunlight exposure. Prevalence 78% at 3rd month post-transplant. | `serum_25_hydroxyvitamin_d`, `time_since_transplant_months` | — |
+| **Hyperuricemia in Kidney Transplant Recipients** (`hyperuricemia_post_transplant`) | `complication` | Elevated serum uric acid after renal transplantation, prevalence ranging 10-84%, main cause of gout in transplant recipients. | `serum_uric_acid` | — |
+| **Osteopenia in Kidney Transplant Recipients** (`osteopenia_post_transplant`) | `complication` | BMD T-score between -1.0 and -2.5, occurring most frequently in first 6-12 months after transplantation, driven primarily by glucocorticoid treatment which inhibits bone tissue formation and increases osteoclast activity. | `bmd_t_score_lumbar`, `bmd_t_score_femoral`, `glucocorticoid_current_use`, `time_since_transplant_months` | — |
+| **Osteoporosis in Kidney Transplant Recipients** (`osteoporosis_post_transplant`) | `complication` | BMD T-score ≤ -2.5, more severe than osteopenia, greatest loss of BMD in first 6 months post-transplantation, presence found in 17-49% (lumbar) and 11-56% (femoral) of kidney transplant recipients. | `bmd_t_score_lumbar`, `bmd_t_score_femoral`, `glucocorticoid_current_use`, `time_since_transplant_months` | — |
+| **Sarcopenia in Kidney Transplant Recipients** (`sarcopenia_post_transplant`) | `complication` | Reduction in muscle strength and muscle mass, associated with increased risk of falls, physical disability, lower quality of life, greater morbidity and mortality. Risk factors include vitamin D deficiency, physical inactivity, prolonged hospitalization, nutritional deficiencies, hyperparathyroidism, and proteinuria. | `serum_25_hydroxyvitamin_d`, `physical_activity_level`, `hospitalization_duration_days`, `proteinuria_present`, `pth_status` | — |
+| **Fracture in Kidney Transplant Recipients** (`post_transplant_fracture`) | `complication` | Main consequence of BMD loss, approximately 22.5% of patients suffer at least one fracture in first 5 years post-transplantation, incidence 4 times higher than general population. Hip, ankle, and foot fractures most common. | `bmd_t_score_lumbar`, `bmd_t_score_femoral`, `age_years`, `physical_activity_level` | `mesh:D011183` |
+| **Low Muscle Strength Post-Kidney Transplantation** (`low_muscle_strength_post_transplant`) | `subtype` | Component of sarcopenia characterized by reduced grip strength or other muscle strength measures below established cutoffs. Most common musculoskeletal disorder in kidney transplant recipients per this meta-analysis. | — | — |
+| **Low Muscle Mass Post-Kidney Transplantation** (`low_muscle_mass_post_transplant`) | `subtype` | Component of sarcopenia characterized by reduced appendicular lean mass measured by DXA or BIA below sex-specific cutoffs. | — | — |
+| **Osteopenia at Lumbar Spine** (`osteopenia_lumbar`) | `primary` | Bone mineral density T-score between -1.0 and -2.5 at the lumbar spine by DXA. Occurs most frequently in the first 6-12 months after transplantation due to glucocorticoid use and metabolic disturbances. | `bmd_t_score_lumbar`, `glucocorticoid_current_use`, `time_since_transplant_months` | — |
+| **Osteopenia at Femoral Area** (`osteopenia_femoral`) | `primary` | Bone mineral density T-score between -1.0 and -2.5 at the femoral neck or total hip by DXA. Prevalence higher than lumbar osteopenia in transplant recipients. | `bmd_t_score_femoral`, `glucocorticoid_current_use`, `time_since_transplant_months` | — |
+| **Osteoporosis at Lumbar Spine** (`osteoporosis_lumbar`) | `primary` | Bone mineral density T-score ≤ -2.5 at the lumbar spine by DXA. More severe pathology than osteopenia; greatest loss of BMD occurs in the first 6 months post-transplantation. | `bmd_t_score_lumbar`, `glucocorticoid_current_use`, `time_since_transplant_months` | — |
+| **Osteoporosis at Femoral Area** (`osteoporosis_femoral`) | `primary` | Bone mineral density T-score ≤ -2.5 at the femoral neck or total hip by DXA. | `bmd_t_score_femoral`, `glucocorticoid_current_use`, `time_since_transplant_months` | — |
+| **Vitamin D Insufficiency** (`vitamin_d_insufficiency`) | `subtype` | Serum 25-hydroxyvitamin D (calcidiol) between 15 and 30 ng/mL. | `serum_25_hydroxyvitamin_d` | — |
+| **Vitamin D Deficiency** (`vitamin_d_deficiency`) | `subtype` | Serum 25-hydroxyvitamin D (calcidiol) less than 15 ng/mL. Present in ~30% of operated patients. Associated with lower transplant tolerance, worsening infections, and upset in BMD. | `serum_25_hydroxyvitamin_d` | `mesh:D014808`, `icd10:E55`, `wd:Q4138762` |
+| **Post-Transplant Fracture Risk** (`post_transplant_fracture_risk`) | `complication` | Main consequence of BMD loss. Approximately 22.5% of patients suffer at least one fracture in the first 5 years after transplantation, incidence 4 times higher than general population. Hip, ankle, and foot fractures are most common. Risk factors include advanced age, loss of muscle mass, reduced physical activity, osteopenia, osteoporosis, and sarcopenia. | `bmd_t_score_lumbar`, `bmd_t_score_femoral`, `age_years`, `physical_activity_level` | — |
+| **Sarcopenia Risk in Kidney Transplant Recipients** (`sarcopenia_kt_risk`) | `primary` | Loss of muscle mass and muscle strength associated with increased risk of falls, physical disability, lower quality of life, and greater morbidity and mortality. Main risk factors: vitamin D deficiency, physical inactivity, prolonged hospitalization, nutritional deficiencies, hyperparathyroidism, and proteinuria. No universal diagnostic criteria exist. Occurs at younger age in KT recipients compared to general population. | `serum_25_hydroxyvitamin_d`, `physical_activity_level`, `hospitalization_duration_days`, `pth_status`, `proteinuria_present` | — |
+| **Osteoporosis** (`osteoporosis`) | `primary` | BMD T-score ≤ -2.5 at lumbar spine or femoral neck by DXA; more severe than osteopenia; most frequent in first 6–12 months post-transplantation. | `bmd_t_score_lumbar`, `bmd_t_score_femoral` | `mesh:D010024`, `sctid:64859006`, `wd:Q165328` |
+| **Osteopenia** (`osteopenia`) | `primary` | BMD T-score between -1.0 and -2.5 at lumbar spine or femoral neck by DXA. | `bmd_t_score_lumbar`, `bmd_t_score_femoral` | `mesh:D018488`, `icd10:M85.8`, `sctid:312894000`, `wd:Q1367706` |
+| **Gout** (`gout`) | `complication` | Arthritis caused by uric acid crystal deposition in joints; main cause is hyperuricemia; prevalence 2%–28% in transplant recipients. | `serum_uric_acid` | `wd:Q133087` |
 
 ## Parameters, Ranges & Deterministic Formulas
 
 | Parameter | Type & Unit | Ranges / Enum / Formula | Description |
 | --- | --- | --- | --- |
-| `months_since_transplant` | number (months) | — | Time elapsed since kidney transplantation surgery; greatest BMD loss occurs in first 6 months, metabolic disturbances stabilize by 6-12 months. |
-| `serum_calcium` | number (mg/dL) | `low`: [5.0, 8.5), `normal`: [8.5, 10.2), `elevated`: [10.2, 25.0); Enum: `low`, `normal`, `elevated` | Measured concentration of calcium in serum; elevated levels (hypercalcemia) common after kidney transplantation due to PTH-mediated bone resorption and increased intestinal absorption. |
-| `serum_pth` | number (pg/mL) | `low`: [0.0, 15.0), `normal`: [15.0, 65.0), `elevated`: [65.0, 1000.0); Enum: `low`, `normal`, `elevated` | Parathyroid hormone level indicating glandular activity; high PTH levels can persist in 30%-60% of patients 1 year after transplantation and drive hypercalcemia and hypophosphatemia. |
-| `serum_25oh_vitamin_d` | number (ng/mL) | `deficient`: [0.0, 15.0), `insufficient`: [15.0, 30.0), `sufficient`: [30.0, 100.0); Enum: `deficient`, `insufficient`, `sufficient` | Calcidiol (25-hydroxyvitamin D) level measuring vitamin D stores; hypovitaminosis D defined as <30 ng/mL encompassing both insufficiency and deficiency subtypes. |
-| `serum_phosphate` | number (mg/dL) | `low`: [0.5, 2.7), `normal`: [2.7, 4.5), `high`: [4.5, 10.0); Enum: `low`, `normal`, `high` | Inorganic phosphate concentration in blood; hypophosphatemia common during first 3 months post-transplantation due to PTH and FGF-23 mediated renal phosphorus wasting. |
-| `serum_uric_acid` | number (mg/dL) | `low`: [1.0, 3.5), `normal`: [3.5, 7.0), `elevated`: [7.0, 15.0); Enum: `low`, `normal`, `elevated` | Uric acid level associated with gout risk; hyperuricemia prevalence reaches 10%-84% after renal transplantation. |
-| `bmd_t_score_lumbar` | number | `severe_osteoporosis`: [-10.0, -4.0), `osteoporosis`: [-4.0, -2.5), `osteopenia`: [-2.5, -1.0), `normal`: [-1.0, 10.0); Enum: `severe_osteoporosis`, `osteoporosis`, `osteopenia`, `normal` | T-score from DXA scan at lumbar spine measuring bone mineral density relative to young adult reference; negative values indicate bone loss with osteoporosis at ≤-2.5 and osteopenia between -2.5 and -1.0. |
-| `bmd_t_score_femoral` | number | `severe_osteoporosis`: [-10.0, -4.0), `osteoporosis`: [-4.0, -2.5), `osteopenia`: [-2.5, -1.0), `normal`: [-1.0, 10.0); Enum: `severe_osteoporosis`, `osteoporosis`, `osteopenia`, `normal` | T-score from DXA scan at femoral neck or total hip; used to stage osteopenia versus osteoporosis in the femoral region. |
-| `muscle_strength_grip_kg` | number (kg) | — | Handgrip dynamometry measurement of muscle strength; low muscle strength is the most common musculoskeletal disorder in kidney transplant recipients (pooled prevalence 64.5%). |
-| `lean_mass_index` | number (kg/m²) | — | Lean soft tissue index adjusted for height; low muscle mass (pooled prevalence 39.5%) is a component of sarcopenia in transplant recipients. |
-| `fracture_history` | string | Enum: `none`, `single_fracture`, `multiple_fractures` | Record of fragility fractures since transplantation; approximately 22.5% of patients suffer at least one fracture in the first 5 years post-transplant. |
-| `glucocorticoid_dose` | number (mg/day) | — | Current daily prednisone or equivalent glucocorticoid dose; main underlying factor for BMD loss via inhibition of bone formation and increased osteoclast activity. |
-| `months_on_dialysis_prior` | number (months) | — | Duration of dialysis treatment before transplantation; prolonged period contributes to persistent hyperparathyroidism. |
+| `time_since_transplant_months` | number (months) | — | Elapsed time in months since kidney transplantation surgery. |
+| `serum_25_hydroxyvitamin_d` | number (ng/mL) | `deficient`: [0.0, 15.0), `insufficient`: [15.0, 30.0), `replete`: [30.0, 100.0); Enum: `deficient`, `insufficient`, `replete` | Serum concentration of 25-hydroxyvitamin D (calcidiol), the primary circulating form used to assess vitamin D status. |
+| `serum_calcium` | number (mg/dL) | `low`: [0.0, 8.5), `normal`: [8.5, 10.2), `elevated`: [10.2, 25.0); Enum: `low`, `normal`, `elevated` | Total serum calcium concentration measured in the laboratory, relevant to hypercalcemia assessment post-transplant. |
+| `serum_phosphorus` | number (mg/dL) | `low`: [0.0, 2.7), `normal`: [2.7, 4.5), `high`: [4.5, 25.0); Enum: `low`, `normal`, `high` | Serum inorganic phosphorus concentration relevant to hypophosphatemia assessment post-transplant. |
+| `serum_uric_acid` | number (mg/dL) | `low`: [0.0, 3.5), `normal`: [3.5, 7.0), `elevated`: [7.0, 25.0); Enum: `low`, `normal`, `elevated` | Serum uric acid concentration relevant to hyperuricemia and gout risk assessment in kidney transplant recipients. |
+| `pth_status` | string | Enum: `suppressed`, `normal`, `elevated` | Categorical parathyroid hormone status reflecting adequacy of PTH regulation post-transplantation. |
+| `bmd_t_score_lumbar` | number | `osteoporosis`: [-10.0, -2.5), `osteopenia`: [-2.5, -1.0), `normal`: [-1.0, 10.0); Enum: `osteoporosis`, `osteopenia`, `normal` | Bone mineral density T-score at the lumbar spine measured by DXA. |
+| `bmd_t_score_femoral` | number | `osteoporosis`: [-10.0, -2.5), `osteopenia`: [-2.5, -1.0), `normal`: [-1.0, 10.0); Enum: `osteoporosis`, `osteopenia`, `normal` | Bone mineral density T-score at the femoral neck or total hip measured by DXA. |
+| `age_years` | number (years) | — | Patient age in years at the time of assessment. |
+| `transplant_time_horizon` | string | Enum: `within_first_year`, `beyond_first_year` | Broad temporal phase post-transplantation used to guide monitoring intensity. |
+| `glucocorticoid_current_use` | boolean | — | Whether the patient is currently receiving glucocorticoid immunosuppressive therapy. |
+| `physical_activity_level` | string | Enum: `sedentary`, `moderately_active`, `physically_active` | Self-reported or assessed physical activity level relevant to sarcopenia and fracture risk. |
+| `proteinuria_present` | boolean | — | Presence of clinically significant proteinuria as a risk factor for sarcopenia in transplant recipients. |
+| `hospitalization_duration_days` | number (days) | — | Cumulative or recent prolonged hospitalization duration as a sarcopenia risk factor. |
+| `study_quality_score` | number (points) | `high_risk_of_bias`: [0.0, 4.0), `moderate_risk_of_bias`: [4.0, 7.0), `low_risk_of_bias`: [7.0, 12.0); Enum: `high_risk_of_bias`, `moderate_risk_of_bias`, `low_risk_of_bias` | Aggregate score from the Joanna Briggs Institute (JBI) checklist applied to an individual study, ranging from 0 to 9 (cross-sectional prevalence studies) or 0 to 11 (longitudinal cohort studies). Used to classify risk of bias. |
+| `study_design_type` | string | Enum: `cross_sectional`, `longitudinal_cohort` | Design classification of the included observational study as reported in the systematic review. |
+| `i_squared_heterogeneity` | number (%) | `not_important`: [0.0, 30.0), `moderate`: [30.0, 50.0), `substantial`: [50.0, 75.0), `considerable`: [75.0, 100.0); Enum: `not_important`, `moderate`, `substantial`, `considerable` | I² statistic quantifying the percentage of total variation across studies that is due to heterogeneity rather than chance, as defined in the source text with explicit threshold bands. |
 
 ## Extracted Symbolic Rules & Evidence Provenance
 
-- **`axiom_musculoskeletal_disorder_scope`** (`AXIOM`, priority `28`) → `musculoskeletal_disorder_verdict = present` — **✓ Approved (1):** YPipe Auto-Review
+- **`exclude_non_renal_transplant_history`** (`CONSTRAINT`, priority `30`) → `metabolic_disorder_risk_alert = excluded_non_renal_transplant` — **✓ Approved (1):** YPipe Auto-Review
+  - _Section:_ Methods
+  > "Exclusion criteria were as follows: 1) ineligible publication types (clinical trials, literature reviews, commentaries, or letters to the editor); 2) patients with other previous nonrenal transplants; 3) pregnant or breastfeeding women; and 4) no access to full text."
+- **`exclude_pregnancy_or_breastfeeding`** (`CONSTRAINT`, priority `30`) → `vitamin_d_classification = excluded_pregnancy_lactation` — **✓ Approved (1):** YPipe Auto-Review
+  - _Section:_ Methods
+  > "Exclusion criteria were as follows: 1) ineligible publication types (clinical trials, literature reviews, commentaries, or letters to the editor); 2) patients with other previous nonrenal transplants; 3) pregnant or breastfeeding women; and 4) no access to full text."
+- **`exclude_pediatric_age_under_18`** (`CONSTRAINT`, priority `30`) → `bone_health_verdict = excluded_pediatric_patient` — **✓ Approved (1):** YPipe Auto-Review
+  - _Section:_ Methods
+  > "The inclusion criteria were as follows: 1) population: adult patients over 18 years of age"
+- **`glucocorticoid_drives_bmd_loss`** (`INFERENCE`, priority `20`) → `bone_health_verdict = elevated_bmd_loss_risk_glucocorticoid` — **✓ Approved (1):** YPipe Auto-Review
   - _Section:_ Introduction
-  > "Musculoskeletal disorders include a group of pathologies suffered by many patients after surgery, the exact prevalence of which is not yet well known [6]. This group includes disorders such as osteopenia, osteoporosis, and sarcopenia, which involve both a reduction in bone density and a reduction in strength and muscle mass, respectively [7]."
-- **`inference_metabolic_drives_bmd_loss`** (`INFERENCE`, priority `22`) → `metabolic_disturbance_verdict = hyperparathyroidism_present`
+  > "there are several metabolic disorders, such as hypercalcemia, hypophosphatemia, hyperparathyroidism, and hypovitaminosis D, among others, which are common in these patients and have the potential to cause loss of bone mineral density (BMD), as occurs with the use of glucocorticoids, whose doses are higher immediately after transplantation"
+- **`metabolic_disorders_cause_bmd_loss`** (`INFERENCE`, priority `20`) → `screening_priority_finding = metabolic_disorders_bmd_loss_pathway` — **✓ Approved (1):** YPipe Auto-Review
   - _Section:_ Introduction
-  > "In relation to the above, there are several metabolic disorders, such as hypercalcemia, hypophosphatemia, hyperparathyroidism, and hypovitaminosis D, among others, which are common in these patients and have the potential to cause loss of bone mineral density (BMD), as occurs with the use of glucocorticoids, whose doses are higher immediately after transplantation [2, 4, 5]."
-- **`reactive_glucocorticoid_early_bmd_risk`** (`REACTIVE`, priority `23`) → `bone_health_stage = high_risk_early_bmd_loss`
+  > "there are several metabolic disorders, such as hypercalcemia, hypophosphatemia, hyperparathyroidism, and hypovitaminosis D, among others, which are common in these patients and have the potential to cause loss of bone mineral density (BMD)"
+- **`early_post_transplant_musculoskeletal_risk_peak`** (`REACTIVE`, priority `22`) → `monitoring_recommendation = intensified_monitoring_first_months` — **✓ Approved (1):** YPipe Auto-Review
   - _Section:_ Introduction
-  > "In relation to the above, there are several metabolic disorders, such as hypercalcemia, hypophosphatemia, hyperparathyroidism, and hypovitaminosis D, among others, which are common in these patients and have the potential to cause loss of bone mineral density (BMD), as occurs with the use of glucocorticoids, whose doses are higher immediately after transplantation [2, 4, 5]."
-- **`inference_low_muscle_strength_most_common`** (`INFERENCE`, priority `20`) → `musculoskeletal_disorder_verdict = low_muscle_strength_present` — **✓ Approved (1):** YPipe Auto-Review
-  - _Section:_ Results:
-  > "The overall proportion of kidney transplant patients with musculoskeletal disorders was 27.2% (95% CI: 18.4–36.0), with low muscle strength (64.5%; 95% CI: 43.1–81.3) being the most common disorder."
-- **`inference_hypovitaminosis_d_most_prevalent`** (`INFERENCE`, priority `20`) → `metabolic_disturbance_verdict = hypovitaminosis_d_present` — **✓ Approved (1):** YPipe Auto-Review
-  - _Section:_ Results:
-  > "Otherwise, the overall proportion of kidney transplant patients with metabolic disorders was 37.6% (95% CI: 21.9–53.2), with hypovitaminosis D (81.8%; 95% CI: 67.2–90.8) being the most prevalent disorder."
-- **`inference_hyperuricemia_common_metabolic`** (`INFERENCE`, priority `20`) → `metabolic_disturbance_verdict = hyperuricemia_present` — **✓ Approved (1):** YPipe Auto-Review
+  > "Although it is a common complication in these patients, involving the loss of bone and muscle mass, especially in the first months after transplantation, both diagnosis and treatment to prevent these pathologies are still inadequate"
+- **`hypovitaminosis_d_top_metabolic_screening_priority`** (`NORMATIVE`, priority `18`) → `screening_priority_finding = hypovitaminosis_d_top_priority` — **✓ Approved (1):** YPipe Auto-Review
   - _Section:_ Conclusion:
   > "Hypovitaminosis D, hyperparathyroidism, and hyperuricemia were also the most common metabolic disorders."
-- **`inference_femoral_osteopenia_common_msd`** (`INFERENCE`, priority `20`) → `bone_health_stage = femoral_osteopenia` — **✓ Approved (1):** YPipe Auto-Review
+- **`low_muscle_strength_top_musculoskeletal_priority`** (`NORMATIVE`, priority `18`) → `musculoskeletal_risk_alert = low_muscle_strength_top_priority` — **✓ Approved (1):** YPipe Auto-Review
   - _Section:_ Conclusion:
   > "The most common musculoskeletal disorders were low muscle strength, femoral osteopenia, and low muscle mass."
-- **`inference_low_muscle_mass_common_msd`** (`INFERENCE`, priority `20`) → `musculoskeletal_disorder_verdict = low_muscle_mass_present` — **✓ Approved (1):** YPipe Auto-Review
+- **`femoral_osteopenia_second_musculoskeletal_priority`** (`NORMATIVE`, priority `17`) → `bone_health_verdict = femoral_osteopenia_high_priority` — **✓ Approved (1):** YPipe Auto-Review
   - _Section:_ Conclusion:
   > "The most common musculoskeletal disorders were low muscle strength, femoral osteopenia, and low muscle mass."
-- **`inference_metabolic_disorders_affect_qol`** (`INFERENCE`, priority `20`) → `risk_stratification_alert = quality_of_life_risk_elevated`
+- **`hyperparathyroidism_second_metabolic_priority`** (`NORMATIVE`, priority `17`) → `screening_priority_finding = hyperparathyroidism_second_priority` — **✓ Approved (1):** YPipe Auto-Review
   - _Section:_ Conclusion:
-  > "These disorders could be associated with poorer quality of life in kidney transplant recipients."
-- **`fallthrough_no_musculoskeletal_disorder_detected`** (`INFERENCE`, priority `10`) → `musculoskeletal_disorder_verdict = no_musculoskeletal_disorder_detected`
-  - _Section:_ Introduction
-  > "Musculoskeletal disorders include a group of pathologies suffered by many patients after surgery, the exact prevalence of which is not yet well known [6]. This group includes disorders such as osteopenia, osteoporosis, and sarcopenia, which involve both a reduction in bone density and a reduction in strength and muscle mass, respectively [7]."
-- **`compute_vitamin_d_insufficiency_threshold`** (`COMPUTE`, priority `24`) → `metabolic_disturbance_verdict = vitamin_d_insufficiency_present` — **✓ Approved (1):** YPipe Auto-Review
+  > "Hypovitaminosis D, hyperparathyroidism, and hyperuricemia were also the most common metabolic disorders."
+- **`hyperuricemia_third_metabolic_priority`** (`NORMATIVE`, priority `16`) → `screening_priority_finding = hyperuricemia_third_priority` — **✓ Approved (1):** YPipe Auto-Review
+  - _Section:_ Conclusion:
+  > "Hypovitaminosis D, hyperparathyroidism, and hyperuricemia were also the most common metabolic disorders."
+- **`no_metabolic_disorder_conservative_baseline`** (`INFERENCE`, priority `10`) → `metabolic_disorder_risk_alert = no_active_metabolic_alert_baseline`
+  - _Section:_ Results:
+  > "the overall proportion of kidney transplant patients with metabolic disorders was 37.6% (95% CI: 21.9–53.2), with hypovitaminosis D (81.8%; 95% CI: 67.2–90.8) being the most prevalent disorder."
+- **`classify_study_low_risk_of_bias`** (`AXIOM`, priority `25`) → `risk_of_bias_classification = low_risk_of_bias` — **✓ Approved (1):** YPipe Auto-Review
+  - _Section:_ Methodological Quality Assessment
+  > "Depending on this score, each study was classified as having a low (>7), moderate (4–6) or high (1–3) risk of bias [49, 50]."
+- **`classify_study_moderate_risk_of_bias`** (`AXIOM`, priority `25`) → `risk_of_bias_classification = moderate_risk_of_bias` — **✓ Approved (1):** YPipe Auto-Review
+  - _Section:_ Methodological Quality Assessment
+  > "Depending on this score, each study was classified as having a low (>7), moderate (4–6) or high (1–3) risk of bias [49, 50]."
+- **`classify_study_high_risk_of_bias`** (`AXIOM`, priority `25`) → `risk_of_bias_classification = high_risk_of_bias` — **✓ Approved (1):** YPipe Auto-Review
+  - _Section:_ Methodological Quality Assessment
+  > "Depending on this score, each study was classified as having a low (>7), moderate (4–6) or high (1–3) risk of bias [49, 50]."
+- **`classify_cross_sectional_study_design`** (`AXIOM`, priority `25`) → `risk_of_bias_classification = jbi_prevalence_checklist_applied` — **✓ Approved (1):** YPipe Auto-Review
+  - _Section:_ Methodological Quality Assessment
+  > "we used the Joanna Briggs Institute (JBI) tool "Checklist for prevalence studies" scale by Munn et al [49] for cross-sectional descriptive studies and the JBI tool "Checklist for cohort studies" scale by Moola et al [50] for longitudinal cohort studies."
+- **`classify_longitudinal_cohort_study_design`** (`AXIOM`, priority `25`) → `risk_of_bias_classification = jbi_cohort_checklist_applied` — **✓ Approved (1):** YPipe Auto-Review
+  - _Section:_ Methodological Quality Assessment
+  > "we used the Joanna Briggs Institute (JBI) tool "Checklist for prevalence studies" scale by Munn et al [49] for cross-sectional descriptive studies and the JBI tool "Checklist for cohort studies" scale by Moola et al [50] for longitudinal cohort studies."
+- **`hypovitaminosis_d_divided_insufficiency_deficiency`** (`DECOMPOSITION`, priority `15`) → `vitamin_d_classification = hypovitaminosis_d_subclassified` — **✓ Approved (1):** YPipe Auto-Review
   - _Section:_ Main Results
-  > "This alteration was divided into vitamin D insufficiency and vitamin D deficiency. For the former, the prevalence was 44.9% (95% CI: 40.1–49.7; I 2 = 80.7), and for vitamin D deficiency, it was 32.9% (95% CI: 23.1–44.4; I 2 = 96.3)"
-- **`compute_vitamin_d_deficiency_threshold`** (`COMPUTE`, priority `24`) → `metabolic_disturbance_verdict = vitamin_d_deficiency_present` — **✓ Approved (1):** YPipe Auto-Review
-  - _Section:_ Main Results
-  > "This alteration was divided into vitamin D insufficiency and vitamin D deficiency. For the former, the prevalence was 44.9% (95% CI: 40.1–49.7; I 2 = 80.7), and for vitamin D deficiency, it was 32.9% (95% CI: 23.1–44.4; I 2 = 96.3)"
-- **`stage_lumbar_bmd_normal`** (`COMPUTE`, priority `23`) → `bone_health_stage = lumbar_bmd_normal` — **✓ Approved (1):** YPipe Auto-Review
+  > "This alteration was divided into vitamin D insufficiency and vitamin D deficiency."
+- **`femoral_osteopenia_exceeds_lumbar_prevalence`** (`INFERENCE`, priority `20`) → `bone_health_verdict = femoral_osteopenia_higher_prevalence_site`
   - _Section:_ Main Results
   > "The prevalence of osteopenia in the lumbar area was 30.7% (95% CI: 23.3–39.3; I 2 = 95.1). In the femoral area, it was 42.6% (95% CI: 36.5–48.8; I 2 = 91.9)"
-- **`stage_lumbar_bmd_osteopenia`** (`COMPUTE`, priority `23`) → `bone_health_stage = lumbar_osteopenia_present` — **✓ Approved (1):** YPipe Auto-Review
+- **`fracture_prevalence_increased_hospitalization_mortality`** (`NORMATIVE`, priority `16`) → `musculoskeletal_risk_alert = fracture_associated_hospitalization_mortality`
   - _Section:_ Main Results
-  > "The prevalence of osteopenia in the lumbar area was 30.7% (95% CI: 23.3–39.3; I 2 = 95.1). In the femoral area, it was 42.6% (95% CI: 36.5–48.8; I 2 = 91.9)"
-- **`stage_lumbar_bmd_osteoporosis`** (`COMPUTE`, priority `23`) → `bone_health_stage = lumbar_osteoporosis_present` — **✓ Approved (1):** YPipe Auto-Review
-  - _Section:_ Main Results
-  > "For lumbar osteoporosis, the prevalence was 13.8% (95% CI: 10.4–17.9; I 2 = 88.2). Finally, for the femoral area, the prevalence was 19.2% (95% CI: 13.4–26.7; I 2 = 95.6)"
-- **`stage_femoral_bmd_osteopenia`** (`COMPUTE`, priority `23`) → `bone_health_stage = femoral_osteopenia_present` — **✓ Approved (1):** YPipe Auto-Review
-  - _Section:_ Main Results
-  > "The prevalence of osteopenia in the lumbar area was 30.7% (95% CI: 23.3–39.3; I 2 = 95.1). In the femoral area, it was 42.6% (95% CI: 36.5–48.8; I 2 = 91.9)"
-- **`stage_femoral_bmd_osteoporosis`** (`COMPUTE`, priority `23`) → `bone_health_stage = femoral_osteoporosis_present` — **✓ Approved (1):** YPipe Auto-Review
-  - _Section:_ Main Results
-  > "For lumbar osteoporosis, the prevalence was 13.8% (95% CI: 10.4–17.9; I 2 = 88.2). Finally, for the femoral area, the prevalence was 19.2% (95% CI: 13.4–26.7; I 2 = 95.6)"
-- **`inference_fracture_history_complication`** (`INFERENCE`, priority `20`) → `musculoskeletal_disorder_verdict = post_transplant_fracture_present`
-  - _Section:_ Main Results
-  > "(c) Fractures: Eleven articles [15, 17, 19, 21, 23, 36, 39, 42–45] assessed this outcome. The prevalence in 3,736 patients was 13.1% (95% CI: 9.6–18.5; I 2 = 93.1)"
-- **`inference_hypercalcemia_elevated_calcium`** (`INFERENCE`, priority `20`) → `metabolic_disturbance_verdict = hypercalcemia_present` — **✓ Approved (1):** YPipe Auto-Review
-  - _Section:_ Main Results
-  > "(a) Hypercalcaemia: Seven studies [11, 12, 22, 33, 42, 45, 47] provided data on this disorder, with a total of 3,165 subjects analysed. The overall prevalence in this population was 15.7% (95% CI: 14.5–17.0; I 2 = 91.3)"
-- **`inference_hypophosphatemia_low_phosphate`** (`INFERENCE`, priority `20`) → `metabolic_disturbance_verdict = hypophosphatemia_present` — **✓ Approved (1):** YPipe Auto-Review
-  - _Section:_ Main Results
-  > "(b) Hypophosphatemia: Four studies [11, 42, 45, 47] analysed the prevalence of hypophosphatemia among kidney transplant recipients. The overall prevalence of 1,365 individuals was 12.4% (95% CI: 4.3–31.2; I 2 = 98.1)"
-- **`inference_hyperuricemia_elevated_uric_acid`** (`INFERENCE`, priority `20`) → `metabolic_disturbance_verdict = hyperuricemia_confirmed_by_lab` — **✓ Approved (1):** YPipe Auto-Review
-  - _Section:_ Main Results
-  > "(d) Hyperuricemia: Hyperuricemia was analysed in five studies [18, 26, 30, 46, 48], with a total of 6,328 subjects, with metabolic disorders having the largest population. The overall prevalence was 29.8% (95% CI: 23.8–36.7; I 2 = 96.8)"
-- **`fallthrough_no_metabolic_disturbance_detected`** (`INFERENCE`, priority `10`) → `metabolic_disturbance_verdict = no_metabolic_disturbance_detected`
-  - _Section:_ Main Results
-  > "The overall proportion of kidney transplant patients with musculoskeletal disorders was 27.2 (95% CI: 18.4–36.0; I 2 = 92.3%) (Figure 2), and that with metabolic disorders was 37.6% (95% CI: 21.9–53.2; I 2 = 97.8%)"
-- **`reactive_pth_persistence_one_year_post_transplant`** (`REACTIVE`, priority `23`) → `metabolic_disturbance_verdict = persistent_hyperparathyroidism_at_1yr` — **✓ Approved (1):** YPipe Auto-Review
-  - _Section:_ Discussion (Part 1/3)
-  > "PTH levels begin to decline during the first 3–6 months after the procedure, but according to the article published by Hassan et al [6], high PTH levels can still be found in 30%–60% of patients 1 year after transplantation [6]."
-- **`reactive_hypercalcemia_peak_window_3_to_6_months`** (`REACTIVE`, priority `23`) → `metabolic_disturbance_verdict = hypercalcemia_peak_window_active` — **✓ Approved (1):** YPipe Auto-Review
-  - _Section:_ Discussion (Part 1/3)
-  > "This alteration is reported in 5%–15% of the transplanted population after the intervention, according to the article published by Bouquegneau et al [9], and is more common at 3–6 months, especially in patients with higher blood PTH levels [9]."
-- **`reactive_hypercalcemia_resolution_phase_6_to_8_months`** (`REACTIVE`, priority `22`) → `monitoring_schedule_recommendation = hypercalcemia_resolution_monitoring_phase`
-  - _Section:_ Discussion (Part 1/3)
-  > "This change may resolve in some patients 6–8 months after transplantation, but in others, it may take years [64]."
-- **`inference_hypercalcemia_complication_risk_alert`** (`INFERENCE`, priority `20`) → `risk_stratification_alert = nephrolithiasis_rejection_dysfunction_risk`
-  - _Section:_ Discussion (Part 1/3)
-  > "Hypercalcemia may play a role in triggering nephrolithiasis, rejection, and dysfunction of the transplanted kidney [65]."
-- **`reactive_hypophosphatemia_early_window_first_3_months`** (`REACTIVE`, priority `23`) → `metabolic_disturbance_verdict = hypophosphatemia_early_post_transplant` — **✓ Approved (1):** YPipe Auto-Review
-  - _Section:_ Discussion (Part 1/3)
-  > "This alteration is common during the first 3 months after transplantation, and according to the study by Bouquegneau et al [9], it occurs in 50% of transplant recipients and stabilizes after 6–12 months [9, 67]."
-- **`reactive_hypophosphatemia_stabilization_phase_6_to_12_months`** (`REACTIVE`, priority `22`) → `monitoring_schedule_recommendation = hypophosphatemia_stabilization_monitoring_phase`
-  - _Section:_ Discussion (Part 1/3)
-  > "This alteration is common during the first 3 months after transplantation, and according to the study by Bouquegneau et al [9], it occurs in 50% of transplant recipients and stabilizes after 6–12 months [9, 67]."
-- **`inference_prolonged_dialysis_hpt_risk_factor`** (`INFERENCE`, priority `20`) → `metabolic_disturbance_verdict = hpt_risk_prolonged_predialysis`
-  - _Section:_ Discussion (Part 1/3)
-  > "Despite the improvement in renal function after transplantation, hyperparathyroidism may develop due to a number of factors, including the high levels of parathyroid hormone (PTH) prior to transplantation, the prolonged period of renal disease and dialysis, the degree of hyperplasia of the parathyroid gland or the decrease in vitamin D [2, 62–64]."
-- **`inference_coexisting_metabolic_disturbances_elevated_risk`** (`INFERENCE`, priority `20`) → `risk_stratification_alert = coexisting_metabolic_disturbances_present`
-  - _Section:_ Discussion (Part 1/3)
+  > "Fractures are associated with increased hospitalization and mortality in kidney transplant recipients, with hip, ankle, and foot fractures being the most common, suggesting a large economic impact"
+- **`metabolic_disorders_simultaneously_occur_post_transplant`** (`INFERENCE`, priority `20`) → `screening_priority_finding = simultaneous_metabolic_disturbances_common`
+  - _Section:_ Discussion
   > "Hyperparathyroidism, hypercalcemia, hypophosphatemia, hypovitaminosis D, and hyperuricemia are common after transplantation, and they often occur simultaneously."
-- **`inference_meta_regression_time_since_transplant_influences_prevalence`** (`INFERENCE`, priority `20`) → `monitoring_schedule_recommendation = intensified_early_post_transplant_surveillance`
+- **`transplant_population_metabolic_disorder_elevated_vs_general`** (`INFERENCE`, priority `20`) → `metabolic_disorder_risk_alert = elevated_prevalence_vs_general_population` — **✓ Approved (1):** YPipe Auto-Review
+  - _Section:_ Main Results
+  > "Among metabolic disturbances, the comparison is as follows: 14.9% vs. 0.8% (general population) for hypercalcemia, 58.0% vs. 0.8% for hyperparathyroidism, 31.2% vs. 13.3% for hyperuricemia, and 81.8% vs. 15.7% for hypovitaminosis D."
+- **`transplant_population_musculoskeletal_disorder_elevated_vs_general`** (`INFERENCE`, priority `20`) → `musculoskeletal_risk_alert = elevated_prevalence_vs_general_population` — **✓ Approved (1):** YPipe Auto-Review
+  - _Section:_ Main Results
+  > "Regarding musculoskeletal disorders, the differences are as follows: 23.6% vs. 15.5% for sarcopenia, 39.5% vs. 27.0% for low muscle mass, 30.7/42.6% (lumbar/femoral area) vs. 40.4% for osteopenia, 13.8/19.2% (lumbar/femoral area) vs. 18.3% for osteoporosis, 14.2% vs. 1.1% for fractures, and 15.4% vs. 1.1% for gout."
+- **`gout_hyperuricemia_causal_linkage`** (`AXIOM`, priority `25`) → `screening_priority_finding = hyperuricemia_gout_causal_pathway` — **✓ Approved (1):** YPipe Auto-Review
+  - _Section:_ Discussion
+  > "The main cause for this disorder is hyperuricemia, a metabolic disturbance that is common after renal transplantation."
+- **`no_individual_diagnostic_cutoffs_in_results_section`** (`CONSTRAINT`, priority `30`) → `metabolic_disorder_risk_alert = population_benchmarks_not_individual_cutoffs` — **✓ Approved (1):** YPipe Auto-Review
+  - _Section:_ Main Results
+  > "A general estimate of the outcomes regarding both musculoskeletal and metabolic disorders is shown in Figures 2, 3, respectively."
+- **`meta_regression_covariates_influence_prevalence`** (`INFERENCE`, priority `20`) → `meta_regression_influence_finding = age_sex_time_dialysis_influence_prevalence` — **✓ Approved (1):** YPipe Auto-Review
   - _Section:_ Sensitivity and Meta-Regression Analysis
   > "Meta-regression models showed that all the variables considered (age, %females, time since transplant and time on haemodialysis prior to transplant) influenced the prevalence estimates of the outcome variables analysed (Supplementary Table S8)."
-- **`inference_glucocorticoid_primary_bmd_loss_factor`** (`INFERENCE`, priority `20`) → `bone_health_stage = glucocorticoid_driven_bmd_loss_risk` — **✓ Approved (1):** YPipe Auto-Review
-  - _Section:_ Discussion (Part 2/3)
-  > "Although there are also several risk factors, such as advanced age, sex, and ethnicity of the patient [4, 6], the main underlying factor for BMD loss is treatment with glucocorticoids after transplantation."
-- **`reactive_bmd_loss_peak_first_6_months`** (`REACTIVE`, priority `23`) → `bone_health_stage = peak_bmd_loss_window_active` — **✓ Approved (1):** YPipe Auto-Review
-  - _Section:_ Discussion (Part 2/3)
+- **`hyperparathyroidism_persists_one_year_post_transplant`** (`REACTIVE`, priority `22`) → `metabolic_disorder_risk_alert = hyperparathyroidism_persistent_first_year` — **✓ Approved (1):** YPipe Auto-Review
+  - _Section:_ Discussion (Part 1/3)
+  > "PTH levels begin to decline during the first 3–6 months after the procedure, but according to the article published by Hassan et al [6], high PTH levels can still be found in 30%–60% of patients 1 year after transplantation [6]."
+- **`hyperparathyroidism_associated_hypercalcemia_hypophosphatemia_bmd_loss`** (`INFERENCE`, priority `20`) → `screening_priority_finding = elevated_ptx_associated_ca_phos_bmd_loss` — **✓ Approved (1):** YPipe Auto-Review
+  - _Section:_ Discussion (Part 1/3)
+  > "This alteration is also associated with hypercalcemia and hypophosphatemia, among others, which could lead to loss of BMD [2]."
+- **`hypercalcemia_consequence_not_cause_bmd_loss`** (`CONSTRAINT`, priority `30`) → `bone_health_verdict = hypercalcemia_consequence_not_cause_bmd_loss` — **✓ Approved (1):** YPipe Auto-Review
+  - _Section:_ Discussion (Part 1/3)
+  > "It is important to emphasize that hypercalcaemia is not a cause of BMD loss but rather a consequence [62]."
+- **`hypercalcemia_peak_3_to_6_months_higher_ptx`** (`REACTIVE`, priority `22`) → `monitoring_recommendation = intensified_calcium_monitoring_months_3_to_6`
+  - _Section:_ Discussion (Part 1/3)
+  > "This alteration is reported in 5%–15% of the transplanted population after the intervention, according to the article published by Bouquegneau et al [9], and is more common at 3–6 months, especially in patients with higher blood PTH levels [9]."
+- **`hypercalcemia_resolution_timeline_6_to_8_months_or_years`** (`REACTIVE`, priority `22`) → `monitoring_recommendation = continued_calcium_surveillance_beyond_8_months`
+  - _Section:_ Discussion (Part 1/3)
+  > "This change may resolve in some patients 6–8 months after transplantation, but in others, it may take years [64]."
+- **`hypercalcemia_triggers_nephrolithiasis_rejection_dysfunction`** (`INFERENCE`, priority `20`) → `metabolic_disorder_risk_alert = hypercalcemia_nephrolithiasis_rejection_dysfunction_risk`
+  - _Section:_ Discussion (Part 1/3)
+  > "Hypercalcemia may play a role in triggering nephrolithiasis, rejection, and dysfunction of the transplanted kidney [65]."
+- **`hypophosphatemia_common_first_3_months_stabilizes_6_to_12`** (`REACTIVE`, priority `22`) → `monitoring_recommendation = phosphorus_monitoring_first_3_months_stabilize_6_to_12`
+  - _Section:_ Discussion (Part 1/3)
+  > "This alteration is common during the first 3 months after transplantation, and according to the study by Bouquegneau et al [9], it occurs in 50% of transplant recipients and stabilizes after 6–12 months [9, 67]."
+- **`hypophosphatemia_osteoblast_decrease_deficient_mineralization`** (`INFERENCE`, priority `20`) → `bone_health_verdict = hypophosphatemia_osteoblast_decrease_mineralization_risk`
+  - _Section:_ Discussion (Part 1/3)
+  > "This alteration is associated with a decrease in osteoblast activity, resulting in deficient bone mineralization [9]."
+- **`vitamin_d_deficiency_threshold_below_15_ngml`** (`COMPUTE`, priority `25`) → `vitamin_d_classification = deficient` — **✓ Approved (1):** YPipe Auto-Review
+  - _Section:_ Discussion (Part 1/3)
+  > "The vitamin D status of the body is tested by blood levels of calcidiol, a precursor of this vitamin; hypovitaminosis D is therefore understood to be a blood level of calcidiol of less than 30 ng/mL, with vitamin D insufficiency being between 15 and 30 ng/mL and vitamin D deficiency being less than 15 ng/mL [44, 68]."
+- **`vitamin_d_insufficiency_threshold_15_to_30_ngml`** (`COMPUTE`, priority `25`) → `vitamin_d_classification = insufficient` — **✓ Approved (1):** YPipe Auto-Review
+  - _Section:_ Discussion (Part 1/3)
+  > "The vitamin D status of the body is tested by blood levels of calcidiol, a precursor of this vitamin; hypovitaminosis D is therefore understood to be a blood level of calcidiol of less than 30 ng/mL, with vitamin D insufficiency being between 15 and 30 ng/mL and vitamin D deficiency being less than 15 ng/mL [44, 68]."
+- **`vitamin_d_replete_threshold_above_30_ngml`** (`COMPUTE`, priority `25`) → `vitamin_d_classification = replete` — **✓ Approved (1):** YPipe Auto-Review
+  - _Section:_ Discussion (Part 1/3)
+  > "The vitamin D status of the body is tested by blood levels of calcidiol, a precursor of this vitamin; hypovitaminosis D is therefore understood to be a blood level of calcidiol of less than 30 ng/mL, with vitamin D insufficiency being between 15 and 30 ng/mL and vitamin D deficiency being less than 15 ng/mL [44, 68]."
+- **`hypovitaminosis_d_prevalence_78pct_third_month_post_transplant`** (`INFERENCE`, priority `20`) → `vitamin_d_classification = hypovitaminosis_d_high_prevalence_early_post_transplant`
+  - _Section:_ Discussion (Part 1/3)
+  > "According to the article published by Evenepoel et al, [68] the prevalence of hypovitaminosis D in the third month after renal transplantation is 78%, and according to the articles by Bouquegneau et al [9] and Alshayeb et al, [64] vitamin D deficiency would be present in 30% of the operated patients."
+- **`hypovitaminosis_d_associated_lower_tolerance_infections_bmd_upset`** (`INFERENCE`, priority `20`) → `musculoskeletal_risk_alert = hypovitaminosis_d_bmd_upset_infection_risk`
+  - _Section:_ Discussion (Part 1/3)
+  > "Hypovitaminosis D may be associated with lower transplant tolerance, worsening infections, and an upset in BMD [5]."
+- **`bmd_loss_peaks_first_6_months_glucocorticoid_driven`** (`REACTIVE`, priority `22`) → `monitoring_recommendation = intensified_bmd_monitoring_first_6_months` — **✓ Approved (1):** YPipe Auto-Review
+  - _Section:_ Discussion (Part 1/3)
   > "These disorders occur most frequently in the first 6–12 months after transplantation, with the greatest loss of BMD in the first 6 months [70]."
-- **`reactive_bmd_loss_deceleration_after_6_months`** (`REACTIVE`, priority `22`) → `monitoring_schedule_recommendation = bmd_loss_deceleration_phase` — **✓ Approved (1):** YPipe Auto-Review
-  - _Section:_ Discussion (Part 2/3)
+- **`bmd_loss_slows_after_6_months_glucocorticoid_reduction`** (`REACTIVE`, priority `22`) → `monitoring_recommendation = reduced_bmd_monitoring_frequency_after_6_months`
+  - _Section:_ Discussion (Part 1/3)
   > "After 6 months, this loss of bone mineral slows down, probably due to the decrease in glucocorticoid use and the gradual correction of the various metabolic disturbances associated with these disorders."
-- **`inference_fracture_risk_advanced_age`** (`INFERENCE`, priority `20`) → `musculoskeletal_disorder_verdict = fracture_risk_elevated_by_age`
-  - _Section:_ Discussion (Part 2/3)
+- **`negative_correlation_time_transplant_osteoporosis_osteopenia_prevalence`** (`INFERENCE`, priority `20`) → `bone_health_verdict = decreasing_osteoporosis_osteopenia_prevalence_with_time`
+  - _Section:_ Discussion (Part 1/3)
+  > "In our meta-regression analysis, we have also shown a negative correlation between the time of transplantation and the prevalence of osteoporosis and osteopenia [20, 70]."
+- **`fracture_risk_factors_age_muscle_mass_physical_activity`** (`INFERENCE`, priority `20`) → `musculoskeletal_risk_alert = elevated_fracture_risk_age_activity_muscle_loss`
+  - _Section:_ Discussion (Part 1/3)
   > "The main consequence of BMD loss is an increased risk of fractures [2], although there are several factors, such as advanced age, loss of muscle mass and reduced physical activity, that may increase the risk of this adverse event [4]."
-- **`inference_fracture_risk_low_muscle_mass`** (`INFERENCE`, priority `20`) → `musculoskeletal_disorder_verdict = fracture_risk_elevated_by_low_muscle_mass`
-  - _Section:_ Discussion (Part 2/3)
-  > "The main consequence of BMD loss is an increased risk of fractures [2], although there are several factors, such as advanced age, loss of muscle mass and reduced physical activity, that may increase the risk of this adverse event [4]."
-- **`inference_sarcopenia_vitamin_d_deficiency_risk`** (`INFERENCE`, priority `20`) → `metabolic_disturbance_verdict = sarcopenia_risk_vitamin_d_deficiency`
-  - _Section:_ Discussion (Part 2/3)
+- **`fracture_incidence_4x_general_population_first_5_years`** (`INFERENCE`, priority `20`) → `musculoskeletal_risk_alert = fracture_incidence_4x_general_population_5yr_window`
+  - _Section:_ Discussion (Part 1/3)
+  > "Approximately 22.5% of patients suffer at least one fracture in the first 5 years after transplantation, which means an incidence 4 times higher than that for the general population but lower than that in patients who remain on dialysis (Supplementary Table S5) [9]."
+- **`sarcopenia_risk_factors_vitamin_d_deficiency_inactivity_hospitalization`** (`INFERENCE`, priority `20`) → `musculoskeletal_risk_alert = sarcopenia_risk_vitamin_d_inactivity_hospitalization`
+  - _Section:_ Discussion (Part 1/3)
   > "The main risk factors for sarcopenia in kidney transplant recipients are vitamin D deficiency, physical inactivity, prolonged hospitalization, nutritional deficiencies, hyperparathyroidism, and proteinuria [7, 74]."
-- **`inference_sarcopenia_hyperparathyroidism_risk`** (`INFERENCE`, priority `20`) → `metabolic_disturbance_verdict = sarcopenia_risk_hyperparathyroidism`
-  - _Section:_ Discussion (Part 2/3)
+- **`sarcopenia_risk_factor_proteinuria`** (`INFERENCE`, priority `20`) → `musculoskeletal_risk_alert = sarcopenia_risk_proteinuria_present`
+  - _Section:_ Discussion (Part 1/3)
   > "The main risk factors for sarcopenia in kidney transplant recipients are vitamin D deficiency, physical inactivity, prolonged hospitalization, nutritional deficiencies, hyperparathyroidism, and proteinuria [7, 74]."
-- **`inference_gout_hyperuricemia_pathophysiology`** (`INFERENCE`, priority `20`) → `musculoskeletal_disorder_verdict = gout_risk_hyperuricemia_confirmed` — **✓ Approved (1):** YPipe Auto-Review
-  - _Section:_ Discussion (Part 2/3)
-  > "On the other hand, gout, which is a type of arthritis that occurs after the deposition of uric acid crystals in the joints, causing attacks of pain and inflammation, is another disorder that could be associated with kidney transplantation [76]. The main cause for this disorder is hyperuricemia, a metabolic disturbance that is common after renal transplantation."
-- **`inference_combined_osteopenia_osteoporosis_fracture_risk`** (`INFERENCE`, priority `20`) → `musculoskeletal_disorder_verdict = fracture_risk_increased_by_bmd_loss` — **✓ Approved (1):** YPipe Auto-Review
-  - _Section:_ Discussion (Part 2/3)
+- **`sarcopenia_risk_factor_hyperparathyroidism`** (`INFERENCE`, priority `20`) → `musculoskeletal_risk_alert = sarcopenia_risk_hyperparathyroidism_elevated`
+  - _Section:_ Discussion (Part 1/3)
+  > "The main risk factors for sarcopenia in kidney transplant recipients are vitamin D deficiency, physical inactivity, prolonged hospitalization, nutritional deficiencies, hyperparathyroidism, and proteinuria [7, 74]."
+- **`sarcopenia_osteopenia_osteoporosis_coexistence_increases_fracture_risk`** (`INFERENCE`, priority `20`) → `musculoskeletal_risk_alert = sarcopenia_bone_disorder_coexistence_fracture_risk`
+  - _Section:_ Discussion (Part 1/3)
   > "In addition, together with osteopenia and osteoporosis, the risk of fracture in these patients increases considerably [7]."
-- **`inference_fracture_hospitalization_mortality_association`** (`INFERENCE`, priority `20`) → `risk_stratification_alert = hospitalization_mortality_risk_elevated` — **✓ Approved (1):** YPipe Auto-Review
-  - _Section:_ Discussion (Part 2/3)
+- **`hip_ankle_foot_most_common_fracture_sites`** (`INFERENCE`, priority `20`) → `musculoskeletal_risk_alert = hip_ankle_foot_fracture_sites_monitor`
+  - _Section:_ Discussion (Part 1/3)
   > "Fractures are associated with increased hospitalization and mortality in kidney transplant recipients, with hip, ankle, and foot fractures being the most common, suggesting a large economic impact [9, 72, 73]."
-- **`inference_sarcopenia_falls_disability_qol_risk`** (`INFERENCE`, priority `20`) → `risk_stratification_alert = falls_disability_quality_life_risk`
+- **`no_active_metabolic_alert_baseline_fallthrough`** (`INFERENCE`, priority `10`) → `metabolic_disorder_risk_alert = no_active_metabolic_alert_baseline`
+  - _Section:_ Discussion (Part 1/3)
+  > "Renal transplantation solves many problems of end-stage renal disease; however, certain metabolic disturbances may persist for some time. Hyperparathyroidism, hypercalcemia, hypophosphatemia, hypovitaminosis D, and hyperuricemia are common after transplantation, and they often occur simultaneously."
+- **`osteoporosis_severity_exceeds_osteopenia`** (`AXIOM`, priority `25`) → `bone_health_verdict = osteoporosis_more_severe_than_osteopenia` — **✓ Approved (1):** YPipe Auto-Review
   - _Section:_ Discussion (Part 2/3)
-  > "Another factor that could increase the risk of fractures in transplant recipients is the loss of muscle mass and muscle strength associated with sarcopenia, which is associated with an increased risk of falls, physical disability, lower quality of life and greater morbidity and mortality [73]."
-- **`constraint_pediatric_age_exclusion`** (`CONSTRAINT`, priority `30`) → `musculoskeletal_disorder_verdict = excluded_pediatric_under_18` — **✓ Approved (1):** YPipe Auto-Review
+  > "The difference between osteopenia and osteoporosis is the amount of BMD lost, with osteoporosis considered a more severe pathology than osteopenia."
+- **`no_universal_sarcopenia_diagnostic_criteria`** (`CONSTRAINT`, priority `30`) → `musculoskeletal_risk_alert = sarcopenia_no_universal_diagnostic_criteria` — **✓ Approved (1):** YPipe Auto-Review
+  - _Section:_ Discussion (Part 2/3)
+  > "The prevalence of this condition, whose occurrence in kidney transplant recipients is estimated at a younger age in comparison with the general population [75], varies greatly because there are no universal diagnostic criteria."
+- **`sarcopenia_risk_factor_nutritional_deficiency`** (`INFERENCE`, priority `20`) → `musculoskeletal_risk_alert = sarcopenia_risk_nutritional_deficiency_present`
+  - _Section:_ Discussion (Part 2/3)
+  > "The main risk factors for sarcopenia in kidney transplant recipients are vitamin D deficiency, physical inactivity, prolonged hospitalization, nutritional deficiencies, hyperparathyroidism, and proteinuria [7, 74]."
+- **`sarcopenia_occurs_at_younger_age_kt_vs_general`** (`INFERENCE`, priority `20`) → `musculoskeletal_risk_alert = sarcopenia_younger_age_onset_kt_recipients`
+  - _Section:_ Discussion (Part 2/3)
+  > "The prevalence of this condition, whose occurrence in kidney transplant recipients is estimated at a younger age in comparison with the general population [75], varies greatly because there are no universal diagnostic criteria."
+- **`hyperuricemia_prevalence_range_10_to_84_pct`** (`INFERENCE`, priority `20`) → `metabolic_disorder_risk_alert = hyperuricemia_prevalence_10_to_84_pct_kt`
+  - _Section:_ Discussion (Part 2/3)
+  > "According to the article by Gupta et al, [77] hyperuricemia could reach a prevalence of 10%–84%, while gout could be present in 2%–28% of transplant recipients."
+- **`gout_prevalence_range_2_to_28_pct_kt`** (`INFERENCE`, priority `20`) → `metabolic_disorder_risk_alert = gout_prevalence_2_to_28_pct_kt_recipients`
+  - _Section:_ Discussion (Part 2/3)
+  > "According to the article by Gupta et al, [77] hyperuricemia could reach a prevalence of 10%–84%, while gout could be present in 2%–28% of transplant recipients."
+- **`osteopenia_osteoporosis_small_prevalence_gap_vs_general`** (`INFERENCE`, priority `20`) → `bone_health_verdict = osteopenia_osteoporosis_small_gap_vs_general_pop`
+  - _Section:_ Discussion (Part 2/3)
+  > "In the case of osteopenia and osteoporosis, the difference in prevalence between the two populations is small, although it is true that in the studies [60, 61] we have found in the general population, it is not divided into zones, as it is in the studies [13, 15, 19–21, 24, 25, 29, 35–37, 39, 43] in the transplanted population, which divide the prevalence into lumbar and femoral areas, so that no conclusions could be drawn when comparing the two populations with regard to these two variables analysed."
+- **`glucocorticoid_inhibits_osteoblast_formation_increases_osteoclast`** (`AXIOM`, priority `25`) → `bone_health_verdict = glucocorticoid_osteoblast_inhibition_osteoclast_activation` — **✓ Approved (1):** YPipe Auto-Review
+  - _Section:_ Discussion (Part 2/3)
+  > "Glucocorticoids inhibit bone tissue formation and increase osteoclast activity by decreasing the formation and differentiation of osteoblasts [69]."
+- **`fracture_risk_lower_than_dialysis_patients`** (`INFERENCE`, priority `20`) → `musculoskeletal_risk_alert = fracture_risk_4x_general_lower_than_dialysis`
+  - _Section:_ Discussion (Part 2/3)
+  > "Approximately 22.5% of patients suffer at least one fracture in the first 5 years after transplantation, which means an incidence 4 times higher than that for the general population but lower than that in patients who remain on dialysis (Supplementary Table S5) [9]."
+- **`musculoskeletal_meta_analysis_considerable_heterogeneity`** (`AXIOM`, priority `25`) → `screening_priority_finding = musculoskeletal_meta_considerable_heterogeneity` — **✓ Approved (1):** YPipe Auto-Review
   - _Section:_ Transcribed Flowchart Figures (Part 1/2)
-  > "Age `< 18 years old`: `n = 14`"
-- **`constraint_nonrenal_transplant_exclusion`** (`CONSTRAINT`, priority `30`) → `metabolic_disturbance_verdict = excluded_nonrenal_transplant_history` — **✓ Approved (1):** YPipe Auto-Review
+  > "Heterogeneity (Overall): $I^2 = 92.3\%$, $p = 0.000$"
+- **`metabolic_meta_analysis_considerable_heterogeneity`** (`AXIOM`, priority `25`) → `screening_priority_finding = metabolic_meta_considerable_heterogeneity` — **✓ Approved (1):** YPipe Auto-Review
   - _Section:_ Transcribed Flowchart Figures (Part 1/2)
-  > "Nonrenal transplantation: `n = 25`"
-- **`constraint_ineligible_publication_type_exclusion`** (`CONSTRAINT`, priority `30`) → `musculoskeletal_disorder_verdict = excluded_ineligible_study_design` — **✓ Approved (1):** YPipe Auto-Review
+  > "**Overall** (I-squared = 97.8%, p = 0.000)"
+- **`overall_musculoskeletal_prevalence_benchmark_screening`** (`INFERENCE`, priority `20`) → `screening_priority_finding = overall_musculoskeletal_prevalence_27_pct` — **✓ Approved (1):** YPipe Auto-Review
   - _Section:_ Transcribed Flowchart Figures (Part 1/2)
-  > "Ineligible publication types: `n = 35`"
+  > "| Pooled prevalence of musculoskeletal disorders | 27.2% |"
+- **`overall_metabolic_prevalence_benchmark_screening`** (`INFERENCE`, priority `20`) → `screening_priority_finding = overall_metabolic_prevalence_38_pct` — **✓ Approved (1):** YPipe Auto-Review
+  - _Section:_ Transcribed Flowchart Figures (Part 1/2)
+  > "| Pooled prevalence of metabolic disorders | 37.6% |"
+- **`graphical_abstract_most_common_disorders_confirmed`** (`INFERENCE`, priority `20`) → `screening_priority_finding = low_muscle_strength_hypovitaminosis_d_top_disorders` — **✓ Approved (1):** YPipe Auto-Review
+  - _Section:_ Transcribed Flowchart Figures (Part 1/2)
+  > "Low muscle strength (64.5%) and hypovitaminosis D (81.8%) were the most common disorders."
+- **`metabolic_disorder_weight_distribution_screening_burden`** (`DECOMPOSITION`, priority `15`) → `screening_priority_finding = metabolic_disorders_weighted_screening_hierarchy` — **✓ Approved (1):** YPipe Auto-Review
+  - _Section:_ Transcribed Flowchart Figures (Part 2/2)
+  > "Hypercalcemia | 15.70 (14.50, 17.00) | 15.22 | 7 | Hypophosphatemia | 12.40 (4.30, 31.20) | 13.68 | 4 | Hyperparathyroidism | 47.60 (31.30, 64.50) | 12.99 | 7 | Hyperuricemia | 29.80 (23.80, 36.70) | 14.85 | 5 | Hypovitaminosis D | 81.80 (67.20, 90.80) | 14.01 | 8"
+- **`vitamin_d_subtypes_separate_prevalence_benchmarks`** (`DECOMPOSITION`, priority `15`) → `vitamin_d_classification = hypovitaminosis_d_subtype_benchmark_applies` — **✓ Approved (1):** YPipe Auto-Review
+  - _Section:_ Transcribed Flowchart Figures (Part 2/2)
+  > "Vitamin D insufficiency | 44.90 (40.10, 49.70) | 15.02 | 8 | Vitamin D deficiency | 32.90 (23.10, 44.40) | 14.22 | 9"
+- **`metabolic_overall_pooled_prevalence_37_pct_forest_plot`** (`INFERENCE`, priority `20`) → `metabolic_disorder_risk_alert = overall_metabolic_prevalence_37_58_pct_forest_confirmed` — **✓ Approved (1):** YPipe Auto-Review
+  - _Section:_ Transcribed Flowchart Figures (Part 2/2)
+  > "**Overall** (I-squared = 97.8%, p = 0.000) | **37.58 (21.99, 53.17)** | **100.00** | —"
+- **`metabolic_forest_plot_random_effects_model_confirmed`** (`AXIOM`, priority `25`) → `screening_priority_finding = random_effects_model_required_high_heterogeneity` — **✓ Approved (1):** YPipe Auto-Review
+  - _Section:_ Transcribed Flowchart Figures (Part 2/2)
+  > "**Model / Analysis Note:** Weights are from random effects analysis."
 
 ## Ontology, Taxonomies & Grounded Concepts
 
 ### Domain Taxonomies (`yp:DomainTaxonomy`)
 
-- **`medical/renal/kidney_transplantation`** (parent: `medical`) · `schema:MedicalEntity` — Specialty concerned with surgical transplantation of kidneys from living or deceased donors to treat end-stage renal disease, including post-transplant metabolic and musculoskeletal complication management.
-- **`medical/endocrine/metabolic_bone_disease`** (parent: `medical`) · `schema:MedicalEntity` — Branch of medicine addressing disorders of bone mineral density including osteopenia, osteoporosis, and metabolic disturbances affecting bone health such as hyperparathyroidism, hypovitaminosis D, and glucocorticoid-induced bone loss.
-- **`medical/musculoskeletal/sarcopenia`** (parent: `medical`) · `schema:MedicalEntity` — Sub-specialty focused on age- or disease-related loss of skeletal muscle mass and strength, including diagnosis via DXA lean mass index and grip dynamometry in transplant populations.
-- **`medical/endocrine/hyperparathyroidism`** (parent: `medical`) · `schema:MedicalEntity` — Endocrine sub-specialty addressing parathyroid gland dysfunction including primary and secondary hyperparathyroidism, PTH-mediated calcium-phosphate dysregulation, and post-transplant persistent hyperparathyroidism.
+- **`medical/renal/kidney_transplantation`** (parent: `medical`) · `schema:MedicalSpecialty` — Clinical specialty focused on surgical transplantation of kidneys for end-stage renal disease and post-transplant management.
+- **`medical/endocrine/metabolic_bone_disease`** (parent: `medical`) · `schema:MedicalSpecialty` — Study of metabolic bone diseases including osteoporosis, osteopenia, hyperparathyroidism, and disorders of mineral metabolism.
+- **`medical/musculoskeletal/sarcopenia`** (parent: `medical`) · `schema:MedicalSpecialty` — Focus on sarcopenia, low muscle strength, low muscle mass, and related musculoskeletal complications.
+- **`medical/endocrine/vitamin_d_deficiency`** (parent: `medical`) · `schema:MedicalSpecialty` — Clinical focus on vitamin D metabolism, insufficiency, deficiency, and related endocrine disturbances.
+- **`medical:research_methods`** (parent: `medical`) · `schema:Intangible` — Methodological framework encompassing systematic review search strategies, eligibility criteria, data extraction protocols, and quality assessment instruments such as the JBI checklists used in this meta-analysis.
 
-### Grounded Entities (Top 25 of 167)
+### Grounded Entities (Top 25 of 99)
 
 | Entity ID | Label | Broader (`skos:broader`) | Verified External Codes / Links |
 | --- | --- | --- | --- |
-| `musculoskeletal_disorders` | Musculoskeletal Disorders | — | `mesh:D009140`, `wd:Q4116663` |
-| `metabolic_disorders_post_transplant` | Metabolic Disorders Post-Transplant | — | `mesh:D008659` |
 | `kidney_transplant_recipient` | Kidney Transplant Recipient | — | `mesh:D066027`, `wd:Q740909` |
-| `quality_of_life_impairment` | Quality of Life Impairment | — | `mesh:D011788` |
-| `end_stage_renal_disease` | End-Stage Renal Disease | — | `wd:Q19001011` |
-| `bone_mineral_density` | Bone Mineral Density | — | `mesh:D015519`, `wd:Q2304401` |
-| `glucocorticoid_use` | Glucocorticoid Use | — | — |
-| `immunosuppressive_therapy` | Immunosuppressive Therapy | — | — |
-| `fibroblast_growth_factor_23` | Fibroblast Growth Factor 23 | — | `wd:Q14897899` |
-| `parathyroid_hormone` | Parathyroid Hormone | — | `mesh:D010281`, `wd:Q202476` |
-| `calcidiol` | Calcidiol | — | `wd:Q139307` |
-| `renal_transplantation` | Renal Transplantation | — | `mesh:D016030`, `wd:Q740909` |
-| `fgf23_level` | Fibroblast Growth Factor 23 Level | — | `wd:Q14897899` |
-| `jbi_prevalence_checklist` | JBI Checklist for Prevalence Studies | `jbi_quality_assessment_tool` | — |
-| `jbi_cohort_checklist` | JBI Checklist for Cohort Studies | `jbi_quality_assessment_tool` | — |
-| `jbi_quality_assessment_tool` | Joanna Briggs Institute Quality Assessment Tool | — | — |
-| `cross_sectional_study_design` | Cross-Sectional Study Design | — | — |
-| `longitudinal_cohort_study_design` | Longitudinal Cohort Study Design | — | — |
-| `mendeley_reference_manager` | Mendeley Reference Manager | — | — |
-| `risk_of_bias_classification` | Risk of Bias Classification | — | — |
+| `musculoskeletal_disorders` | Musculoskeletal Disorders | — | `mesh:D009140`, `wd:Q4116663` |
+| `metabolic_disorders_post_transplant` | Metabolic Disorders After Kidney Transplantation | — | `mesh:D008659` |
+| `quality_of_life` | Quality of Life | — | `mesh:D011788`, `wd:Q13100823` |
 | `dersimonian_laird_method` | DerSimonian and Laird Random-Effects Method | — | — |
-| `i_squared_statistic` | I² Heterogeneity Statistic | — | — |
-| `stata_metaprop_package` | STATA metaprop Statistical Package | — | — |
-| `comprehensive_meta_analysis_v3` | Comprehensive Meta-Analysis V3 | — | — |
-| `sensitivity_analysis_leave_one_out` | Leave-One-Out Sensitivity Analysis | — | — |
+| `pooled_prevalence_estimate` | Pooled Prevalence Estimate | — | `mesh:D015995` |
+| `hypovitaminosis_d_entity` | Hypovitaminosis D | `metabolic_disorders_post_transplant` | `mesh:D014808`, `icd10:E55`, `wd:Q4138762` |
+| `hyperparathyroidism_entity` | Hyperparathyroidism | `metabolic_disorders_post_transplant` | `mesh:D006961`, `wd:Q1344835` |
+| `hyperuricemia_entity` | Hyperuricemia | `metabolic_disorders_post_transplant` | `wd:Q49970` |
+| `low_muscle_strength_entity` | Low Muscle Strength | `sarcopenia_entity` | `mesh:D053580` |
+| `femoral_osteopenia_entity` | Femoral Osteopenia | `musculoskeletal_disorders` | `mesh:D001851` |
+| `low_muscle_mass_entity` | Low Muscle Mass | `sarcopenia_entity` | — |
+| `sarcopenia_entity` | Sarcopenia | `musculoskeletal_disorders` | `wd:Q1787939` |
+| `hypercalcemia_entity` | Hypercalcemia | `metabolic_disorders_post_transplant` | `mesh:D006934`, `sctid:66931009`, `wd:Q1474877` |
+| `hypophosphatemia_entity` | Hypophosphatemia | `metabolic_disorders_post_transplant` | `wd:Q1641384` |
+| `post_transplant_fracture_entity` | Post-Transplant Fracture | `musculoskeletal_disorders` | `mesh:D011183` |
+| `gout_entity` | Gout | `musculoskeletal_disorders` | `wd:Q133087` |
+| `prospero_registration` | PROSPERO Registration CRD42023449171 | — | — |
+| `bone_mineral_density` | Bone Mineral Density | — | `mesh:D015519`, `wd:Q2304401` |
+| `glucocorticoid_therapy` | Glucocorticoid Therapy | `immunosuppressive_drugs` | — |
+| `immunosuppressive_drugs` | Immunosuppressive Drugs | — | — |
+| `end_stage_renal_disease` | End-Stage Renal Disease | — | `wd:Q19001011` |
+| `jbi_prevalence_checklist` | JBI Checklist for Prevalence Studies | — | — |
+| `jbi_cohort_checklist` | JBI Checklist for Cohort Studies | — | — |
+| `joanna_briggs_institute` | Joanna Briggs Institute | — | — |
 
 ## Module Files
 
@@ -351,16 +434,20 @@ A 44-year-old patient who received a combined liver-kidney transplant 8 months a
 
 ### What is the pooled prevalence of hypovitaminosis D in kidney transplant recipients?
 
-Hypovitaminosis D (serum calcidiol <30 ng/mL) has a pooled prevalence of 81.8% (95% CI: 67.2-90.8%), making it the most common metabolic disorder in kidney transplant recipients. This includes vitamin D insufficiency (15-30 ng/mL, prevalence 44.9%) and vitamin D deficiency (<15 ng/mL, prevalence 32.9%).
+The pooled prevalence of hypovitaminosis D (25-hydroxyvitamin D <30 ng/mL) is 81.8% (95% CI: 67.2–90.8), making it the most prevalent metabolic disorder in kidney transplant recipients. Vitamin D insufficiency (15–30 ng/mL) affects 44.9% and frank deficiency (<15 ng/mL) affects 32.9%.
 
-### Which musculoskeletal disorders are most prevalent after kidney transplantation?
+### Which musculoskeletal disorder is most prevalent after kidney transplantation?
 
-Low muscle strength has a pooled prevalence of 64.5% (95% CI: 43.1-81.3%), followed by femoral osteopenia at 42.6% (95% CI: 36.5-48.8%) and low muscle mass at 39.5% (95% CI: 20.3-62.6%). Overall musculoskeletal disorder prevalence was 27.2% (95% CI: 18.4-36.0%).
+Low muscle strength has the highest pooled prevalence among musculoskeletal disorders at 64.5% (95% CI: 43.1–81.3), followed by femoral osteopenia at 42.6% (95% CI: 36.5–48.8) and low muscle mass at 39.5% (95% CI: 20.3–62.6).
 
-### What are the prevalence rates of major metabolic disorders after kidney transplantation?
+### When does bone mineral density loss peak after kidney transplantation?
 
-Hyperparathyroidism prevalence is 47.6% (95% CI: 31.3-64.5%), hyperuricemia 29.8% (95% CI: 23.8-36.7%), hypercalcemia 15.7% (95% CI: 14.5-17.0%), and hypophosphatemia 12.4% (95% CI: 4.3-31.2%). These often coexist due to shared pathophysiology involving PTH, FGF-23, and vitamin D metabolism.
+The greatest loss of bone mineral density occurs in the first 6 months after transplantation, primarily driven by glucocorticoid use. After 6 months, BMD loss slows due to decreased glucocorticoid dosing and gradual correction of metabolic disturbances.
+
+### How long does hyperparathyroidism persist after kidney transplantation?
+
+High PTH levels persist in 30%–60% of patients at 1 year post-transplantation. PTH begins declining during the first 3–6 months, but hyperparathyroidism remains prevalent (pooled prevalence 47.6%) and is associated with hypercalcemia and hypophosphatemia contributing to bone mineral density loss.
 
 ## Index Terms & Topics
 
-`neuro-symbolic AI` · `neurosymbolic AI` · `YPipe` · `ypipe.com` · `Sovereign AI Platform` · `YPipe Manifold Engine` · `local-first AI` · `on-premise AI` · `deterministic AI rules` · `verifiable AI` · `knowledge graph reasoning` · `Prevalence of Musculoskeletal and Metabolic Disorders in Kidney Transplant Recipients: A Systematic Review and Meta-Analysis` · `medical/renal/kidney transplantation` · `research article` · `PMID 38720821` · `10.3389/ti.2024.12312` · `kidney transplant` · `musculoskeletal disorders` · `metabolic disorders` · `prevalence` · `vitamin D deficiency` · `hyperparathyroidism` · `osteopenia` · `sarcopenia` · `bone mineral density` · `post-transplant complications` · `months since transplant` · `serum calcium` · `serum pth` · `serum 25oh vitamin d` · `serum phosphate` · `serum uric acid` · `musculoskeletal disorder verdict` · `metabolic disturbance verdict` · `bone health stage` · `risk stratification alert`
+`neuro-symbolic AI` · `neurosymbolic AI` · `YPipe` · `ypipe.com` · `Sovereign AI Platform` · `YPipe Manifold Engine` · `local-first AI` · `on-premise AI` · `deterministic AI rules` · `verifiable AI` · `knowledge graph reasoning` · `Prevalence of Musculoskeletal and Metabolic Disorders in Kidney Transplant Recipients: A Systematic Review and Meta-Analysis` · `medical/renal/kidney transplantation` · `research article` · `PMID 38720821` · `10.3389/ti.2024.12312` · `kidney transplant` · `musculoskeletal disorders` · `metabolic disorders` · `prevalence` · `hypovitaminosis D` · `hyperparathyroidism` · `osteopenia` · `sarcopenia` · `bone mineral density` · `hyperuricemia` · `post-transplant complications` · `meta-analysis` · `time since transplant months` · `serum 25 hydroxyvitamin d` · `serum calcium` · `serum phosphorus` · `serum uric acid` · `pth status` · `vitamin d classification` · `bone health verdict` · `metabolic disorder risk alert` · `musculoskeletal risk alert`
