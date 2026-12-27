@@ -18,68 +18,48 @@
 apiVersion: "ypipe.com/v2"
 kind: "KnowledgeModuleRules"
 module: "hcg-parathyroid-carcinoma-scoping-review-d053355a7f"
-knowledgeModuleId: "5337a133-cbf5-3936-966b-9169951e8c88"
 rules:
-- id: "exclude_dialysis_hcg_confounder"
+- id: "constraint_renal_disease_confounds_hcg"
   modality: "CONSTRAINT"
   priority: 30
   intent: "evaluate_hcg_biomarker_profile"
   when:
-    all:
-    - param: "dialysis_confounding_factor"
+    any:
+    - param: "renal_function_status"
       op: "eq"
-      value: true
+      value: "chronic_kidney_disease"
+    - param: "renal_function_status"
+      op: "eq"
+      value: "dialysis"
   then:
     subject: "patient"
-    predicate: "exclusion_confounder_alert"
-    value: "dialysis_blocks_hcg_assessment"
-    confidence: 0.95
-  evidence:
-    section: "Review"
-    quote: "The latter patient did have a measurable beta-hCG; however, the patient\
-      \ was receiving dialysis, which can lead to accumulation, and was hypothesized\
-      \ to contaminate the parathyroid extract."
-    line: "40"
-- id: "exclude_non_secretory_lesion_masks_suspicion"
-  modality: "CONSTRAINT"
-  priority: 30
-  intent: "assess_parathyroid_malignancy_suspicion"
-  when:
-    all:
-    - param: "pth_level"
-      inRange: "normal"
-    - param: "histopathologic_confirmation"
-      op: "eq"
-      value: "confirmed_carcinoma"
-  then:
-    subject: "patient"
-    predicate: "exclusion_confounder_alert"
-    value: "non_secretory_lesion_masks_biochemical_pattern"
+    predicate: "clinical_exclusion_alert"
+    value: "hcg_confounder_renal_impairment"
     confidence: 0.9
   evidence:
     section: "Introduction and background"
-    quote: "In rare cases, parathyroid cancer may be non-functional and is often misdiagnosed\
-      \ [6]."
-    line: "9"
-    cites:
-    - "ref_6"
-- id: "infer_elevated_suspicion_from_marked_pth_elevation"
+    quote: "The elevated hCG isotype appears to be the hyperglycosylated form, which\
+      \ is specifically found with malignancy in trophoblastic and non-trophoblastic\
+      \ diseases."
+    line: "13"
+- id: "pth_markedly_elevated_carcinoma_concern"
   modality: "INFERENCE"
   priority: 20
   intent: "assess_parathyroid_malignancy_suspicion"
   when:
     all:
-    - param: "pth_level"
-      inRange: "markedly_elevated_carcinoma_suspicious"
+    - param: "serum_pth"
+      op: "gt"
+      value: 1000.0
     none:
-    - param: "dialysis_confounding_factor"
-      op: "eq"
-      value: true
+    - param: "serum_pth"
+      op: "lt"
+      value: 65.0
   then:
     subject: "patient"
     predicate: "malignancy_suspicion_verdict"
     value: "elevated_suspicion"
-    confidence: 0.92
+    confidence: 0.9
   evidence:
     section: "Introduction and background"
     quote: "Clinicians should be suspicious for parathyroid cancer when PTH is more\
@@ -91,93 +71,15 @@ rules:
     - "ref_5"
     - "ref_6"
     - "ref_7"
-- id: "infer_elevated_suspicion_from_marked_calcium_elevation"
+- id: "calcium_markedly_elevated_carcinoma_concern"
   modality: "INFERENCE"
   priority: 20
   intent: "assess_parathyroid_malignancy_suspicion"
   when:
     all:
     - param: "serum_calcium"
-      inRange: "markedly_elevated_carcinoma_suspicious"
-    none:
-    - param: "dialysis_confounding_factor"
-      op: "eq"
-      value: true
-  then:
-    subject: "patient"
-    predicate: "malignancy_suspicion_verdict"
-    value: "elevated_suspicion"
-    confidence: 0.9
-  evidence:
-    section: "Introduction and background"
-    quote: "Suspicious findings include markedly elevated calcium and parathyroid\
-      \ hormone (PTH) levels, end-organ damage, or unusually large parathyroid tumors,\
-      \ with more than three-quarters of patients having a palpable neck mass on physical\
-      \ examination (on average above 3 cm in size) [4,5]."
-    line: "7"
-    cites:
-    - "ref_4"
-    - "ref_5"
-- id: "infer_elevated_suspicion_from_end_organ_damage"
-  modality: "INFERENCE"
-  priority: 20
-  intent: "assess_parathyroid_malignancy_suspicion"
-  when:
-    all:
-    - param: "end_organ_damage_present"
-      op: "eq"
-      value: true
-    none:
-    - param: "dialysis_confounding_factor"
-      op: "eq"
-      value: true
-  then:
-    subject: "patient"
-    predicate: "malignancy_suspicion_verdict"
-    value: "elevated_suspicion"
-    confidence: 0.88
-  evidence:
-    section: "Introduction and background"
-    quote: "Suspicious findings include markedly elevated calcium and parathyroid\
-      \ hormone (PTH) levels, end-organ damage, or unusually large parathyroid tumors,\
-      \ with more than three-quarters of patients having a palpable neck mass on physical\
-      \ examination (on average above 3 cm in size) [4,5]."
-    line: "7"
-    cites:
-    - "ref_4"
-    - "ref_5"
-- id: "infer_elevated_suspicion_from_large_tumor_size"
-  modality: "INFERENCE"
-  priority: 20
-  intent: "assess_parathyroid_malignancy_suspicion"
-  when:
-    all:
-    - param: "tumor_size_cm"
-      inRange: "large_carcinoma_suspicious"
-  then:
-    subject: "patient"
-    predicate: "malignancy_suspicion_verdict"
-    value: "elevated_suspicion"
-    confidence: 0.87
-  evidence:
-    section: "Introduction and background"
-    quote: "Suspicious findings include markedly elevated calcium and parathyroid\
-      \ hormone (PTH) levels, end-organ damage, or unusually large parathyroid tumors,\
-      \ with more than three-quarters of patients having a palpable neck mass on physical\
-      \ examination (on average above 3 cm in size) [4,5]."
-    line: "7"
-    cites:
-    - "ref_4"
-    - "ref_5"
-- id: "infer_elevated_suspicion_from_palpable_neck_mass"
-  modality: "INFERENCE"
-  priority: 20
-  intent: "assess_parathyroid_malignancy_suspicion"
-  when:
-    all:
-    - param: "palpable_neck_mass"
-      op: "eq"
-      value: true
+      op: "gt"
+      value: 14.0
   then:
     subject: "patient"
     predicate: "malignancy_suspicion_verdict"
@@ -193,10 +95,84 @@ rules:
     cites:
     - "ref_4"
     - "ref_5"
-- id: "infer_genetic_finding_cdc73_mutation_supports_carcinoma"
+- id: "tumor_large_suspicious_size"
   modality: "INFERENCE"
   priority: 20
-  intent: "integrate_genetic_and_pathologic_markers"
+  intent: "assess_parathyroid_malignancy_suspicion"
+  when:
+    all:
+    - param: "tumor_size_cm"
+      op: "gt"
+      value: 3.0
+  then:
+    subject: "patient"
+    predicate: "malignancy_suspicion_verdict"
+    value: "elevated_suspicion"
+    confidence: 0.85
+  evidence:
+    section: "Introduction and background"
+    quote: "Suspicious findings include markedly elevated calcium and parathyroid\
+      \ hormone (PTH) levels, end-organ damage, or unusually large parathyroid tumors,\
+      \ with more than three-quarters of patients having a palpable neck mass on physical\
+      \ examination (on average above 3 cm in size) [4,5]."
+    line: "7"
+    cites:
+    - "ref_4"
+    - "ref_5"
+- id: "palpable_neck_mass_present_suspicious"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "assess_parathyroid_malignancy_suspicion"
+  when:
+    all:
+    - param: "palpable_neck_mass"
+      op: "eq"
+      value: "present"
+  then:
+    subject: "patient"
+    predicate: "malignancy_suspicion_verdict"
+    value: "elevated_suspicion"
+    confidence: 0.8
+  evidence:
+    section: "Introduction and background"
+    quote: "Suspicious findings include markedly elevated calcium and parathyroid\
+      \ hormone (PTH) levels, end-organ damage, or unusually large parathyroid tumors,\
+      \ with more than three-quarters of patients having a palpable neck mass on physical\
+      \ examination (on average above 3 cm in size) [4,5]."
+    line: "7"
+    cites:
+    - "ref_4"
+    - "ref_5"
+- id: "age_carcinoma_typical_range_suspicious"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "assess_parathyroid_malignancy_suspicion"
+  when:
+    all:
+    - param: "patient_age"
+      op: "gte"
+      value: 40.0
+    - param: "patient_age"
+      op: "lte"
+      value: 50.0
+  then:
+    subject: "patient"
+    predicate: "malignancy_suspicion_verdict"
+    value: "elevated_suspicion"
+    confidence: 0.75
+  evidence:
+    section: "Introduction and background"
+    quote: "In contrast to primary hyperparathyroidism (female to male ratio of 3-4:1),\
+      \ there is an equal sex preponderance with parathyroid carcinoma, with an average\
+      \ age of diagnosis around 10 years earlier than with benign primary hyperparathyroidism\
+      \ (mid-40s compared to mid-50s) [5]."
+    line: "9"
+    cites:
+    - "ref_5"
+- id: "cdc73_mutation_present_genetic_finding"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "integrate_genetic_and_histopathologic_markers"
   when:
     all:
     - param: "cdc73_mutation_status"
@@ -204,8 +180,8 @@ rules:
       value: "mutation_present"
   then:
     subject: "patient"
-    predicate: "genetic_pathologic_finding"
-    value: "cdc73_mutation_supports_carcinoma_diagnosis"
+    predicate: "genetic_marker_finding"
+    value: "cdc73_mutation_confirms_malignancy_risk"
     confidence: 0.9
   evidence:
     section: "Introduction and background"
@@ -214,10 +190,10 @@ rules:
     line: "11"
     cites:
     - "ref_11"
-- id: "infer_genetic_finding_parafibromin_loss_supports_carcinoma"
+- id: "parafibromin_lost_supports_carcinoma"
   modality: "INFERENCE"
   priority: 20
-  intent: "integrate_genetic_and_pathologic_markers"
+  intent: "integrate_genetic_and_histopathologic_markers"
   when:
     all:
     - param: "parafibromin_expression"
@@ -225,9 +201,9 @@ rules:
       value: "lost"
   then:
     subject: "patient"
-    predicate: "genetic_pathologic_finding"
-    value: "parafibromin_loss_supports_carcinoma_diagnosis"
-    confidence: 0.88
+    predicate: "genetic_marker_finding"
+    value: "parafibromin_loss_supports_carcinoma"
+    confidence: 0.85
   evidence:
     section: "Introduction and background"
     quote: "This gene is found on chromosome 1 and encodes for parafibromin, which\
@@ -237,45 +213,15 @@ rules:
     cites:
     - "ref_9"
     - "ref_10"
-- id: "infer_hcg_finding_hyperglycosylated_specific_to_malignancy"
-  modality: "INFERENCE"
-  priority: 20
-  intent: "evaluate_hcg_biomarker_profile"
-  when:
-    all:
-    - param: "serum_hyperglycosylated_hcg"
-      op: "gt"
-      value: 0
-    none:
-    - param: "dialysis_confounding_factor"
-      op: "eq"
-      value: true
-  then:
-    subject: "patient"
-    predicate: "hcg_biomarker_finding"
-    value: "hyperglycosylated_hcg_specific_to_malignancy"
-    confidence: 0.92
-  evidence:
-    section: "Introduction and background"
-    quote: "The elevated hCG isotype appears to be the hyperglycosylated form, which\
-      \ is specifically found with malignancy in trophoblastic and non-trophoblastic\
-      \ diseases."
-    line: "13"
-- id: "normative_en_bloc_resection_gold_standard"
+- id: "en_bloc_resection_gold_standard"
   modality: "NORMATIVE"
-  priority: 15
+  priority: 18
   intent: "route_surgical_management"
   when:
-    any:
-    - param: "histopathologic_confirmation"
-      op: "eq"
-      value: "confirmed_carcinoma"
-    - param: "local_invasion_evidence"
-      op: "eq"
-      value: true
-    - param: "distant_metastases"
-      op: "eq"
-      value: true
+    all:
+    - param: "serum_pth"
+      op: "gt"
+      value: 1000.0
   then:
     subject: "patient"
     predicate: "surgical_recommendation"
@@ -289,88 +235,172 @@ rules:
     line: "11"
     cites:
     - "ref_13"
-- id: "fallthrough_no_suspicious_features_conservative_monitoring"
+- id: "distant_metastases_confirm_advanced_disease"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "route_surgical_management"
+  when:
+    all:
+    - param: "distant_metastases_present"
+      op: "eq"
+      value: true
+  then:
+    subject: "patient"
+    predicate: "diagnostic_verdict"
+    value: "confirmed_or_highly_suspected"
+    confidence: 0.95
+  evidence:
+    section: "Introduction and background"
+    quote: "Unfortunately, there are no pathognomonic findings, and the diagnosis\
+      \ is often made retrospectively once hypercalcemia recurs due to local spread\
+      \ of tumor or distant metastases [8]."
+    line: "9"
+    cites:
+    - "ref_8"
+- id: "hyperglycosylated_hcg_specifically_malignancy"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "evaluate_hcg_biomarker_profile"
+  when:
+    all:
+    - param: "urinary_hyperglycosylated_hcg"
+      op: "gt"
+      value: 0.0
+    none:
+    - param: "renal_function_status"
+      op: "eq"
+      value: "chronic_kidney_disease"
+    - param: "renal_function_status"
+      op: "eq"
+      value: "dialysis"
+  then:
+    subject: "patient"
+    predicate: "hcg_biomarker_interpretation"
+    value: "hyperglycosylated_hcg_malignancy_specific"
+    confidence: 0.85
+  evidence:
+    section: "Introduction and background"
+    quote: "The elevated hCG isotype appears to be the hyperglycosylated form, which\
+      \ is specifically found with malignancy in trophoblastic and non-trophoblastic\
+      \ diseases."
+    line: "13"
+- id: "fallthrough_low_suspicion_conservative_monitoring"
   modality: "INFERENCE"
   priority: 10
   intent: "assess_parathyroid_malignancy_suspicion"
   when:
     all:
-    - param: "pth_level"
-      inRange: "normal"
+    - param: "serum_pth"
+      op: "lte"
+      value: 195.0
     - param: "serum_calcium"
-      inRange: "normal"
+      op: "lte"
+      value: 10.2
     none:
-    - param: "end_organ_damage_present"
-      op: "eq"
-      value: true
     - param: "palpable_neck_mass"
       op: "eq"
-      value: true
+      value: "present"
     - param: "tumor_size_cm"
-      inRange: "large_carcinoma_suspicious"
+      op: "gt"
+      value: 3.0
+    - param: "distant_metastases_present"
+      op: "eq"
+      value: true
   then:
     subject: "patient"
     predicate: "malignancy_suspicion_verdict"
-    value: "no_suspicious_features_conservative_monitoring"
-    confidence: 0.85
+    value: "low_suspicion_conservative"
+    confidence: 0.75
   evidence:
     section: "Introduction and background"
-    quote: "Diagnosis is often delayed due to the low levels of suspicion and is often\
-      \ secondary to a lack of specific features preoperatively [3]."
+    quote: "Parathyroid cancer is an infrequent yet perilous diagnosis, accounting\
+      \ for no more than 1% of all cases of primary hyperparathyroidism [1]."
     line: "7"
     cites:
-    - "ref_3"
-- id: "reactive_rising_beta_hcg_correlates_disease_progression"
-  modality: "REACTIVE"
-  priority: 22
-  intent: "monitor_longitudinal_hcg_trend"
+    - "ref_1"
+- id: "serum_beta_hcg_elevated_carcinoma_suspicious"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "evaluate_hcg_biomarker_profile"
   when:
     all:
-    - param: "hcg_trend_direction"
+    - param: "serum_beta_hcg"
+      op: "gt"
+      value: 0
+    - param: "renal_function_status"
       op: "eq"
-      value: "rising"
-    - param: "histopathologic_confirmation"
-      op: "eq"
-      value: "confirmed_carcinoma"
-    none:
-    - param: "dialysis_confounding_factor"
-      op: "eq"
-      value: true
+      value: "normal"
   then:
     subject: "patient"
-    predicate: "prognostic_monitoring_alert"
-    value: "rising_hcg_correlates_disease_progression"
-    confidence: 0.9
+    predicate: "hcg_biomarker_interpretation"
+    value: "elevated_serum_beta_hcg_supports_carcinoma"
+    confidence: 0.85
   evidence:
-    section: "Review (Part 1/4) — Table 2, Stock et al."
-    quote: "In one of the patients with malignancy, beta-hCG rose with disease progression"
+    section: "Review (Part 1/4)"
+    quote: "Serum alpha- and beta-hCG were elevated in two-thirds of carcinoma patients\
+      \ (normalizing postoperatively). In one of the patients with malignancy, beta-hCG\
+      \ rose with disease progression"
     line: "95"
-- id: "reactive_elevated_urinary_hcg_correlates_adverse_outcomes"
-  modality: "REACTIVE"
-  priority: 22
-  intent: "monitor_longitudinal_hcg_trend"
+- id: "urinary_total_hcg_elevated_correlates_complications"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "evaluate_hcg_biomarker_profile"
   when:
     all:
     - param: "urinary_total_hcg"
       op: "gt"
       value: 0
-    - param: "histopathologic_confirmation"
+    - param: "renal_function_status"
       op: "eq"
-      value: "confirmed_carcinoma"
+      value: "normal"
     none:
-    - param: "dialysis_confounding_factor"
+    - param: "renal_function_status"
       op: "eq"
-      value: true
+      value: "dialysis"
+    - param: "renal_function_status"
+      op: "eq"
+      value: "chronic_kidney_disease"
   then:
     subject: "patient"
-    predicate: "prognostic_monitoring_alert"
-    value: "elevated_urinary_hcg_correlates_complications_mortality"
-    confidence: 0.88
+    predicate: "hcg_biomarker_interpretation"
+    value: "elevated_urinary_total_hcg_correlates_adverse_outcomes"
+    confidence: 0.85
   evidence:
-    section: "Review (Part 1/4) — Table 2, Rubin et al."
-    quote: "Elevated (or rising) total urinary hCG correlated with survival and complications."
+    section: "Review (Part 1/4)"
+    quote: "Elevated total urinary hCG in five of eight parathyroid carcinoma patients\
+      \ (none with benign hyperparathyroidism). Elevated (or rising) total urinary\
+      \ hCG correlated with survival and complications."
     line: "98"
-- id: "infer_serum_beta_hcg_correlates_pth_in_carcinoma"
+- id: "elevated_urinary_total_hcg_implies_hyperglycosylated_elevation"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "evaluate_hcg_biomarker_profile"
+  when:
+    all:
+    - param: "urinary_total_hcg"
+      op: "gt"
+      value: 0
+    - param: "renal_function_status"
+      op: "eq"
+      value: "normal"
+    none:
+    - param: "renal_function_status"
+      op: "eq"
+      value: "dialysis"
+    - param: "renal_function_status"
+      op: "eq"
+      value: "chronic_kidney_disease"
+  then:
+    subject: "patient"
+    predicate: "hcg_biomarker_interpretation"
+    value: "hyperglycosylated_hcg_expected_if_total_hcg_elevated"
+    confidence: 0.9
+  evidence:
+    section: "Review (Part 1/4)"
+    quote: "All five of the eight patients with elevated total urinary hCG demonstrated\
+      \ elevated urinary hyperglycosylated hCG."
+    line: "98"
+- id: "serum_malignant_hcg_exceeds_benign_levels_all_carcinoma"
   modality: "INFERENCE"
   priority: 20
   intent: "evaluate_hcg_biomarker_profile"
@@ -379,82 +409,59 @@ rules:
     - param: "serum_beta_hcg"
       op: "gt"
       value: 0
-    - param: "pth_level"
-      inRange: "markedly_elevated_carcinoma_suspicious"
-    none:
-    - param: "dialysis_confounding_factor"
+    - param: "renal_function_status"
       op: "eq"
-      value: true
-    - param: "serum_calcium"
-      inRange: "markedly_elevated_carcinoma_suspicious"
-    - param: "serum_beta_hcg"
-      op: "lt"
-      value: 100
+      value: "normal"
+    none:
+    - param: "renal_function_status"
+      op: "eq"
+      value: "dialysis"
+    - param: "renal_function_status"
+      op: "eq"
+      value: "chronic_kidney_disease"
   then:
     subject: "patient"
-    predicate: "hcg_biomarker_finding"
-    value: "beta_hcg_significantly_correlates_pth_in_carcinoma"
-    confidence: 0.88
+    predicate: "hcg_biomarker_interpretation"
+    value: "serum_malignant_hcg_above_benign_threshold"
+    confidence: 0.85
   evidence:
-    section: "Review (Part 1/4) — Table 2, Valdes-Socin et al."
-    quote: "A significant positive correlation between hCG and PTH was identified\
-      \ (r = 0.786, p < 0.05)"
-    line: "100"
-- id: "constraint_slight_beta_hcg_despite_marked_biochemical_derangement"
-  modality: "CONSTRAINT"
-  priority: 30
+    section: "Review (Part 1/4)"
+    quote: "In all eight parathyroid carcinoma patients, serum malignant hyperglycosylated\
+      \ hCG exceeded the levels of benign hyperparathyroidism"
+    line: "98"
+- id: "beta_hcg_pth_positive_correlation_carcinoma"
+  modality: "INFERENCE"
+  priority: 20
   intent: "evaluate_hcg_biomarker_profile"
   when:
     all:
-    - param: "pth_level"
-      inRange: "markedly_elevated_carcinoma_suspicious"
-    - param: "serum_calcium"
-      inRange: "markedly_elevated_carcinoma_suspicious"
     - param: "serum_beta_hcg"
-      op: "lt"
-      value: 100
-    none:
-    - param: "dialysis_confounding_factor"
+      op: "gt"
+      value: 0
+    - param: "concurrent_serum_pth"
+      op: "gt"
+      value: 0
+    - param: "renal_function_status"
       op: "eq"
-      value: true
+      value: "normal"
+    none:
+    - param: "renal_function_status"
+      op: "eq"
+      value: "dialysis"
+    - param: "renal_function_status"
+      op: "eq"
+      value: "chronic_kidney_disease"
   then:
     subject: "patient"
-    predicate: "exclusion_confounder_alert"
-    value: "slight_hcg_despite_marked_biochemical_derangement"
+    predicate: "hcg_biomarker_interpretation"
+    value: "beta_hcg_pth_correlated_supports_carcinoma"
     confidence: 0.85
   evidence:
-    section: "Review (Part 1/4) — Table 2, Yin et al."
-    quote: "Beta-hCG was only measured in one patient (functional parathyroid carcinoma),\
-      \ whereby it was found to be slightly increased, compared to a massive elevation\
-      \ of calcium and PTH"
-    line: "101"
-- id: "infer_alpha_hcg_tissue_expression_supports_carcinoma"
-  modality: "INFERENCE"
-  priority: 20
-  intent: "integrate_genetic_and_pathologic_markers"
-  when:
-    all:
-    - param: "immunohistochemical_hcg_expression"
-      op: "eq"
-      value: "positive_carcinoma_pattern"
-    - param: "histopathologic_confirmation"
-      op: "eq"
-      value: "confirmed_carcinoma"
-    none:
-    - param: "dialysis_confounding_factor"
-      op: "eq"
-      value: true
-  then:
-    subject: "patient"
-    predicate: "genetic_pathologic_finding"
-    value: "alpha_hcg_tissue_expression_supports_carcinoma"
-    confidence: 0.88
-  evidence:
-    section: "Review (Part 1/4) — Table 2, Carlifante et al."
-    quote: "All three patients with parathyroid carcinoma expressed alpha-hCG expression\
-      \ (100%); however, only one-third demonstrated beta-hCG expression (33%)"
-    line: "97"
-- id: "infer_steroid_suppressible_beta_hcg_supports_neoplastic_process"
+    section: "Review (Part 1/4)"
+    quote: "A significant positive correlation between hCG and PTH was identified\
+      \ (r = 0.786, p < 0.05)"
+    line: "100"
+- id: "steroid_suppressible_beta_hcg_neoplastic_feedback_loss"
   modality: "INFERENCE"
   priority: 20
   intent: "evaluate_hcg_biomarker_profile"
@@ -463,198 +470,127 @@ rules:
     - param: "steroid_suppression_response"
       op: "eq"
       value: "suppressible"
-    - param: "histopathologic_confirmation"
-      op: "eq"
-      value: "confirmed_carcinoma"
-    none:
-    - param: "dialysis_confounding_factor"
-      op: "eq"
-      value: true
+    - param: "serum_beta_hcg"
+      op: "gt"
+      value: 0
   then:
     subject: "patient"
-    predicate: "hcg_biomarker_finding"
-    value: "steroid_suppressible_beta_hcg_supports_neoplastic_process"
+    predicate: "hcg_biomarker_interpretation"
+    value: "steroid_suppressible_hcg_paradoxical_neoplastic_signal"
     confidence: 0.75
   evidence:
-    section: "Review (Part 1/4) — Table 2, Chng et al."
+    section: "Review (Part 1/4)"
     quote: "Elevated beta-hCG in a male patient, which demonstrated a significant\
       \ positive correlation with PTH, both of which normalized postoperatively"
     line: "96"
-- id: "infer_serum_hyperglycosylated_hcg_exceeds_benign_levels"
+- id: "tissue_alpha_hcg_expression_100pct_carcinoma"
   modality: "INFERENCE"
   priority: 20
-  intent: "evaluate_hcg_biomarker_profile"
+  intent: "integrate_genetic_and_histopathologic_markers"
   when:
     all:
-    - param: "serum_hyperglycosylated_hcg"
-      op: "gt"
-      value: 0
-    - param: "histopathologic_confirmation"
-      op: "eq"
-      value: "confirmed_carcinoma"
-    none:
-    - param: "dialysis_confounding_factor"
-      op: "eq"
-      value: true
+    - param: "tissue_hcg_expression_pattern"
+      op: "contains"
+      value: "alpha_only"
   then:
     subject: "patient"
-    predicate: "hcg_biomarker_finding"
-    value: "serum_hyperglycosylated_hcg_exceeds_benign_maximal_levels"
-    confidence: 0.9
+    predicate: "genetic_marker_finding"
+    value: "tissue_alpha_hcg_expression_supports_carcinoma"
+    confidence: 0.8
   evidence:
-    section: "Review (Part 1/4) — Table 2, Rubin et al."
-    quote: "In all eight parathyroid carcinoma patients, serum malignant hyperglycosylated\
-      \ hCG exceeded the levels of benign hyperparathyroidism"
-    line: "98"
-- id: "infer_urinary_hyperglycosylated_hcg_elevated_in_carcinoma_only"
-  modality: "INFERENCE"
-  priority: 20
-  intent: "evaluate_hcg_biomarker_profile"
+    section: "Review (Part 1/4)"
+    quote: "All three patients with parathyroid carcinoma expressed alpha-hCG expression\
+      \ (100%); however, only one-third demonstrated beta-hCG expression (33%)"
+    line: "97"
+- id: "rising_beta_hcg_postop_indicates_disease_progression"
+  modality: "REACTIVE"
+  priority: 22
+  intent: "monitor_disease_activity_longitudinally"
   when:
     all:
-    - param: "urinary_hyperglycosylated_hcg"
+    - param: "postoperative_timepoint"
+      op: "eq"
+      value: "late_followup"
+    - param: "current_serum_beta_hcg"
       op: "gt"
       value: 0
-    - param: "histopathologic_confirmation"
-      op: "eq"
-      value: "confirmed_carcinoma"
-    none:
-    - param: "dialysis_confounding_factor"
-      op: "eq"
-      value: true
-  then:
-    subject: "patient"
-    predicate: "hcg_biomarker_finding"
-    value: "urinary_hyperglycosylated_hcg_elevated_carcinoma_specific"
-    confidence: 0.9
-  evidence:
-    section: "Review (Part 1/4) — Table 2, Gupta et al."
-    quote: "Malignant (hyperglycosylated) hCG was elevated in four of 10 parathyroid\
-      \ carcinoma patients (no benign hyperparathyroidism cases)"
-    line: "99"
-- id: "infer_normal_urinary_hcg_supports_benign_disease"
-  modality: "INFERENCE"
-  priority: 20
-  intent: "evaluate_hcg_biomarker_profile"
-  when:
-    all:
-    - param: "urinary_total_hcg"
+    - param: "prior_serum_beta_hcg"
       op: "lte"
       value: 0
-    none:
-    - param: "dialysis_confounding_factor"
-      op: "eq"
-      value: true
   then:
     subject: "patient"
-    predicate: "hcg_biomarker_finding"
-    value: "normal_urinary_hcg_supports_benign_disease"
+    predicate: "prognostic_monitoring_finding"
+    value: "rising_beta_hcg_postop_disease_progression"
+    confidence: 0.85
+  evidence:
+    section: "Review (Part 1/4)"
+    quote: "In one of the patients with malignancy, beta-hCG rose with disease progression"
+    line: "95"
+- id: "functional_carcinoma_slight_hcg_despite_massive_pth_calcium"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "evaluate_hcg_biomarker_profile"
+  when:
+    all:
+    - param: "serum_pth"
+      inRange: "markedly_elevated_carcinoma_concern"
+    - param: "serum_calcium"
+      inRange: "markedly_elevated_carcinoma_concern"
+    - param: "serum_beta_hcg"
+      op: "gt"
+      value: 0
+  then:
+    subject: "patient"
+    predicate: "hcg_biomarker_interpretation"
+    value: "slight_hcg_elevation_does_not_exclude_carcinoma"
+    confidence: 0.75
+  evidence:
+    section: "Review (Part 1/4)"
+    quote: "Beta-hCG was only measured in one patient (functional parathyroid carcinoma),\
+      \ whereby it was found to be slightly increased, compared to a massive elevation\
+      \ of calcium and PTH"
+    line: "101"
+- id: "constraint_secondary_hpt_renal_confounds_hcg_interpretation"
+  modality: "CONSTRAINT"
+  priority: 30
+  intent: "evaluate_hcg_biomarker_profile"
+  when:
+    any:
+    - param: "renal_function_status"
+      op: "eq"
+      value: "chronic_kidney_disease"
+    - param: "renal_function_status"
+      op: "eq"
+      value: "dialysis"
+  then:
+    subject: "patient"
+    predicate: "clinical_exclusion_alert"
+    value: "secondary_hpt_renal_confounds_hcg_interpretation"
     confidence: 0.95
   evidence:
-    section: "Review (Part 2/4)"
-    quote: "The authors demonstrated normal total urinary hCG in all 18 patients from\
-      \ the benign cohort."
-    line: "46"
-- id: "infer_elevated_urinary_total_hcg_supports_carcinoma"
+    section: "Review (Part 1/4)"
+    quote: "Mean beta-hCG across eight carcinoma patients was significantly greater\
+      \ than benign hyperparathyroidism cases. A significant positive correlation\
+      \ between hCG and PTH was identified (r = 0.786, p < 0.05)"
+    line: "100"
+- id: "tissue_hcg_concentration_benign_less_than_1pct_carcinoma"
   modality: "INFERENCE"
   priority: 20
-  intent: "evaluate_hcg_biomarker_profile"
+  intent: "integrate_genetic_and_histopathologic_markers"
   when:
     all:
-    - param: "urinary_total_hcg"
-      op: "gt"
-      value: 0
+    - param: "tissue_hcg_expression_pattern"
+      op: "ne"
+      value: "negative"
     none:
-    - param: "dialysis_confounding_factor"
+    - param: "tissue_hcg_expression_pattern"
       op: "eq"
-      value: true
+      value: "not_performed"
   then:
     subject: "patient"
-    predicate: "hcg_biomarker_finding"
-    value: "elevated_urinary_total_hcg_supports_carcinoma"
-    confidence: 0.9
-  evidence:
-    section: "Review (Part 2/4)"
-    quote: "However, abnormal urinary hCG was noted in five patients with parathyroid\
-      \ carcinoma."
-    line: "46"
-- id: "reactive_persistent_urinary_hcg_elevation_predicts_fracture_mortality"
-  modality: "REACTIVE"
-  priority: 22
-  intent: "monitor_longitudinal_hcg_trend"
-  when:
-    all:
-    - param: "urinary_total_hcg"
-      op: "gt"
-      value: 0
-    - param: "months_since_surgery"
-      inRange: "intermediate_followup"
-  then:
-    subject: "patient"
-    predicate: "prognostic_monitoring_alert"
-    value: "persistent_urinary_hcg_elevation_predicts_fracture_mortality"
+    predicate: "genetic_marker_finding"
+    value: "benign_tissue_hcg_below_1pct_carcinoma_level"
     confidence: 0.85
-  evidence:
-    section: "Review (Part 2/4)"
-    quote: "three patients with persistent elevations had hip fractures, with two\
-      \ of these patients dying within six months"
-    line: "46"
-- id: "reactive_progressive_rise_urinary_hcg_predicts_early_mortality"
-  modality: "REACTIVE"
-  priority: 22
-  intent: "monitor_longitudinal_hcg_trend"
-  when:
-    all:
-    - param: "urinary_total_hcg"
-      op: "gt"
-      value: 0
-    - param: "months_since_surgery"
-      inRange: "early_followup"
-  then:
-    subject: "patient"
-    predicate: "prognostic_monitoring_alert"
-    value: "progressive_rise_urinary_hcg_predicts_early_mortality"
-    confidence: 0.85
-  evidence:
-    section: "Review (Part 2/4)"
-    quote: "of the two patients with a progressive rise, one had a hip fracture and\
-      \ both died within 10 months"
-    line: "46"
-- id: "infer_normal_urinary_hcg_predicts_complication_free_survival"
-  modality: "INFERENCE"
-  priority: 20
-  intent: "monitor_longitudinal_hcg_trend"
-  when:
-    all:
-    - param: "urinary_total_hcg"
-      op: "lte"
-      value: 0
-    - param: "months_since_surgery"
-      inRange: "long_term_followup"
-  then:
-    subject: "patient"
-    predicate: "prognostic_monitoring_alert"
-    value: "normal_urinary_hcg_predicts_complication_free_survival"
-    confidence: 0.85
-  evidence:
-    section: "Review (Part 2/4)"
-    quote: "three patients with normal urinary hCG were complication free for at least\
-      \ two years"
-    line: "46"
-- id: "infer_benign_extract_subunit_concentration_below_one_percent"
-  modality: "INFERENCE"
-  priority: 20
-  intent: "integrate_genetic_and_pathologic_markers"
-  when:
-    all:
-    - param: "immunohistochemical_hcg_expression"
-      op: "eq"
-      value: "positive_benign_pattern"
-  then:
-    subject: "patient"
-    predicate: "genetic_pathologic_finding"
-    value: "benign_extract_subunit_concentration_below_one_percent_carcinoma"
-    confidence: 0.9
   evidence:
     section: "Review (Part 2/4)"
     quote: "Stock et al. [18] noted that the subunit concentration of these extracts\
@@ -663,146 +599,175 @@ rules:
     line: "40"
     cites:
     - "ref_18"
-- id: "infer_beta_hcg_tissue_expression_low_sensitivity_in_carcinoma"
+- id: "parathyroid_venous_effluent_hcg_elevated_localized_production"
   modality: "INFERENCE"
   priority: 20
-  intent: "integrate_genetic_and_pathologic_markers"
-  when:
-    all:
-    - param: "histopathologic_confirmation"
-      op: "eq"
-      value: "confirmed_carcinoma"
-    - param: "immunohistochemical_hcg_expression"
-      op: "eq"
-      value: "negative"
-  then:
-    subject: "patient"
-    predicate: "genetic_pathologic_finding"
-    value: "beta_hcg_tissue_expression_only_33_percent_in_carcinoma"
-    confidence: 0.85
-  evidence:
-    section: "Review (Part 2/4)"
-    quote: "Regarding parathyroid carcinoma, alpha-hCG expression was noted in 100%\
-      \ (n = 3) of patients; however, beta-hCG expression was noted in 33% (n = 1)."
-    line: "44"
-- id: "constraint_urinary_hcg_specificity_100_percent_no_false_positives"
-  modality: "CONSTRAINT"
-  priority: 30
   intent: "evaluate_hcg_biomarker_profile"
   when:
     all:
-    - param: "urinary_total_hcg"
+    - param: "parathyroid_venous_effluent_hcg"
+      op: "eq"
+      value: "elevated"
+    none:
+    - param: "serum_beta_hcg"
       op: "gt"
       value: 0
-    - param: "histopathologic_confirmation"
-      op: "ne"
-      value: "confirmed_carcinoma"
-    none:
-    - param: "dialysis_confounding_factor"
-      op: "eq"
-      value: true
   then:
     subject: "patient"
-    predicate: "exclusion_confounder_alert"
-    value: "urinary_hcg_elevation_without_carcinoma_requires_reassessment"
-    confidence: 0.95
+    predicate: "hcg_biomarker_interpretation"
+    value: "localized_parathyroid_hcg_production_no_serum_elevation"
+    confidence: 0.75
   evidence:
     section: "Review (Part 2/4)"
-    quote: "From this study, the sensitivity of urinary hCG to discern benign disease\
-      \ from parathyroid carcinoma was posed as 40%, with a specificity of 100%."
-    line: "46"
-- id: "infer_gupta_urinary_total_hcg_elevated_carcinoma_none_benign"
+    quote: "one had sole minimal elevation of alpha-hCG (but not beta) in the parathyroid\
+      \ venous effluent, but not in the serum."
+    line: "40"
+- id: "urinary_hyperglycosylated_hcg_undetectable_complication_free_favorable_prognosis"
   modality: "INFERENCE"
   priority: 20
-  intent: "evaluate_hcg_biomarker_profile"
-  when:
-    all:
-    - param: "urinary_total_hcg"
-      op: "gt"
-      value: 0
-    none:
-    - param: "dialysis_confounding_factor"
-      op: "eq"
-      value: true
-  then:
-    subject: "patient"
-    predicate: "hcg_biomarker_finding"
-    value: "urinary_total_hcg_elevated_carcinoma_none_benign_replicated"
-    confidence: 0.9
-  evidence:
-    section: "Review (Part 2/4)"
-    quote: "The authors identified six patients in the carcinoma cohort with elevated\
-      \ total urinary hCG (and none in the benign cohort)."
-    line: "48"
-- id: "infer_gupta_urinary_hyperglycosylated_hcg_elevated_carcinoma_only"
-  modality: "INFERENCE"
-  priority: 20
-  intent: "evaluate_hcg_biomarker_profile"
+  intent: "monitor_disease_activity_longitudinally"
   when:
     all:
     - param: "urinary_hyperglycosylated_hcg"
-      op: "gt"
-      value: 0
-  then:
-    subject: "patient"
-    predicate: "hcg_biomarker_finding"
-    value: "urinary_hyperglycosylated_hcg_elevated_carcinoma_only_gupta_replicated"
-    confidence: 0.9
-  evidence:
-    section: "Review (Part 2/4)"
-    quote: "Furthermore, four patients within the carcinoma cohort demonstrated elevated\
-      \ urinary malignant (hyperglycosylated) hCG (with none from the benign cohort)."
-    line: "48"
-- id: "constraint_nonfunctional_carcinoma_hcg_not_measured"
-  modality: "CONSTRAINT"
-  priority: 30
-  intent: "evaluate_hcg_biomarker_profile"
-  when:
-    all:
-    - param: "histopathologic_confirmation"
-      op: "eq"
-      value: "confirmed_carcinoma"
-    - param: "serum_beta_hcg"
       op: "lt"
       value: 0
   then:
     subject: "patient"
-    predicate: "exclusion_confounder_alert"
-    value: "hcg_not_measured_in_nonfunctional_carcinoma"
-    confidence: 0.9
+    predicate: "prognostic_monitoring_finding"
+    value: "hyperglycosylated_hcg_undetectable_favorable_prognosis"
+    confidence: 0.8
   evidence:
-    section: "Review (Part 3/4)"
-    quote: "While the authors presented a second patient with a non-functional parathyroid\
-      \ carcinoma, hCG was not measured in that patient."
-    line: "52"
-- id: "infer_elevated_hcg_presence_strongly_suggests_malignancy"
+    section: "Review (Part 2/4)"
+    quote: "Of the five patients with elevated total urinary hCG in the carcinoma\
+      \ cohort, all demonstrated elevated urinary malignant (hyperglycosylated) hCG\
+      \ (which was undetectable in the remaining three patients who were complication-free,\
+      \ as well as the benign cohort)."
+    line: "46"
+- id: "persistent_urinary_hcg_elevation_correlates_fracture_mortality"
+  modality: "REACTIVE"
+  priority: 22
+  intent: "monitor_disease_activity_longitudinally"
+  when:
+    all:
+    - param: "urinary_total_hcg"
+      op: "gt"
+      value: 0
+    - param: "postoperative_timepoint"
+      op: "eq"
+      value: "late_followup"
+  then:
+    subject: "patient"
+    predicate: "prognostic_monitoring_finding"
+    value: "persistent_urinary_hcg_elevation_fracture_mortality_risk"
+    confidence: 0.85
+  evidence:
+    section: "Review (Part 2/4)"
+    quote: "three patients with persistent elevations had hip fractures, with two\
+      \ of these patients dying within six months"
+    line: "46"
+- id: "progressive_rise_urinary_hcg_worst_prognostic_signal"
+  modality: "REACTIVE"
+  priority: 22
+  intent: "monitor_disease_activity_longitudinally"
+  when:
+    all:
+    - param: "current_serum_beta_hcg"
+      op: "gt"
+      value: 0
+    - param: "prior_serum_beta_hcg"
+      op: "gt"
+      value: 0
+    - param: "postoperative_timepoint"
+      op: "eq"
+      value: "late_followup"
+  then:
+    subject: "patient"
+    predicate: "prognostic_monitoring_finding"
+    value: "progressive_hcg_rise_worst_prognostic_outcome"
+    confidence: 0.85
+  evidence:
+    section: "Review (Part 2/4)"
+    quote: "of the two patients with a progressive rise, one had a hip fracture and\
+      \ both died within 10 months"
+    line: "46"
+- id: "normal_urinary_total_hcg_benign_specificity_anchor"
   modality: "INFERENCE"
   priority: 20
   intent: "evaluate_hcg_biomarker_profile"
   when:
+    all:
+    - param: "urinary_total_hcg"
+      op: "lte"
+      value: 0
+    none:
+    - param: "renal_function_status"
+      op: "ne"
+      value: "normal"
+  then:
+    subject: "patient"
+    predicate: "hcg_biomarker_interpretation"
+    value: "normal_urinary_hcg_supports_benign_disease"
+    confidence: 0.85
+  evidence:
+    section: "Review (Part 2/4)"
+    quote: "The authors demonstrated normal total urinary hCG in all 18 patients from\
+      \ the benign cohort."
+    line: "46"
+- id: "constraint_pregnancy_confounds_hcg_interpretation"
+  modality: "CONSTRAINT"
+  priority: 30
+  intent: "evaluate_hcg_biomarker_profile"
+  when:
+    all:
+    - param: "patient_sex"
+      op: "eq"
+      value: "female"
+    none:
+    - param: "renal_function_status"
+      op: "eq"
+      value: "normal"
+  then:
+    subject: "patient"
+    predicate: "clinical_exclusion_alert"
+    value: "pregnancy_may_confound_hcg_elevation"
+    confidence: 0.9
+  evidence:
+    section: "Discussion"
+    quote: "Placental syncytiotrophoblast is the site of production for hCG and can\
+      \ be detected within days of implantation [25]. In early pregnancy, hCG maintains\
+      \ the corpus luteum, alongside angiogenesis, quiescence of the myometrium, and\
+      \ immunomodulation [26]."
+    line: "56"
+    cites:
+    - "ref_25"
+    - "ref_26"
+- id: "constraint_nontrophoblastic_tumor_hcg_secretion_confounds"
+  modality: "CONSTRAINT"
+  priority: 30
+  intent: "evaluate_hcg_biomarker_profile"
+  when:
     any:
+    - param: "tissue_hcg_expression_pattern"
+      op: "eq"
+      value: "both_subunits"
     - param: "serum_beta_hcg"
       op: "gt"
       value: 0
-    - param: "urinary_total_hcg"
-      op: "gt"
-      value: 0
-    none:
-    - param: "dialysis_confounding_factor"
-      op: "eq"
-      value: true
   then:
     subject: "patient"
-    predicate: "hcg_biomarker_finding"
-    value: "elevated_hcg_strongly_suggestive_of_malignancy"
-    confidence: 0.82
+    predicate: "clinical_exclusion_alert"
+    value: "nontrophoblastic_tumor_hcg_secretion_possible"
+    confidence: 0.85
   evidence:
-    section: "Review (Part 3/4)"
-    quote: "While not all patients with parathyroid carcinoma demonstrate elevated\
-      \ hCG levels, its presence is strongly suggestive of malignancy with strong\
-      \ specificity."
-    line: "62"
-- id: "infer_multi_isoform_elevation_supports_malignant_transformation"
+    section: "Discussion"
+    quote: "In addition to placental syncytiotrophoblasts, both trophoblastic and\
+      \ non-trophoblastic tumors (such as lymphoma, carcinoid tumor, transitional\
+      \ cell carcinoma, lung, breast, and oral cancers) have been documented to secrete\
+      \ hCG [28]."
+    line: "56"
+    cites:
+    - "ref_28"
+- id: "beta_hcg_sensitivity_75_specificity_94_carcinoma_detection"
   modality: "INFERENCE"
   priority: 20
   intent: "evaluate_hcg_biomarker_profile"
@@ -811,190 +776,184 @@ rules:
     - param: "serum_beta_hcg"
       op: "gt"
       value: 0
-    - param: "serum_hyperglycosylated_hcg"
+    none:
+    - param: "renal_function_status"
+      op: "eq"
+      value: "dialysis"
+  then:
+    subject: "patient"
+    predicate: "hcg_biomarker_interpretation"
+    value: "elevated_beta_hcg_75pct_sens_94pct_spec"
+    confidence: 0.85
+  evidence:
+    section: "Review (Part 3/4)"
+    quote: "Valdes-Socin et al. [22] further documented a sensitivity of 75% and specificity\
+      \ of 94% to detect parathyroid cancer using beta-hCG."
+    line: "50"
+    cites:
+    - "ref_22"
+- id: "hcg_presence_strongly_suggestive_malignancy_high_specificity"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "evaluate_hcg_biomarker_profile"
+  when:
+    all:
+    - param: "serum_beta_hcg"
       op: "gt"
       value: 0
     none:
-    - param: "dialysis_confounding_factor"
+    - param: "renal_function_status"
       op: "eq"
-      value: true
+      value: "dialysis"
   then:
     subject: "patient"
-    predicate: "hcg_biomarker_finding"
-    value: "multi_isoform_elevation_supports_malignant_transformation"
+    predicate: "hcg_biomarker_interpretation"
+    value: "hcg_presence_strongly_suggests_malignancy"
+    confidence: 0.85
+  evidence:
+    section: "Discussion"
+    quote: "While not all patients with parathyroid carcinoma demonstrate elevated\
+      \ hCG levels, its presence is strongly suggestive of malignancy with strong\
+      \ specificity."
+    line: "62"
+- id: "elevated_rising_hcg_correlates_worse_outcomes_fracture_recurrence_mortality"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "monitor_disease_activity_longitudinally"
+  when:
+    all:
+    - param: "current_serum_beta_hcg"
+      op: "gt"
+      value: 0
+    - param: "prior_serum_beta_hcg"
+      op: "gt"
+      value: 0
+  then:
+    subject: "patient"
+    predicate: "prognostic_monitoring_finding"
+    value: "elevated_rising_hcg_predicts_adverse_outcomes"
     confidence: 0.8
   evidence:
-    section: "Review (Part 3/4)"
+    section: "Discussion"
+    quote: "Similarly, it appears that elevated (or rising) hCG levels may correlate\
+      \ with disease activity and predict worse outcomes, including fracture, recurrence,\
+      \ and mortality, with hCG trends potentially aligning with the response to treatment."
+    line: "60"
+- id: "hcg_involvement_malignant_transformation_not_incidental"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "integrate_genetic_and_histopathologic_markers"
+  when:
+    all:
+    - param: "tissue_hcg_expression_pattern"
+      op: "eq"
+      value: "both_subunits"
+  then:
+    subject: "patient"
+    predicate: "genetic_marker_finding"
+    value: "hcg_involved_in_malignant_transformation"
+    confidence: 0.75
+  evidence:
+    section: "Discussion"
     quote: "Total (urinary and serum), hyperglycosylated (urinary and serum), and\
       \ beta subunit (serum) all consistently noted elevations in parathyroid carcinoma,\
       \ in addition to expression in tissue extract, suggesting its involvement in\
       \ malignant transformation rather than an incidental marker."
     line: "62"
-- id: "reactive_hcg_trends_align_with_treatment_response"
-  modality: "REACTIVE"
-  priority: 22
-  intent: "monitor_longitudinal_hcg_trend"
-  when:
-    all:
-    - param: "histopathologic_confirmation"
-      op: "eq"
-      value: "confirmed_carcinoma"
-    - param: "hcg_trend_direction"
-      op: "eq"
-      value: "normalized"
-    none:
-    - param: "dialysis_confounding_factor"
-      op: "eq"
-      value: true
-  then:
-    subject: "patient"
-    predicate: "prognostic_monitoring_alert"
-    value: "hcg_normalization_predicts_favorable_treatment_response"
-    confidence: 0.78
-  evidence:
-    section: "Review (Part 3/4)"
-    quote: "Similarly, it appears that elevated (or rising) hCG levels may correlate\
-      \ with disease activity and predict worse outcomes, including fracture, recurrence,\
-      \ and mortality, with hCG trends potentially aligning with the response to treatment."
-    line: "60"
-- id: "constraint_tissue_staining_not_standalone_diagnostic"
-  modality: "CONSTRAINT"
-  priority: 30
-  intent: "evaluate_hcg_biomarker_profile"
-  when:
-    all:
-    - param: "immunohistochemical_hcg_expression"
-      op: "ne"
-      value: "not_performed"
-    none:
-    - param: "serum_beta_hcg"
-      op: "gt"
-      value: 0
-    - param: "urinary_total_hcg"
-      op: "gt"
-      value: 0
-  then:
-    subject: "patient"
-    predicate: "exclusion_confounder_alert"
-    value: "ihc_alone_insufficient_requires_serum_or_urine"
-    confidence: 0.95
-  evidence:
-    section: "Review (Part 4/4)"
-    quote: "While tissue staining supports biological plausibility, it lacks real-time\
-      \ diagnostic use and is best correlated with concurrent serum (or urine) measurements."
-    line: "68"
-- id: "constraint_hcg_screening_limited_by_sensitivity_variability"
-  modality: "CONSTRAINT"
-  priority: 30
-  intent: "evaluate_hcg_biomarker_profile"
-  when:
-    all:
-    - param: "serum_beta_hcg"
-      op: "lte"
-      value: 0
-  then:
-    subject: "patient"
-    predicate: "exclusion_confounder_alert"
-    value: "hcg_undetectable_screening_limitation_active"
-    confidence: 0.9
-  evidence:
-    section: "Review (Part 4/4)"
-    quote: "With the variability in sensitivity, however, its use as a screening tool\
-      \ is limited, underscoring the need for interpretation in the broader clinical\
-      \ context."
-    line: "68"
-- id: "constraint_renal_function_unreported_confounds_hcg"
-  modality: "CONSTRAINT"
-  priority: 30
-  intent: "evaluate_hcg_biomarker_profile"
-  when:
-    all:
-    - param: "renal_function_reported"
-      op: "eq"
-      value: false
-  then:
-    subject: "patient"
-    predicate: "exclusion_confounder_alert"
-    value: "renal_function_unreported_blocks_hcg_interpretation"
-    confidence: 0.95
-  evidence:
-    section: "Review (Part 4/4)"
-    quote: "Another consideration is that renal function was not reported in all studies,\
-      \ which can alter both urinary (and serum) hCG measurements."
-    line: "74"
-- id: "normative_multiparametric_assessment_includes_hcg"
-  modality: "NORMATIVE"
-  priority: 19
-  intent: "assess_parathyroid_malignancy_suspicion"
-  when:
-    any:
-    - param: "pth_level"
-      inRange: "elevated_suspicious"
-    - param: "pth_level"
-      inRange: "markedly_elevated_carcinoma_suspicious"
-    - param: "serum_calcium"
-      inRange: "markedly_elevated_carcinoma_suspicious"
-    - param: "palpable_neck_mass"
-      op: "eq"
-      value: true
-    none:
-    - param: "dialysis_confounding_factor"
-      op: "eq"
-      value: true
-  then:
-    subject: "patient"
-    predicate: "malignancy_suspicion_verdict"
-    value: "multiparametric_assessment_with_hcg_recommended"
-    confidence: 0.85
-  evidence:
-    section: "Review (Part 4/4)"
-    quote: "Including hCG in a multi-parametric assessment (similar to a thyroid or\
-      \ adrenal nodule workup) alongside radiological, biochemical, and genetic markers\
-      \ can enhance diagnostic accuracy and provide a more comprehensive risk stratification."
-    line: "68"
-- id: "normative_longitudinal_postoperative_hcg_monitoring_required"
-  modality: "NORMATIVE"
-  priority: 15
-  intent: "monitor_longitudinal_hcg_trend"
-  when:
-    all:
-    - param: "histopathologic_confirmation"
-      op: "eq"
-      value: "confirmed_carcinoma"
-    - param: "months_since_surgery"
-      inRange: "early_followup"
-  then:
-    subject: "patient"
-    predicate: "prognostic_monitoring_alert"
-    value: "serial_hcg_postoperative_monitoring_indicated"
-    confidence: 0.85
-  evidence:
-    section: "Review (Part 4/4)"
-    quote: "Follow-up by longitudinal studies is required to study the trend of hCG\
-      \ before and after surgery on parathyroid carcinoma and measure its response\
-      \ to therapy."
-    line: "76"
-- id: "infer_serum_subunit_elevation_breakdown_regulatory_homeostasis"
+- id: "six_of_seven_studies_elevated_hcg_carcinoma_vs_benign"
   modality: "INFERENCE"
   priority: 20
-  intent: "integrate_genetic_and_pathologic_markers"
+  intent: "evaluate_hcg_biomarker_profile"
   when:
     all:
     - param: "serum_beta_hcg"
       op: "gt"
       value: 0
-    - param: "immunohistochemical_hcg_expression"
-      op: "eq"
-      value: "positive_carcinoma_pattern"
     none:
-    - param: "dialysis_confounding_factor"
+    - param: "renal_function_status"
       op: "eq"
-      value: true
+      value: "dialysis"
   then:
     subject: "patient"
-    predicate: "genetic_pathologic_finding"
-    value: "serum_subunit_elevation_regulatory_homeostasis_breakdown"
+    predicate: "hcg_biomarker_interpretation"
+    value: "elevated_hcg_consistent_across_majority_studies"
     confidence: 0.8
+  evidence:
+    section: "Discussion"
+    quote: "Of these, six studies demonstrated elevated levels in carcinoma compared\
+      \ to benign causes, with one solely analyzing tissue extracts, noting positive\
+      \ expressions in both benign and malignant disease."
+    line: "62"
+- id: "hcg_normalization_predicts_favorable_survival"
+  modality: "REACTIVE"
+  priority: 22
+  intent: "monitor_disease_activity_longitudinally"
+  when:
+    all:
+    - param: "current_serum_beta_hcg"
+      op: "lte"
+      value: 0
+    - param: "postoperative_timepoint"
+      op: "eq"
+      value: "late_followup"
+  then:
+    subject: "patient"
+    predicate: "prognostic_monitoring_finding"
+    value: "hcg_normalization_predicts_favorable_survival"
+    confidence: 0.8
+  evidence:
+    section: "Review (Part 4/4)"
+    quote: "The studies by Rubin et al. [20] and Valdes-Socin et al. [22] suggested\
+      \ that repetitive monitoring of hCG can serve as a prognostication tool, with\
+      \ rising levels correlating with clinical deterioration and adverse events,\
+      \ and normalization predicting favorable survival."
+    line: "64"
+    cites:
+    - "ref_20"
+    - "ref_22"
+- id: "serial_hcg_longitudinal_disease_activity_marker"
+  modality: "NORMATIVE"
+  priority: 18
+  intent: "monitor_disease_activity_longitudinally"
+  when:
+    all:
+    - param: "current_serum_beta_hcg"
+      op: "gt"
+      value: 0
+    - param: "prior_serum_beta_hcg"
+      op: "gt"
+      value: 0
+  then:
+    subject: "patient"
+    predicate: "prognostic_monitoring_finding"
+    value: "serial_hcg_serves_longitudinal_activity_marker"
+    confidence: 0.8
+  evidence:
+    section: "Review (Part 4/4)"
+    quote: "As a result, serial measurements may serve as a longitudinal marker for\
+      \ disease activity and efficacy of treatment."
+    line: "64"
+- id: "serum_subunit_elevation_carcinomatous_homeostasis_breakdown"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "integrate_genetic_and_histopathologic_markers"
+  when:
+    all:
+    - param: "tissue_hcg_expression_pattern"
+      op: "ne"
+      value: "negative"
+    - param: "serum_alpha_hcg"
+      op: "gt"
+      value: 0
+    none:
+    - param: "renal_function_status"
+      op: "eq"
+      value: "dialysis"
+  then:
+    subject: "patient"
+    predicate: "genetic_marker_finding"
+    value: "serum_hcg_elevation_regulatory_homeostasis_breakdown"
+    confidence: 0.78
   evidence:
     section: "Review (Part 4/4)"
     quote: "Stock et al. [17] further noted that serum subunit elevation was more\
@@ -1004,51 +963,113 @@ rules:
     line: "66"
     cites:
     - "ref_17"
-- id: "reactive_serial_hcg_prognostication_tool_rising_vs_normalization"
-  modality: "REACTIVE"
-  priority: 22
-  intent: "monitor_longitudinal_hcg_trend"
+- id: "hcg_multiparametric_assessment_when_diagnostic_uncertainty"
+  modality: "NORMATIVE"
+  priority: 18
+  intent: "evaluate_hcg_biomarker_profile"
   when:
     all:
-    - param: "hcg_trend_direction"
+    - param: "serum_beta_hcg"
+      op: "gt"
+      value: 0
+    none:
+    - param: "renal_function_status"
       op: "eq"
-      value: "rising"
+      value: "dialysis"
   then:
     subject: "patient"
-    predicate: "prognostic_monitoring_alert"
-    value: "rising_hcg_clinical_deterioration_adverse_events"
+    predicate: "hcg_biomarker_interpretation"
+    value: "include_hcg_multiparametric_risk_stratification"
+    confidence: 0.82
+  evidence:
+    section: "Review (Part 4/4)"
+    quote: "Including hCG in a multi-parametric assessment (similar to a thyroid or\
+      \ adrenal nodule workup) alongside radiological, biochemical, and genetic markers\
+      \ can enhance diagnostic accuracy and provide a more comprehensive risk stratification."
+    line: "68"
+- id: "tissue_staining_correlate_with_concurrent_serum_urine"
+  modality: "DECOMPOSITION"
+  priority: 15
+  intent: "integrate_genetic_and_histopathologic_markers"
+  when:
+    all:
+    - param: "tissue_hcg_expression_pattern"
+      op: "ne"
+      value: "not_performed"
+    - param: "tissue_hcg_expression_pattern"
+      op: "ne"
+      value: "negative"
+    any:
+    - param: "serum_beta_hcg"
+      op: "gt"
+      value: 0
+    - param: "urinary_total_hcg"
+      op: "gt"
+      value: 0
+    - param: "serum_alpha_hcg"
+      op: "gt"
+      value: 0
+    - param: "serum_pth"
+      op: "gt"
+      value: 0
+  then:
+    subject: "patient"
+    predicate: "genetic_marker_finding"
+    value: "correlate_tissue_staining_with_serum_urine_hcg"
     confidence: 0.85
   evidence:
     section: "Review (Part 4/4)"
-    quote: "The studies by Rubin et al. [20] and Valdes-Socin et al. [22] suggested\
-      \ that repetitive monitoring of hCG can serve as a prognostication tool, with\
-      \ rising levels correlating with clinical deterioration and adverse events,\
-      \ and normalization predicting favorable survival."
-    line: "64"
-    cites:
-    - "ref_20"
-    - "ref_22"
-- id: "reactive_hcg_normalization_predicts_favorable_survival"
-  modality: "REACTIVE"
-  priority: 22
-  intent: "monitor_longitudinal_hcg_trend"
+    quote: "While tissue staining supports biological plausibility, it lacks real-time\
+      \ diagnostic use and is best correlated with concurrent serum (or urine) measurements."
+    line: "68"
+- id: "hcg_screening_limited_by_sensitivity_variability"
+  modality: "CONSTRAINT"
+  priority: 30
+  intent: "evaluate_hcg_biomarker_profile"
   when:
     all:
-    - param: "hcg_trend_direction"
-      op: "eq"
-      value: "normalized"
+    - param: "serum_beta_hcg"
+      op: "lte"
+      value: 0
   then:
     subject: "patient"
-    predicate: "prognostic_monitoring_alert"
-    value: "hcg_normalization_predicts_favorable_survival"
-    confidence: 0.85
+    predicate: "clinical_exclusion_alert"
+    value: "hcg_screening_limited_sensitivity_variability"
+    confidence: 0.9
   evidence:
     section: "Review (Part 4/4)"
-    quote: "The studies by Rubin et al. [20] and Valdes-Socin et al. [22] suggested\
-      \ that repetitive monitoring of hCG can serve as a prognostication tool, with\
-      \ rising levels correlating with clinical deterioration and adverse events,\
-      \ and normalization predicting favorable survival."
-    line: "64"
-    cites:
-    - "ref_20"
-    - "ref_22"
+    quote: "With the variability in sensitivity, however, its use as a screening tool\
+      \ is limited, underscoring the need for interpretation in the broader clinical\
+      \ context."
+    line: "68"
+- id: "yin_case_incomplete_hcg_postop_trending_gap_alert"
+  modality: "CONSTRAINT"
+  priority: 25
+  intent: "evaluate_hcg_biomarker_profile"
+  when:
+    all:
+    - param: "serum_beta_hcg"
+      op: "gt"
+      value: 0
+    - param: "concurrent_serum_pth"
+      op: "gt"
+      value: 1000
+    - param: "postoperative_timepoint"
+      op: "eq"
+      value: "early_postop"
+    none:
+    - param: "urinary_total_hcg"
+      op: "gt"
+      value: 0
+    - param: "urinary_hyperglycosylated_hcg"
+      op: "gt"
+      value: 0
+  then:
+    subject: "patient"
+    predicate: "clinical_exclusion_alert"
+    value: "incomplete_hcg_isoform_and_postop_trending_data_limits_confidence"
+  evidence:
+    section: "Review — Data Extraction (Yin et al. discussion)"
+    quote: "It should be noted, however, that there was no further trending postoperatively,\
+      \ nor were other isoforms (or methods of collection, such as urine) performed."
+    line: "52"
