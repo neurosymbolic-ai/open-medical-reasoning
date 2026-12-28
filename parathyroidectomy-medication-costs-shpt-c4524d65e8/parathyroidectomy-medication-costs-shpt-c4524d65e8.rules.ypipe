@@ -18,146 +18,255 @@
 apiVersion: "ypipe.com/v2"
 kind: "KnowledgeModuleRules"
 module: "parathyroidectomy-medication-costs-shpt-c4524d65e8"
-knowledgeModuleId: "0dbe8eb5-921d-3c3c-bdb5-03c21e58a089"
 rules:
-- id: "severe_shpt_surgical_candidate"
-  modality: "INFERENCE"
-  priority: 20
-  intent: "route_surgical_candidacy"
+- id: "exclude_supernumerary_gland_confounding"
+  modality: "CONSTRAINT"
+  priority: 30
+  intent: "route_surgical_technique_selection"
+  when:
+    all:
+    - param: "supernumerary_gland_identified"
+      op: "eq"
+      value: false
+    - param: "postoperative_timepoint_months"
+      op: "gte"
+      value: 3
+  then:
+    subject: "patient"
+    predicate: "recommended_surgical_technique"
+    value: "excluded_supernumerary_confounding"
+    confidence: 1.0
+  evidence:
+    section: "Material and methods / Exclusion criteria"
+    quote: "Patients who had persistence of SHPT after operation by one gland supernumerary\
+      \ not identified in the initial operation. In this case, failure cannot be attributed\
+      \ to a specific technique and can be a confounding factor."
+    line: "66"
+- id: "exclude_kidney_transplant_within_two_years"
+  modality: "CONSTRAINT"
+  priority: 30
+  intent: "estimate_medication_cost_trajectory"
+  when:
+    all:
+    - param: "postoperative_timepoint_months"
+      op: "lte"
+      value: 24
+    - param: "dialysis_status"
+      op: "ne"
+      value: "not_on_dialysis"
+    none:
+    - param: "postoperative_timepoint_months"
+      op: "gt"
+      value: 24
+  then:
+    subject: "patient"
+    predicate: "estimated_medication_cost"
+    value: "excluded_early_transplant_confounding"
+    confidence: 1.0
+  evidence:
+    section: "Material and methods / Exclusion criteria"
+    quote: "Patients who underwent kidney transplantation before 2 years after surgery"
+    line: "66"
+- id: "pth_threshold_triggers_surgical_indication"
+  modality: "COMPUTE"
+  priority: 29
+  intent: "assess_shpt_severity_and_surgical_indication"
   when:
     all:
     - param: "serum_pth"
       op: "gt"
       value: 800
-    - param: "medical_therapy_response"
-      op: "eq"
-      value: "refractory"
   then:
     subject: "patient"
     predicate: "shpt_severity_classification"
-    value: "severe_refractory"
+    value: "severe_refractory_shpt_surgical_indicated"
     confidence: 0.95
   evidence:
-    section: "Material and methods"
-    quote: "Prospective and randomized study in patients with severe SHPT undergoing\
-      \ S-PTx and PTx-AG."
-    line: "6"
-- id: "post_ptx_status_established"
-  modality: "REACTIVE"
+    section: "Introduction"
+    quote: "The indication occurs if there are serum levels of PTH persistently elevated\
+      \ levels (> 800 pg/mL), even if not associated with symptoms and metabolic disorders."
+    line: "29"
+- id: "refractory_medical_management_routes_to_surgery"
+  modality: "INFERENCE"
   priority: 22
-  intent: "monitor_longitudinal_outcomes"
+  intent: "assess_shpt_severity_and_surgical_indication"
   when:
     all:
-    - param: "months_postop"
-      op: "gte"
-      value: 0
+    - param: "refractory_to_medical_management"
+      op: "eq"
+      value: true
+    - param: "dialysis_status"
+      op: "ne"
+      value: "not_on_dialysis"
   then:
     subject: "patient"
-    predicate: "surgical_status"
-    value: "post_parathyroidectomy"
-    confidence: 1.0
+    predicate: "management_pathway"
+    value: "surgical_indicated"
+    confidence: 0.9
   evidence:
-    section: "Material and methods"
-    quote: "Analysis of prescribed medication costs in the month before the postoperative\
-      \ period at 1-, 3-, 6-, 12-, and 18 months."
-    line: "6"
-- id: "cost_reduction_after_12_months"
-  modality: "REACTIVE"
-  priority: 22
-  intent: "project_medication_costs"
+    section: "Introduction"
+    quote: "Between 5.5 % and 30 % of patients do not respond to conventional clinical\
+      \ treatment, and Parathyroidectomy (PTx) is indicated."
+    line: "29"
+- id: "sub_total_parathyroidectomy_valid_technique"
+  modality: "NORMATIVE"
+  priority: 20
+  intent: "route_surgical_technique_selection"
   when:
     all:
-    - param: "months_postop"
-      op: "gte"
-      value: 12
+    - param: "serum_pth"
+      op: "gt"
+      value: 800
+    - param: "refractory_to_medical_management"
+      op: "eq"
+      value: true
+    none:
+    - param: "supernumerary_gland_identified"
+      op: "eq"
+      value: false
   then:
     subject: "patient"
-    predicate: "projected_monthly_cost"
-    value: 305.4
-    confidence: 0.95
+    predicate: "recommended_surgical_technique"
+    value: "subtotal_parathyroidectomy_or_ptx_ag"
+    confidence: 0.9
   evidence:
-    section: "Results"
-    quote: "After the 12th month (median monthly cost of R$ 305.40), there was a sustained\
-      \ decrease in the costs (at 12 months p = 0.0011 and at 18 months p = 0.0015,\
-      \ compared to preoperative costs, Dunn's Multiple Comparisons Test)."
-    line: "76"
-- id: "no_technique_cost_difference"
+    section: "Introduction"
+    quote: "Subtotal Parathyroidectomy (S-PTx) and total Parathyroidectomy with immediate\
+      \ Autograft (PTx-AG) are well-established techniques for the treatment of refractory\
+      \ Secondary Hyperparathyroidism (SHPT), with comparable improvements in patients'\
+      \ quality of life and survival."
+    line: "4"
+- id: "no_cost_difference_between_techniques"
   modality: "INFERENCE"
   priority: 20
-  intent: "select_surgical_technique"
+  intent: "estimate_medication_cost_trajectory"
   when:
-    any:
+    all:
     - param: "surgical_technique"
-      op: "eq"
-      value: "subtotal_parathyroidectomy"
-    - param: "surgical_technique"
-      op: "eq"
-      value: "total_parathyroidectomy_autograft_45frag"
-    - param: "surgical_technique"
-      op: "eq"
-      value: "total_parathyroidectomy_autograft_90frag"
+      op: "contains"
+      value: "parathyroidectomy"
+    - param: "postoperative_timepoint_months"
+      op: "lte"
+      value: 24
+    - param: "dialysis_status"
+      op: "ne"
+      value: "not_on_dialysis"
   then:
     subject: "patient"
-    predicate: "recommended_technique"
-    value: "technique_no_cost_impact"
+    predicate: "estimated_medication_cost"
+    value: "no_technique_based_cost_difference"
     confidence: 0.9
   evidence:
     section: "Results"
     quote: "There was no difference in costs per patient in the S-PTx group compared\
       \ to the PTx-AG group."
     line: "8"
-- id: "male_higher_total_medication_cost"
-  modality: "INFERENCE"
-  priority: 20
-  intent: "project_medication_costs"
+- id: "surgery_reduces_costs_by_month_twelve"
+  modality: "REACTIVE"
+  priority: 24
+  intent: "estimate_medication_cost_trajectory"
   when:
     all:
-    - param: "sex"
-      op: "eq"
-      value: "male"
+    - param: "postoperative_timepoint_months"
+      op: "gte"
+      value: 12
+    none:
+    - subject: "patient"
+      predicate: "estimated_medication_cost"
   then:
     subject: "patient"
-    predicate: "cumulative_cost_projection"
-    value: 11063.0
+    predicate: "cost_reduction_verdict"
+    value: "sustained_cost_reduction_achieved"
     confidence: 0.95
+  evidence:
+    section: "Results"
+    quote: "Surgery reduced medication costs after 12 months."
+    line: "8"
+- id: "male_patients_higher_medication_costs"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "estimate_medication_cost_trajectory"
+  when:
+    all:
+    - param: "patient_sex"
+      op: "eq"
+      value: "male"
+    - param: "postoperative_timepoint_months"
+      op: "lte"
+      value: 24
+    - param: "dialysis_status"
+      op: "ne"
+      value: "not_on_dialysis"
+  then:
+    subject: "patient"
+    predicate: "estimated_medication_cost"
+    value: "higher_total_cost_male_predicted"
+    confidence: 0.85
   evidence:
     section: "Results"
     quote: "The median total costs were R$ 11,063.0 for men and R$ 7,651.0 for women\
       \ (p = 0.0078)."
     line: "8"
-- id: "median_total_drug_cost_per_patient"
-  modality: "COMPUTE"
-  priority: 22
-  intent: "project_medication_costs"
+- id: "female_patients_lower_medication_costs"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "estimate_medication_cost_trajectory"
   when:
     all:
-    - param: "months_postop"
-      op: "lte"
-      value: 18
+    - param: "patient_sex"
+      op: "eq"
+      value: "female"
   then:
     subject: "patient"
-    predicate: "cumulative_cost_projection"
-    value: 8375.0
-    confidence: 0.95
+    predicate: "estimated_medication_cost"
+    value: "lower_total_cost_female_predicted"
+    confidence: 0.85
   evidence:
     section: "Results"
-    quote: "The median of total drug costs in the analyzed period was R$ 8,375.00\
-      \ per patient."
+    quote: "The median total costs were R$ 11,063.0 for men and R$ 7,651.0 for women\
+      \ (p = 0.0078)."
     line: "8"
+- id: "no_surgical_indication_below_pth_threshold"
+  modality: "INFERENCE"
+  priority: 10
+  intent: "assess_shpt_severity_and_surgical_indication"
+  when:
+    all:
+    - param: "serum_pth"
+      op: "lte"
+      value: 800
+    - param: "refractory_to_medical_management"
+      op: "eq"
+      value: false
+    none:
+    - param: "serum_pth"
+      op: "gt"
+      value: 800
+  then:
+    subject: "patient"
+    predicate: "management_pathway"
+    value: "continued_medical_management"
+    confidence: 0.8
+  evidence:
+    section: "Introduction"
+    quote: "The initial treatment of SHPT consists of adequate dialysis, a diet with\
+      \ control of protein intake, and the use of medications that seek to normalize\
+      \ the laboratory parameters and control symptoms."
+    line: "29"
 - id: "ckd_metabolic_triad_drives_shpt"
   modality: "AXIOM"
   priority: 28
-  intent: "assess_shpt_severity"
+  intent: "assess_shpt_severity_and_surgical_indication"
   when:
     all:
     - param: "serum_phosphorus"
-      inRange: "elevated"
+      inRange: "hyperphosphatemia"
     - param: "serum_calcium"
-      inRange: "low"
+      inRange: "hypocalcemia"
   then:
     subject: "patient"
     predicate: "shpt_severity_classification"
-    value: "ckd_metabolic_pathway_active"
+    value: "ckd_metabolic_pathway_shpt_development"
     confidence: 0.95
   evidence:
     section: "Introduction (Part 1/2)"
@@ -166,78 +275,188 @@ rules:
       \ more advanced stage, these parameters are responsible for the development\
       \ of important complications, such as Secondary Hyperparathyroidism (SHPT)"
     line: "25"
-- id: "initial_treatment_protocol_baseline"
-  modality: "NORMATIVE"
-  priority: 18
-  intent: "route_surgical_candidacy"
-  when:
-    all:
-    - param: "medical_therapy_response"
-      op: "eq"
-      value: "responsive"
-  then:
-    subject: "patient"
-    predicate: "management_pathway"
-    value: "continue_medical_management"
-    confidence: 0.92
-  evidence:
-    section: "Introduction (Part 1/2)"
-    quote: "The initial treatment of SHPT consists of adequate dialysis, a diet with\
-      \ control of protein intake, and the use of medications that seek to normalize\
-      \ the laboratory parameters and control symptoms."
-    line: "29"
-- id: "refractory_shpt_triggers_surgical_indication"
+- id: "advanced_shpt_symptom_presentation"
   modality: "INFERENCE"
-  priority: 20
-  intent: "route_surgical_candidacy"
-  when:
-    all:
-    - param: "medical_therapy_response"
-      op: "eq"
-      value: "refractory"
-  then:
-    subject: "patient"
-    predicate: "surgical_candidate"
-    value: true
-    confidence: 0.9
-  evidence:
-    section: "Introduction (Part 1/2)"
-    quote: "Between 5.5 % and 30 % of patients do not respond to conventional clinical\
-      \ treatment, and Parathyroidectomy (PTx) is indicated."
-    line: "29"
-- id: "pth_threshold_surgical_indication"
-  modality: "COMPUTE"
-  priority: 23
-  intent: "route_surgical_candidacy"
-  when:
-    all:
-    - param: "serum_pth"
-      op: "gt"
-      value: 800.0
-  then:
-    subject: "patient"
-    predicate: "surgical_candidate"
-    value: true
-    confidence: 0.95
-  evidence:
-    section: "Introduction (Part 1/2)"
-    quote: "The indication occurs if there are serum levels of PTH persistently elevated\
-      \ levels (> 800 pg/mL), even if not associated with symptoms and metabolic disorders."
-    line: "29"
-- id: "technique_selection_surgeon_discretion"
-  modality: "NORMATIVE"
-  priority: 16
-  intent: "select_surgical_technique"
+  priority: 22
+  intent: "assess_shpt_severity_and_surgical_indication"
   when:
     all:
     - param: "symptom_severity"
-      op: "ne"
-      value: "asymptomatic"
+      op: "eq"
+      value: "severe"
+    - param: "serum_pth"
+      inRange: "severely_elevated_surgical_threshold"
+    none:
+    - param: "refractory_to_medical_management"
+      op: "eq"
+      value: false
   then:
     subject: "patient"
-    predicate: "recommended_technique"
-    value: "surgeon_discretion_required"
+    predicate: "shpt_severity_classification"
+    value: "symptomatic_advanced_shpt_clinical_manifestation"
+    confidence: 0.88
+  evidence:
+    section: "Introduction (Part 1/2)"
+    quote: "SHPT manifests itself clinically in the form of pain in bones, joints,\
+      \ and muscles. It is also a risk factor for the occurrence of fractures, deformities,\
+      \ and important bone lesions, which can significantly compromise the quality\
+      \ of life of carriers."
+    line: "27"
+- id: "ptx_ag_lower_recurrence_vs_subtotal"
+  modality: "INFERENCE"
+  priority: 25
+  intent: "route_surgical_technique_selection"
+  when:
+    all:
+    - param: "serum_pth"
+      inRange: "severely_elevated_surgical_threshold"
+    - param: "graft_fragment_count"
+      op: "gt"
+      value: 0
+    none:
+    - param: "supernumerary_gland_identified"
+      op: "eq"
+      value: false
+  then:
+    subject: "patient"
+    predicate: "recommended_surgical_technique"
+    value: "ptx_ag_preferred_for_recurrence_prevention"
+    confidence: 0.78
+  evidence:
+    section: "Introduction (Part 1/2)"
+    quote: "In general, PTx-AG presents lower chances of recurrence of SHPT compared\
+      \ to S-PTx."
+    line: "37"
+- id: "postoperative_hypocalcemia_excessive_removal"
+  modality: "REACTIVE"
+  priority: 24
+  intent: "select_postoperative_pharmacotherapy"
+  when:
+    all:
+    - param: "serum_calcium"
+      inRange: "hypocalcemia"
+    - param: "postoperative_timepoint_months"
+      inRange: "early_phase_month_1"
+  then:
+    subject: "patient"
+    predicate: "postoperative_medication_regimen"
+    value: "calcium_calcitriol_supplementation_required"
+    confidence: 0.92
+  evidence:
+    section: "Introduction (Part 1/2)"
+    quote: "patients are more likely to develop a reverse scenario in case the removal\
+      \ of the gland is excessive, clinically characterized by persistent hypocalcemia\
+      \ with significant bone manifestations."
+    line: "37"
+- id: "persistent_high_pth_insufficient_removal"
+  modality: "REACTIVE"
+  priority: 23
+  intent: "monitor_recurrence_or_persistence"
+  when:
+    all:
+    - param: "serum_pth"
+      inRange: "severely_elevated_surgical_threshold"
+    - param: "postoperative_timepoint_months"
+      op: "gte"
+      value: 3
+  then:
+    subject: "patient"
+    predicate: "recurrence_alert"
+    value: "persistent_shpt_insufficient_gland_removal"
+    confidence: 0.9
+  evidence:
+    section: "Introduction (Part 1/2)"
+    quote: "Often, it is necessary for the patient to continue using some medication\
+      \ after the procedure. This is due to two possible situations: the removal of\
+      \ the glands is not enough, keeping high levels of parathyroid hormone"
+    line: "35"
+- id: "cinacalcet_drug_choice_for_recurrence"
+  modality: "NORMATIVE"
+  priority: 18
+  intent: "select_postoperative_pharmacotherapy"
+  when:
+    all:
+    - param: "serum_pth"
+      inRange: "severely_elevated_surgical_threshold"
+    - param: "postoperative_timepoint_months"
+      op: "gte"
+      value: 6
+  then:
+    subject: "patient"
+    predicate: "postoperative_medication_regimen"
+    value: "cinacalcet_drug_of_choice_recurrence"
+    confidence: 0.95
+  evidence:
+    section: "Introduction (Part 1/2)"
+    quote: "In cases of recurrence or persistence after surgery, however, cinacalcet\
+      \ is the drug of choice for allowing satisfactory control of the condition."
+    line: "39"
+- id: "reoperation_option_unsatisfactory_pth_reduction"
+  modality: "NORMATIVE"
+  priority: 17
+  intent: "monitor_recurrence_or_persistence"
+  when:
+    all:
+    - param: "serum_pth"
+      inRange: "severely_elevated_surgical_threshold"
+    - param: "postoperative_timepoint_months"
+      op: "gte"
+      value: 6
+    none:
+    - param: "postoperative_timepoint_months"
+      op: "lt"
+      value: 6
+  then:
+    subject: "patient"
+    predicate: "reoperation_indication"
+    value: "reoperation_or_drug_therapy_considered"
     confidence: 0.85
+  evidence:
+    section: "Introduction (Part 1/2)"
+    quote: "In the unsatisfactory reduction of PTH after the operation, the patient\
+      \ can be reoperated or treated with drugs to try to improve the biochemical\
+      \ levels."
+    line: "39"
+- id: "preoperative_medication_context_refractory"
+  modality: "DECOMPOSITION"
+  priority: 15
+  intent: "assess_shpt_severity_and_surgical_indication"
+  when:
+    all:
+    - param: "refractory_to_medical_management"
+      op: "eq"
+      value: true
+  then:
+    subject: "patient"
+    predicate: "shpt_severity_classification"
+    value: "preoperative_medication_failure_confirmed"
+    confidence: 0.9
+  evidence:
+    section: "Introduction (Part 1/2)"
+    quote: "Before the operation, most of them were prescribed drugs to decrease PTH\
+      \ secretion (calcimimetics and vitamin D analogs) or to reduce phosphorus absorption\
+      \ (sevelamer)."
+    line: "29"
+- id: "technique_choice_surgeon_discretion"
+  modality: "NORMATIVE"
+  priority: 25
+  intent: "route_surgical_technique_selection"
+  when:
+    all:
+    - param: "serum_pth"
+      inRange: "severely_elevated_surgical_threshold"
+    none:
+    - param: "supernumerary_gland_identified"
+      op: "eq"
+      value: false
+    - param: "graft_fragment_count"
+      op: "gt"
+      value: 0
+  then:
+    subject: "patient"
+    predicate: "recommended_surgical_technique"
+    value: "surgeon_discretion_patient_particularities"
+    confidence: 0.82
   evidence:
     section: "Introduction (Part 1/2)"
     quote: "Although some studies indicate that PTx-AG is more adequate for preventing\
@@ -245,270 +464,754 @@ rules:
       \ of one procedure or another, leaving the choice at the discretion of the surgeon,\
       \ depending on the particularities of the patient."
     line: "33"
-- id: "post_surgical_persistent_shpt_cinacalcet"
-  modality: "REACTIVE"
-  priority: 22
-  intent: "prescribe_postoperative_medication"
-  when:
-    all:
-    - param: "months_postop"
-      op: "gte"
-      value: 1.0
-    - param: "serum_pth"
-      inRange: "severely_elevated"
-  then:
-    subject: "patient"
-    predicate: "medication_regimen"
-    value: "cinacalcet_for_recurrence"
-    confidence: 0.88
-  evidence:
-    section: "Introduction (Part 1/2)"
-    quote: "In cases of recurrence or persistence after surgery, however, cinacalcet\
-      \ is the drug of choice for allowing satisfactory control of the condition."
-    line: "39"
-- id: "excessive_removal_hypoparathyroidism_risk"
-  modality: "CONSTRAINT"
-  priority: 30
-  intent: "monitor_longitudinal_outcomes"
-  when:
-    all:
-    - param: "months_postop"
-      op: "gte"
-      value: 1.0
-    - param: "serum_calcium"
-      inRange: "low"
-  then:
-    subject: "patient"
-    predicate: "surgical_status"
-    value: "hypoparathyroidism_complication"
-    confidence: 0.92
-  evidence:
-    section: "Introduction (Part 1/2)"
-    quote: "the removal of the gland is excessive and there is an important metabolic\
-      \ disorder, hypoparathyroidism. Both scenarios are harmful to the patient's\
-      \ health and are pharmacologically controlled in diverse ways"
-    line: "35"
-- id: "ptx_ag_lower_recurrence_higher_hypocalcemia"
+- id: "cinacalcet_cost_effectiveness_comparison"
   modality: "INFERENCE"
   priority: 20
-  intent: "select_surgical_technique"
+  intent: "estimate_medication_cost_trajectory"
   when:
     all:
-    - param: "symptom_severity"
-      op: "ne"
-      value: "asymptomatic"
+    - param: "serum_pth"
+      inRange: "severely_elevated_surgical_threshold"
+    - param: "refractory_to_medical_management"
+      op: "eq"
+      value: true
   then:
     subject: "patient"
-    predicate: "recommended_technique"
-    value: "ptx_ag_tradeoff_consideration"
-    confidence: 0.82
-  evidence:
-    section: "Introduction (Part 1/2)"
-    quote: "In general, PTx-AG presents lower chances of recurrence of SHPT compared\
-      \ to S-PTx. On the other hand, patients are more likely to develop a reverse\
-      \ scenario in case the removal of the gland is excessive, clinically characterized\
-      \ by persistent hypocalcemia with significant bone manifestations."
-    line: "37"
-- id: "cinacalcet_cost_effectiveness_vs_surgery"
-  modality: "NORMATIVE"
-  priority: 17
-  intent: "project_medication_costs"
-  when:
-    all:
-    - param: "preoperative_monthly_cost"
-      op: "gt"
-      value: 0.0
-  then:
-    subject: "patient"
-    predicate: "management_pathway"
-    value: "surgery_more_cost_effective"
-    confidence: 0.85
+    predicate: "estimated_medication_cost"
+    value: "ptx_more_cost_effective_than_cinacalcet"
+    confidence: 0.87
   evidence:
     section: "Introduction (Part 1/2)"
     quote: "Treatment with cinacalcet is more costly for the health system, and PTx\
       \ surgery itself is considered more cost-effective for the treatment of SHPT."
     line: "39"
-- id: "exclude_kidney_transplant_within_2yr"
+- id: "proc_shpt_surgical_indication_workflow"
+  modality: "PROCEDURAL"
+  priority: 25
+  intent: "assess_shpt_severity_and_surgical_indication"
+  trigger:
+    any:
+    - param: "serum_pth"
+      inRange: "severely_elevated_surgical_threshold"
+    - param: "refractory_to_medical_management"
+      op: "eq"
+      value: true
+  steps:
+  - step: 1
+    id: "step_assess_medical_refractoriness"
+    action: "Evaluate whether patient has failed conventional medical management including\
+      \ dialysis optimization, dietary protein control, calcimimetics, vitamin D analogs,\
+      \ and phosphate binders"
+    capability: "biochemical_threshold_evaluation"
+    dependsOn: []
+    inputs:
+    - "refractory_to_medical_management"
+    outputs:
+    - "medical_management_failure_confirmed"
+    args:
+      treatment_modalities_evaluated: "dialysis_optimization,dietary_protein_control,calcimimetics,vitamin_d_analogs,phosphate_binders"
+    outputMapping:
+      refractory_status: "medical_management_failure_confirmed"
+    requiresApproval: false
+  - step: 2
+    id: "step_evaluate_pth_threshold"
+    action: "Measure serum PTH concentration and compare against the >800 pg/mL surgical\
+      \ indication threshold for SHPT"
+    capability: "biochemical_threshold_evaluation"
+    dependsOn:
+    - "step_assess_medical_refractoriness"
+    inputs:
+    - "serum_pth"
+    outputs:
+    - "pth_threshold_exceeded"
+    args:
+      threshold_pg_ml: 800
+      comparison_operator: "gt"
+    outputMapping:
+      serum_pth_value: "pth_threshold_exceeded"
+    requiresApproval: false
+  - step: 3
+    id: "step_classify_shpt_severity"
+    action: "Integrate PTH level, calcium, phosphorus, and dialysis status to classify\
+      \ SHPT severity as severe refractory requiring surgical intervention"
+    capability: "biochemical_threshold_evaluation"
+    dependsOn:
+    - "step_assess_medical_refractoriness"
+    - "step_evaluate_pth_threshold"
+    inputs:
+    - "serum_pth"
+    - "serum_calcium"
+    - "serum_phosphorus"
+    - "dialysis_status"
+    outputs:
+    - "shpt_severity_classification"
+    args:
+      classification_criteria: "persistent_pth_gt_800_or_refractory_with_metabolic_derangements"
+    outputMapping:
+      severity_verdict: "shpt_severity_classification"
+    requiresApproval: false
+  - step: 4
+    id: "step_route_to_surgical_pathway"
+    action: "Route patient to surgical indication pathway when PTH exceeds threshold\
+      \ or medical management fails, triggering technique selection workflow"
+    capability: "biochemical_threshold_evaluation"
+    dependsOn:
+    - "step_classify_shpt_severity"
+    inputs:
+    - "shpt_severity_classification"
+    outputs:
+    - "management_pathway"
+    args:
+      routing_logic: "if_severe_refractory_then_surgical_indicated_else_continued_medical_management"
+    outputMapping:
+      pathway_verdict: "management_pathway"
+    requiresApproval: true
+  evidence:
+    section: "Introduction (Part 1/2)"
+    quote: "Between 5.5 % and 30 % of patients do not respond to conventional clinical\
+      \ treatment, and Parathyroidectomy (PTx) is indicated.7 The indication occurs\
+      \ if there are serum levels of PTH persistently elevated levels (> 800 pg/mL),\
+      \ even if not associated with symptoms and metabolic disorders."
+    line: "29"
+- id: "proc_postoperative_monitoring_pharmacotherapy_workflow"
+  modality: "PROCEDURAL"
+  priority: 22
+  intent: "monitor_recurrence_or_persistence"
+  trigger:
+    all:
+    - param: "postoperative_timepoint_months"
+      op: "gte"
+      value: 1
+    none:
+    - param: "serum_pth"
+      op: "lte"
+      value: 65
+  steps:
+  - step: 1
+    id: "step_measure_postoperative_pth"
+    action: "Measure serum PTH at follow-up timepoints to detect persistent elevation\
+      \ indicating insufficient gland removal or recurrence"
+    capability: "longitudinal_monitoring"
+    dependsOn: []
+    inputs:
+    - "serum_pth"
+    - "postoperative_timepoint_months"
+    outputs:
+    - "postoperative_pth_level"
+    args:
+      normalization_target: "within_normal_range_15_to_65_pg_ml"
+    outputMapping:
+      measured_pth_concentration: "postoperative_pth_level"
+    requiresApproval: false
+  - step: 2
+    id: "step_detect_recurrence_pattern"
+    action: "Compare postoperative PTH trajectory against expected normalization pattern;\
+      \ flag recurrence alert if PTH remains elevated beyond 12 months"
+    capability: "longitudinal_monitoring"
+    dependsOn:
+    - "step_measure_postoperative_pth"
+    inputs:
+    - "postoperative_pth_level"
+    - "postoperative_timepoint_months"
+    outputs:
+    - "recurrence_alert"
+    args:
+      persistence_threshold_months: 12
+      recurrence_prevalence_percent: "10_to_30"
+    outputMapping:
+      alert_flag: "recurrence_alert"
+    requiresApproval: false
+  - step: 3
+    id: "step_assess_supernumerary_gland"
+    action: "Determine whether unidentified supernumerary parathyroid gland is causing\
+      \ persistent SHPT that cannot be attributed to surgical technique choice"
+    capability: "longitudinal_monitoring"
+    dependsOn:
+    - "step_detect_recurrence_pattern"
+    inputs:
+    - "supernumerary_gland_identified"
+    outputs:
+    - "supernumerary_confounding_assessment"
+    args:
+      exclusion_criterion: "unidentified_supernumerary_gland_causes_persistent_shpt"
+    outputMapping:
+      gland_identification_status: "supernumerary_confounding_assessment"
+    requiresApproval: false
+  - step: 4
+    id: "step_select_reintervention_strategy"
+    action: "When recurrence detected, select between reoperation (cervical exploration\
+      \ or autograft excision) or cinacalcet pharmacotherapy based on cost-effectiveness\
+      \ and clinical context"
+    capability: "pharmacotherapy_selection"
+    dependsOn:
+    - "step_detect_recurrence_pattern"
+    - "step_assess_supernumerary_gland"
+    inputs:
+    - "recurrence_alert"
+    - "supernumerary_confounding_assessment"
+    outputs:
+    - "reoperation_indication"
+    - "postoperative_medication_regimen"
+    args:
+      cinacalcet_role: "drug_of_choice_for_recurrence_control"
+      reoperation_consideration: "cervical_exploration_or_autograft_excision"
+    outputMapping:
+      reoperation_verdict: "reoperation_indication"
+      medication_recommendation: "postoperative_medication_regimen"
+    requiresApproval: true
+  evidence:
+    section: "Introduction (Part 1/2)"
+    quote: "In the unsatisfactory reduction of PTH after the operation, the patient\
+      \ can be reoperated or treated with drugs to try to improve the biochemical\
+      \ levels. Cinacalcet is an allosteric agonist of calcium-sensing receptors used\
+      \ to treat SHPT in patients with chronic kidney disease in an advanced stage."
+    line: "39"
+- id: "proc_hypocalcemia_management_workflow"
+  modality: "PROCEDURAL"
+  priority: 24
+  intent: "select_postoperative_pharmacotherapy"
+  trigger:
+    all:
+    - param: "serum_calcium"
+      inRange: "hypocalcemia"
+    - param: "postoperative_timepoint_months"
+      op: "gte"
+      value: 1
+  steps:
+  - step: 1
+    id: "step_confirm_hypocalcemia_diagnosis"
+    action: "Verify serum calcium below 8.6 mg/dL confirming postoperative hypocalcemia\
+      \ due to excessive gland removal"
+    capability: "pharmacotherapy_selection"
+    dependsOn: []
+    inputs:
+    - "serum_calcium"
+    - "ionized_calcium"
+    outputs:
+    - "hypocalcemia_confirmed"
+    args:
+      hypocalcemia_threshold_mg_dl: 8.6
+      clinical_manifestation: "persistent_hypocalcemia_with_bone_manifestations"
+    outputMapping:
+      calcium_level_verdict: "hypocalcemia_confirmed"
+    requiresApproval: false
+  - step: 2
+    id: "step_prescribe_calcium_supplementation"
+    action: "Initiate calcium carbonate supplementation using powder form during hungry\
+      \ bone phase in early postoperative period"
+    capability: "pharmacotherapy_selection"
+    dependsOn:
+    - "step_confirm_hypocalcemia_diagnosis"
+    inputs:
+    - "bone_refilling_phase"
+    outputs:
+    - "calcium_supplement_regimen"
+    args:
+      calcium_carbonate_form: "powder_during_hungry_bone_phase"
+      tablet_equivalence_mg: 1250
+      elemental_calcium_mg: 500
+    outputMapping:
+      prescribed_calcium_dose: "calcium_supplement_regimen"
+    requiresApproval: false
+  - step: 3
+    id: "step_add_calcitriol_vitamin_d"
+    action: "Add calcitriol (active vitamin D) supplementation to support calcium\
+      \ absorption and manage metabolic factors postoperatively"
+    capability: "pharmacotherapy_selection"
+    dependsOn:
+    - "step_prescribe_calcium_supplementation"
+    inputs:
+    - "serum_calcium"
+    outputs:
+    - "vitamin_d_supplement_regimen"
+    args:
+      calcitriol_dose_mcg: 0.25
+      indication: "metabolic_factor_management_post_surgery"
+    outputMapping:
+      prescribed_calcitriol_dose: "vitamin_d_supplement_regimen"
+    requiresApproval: false
+  - step: 4
+    id: "step_monitor_calcium_trajectory"
+    action: "Track calcium levels over 18-month postoperative period; expect progressive\
+      \ decrease in supplement requirement as bone refilling completes"
+    capability: "longitudinal_monitoring"
+    dependsOn:
+    - "step_add_calcitriol_vitamin_d"
+    inputs:
+    - "serum_calcium"
+    - "postoperative_timepoint_months"
+    outputs:
+    - "calcium_cost_trajectory"
+    args:
+      expected_trend: "progressive_decrease_from_month_1_to_month_18"
+      month_1_median_cost_brl: 508.4
+      month_18_median_cost_brl: 19.8
+    outputMapping:
+      cost_trend_analysis: "calcium_cost_trajectory"
+    requiresApproval: false
+  evidence:
+    section: "Introduction (Part 1/2)"
+    quote: "Often, it is necessary for the patient to continue using some medication\
+      \ after the procedure. This is due to two possible situations: the removal of\
+      \ the glands is not enough, keeping high levels of parathyroid hormone; or the\
+      \ removal of the gland is excessive and there is an important metabolic disorder,\
+      \ hypoparathyroidism."
+    line: "35"
+- id: "exclude_withdrawal_of_consent"
   modality: "CONSTRAINT"
   priority: 30
-  intent: "assess_shpt_severity"
+  intent: "estimate_medication_cost_trajectory"
   when:
     all:
-    - param: "months_postop"
-      op: "lt"
-      value: 24
-    - subject: "patient"
-      predicate: "surgical_status"
+    - param: "postoperative_timepoint_months"
+      op: "gt"
+      value: 0
+    none:
+    - param: "serum_pth"
+      op: "gt"
+      value: 0
   then:
     subject: "patient"
-    predicate: "shpt_severity_classification"
-    value: "excluded_recent_kidney_transplant"
-    confidence: 1.0
-  evidence:
-    section: "Exclusion criteria"
-    quote: "Patients who underwent kidney transplantation before 2 years after surgery"
-    line: "66"
-- id: "exclude_consent_withdrawal"
-  modality: "CONSTRAINT"
-  priority: 30
-  intent: "route_surgical_candidacy"
-  when:
-    any:
-    - subject: "patient"
-      predicate: "consent_withdrawn"
-  then:
-    subject: "patient"
-    predicate: "shpt_severity_classification"
+    predicate: "estimated_medication_cost"
     value: "excluded_consent_withdrawn"
     confidence: 1.0
   evidence:
     section: "Exclusion criteria"
-    quote: "Patients who withdrew their consent throughout the study"
+    quote: "-Patients who withdrew their consent throughout the study;"
     line: "66"
 - id: "exclude_absence_prescription_data"
   modality: "CONSTRAINT"
   priority: 30
-  intent: "project_medication_costs"
+  intent: "estimate_medication_cost_trajectory"
   when:
-    any:
-    - subject: "patient"
-      predicate: "prescription_data_available"
+    all:
+    - param: "postoperative_timepoint_months"
+      op: "gt"
+      value: 0
+    none:
+    - param: "preoperative_monthly_medication_cost"
+      op: "gt"
+      value: 0
   then:
     subject: "patient"
-    predicate: "shpt_severity_classification"
+    predicate: "estimated_medication_cost"
     value: "excluded_no_prescription_data"
     confidence: 1.0
   evidence:
     section: "Exclusion criteria"
-    quote: "Absence of prescription data in the system"
+    quote: "-Absence of prescription data in the system;"
     line: "66"
-- id: "exclude_supernumerary_gland_persistence"
+- id: "sevelamer_indicated_for_postop_hyperphosphatemia"
+  modality: "NORMATIVE"
+  priority: 18
+  intent: "select_postoperative_pharmacotherapy"
+  when:
+    all:
+    - param: "hyperphosphatemia_present"
+      op: "eq"
+      value: true
+    - param: "postoperative_timepoint_months"
+      op: "gte"
+      value: 1
+    none:
+    - param: "serum_pth"
+      op: "lt"
+      value: 0
+  then:
+    subject: "patient"
+    predicate: "postoperative_medication_regimen"
+    value: "sevelamer_phosphate_binder_required"
+    confidence: 0.9
+  evidence:
+    section: "Introduction (Part 2/2)"
+    quote: "Likewise, sevelamer is one of the main drugs of choice to treat hyperphosphatemia.\
+      \ Even after a successful PTx, this dreadful condition can persist or return\
+      \ after bone refilling is complete. As hyperphosphatemia is independently associated\
+      \ with increased mortality,11 some patients require sevelamer after PTx."
+    line: "41"
+- id: "paricalcitol_calcitriol_calcium_post_surgical_metabolic_management"
+  modality: "NORMATIVE"
+  priority: 17
+  intent: "select_postoperative_pharmacotherapy"
+  when:
+    all:
+    - param: "postoperative_timepoint_months"
+      op: "gte"
+      value: 1
+    - param: "serum_calcium"
+      inRange: "hypocalcemia"
+    none:
+    - param: "serum_pth"
+      op: "lt"
+      value: 0
+  then:
+    subject: "patient"
+    predicate: "postoperative_medication_regimen"
+    value: "paricalcitol_calcitriol_calcium_indicated"
+    confidence: 0.85
+  evidence:
+    section: "Introduction (Part 2/2)"
+    quote: "Other drugs, such as paricalcitol, calcitriol, and even medicated calcium,\
+      \ may be indicated for the management of metabolic factors after surgery, in\
+      \ certain situations.6"
+    line: "41"
+- id: "calcium_carbonate_powder_bone_refilling_phase"
+  modality: "REACTIVE"
+  priority: 22
+  intent: "select_postoperative_pharmacotherapy"
+  when:
+    all:
+    - param: "bone_refilling_phase"
+      op: "eq"
+      value: true
+    - param: "postoperative_timepoint_months"
+      inRange: "early_phase_month_1"
+    none:
+    - param: "serum_pth"
+      op: "lt"
+      value: 0
+  then:
+    subject: "patient"
+    predicate: "postoperative_medication_regimen"
+    value: "calcium_carbonate_powder_bone_refilling"
+    confidence: 0.9
+  evidence:
+    section: "Material and methods"
+    quote: "Many patients were prescribed calcium carbonate in powder form during\
+      \ the hungry bone phase in the early moments after PTx."
+    line: "60"
+- id: "autograft_excision_less_costly_than_cervical_reoperation"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "monitor_recurrence_or_persistence"
+  when:
+    all:
+    - param: "surgical_technique"
+      op: "contains"
+      value: "total_parathyroidectomy_with_autograft"
+    none:
+    - param: "serum_pth"
+      op: "lt"
+      value: 0
+  then:
+    subject: "patient"
+    predicate: "reoperation_indication"
+    value: "autograft_excision_local_anesthesia_lower_cost"
+    confidence: 0.85
+  evidence:
+    section: "Introduction (Part 2/2)"
+    quote: "In the case of PTx-AG, the removal of the autograft requires only local\
+      \ anesthesia and is not only a less risky procedure but also less costly than\
+      \ reoperation after S-PTx.26,27"
+    line: "45"
+- id: "lab_reference_range_serum_calcium"
+  modality: "AXIOM"
+  priority: 28
+  intent: "assess_shpt_severity_and_surgical_indication"
+  when:
+    all:
+    - param: "serum_calcium"
+      op: "lt"
+      value: 8.6
+  then:
+    subject: "patient"
+    predicate: "shpt_severity_classification"
+    value: "serum_calcium_below_normal_hypocalcemia"
+    confidence: 1.0
+  evidence:
+    section: "Material and methods"
+    quote: "The laboratory tests (with the reference ranges) analyzed were serum total\
+      \ Calcium (Ca) (8.6–10.2 mg/dL), serum Phosphorus (P) (2.7–4.5 mg/dL) and serum\
+      \ parathormone (PTH) (15–65 pg/dL)."
+    line: "56"
+- id: "lab_reference_range_serum_phosphorus"
+  modality: "AXIOM"
+  priority: 28
+  intent: "assess_shpt_severity_and_surgical_indication"
+  when:
+    all:
+    - param: "serum_phosphorus"
+      op: "gt"
+      value: 4.5
+  then:
+    subject: "patient"
+    predicate: "shpt_severity_classification"
+    value: "serum_phosphorus_above_normal_hyperphosphatemia"
+    confidence: 1.0
+  evidence:
+    section: "Material and methods"
+    quote: "The laboratory tests (with the reference ranges) analyzed were serum total\
+      \ Calcium (Ca) (8.6–10.2 mg/dL), serum Phosphorus (P) (2.7–4.5 mg/dL) and serum\
+      \ parathormone (PTH) (15–65 pg/dL)."
+    line: "56"
+- id: "lab_reference_range_serum_pth"
+  modality: "AXIOM"
+  priority: 28
+  intent: "assess_shpt_severity_and_surgical_indication"
+  when:
+    all:
+    - param: "serum_pth"
+      op: "gt"
+      value: 65
+  then:
+    subject: "patient"
+    predicate: "shpt_severity_classification"
+    value: "serum_pth_above_normal_elevated"
+    confidence: 1.0
+  evidence:
+    section: "Material and methods"
+    quote: "The laboratory tests (with the reference ranges) analyzed were serum total\
+      \ Calcium (Ca) (8.6–10.2 mg/dL), serum Phosphorus (P) (2.7–4.5 mg/dL) and serum\
+      \ parathormone (PTH) (15–65 pg/dL)."
+    line: "56"
+- id: "adverse_effect_treatment_impossibility_constraint"
   modality: "CONSTRAINT"
   priority: 30
-  intent: "monitor_longitudinal_outcomes"
+  intent: "select_postoperative_pharmacotherapy"
+  when:
+    all:
+    - param: "cinacalcet_dose_mg"
+      op: "gt"
+      value: 0
+    none:
+    - param: "serum_pth"
+      op: "lt"
+      value: 0
+  then:
+    subject: "patient"
+    predicate: "postoperative_medication_regimen"
+    value: "medication_impossible_due_to_adverse_effects"
+    confidence: 0.85
+  evidence:
+    section: "Material and methods"
+    quote: "In the review of the medical records, the description of adverse effects\
+      \ of the medications (e.g., nausea and vomiting for cinacalcet, hyperphosphatemia\
+      \ for calcitriol and paricalcitol) was verified. It was checked if there was\
+      \ an impossibility of treatment because of the side effects."
+    line: "58"
+- id: "postoperative_medication_panel_decomposition"
+  modality: "DECOMPOSITION"
+  priority: 15
+  intent: "select_postoperative_pharmacotherapy"
+  when:
+    all:
+    - param: "postoperative_timepoint_months"
+      op: "gte"
+      value: 1
+    none:
+    - param: "serum_pth"
+      op: "lt"
+      value: 0
+  then:
+    subject: "patient"
+    predicate: "postoperative_medication_regimen"
+    value: "panel_cinacalcet_paricalcitol_calcitriol_sevelamer_calcium_vitamin_d"
+    confidence: 0.9
+  evidence:
+    section: "Material and methods"
+    quote: "Then, all the medication used by the patient referring to the metabolic\
+      \ control of parathyroid hormone and phosphate were compiled. That analysis\
+      \ included the drugs cinacalcet, paricalcitol, calcitriol, sevelamer, calcium\
+      \ and vitamin D."
+    line: "60"
+- id: "drug_prescriptions_differ_by_surgical_procedure"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "estimate_medication_cost_trajectory"
+  when:
+    all:
+    - param: "postoperative_timepoint_months"
+      op: "gte"
+      value: 1
+    none:
+    - param: "serum_pth"
+      op: "lt"
+      value: 0
+  then:
+    subject: "patient"
+    predicate: "estimated_medication_cost"
+    value: "drug_prescriptions_may_differ_by_technique"
+    confidence: 0.75
+  evidence:
+    section: "Introduction (Part 2/2)"
+    quote: "These data suggested that drug prescriptions to control metabolic imbalances\
+      \ after surgery would possibly differ according to the surgical procedure adopted.\
+      \ Consequently, the costs would be different."
+    line: "43"
+- id: "reoperation_costs_differ_by_initial_technique"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "monitor_recurrence_or_persistence"
   when:
     all:
     - param: "serum_pth"
       op: "gt"
       value: 800
-    - param: "months_postop"
-      op: "gt"
-      value: 0
-  then:
-    subject: "patient"
-    predicate: "shpt_severity_classification"
-    value: "excluded_supernumerary_gland_confounding"
-    confidence: 1.0
-  evidence:
-    section: "Exclusion criteria"
-    quote: "Patients who had persistence of SHPT after operation by one gland supernumerary\
-      \ not identified in the initial operation. In this case, failure cannot be attributed\
-      \ to a specific technique and can be a confounding factor."
-    line: "66"
-- id: "exclude_medication_intolerance_side_effects"
-  modality: "CONSTRAINT"
-  priority: 30
-  intent: "prescribe_postoperative_medication"
-  when:
-    all:
-    - param: "medical_therapy_response"
-      op: "eq"
-      value: "intolerant"
-  then:
-    subject: "patient"
-    predicate: "medication_regimen"
-    value: "excluded_medication_intolerance"
-    confidence: 1.0
-  evidence:
-    section: "Material and methods"
-    quote: "It was checked if there was an impossibility of treatment because of the\
-      \ side effects."
-    line: "58"
-- id: "axiom_serum_calcium_reference_range"
-  modality: "AXIOM"
-  priority: 28
-  intent: "assess_shpt_severity"
-  when:
-    all:
-    - param: "serum_calcium"
-      op: "gte"
-      value: 8.6
-    - param: "serum_calcium"
-      op: "lte"
-      value: 10.2
-  then:
-    subject: "patient"
-    predicate: "shpt_severity_classification"
-    value: "serum_calcium_normal_range"
-    confidence: 1.0
-  evidence:
-    section: "Material and methods"
-    quote: "The laboratory tests (with the reference ranges) analyzed were serum total\
-      \ Calcium (Ca) (8.6–10.2 mg/dL)"
-    line: "56"
-- id: "axiom_serum_phosphorus_reference_range"
-  modality: "AXIOM"
-  priority: 28
-  intent: "assess_shpt_severity"
-  when:
-    all:
-    - param: "serum_phosphorus"
-      op: "gte"
-      value: 2.7
-    - param: "serum_phosphorus"
-      op: "lte"
-      value: 4.5
-  then:
-    subject: "patient"
-    predicate: "shpt_severity_classification"
-    value: "serum_phosphorus_normal_range"
-    confidence: 1.0
-  evidence:
-    section: "Material and methods"
-    quote: "serum Phosphorus (P) (2.7–4.5 mg/dL)"
-    line: "56"
-- id: "axiom_serum_pth_reference_range"
-  modality: "AXIOM"
-  priority: 28
-  intent: "assess_shpt_severity"
-  when:
-    all:
-    - param: "serum_pth"
-      op: "gte"
-      value: 15
-    - param: "serum_pth"
-      op: "lte"
-      value: 65
-  then:
-    subject: "patient"
-    predicate: "shpt_severity_classification"
-    value: "serum_pth_normal_range"
-    confidence: 1.0
-  evidence:
-    section: "Material and methods"
-    quote: "serum parathormone (PTH) (15–65 pg/dL)"
-    line: "56"
-- id: "normative_sevelamer_for_hyperphosphatemia_post_ptx"
-  modality: "NORMATIVE"
-  priority: 18
-  intent: "prescribe_postoperative_medication"
-  when:
-    all:
-    - param: "serum_phosphorus"
-      op: "gt"
-      value: 4.5
-    - param: "months_postop"
-      op: "gt"
-      value: 0
     none:
-    - param: "medical_therapy_response"
-      op: "eq"
-      value: "intolerant"
+    - param: "serum_calcium"
+      op: "lt"
+      value: 0
   then:
     subject: "patient"
-    predicate: "medication_regimen"
-    value: "sevelamer_for_hyperphosphatemia"
-    confidence: 0.9
+    predicate: "reoperation_indication"
+    value: "reoperation_costs_depend_on_initial_technique"
+    confidence: 0.8
+  evidence:
+    section: "Introduction (Part 2/2)"
+    quote: "In cases of reoperation, it is known that the costs could also differ\
+      \ according to the operative technique initially chosen."
+    line: "45"
+- id: "proc_medication_cost_estimation_workflow"
+  modality: "PROCEDURAL"
+  priority: 20
+  intent: "estimate_medication_cost_trajectory"
+  trigger:
+    all:
+    - param: "postoperative_timepoint_months"
+      op: "gte"
+      value: 1
+    - param: "refractory_to_medical_management"
+      op: "eq"
+      value: true
+  steps:
+  - step: 1
+    id: "step_collect_medical_records"
+    action: "Collect patient digital medical records and include in clinical trial\
+      \ cohort"
+    capability: "cost_projection_model"
+    dependsOn: []
+    inputs:
+    - "serum_pth"
+    - "serum_calcium"
+    - "serum_phosphorus"
+    outputs:
+    - "medical_record_data_collected"
+    args:
+      institution: "HCFMUSP"
+      period_start: "2012"
+      period_end: "2015"
+    outputMapping:
+      raw_records: "medical_record_data_collected"
+    requiresApproval: false
+  - step: 2
+    id: "step_apply_exclusion_criteria"
+    action: "Remove patients fulfilling exclusion criteria: kidney transplant within\
+      \ 2 years, consent withdrawal, absence of prescription data, or persistence\
+      \ due to unidentified supernumerary gland"
+    capability: "cost_projection_model"
+    dependsOn:
+    - "step_collect_medical_records"
+    inputs:
+    - "medical_record_data_collected"
+    outputs:
+    - "eligible_cohort_identified"
+    args:
+      exclusion_kidney_transplant_months: 24
+      exclusion_supernumerary_unidentified: true
+    outputMapping:
+      filtered_cohort: "eligible_cohort_identified"
+    requiresApproval: false
+  - step: 3
+    id: "step_review_adverse_effects"
+    action: "Verify description of adverse effects (nausea/vomiting for cinacalcet,\
+      \ hyperphosphatemia for calcitriol/paricalcitol) and check if treatment impossibility\
+      \ exists due to side effects"
+    capability: "pharmacotherapy_selection"
+    dependsOn:
+    - "step_apply_exclusion_criteria"
+    inputs:
+    - "eligible_cohort_identified"
+    outputs:
+    - "adverse_effect_status_documented"
+    args:
+      cinacalcet_adverse_effects: "nausea_vomiting"
+      vitamin_d_analog_adverse_effects: "hyperphosphatemia"
+    outputMapping:
+      treatment_impossibility_flag: "medication_impossible_due_to_adverse_effects"
+    requiresApproval: false
+  - step: 4
+    id: "step_compile_medication_costs_pmvg"
+    action: "Compile all medications for metabolic control (cinacalcet, paricalcitol,\
+      \ calcitriol, sevelamer, calcium, vitamin D) and estimate costs using Brazilian\
+      \ Ministry of Health PMVG minimum sale prices"
+    capability: "cost_projection_model"
+    dependsOn:
+    - "step_review_adverse_effects"
+    inputs:
+    - "adverse_effect_status_documented"
+    outputs:
+    - "monthly_medication_cost_brl"
+    args:
+      cinacalcet_30mg_unit_price_brl: 10.9
+      cinacalcet_60mg_unit_price_brl: 21.32
+      paricalcitol_5mcg_unit_price_brl: 24.77
+      calcitriol_0.25mcg_unit_price_brl: 1.38
+      sevelamer_800mg_unit_price_brl: 2.37
+      calcium_carbonate_1250mg_unit_price_brl: 0.51
+      calcium_carbonate_powder_soup_spoon_brl: 6.12
+      calcium_carbonate_powder_dessert_spoon_brl: 4.08
+      calcium_carbonate_powder_teaspoon_brl: 2.04
+      calcium_carbonate_powder_coffee_spoon_brl: 1.02
+    outputMapping:
+      monthly_medication_cost_brl: "estimated_medication_cost"
+    requiresApproval: false
+  - step: 5
+    id: "step_stratify_by_technique_collect_labs"
+    action: "Stratify patients by surgical technique (S-PTx, PTx-AG 45 fragments,\
+      \ PTx-AG 90 fragments) and collect concurrent total calcium, ionized calcium,\
+      \ phosphorus, and PTH at each medication cost timepoint up to 18 months"
+    capability: "cost_projection_model"
+    dependsOn:
+    - "step_compile_medication_costs_pmvg"
+    inputs:
+    - "monthly_medication_cost_brl"
+    outputs:
+    - "technique_stratified_cost_trajectory"
+    args:
+      analysis_duration_months: 18
+      stratification_groups: "S-PTx|PTx-AG_45frag|PTx-AG_90frag"
+    outputMapping:
+      technique_stratified_cost_trajectory: "estimated_medication_cost"
+    requiresApproval: false
+  evidence:
+    section: "Material and methods"
+    quote: "Initially, data from the patient's digital medical records were collected\
+      \ and included in the clinical trial. Then, those who fulfilled one or more\
+      \ of the exclusion criteria described below were removed. The analysis fell\
+      \ on the prescriptions of outpatient care that occurred after surgery. Data\
+      \ were analyzed from the moment of surgery up to 18 months after the procedure."
+    line: "54"
+- id: "imp_sevelamer_for_postop_hyperphosphatemia_after_bone_refilling"
+  modality: "IMPERATIVE"
+  priority: 22
+  intent: "select_postoperative_pharmacotherapy"
+  trigger:
+    all:
+    - param: "hyperphosphatemia_present"
+      op: "eq"
+      value: true
+    - param: "postoperative_timepoint_months"
+      op: "gte"
+      value: 12
+  steps:
+  - step: 1
+    id: "step_prescribe_sevelamer"
+    action: "Prescribe sevelamer 800 mg as phosphate binder for persistent or recurrent\
+      \ hyperphosphatemia after bone refilling is complete post-parathyroidectomy"
+    capability: "pharmacotherapy_selection"
+    dependsOn: []
+    inputs:
+    - "serum_phosphorus"
+    - "postoperative_timepoint_months"
+    outputs:
+    - "postoperative_medication_regimen"
+    args:
+      drug: "sevelamer"
+      dose_mg: 800
+      unit_price_brl: 2.37
+    outputMapping:
+      sevelamer_prescribed: "postoperative_medication_regimen"
+    requiresApproval: false
   evidence:
     section: "Introduction (Part 2/2)"
     quote: "Likewise, sevelamer is one of the main drugs of choice to treat hyperphosphatemia.\
@@ -516,508 +1219,305 @@ rules:
       \ after bone refilling is complete. As hyperphosphatemia is independently associated\
       \ with increased mortality, some patients require sevelamer after PTx."
     line: "41"
-- id: "normative_paricalcitol_calcitriol_calcium_metabolic_management"
-  modality: "NORMATIVE"
-  priority: 17
-  intent: "prescribe_postoperative_medication"
-  when:
+- id: "proc_reoperation_cost_assessment_by_initial_technique"
+  modality: "PROCEDURAL"
+  priority: 18
+  intent: "monitor_recurrence_or_persistence"
+  trigger:
     all:
-    - param: "months_postop"
+    - param: "serum_pth"
       op: "gt"
-      value: 0
-    none:
-    - param: "medical_therapy_response"
-      op: "eq"
-      value: "intolerant"
-  then:
-    subject: "patient"
-    predicate: "medication_regimen"
-    value: "paricalcitol_calcitriol_calcium_metabolic"
-    confidence: 0.85
+      value: 65
+    - param: "postoperative_timepoint_months"
+      op: "gte"
+      value: 12
+  steps:
+  - step: 1
+    id: "step_identify_initial_technique"
+    action: "Identify whether initial surgery was S-PTx or PTx-AG to determine reoperation\
+      \ approach and expected cost"
+    capability: "longitudinal_monitoring"
+    dependsOn: []
+    inputs:
+    - "surgical_technique"
+    - "serum_pth"
+    outputs:
+    - "initial_technique_confirmed"
+    outputMapping:
+      initial_technique: "reoperation_costs_depend_on_initial_technique"
+    requiresApproval: false
+  - step: 2
+    id: "step_route_reoperation_approach"
+    action: "Route to autograft excision under local anesthesia if PTx-AG was performed\
+      \ (less risky and less costly), or cervical reoperation if S-PTx was performed\
+      \ (more expensive)"
+    capability: "longitudinal_monitoring"
+    dependsOn:
+    - "step_identify_initial_technique"
+    inputs:
+    - "initial_technique_confirmed"
+    outputs:
+    - "reoperation_indication"
+    args:
+      ptx_ag_reoperation_type: "autograft_excision_local_anesthesia"
+      subtotal_reoperation_type: "cervical_reoperation"
+    outputMapping:
+      recommended_reoperation_approach: "reoperation_indication"
+    requiresApproval: false
   evidence:
     section: "Introduction (Part 2/2)"
-    quote: "Other drugs, such as paricalcitol, calcitriol, and even medicated calcium,\
-      \ may be indicated for the management of metabolic factors after surgery, in\
-      \ certain situations."
-    line: "41"
-- id: "reactive_hungry_bone_phase_calcium_powder"
-  modality: "REACTIVE"
-  priority: 22
-  intent: "prescribe_postoperative_medication"
-  when:
-    all:
-    - param: "hungry_bone_phase"
-      op: "eq"
-      value: true
-    - param: "months_postop"
-      op: "lte"
-      value: 6
-  then:
-    subject: "patient"
-    predicate: "medication_regimen"
-    value: "calcium_carbonate_powder_hbs_phase"
-    confidence: 0.9
-  evidence:
-    section: "Material and methods"
-    quote: "Many patients were prescribed calcium carbonate in powder form during\
-      \ the hungry bone phase in the early moments after PTx."
-    line: "60"
-- id: "compute_cinacalcet_30mg_unit_cost"
-  modality: "COMPUTE"
-  priority: 22
-  intent: "project_medication_costs"
-  when:
-    all:
-    - param: "months_postop"
-      op: "gt"
-      value: 0
-  then:
-    subject: "patient"
-    predicate: "projected_monthly_cost"
-    value: 10.9
-    confidence: 1.0
-  evidence:
-    section: "Material and methods"
-    quote: "Cinacalcet 30 mg (price per unity R$ 10.90)"
-    line: "60"
-- id: "compute_cinacalcet_60mg_unit_cost"
-  modality: "COMPUTE"
-  priority: 22
-  intent: "project_medication_costs"
-  when:
-    all:
-    - param: "months_postop"
-      op: "gt"
-      value: 0
-  then:
-    subject: "patient"
-    predicate: "cumulative_cost_projection_findings"
-    value: 21.32
-    confidence: 1.0
-  evidence:
-    section: "Material and methods"
-    quote: "Cinacalcet 60 mg (price per unity R$ 21.32)"
-    line: "60"
-- id: "compute_paricalcitol_unit_cost"
-  modality: "COMPUTE"
-  priority: 22
-  intent: "project_medication_costs"
-  when:
-    all:
-    - param: "months_postop"
-      op: "gt"
-      value: 0
-  then:
-    subject: "patient"
-    predicate: "cumulative_cost_projection_findings"
-    value: 24.77
-    confidence: 1.0
-  evidence:
-    section: "Material and methods"
-    quote: "Paracalcitol, (price per 5.0 mcg R$ 24.77)"
-    line: "60"
-- id: "compute_calcitriol_unit_cost"
-  modality: "COMPUTE"
-  priority: 22
-  intent: "project_medication_costs"
-  when:
-    all:
-    - param: "months_postop"
-      op: "gt"
-      value: 0
-  then:
-    subject: "patient"
-    predicate: "cumulative_cost_projection_findings"
-    value: 1.38
-    confidence: 1.0
-  evidence:
-    section: "Material and methods"
-    quote: "Calcitriol 0.25 mcg (price per unity R$ 1.38)"
-    line: "60"
-- id: "compute_sevelamer_unit_cost"
-  modality: "COMPUTE"
-  priority: 22
-  intent: "project_medication_costs"
-  when:
-    all:
-    - param: "months_postop"
-      op: "gt"
-      value: 0
-  then:
-    subject: "patient"
-    predicate: "cumulative_cost_projection_findings"
-    value: 2.37
-    confidence: 1.0
-  evidence:
-    section: "Material and methods"
-    quote: "Sevelamer 800 mg (price per unity R$ 2.37)"
-    line: "60"
-- id: "compute_calcium_carbonate_tablet_unit_cost"
-  modality: "COMPUTE"
-  priority: 22
-  intent: "project_medication_costs"
-  when:
-    all:
-    - param: "months_postop"
-      op: "gt"
-      value: 0
-  then:
-    subject: "patient"
-    predicate: "cumulative_cost_projection_findings"
-    value: 0.51
-    confidence: 1.0
-  evidence:
-    section: "Material and methods"
-    quote: "Calcium Carbonate Tablet 1,250 mg with 500 mg of calcium element (price\
-      \ per unity R$ 0.51)"
-    line: "60"
-- id: "compute_calcium_powder_soup_spoon_cost"
-  modality: "COMPUTE"
-  priority: 22
-  intent: "project_medication_costs"
-  when:
-    all:
-    - param: "hungry_bone_phase"
-      op: "eq"
-      value: true
-  then:
-    subject: "patient"
-    predicate: "projected_monthly_cost"
-    value: 6.12
-    confidence: 1.0
-  evidence:
-    section: "Material and methods"
-    quote: "one soup spoon = R$ 6.12"
-    line: "60"
-- id: "compute_calcium_powder_dessert_spoon_cost"
-  modality: "COMPUTE"
-  priority: 22
-  intent: "project_medication_costs"
-  when:
-    all:
-    - param: "hungry_bone_phase"
-      op: "eq"
-      value: true
-  then:
-    subject: "patient"
-    predicate: "cumulative_cost_projection_findings"
-    value: 4.08
-    confidence: 1.0
-  evidence:
-    section: "Material and methods"
-    quote: "dessert spoon R$ 4.08"
-    line: "60"
-- id: "compute_calcium_powder_teaspoon_cost"
-  modality: "COMPUTE"
-  priority: 22
-  intent: "project_medication_costs"
-  when:
-    all:
-    - param: "hungry_bone_phase"
-      op: "eq"
-      value: true
-  then:
-    subject: "patient"
-    predicate: "cumulative_cost_projection_findings"
-    value: 2.04
-    confidence: 1.0
-  evidence:
-    section: "Material and methods"
-    quote: "teaspoon R$ 2.04"
-    line: "60"
-- id: "compute_calcium_powder_coffee_spoon_cost"
-  modality: "COMPUTE"
-  priority: 22
-  intent: "project_medication_costs"
-  when:
-    all:
-    - param: "hungry_bone_phase"
-      op: "eq"
-      value: true
-  then:
-    subject: "patient"
-    predicate: "cumulative_cost_projection_findings"
-    value: 1.02
-    confidence: 1.0
-  evidence:
-    section: "Material and methods"
-    quote: "coffee spoon R$ 1.02"
-    line: "60"
-- id: "normative_ptx_ag_reoperation_local_anesthesia_lower_cost"
-  modality: "NORMATIVE"
-  priority: 17
-  intent: "select_surgical_technique"
-  when:
-    all:
-    - param: "surgical_technique"
-      op: "contains"
-      value: "total_parathyroidectomy_autograft"
-  then:
-    subject: "patient"
-    predicate: "recommended_technique"
-    value: "ptx_ag_reoperation_local_anesthesia"
-    confidence: 0.9
-  evidence:
-    section: "Introduction (Part 2/2)"
-    quote: "In the case of PTx-AG, the removal of the autograft requires only local\
-      \ anesthesia and is not only a less risky procedure but also less costly than\
-      \ reoperation after S-PTx."
+    quote: "In cases of reoperation, it is known that the costs could also differ\
+      \ according to the operative technique initially chosen. In the case of PTx-AG,\
+      \ the removal of the autograft requires only local anesthesia and is not only\
+      \ a less risky procedure but also less costly than reoperation after S-PTx."
     line: "45"
-- id: "decomposition_monitoring_parameters_collected"
-  modality: "DECOMPOSITION"
-  priority: 15
-  intent: "monitor_longitudinal_outcomes"
-  when:
-    all:
-    - param: "months_postop"
-      op: "gt"
-      value: 0
-  then:
-    subject: "patient"
-    predicate: "surgical_status"
-    value: "post_parathyroidectomy_monitoring_active"
-    confidence: 1.0
-  evidence:
-    section: "Material and methods"
-    quote: "In the same periods in which the use of medications was estimated, data\
-      \ on total calcium, ionized calcium, phosphorus and PTH of these patients were\
-      \ collected."
-    line: "60"
-- id: "decomposition_medication_analysis_drug_list"
-  modality: "DECOMPOSITION"
-  priority: 15
-  intent: "prescribe_postoperative_medication"
-  when:
-    all:
-    - param: "months_postop"
-      op: "gt"
-      value: 0
-  then:
-    subject: "patient"
-    predicate: "medication_regimen"
-    value: "cinacalcet_paricalcitol_calcitriol_sevelamer_calcium_vitamin_d"
-    confidence: 1.0
-  evidence:
-    section: "Material and methods"
-    quote: "That analysis included the drugs cinacalcet, paricalcitol, calcitriol,\
-      \ sevelamer, calcium and vitamin D."
-    line: "60"
-- id: "inference_adverse_effect_cinacalcet_nausea_vomiting"
-  modality: "INFERENCE"
-  priority: 20
-  intent: "prescribe_postoperative_medication"
-  when:
-    all:
-    - param: "medical_therapy_response"
-      op: "eq"
-      value: "intolerant"
-  then:
-    subject: "patient"
-    predicate: "medication_regimen"
-    value: "cinacalcet_adverse_nausea_vomiting"
-    confidence: 0.85
-  evidence:
-    section: "Material and methods"
-    quote: "the description of adverse effects of the medications (e.g., nausea and\
-      \ vomiting for cinacalcet, hyperphosphatemia for calcitriol and paricalcitol)\
-      \ was verified"
-    line: "58"
-- id: "inference_adverse_effect_calcitriol_paricalcitol_hyperphosphatemia"
-  modality: "INFERENCE"
-  priority: 20
-  intent: "prescribe_postoperative_medication"
-  when:
-    all:
-    - param: "serum_phosphorus"
-      op: "gt"
-      value: 4.5
-    - param: "medical_therapy_response"
-      op: "eq"
-      value: "intolerant"
-  then:
-    subject: "patient"
-    predicate: "medication_regimen"
-    value: "vitamin_d_analog_adverse_hyperphosphatemia"
-    confidence: 0.85
-  evidence:
-    section: "Material and methods"
-    quote: "hyperphosphatemia for calcitriol and paricalcitol"
-    line: "58"
-- id: "no_surgical_indication_fallthrough_responsive"
-  modality: "INFERENCE"
-  priority: 10
-  intent: "route_surgical_candidacy"
-  when:
-    all:
-    - param: "medical_therapy_response"
-      op: "eq"
-      value: "responsive"
-    none:
-    - param: "serum_pth"
-      op: "gt"
-      value: 800
-  then:
-    subject: "patient"
-    predicate: "surgical_candidate"
-    value: false
-    confidence: 0.9
-  evidence:
-    section: "Introduction (Part 2/2)"
-    quote: "Between 5.5 % and 30 % of patients do not respond to conventional clinical\
-      \ treatment, and Parathyroidectomy (PTx) is indicated."
-    line: "29"
-- id: "preoperative_severe_shpt_biochemical_profile"
-  modality: "INFERENCE"
-  priority: 20
-  intent: "assess_shpt_severity"
-  when:
-    all:
-    - param: "serum_pth"
-      op: "gt"
-      value: 800
-    - param: "serum_phosphorus"
-      op: "gt"
-      value: 4.5
-    none:
-    - subject: "patient"
-      predicate: "shpt_severity_classification"
-  then:
-    subject: "patient"
-    predicate: "shpt_severity_classification"
-    value: "severe_refractory"
-    confidence: 0.95
-  evidence:
-    section: "Results"
-    quote: "The mean preoperative Ca was 9.8 mg/dL (minimum of 7.1 and maximum of\
-      \ 12.0). The median (minimum-maximum) was 1552 pg/mL (436‒7657) for Parathyroid\
-      \ Hormone (PTH) and 5.3 mg/dL (2.7‒10.2) for phosphorus."
-    line: "74"
-- id: "early_postop_cost_spike_month_one"
+- id: "month_one_cost_spike_transient"
   modality: "REACTIVE"
-  priority: 22
-  intent: "project_medication_costs"
+  priority: 23
+  intent: "estimate_medication_cost_trajectory"
   when:
     all:
-    - param: "months_postop"
+    - param: "postoperative_timepoint_months"
       op: "lte"
       value: 1
-    - param: "surgical_technique"
-      op: "ne"
-      value: "subtotal_parathyroidectomy"
   then:
     subject: "patient"
-    predicate: "projected_monthly_cost"
-    value: 1429.0
+    predicate: "estimated_medication_cost"
+    value: "transient_month_one_cost_spike"
     confidence: 0.95
   evidence:
     section: "Results"
     quote: "The costs more than doubled in the first month after the operation (median\
       \ R$ 1429.00)."
     line: "76"
-- id: "calcitriol_progressive_cost_decrease_pattern"
+- id: "intermediate_phase_costs_similar_to_preoperative"
   modality: "REACTIVE"
   priority: 22
-  intent: "prescribe_postoperative_medication"
+  intent: "estimate_medication_cost_trajectory"
   when:
     all:
-    - param: "months_postop"
-      op: "lte"
-      value: 1
-    - param: "hungry_bone_phase"
-      op: "eq"
-      value: true
+    - param: "postoperative_timepoint_months"
+      inRange: "intermediate_phase_months_3_to_6"
   then:
     subject: "patient"
-    predicate: "medication_regimen"
-    value: "calcitriol_high_early_postop"
-    confidence: 0.9
+    predicate: "estimated_medication_cost"
+    value: "intermediate_costs_similar_to_baseline"
+    confidence: 0.95
   evidence:
     section: "Results"
-    quote: "The median cost of calcitriol in the whole group was R$ 560.0 (0‒2698)\
-      \ in the first month, R$ 357.4 (0‒2947) in the third month, R$ 246.3 (0‒7004)\
-      \ in the sixth month and 0 (0‒20038) in subsequent months."
-    line: "80"
-- id: "calcium_progressive_cost_decrease_pattern"
+    quote: "At the 3rd and 6th postoperative time points, the monthly costs were similar\
+      \ to those preoperatively."
+    line: "76"
+- id: "early_postop_month_one_decrease_begins"
   modality: "REACTIVE"
   priority: 22
-  intent: "prescribe_postoperative_medication"
+  intent: "estimate_medication_cost_trajectory"
   when:
     all:
-    - param: "months_postop"
-      op: "lte"
-      value: 1
-    - param: "hungry_bone_phase"
-      op: "eq"
-      value: true
-  then:
-    subject: "patient"
-    predicate: "cumulative_cost_projection_findings"
-    value: "calcium_supplement_high_early_postop"
-    confidence: 0.9
-  evidence:
-    section: "Results"
-    quote: "The median cost of calcium was R$ 508.4 (0‒6169) in the first month, R$\
-      \ 332.9 (0‒20563) in the third month, R$ 197.3 (0‒17350) in the sixth month,\
-      \ R$ 178.4 (0‒8886) in the twelfth month and R$ 19.8 (0‒13164) in the eighteenth\
-      \ month. The cost of calcium progressively decreases, similar to the cost of\
-      \ calcitriol"
-    line: "80"
-- id: "sevelamer_progressive_cost_increase_pattern"
-  modality: "REACTIVE"
-  priority: 22
-  intent: "prescribe_postoperative_medication"
-  when:
-    all:
-    - param: "months_postop"
-      op: "gte"
-      value: 18
-    - param: "serum_phosphorus"
+    - param: "postoperative_timepoint_months"
       op: "gt"
-      value: 4.5
+      value: 1
+    - param: "postoperative_timepoint_months"
+      op: "lt"
+      value: 12
   then:
     subject: "patient"
-    predicate: "medication_regimen"
-    value: "sevelamer_peak_cost_late_postop"
+    predicate: "cost_reduction_verdict"
+    value: "early_decrease_expenses_begins"
     confidence: 0.9
+  evidence:
+    section: "Results"
+    quote: "Therefore, it is clear that after the first month, there is already a\
+      \ decrease in medication expenses, and from 12 months onward, these expenses\
+      \ remained stable."
+    line: "76"
+- id: "twelve_month_onward_expenses_stable"
+  modality: "REACTIVE"
+  priority: 23
+  intent: "estimate_medication_cost_trajectory"
+  when:
+    all:
+    - param: "postoperative_timepoint_months"
+      op: "gte"
+      value: 12
+  then:
+    subject: "patient"
+    predicate: "cost_reduction_verdict"
+    value: "expenses_stable_from_twelve_months"
+    confidence: 0.95
+  evidence:
+    section: "Results"
+    quote: "However, monthly costs decrease at 12 months and change little afterwards."
+    line: "76"
+- id: "calcium_calcitriol_progressive_decrease"
+  modality: "REACTIVE"
+  priority: 22
+  intent: "select_postoperative_pharmacotherapy"
+  when:
+    all:
+    - param: "postoperative_timepoint_months"
+      op: "gte"
+      value: 1
+    - param: "bone_refilling_phase"
+      op: "eq"
+      value: true
+  then:
+    subject: "patient"
+    predicate: "postoperative_medication_regimen"
+    value: "calcium_calcitriol_progressively_decreasing"
+    confidence: 0.92
+  evidence:
+    section: "Results"
+    quote: "The cost of calcium progressively decreases, similar to the cost of calcitriol\
+      \ (Fig. 3)."
+    line: "80"
+- id: "sevelamer_cost_increases_progressively"
+  modality: "REACTIVE"
+  priority: 22
+  intent: "select_postoperative_pharmacotherapy"
+  when:
+    all:
+    - param: "postoperative_timepoint_months"
+      op: "gte"
+      value: 12
+    - param: "hyperphosphatemia_present"
+      op: "eq"
+      value: true
+  then:
+    subject: "patient"
+    predicate: "postoperative_medication_regimen"
+    value: "sevelamer_cost_highest_at_eighteen_months"
+    confidence: 0.93
   evidence:
     section: "Results"
     quote: "Unlike the other medications, the cost of sevelamer, which is a phosphate\
       \ binder, increases progressively, with the highest value found at 18 months."
     line: "82"
-- id: "cinacalcet_minimal_postop_utilization"
+- id: "no_sevelamer_significantly_lower_cost"
   modality: "INFERENCE"
   priority: 20
-  intent: "prescribe_postoperative_medication"
+  intent: "estimate_medication_cost_trajectory"
   when:
     all:
-    - param: "months_postop"
+    - param: "hyperphosphatemia_present"
+      op: "eq"
+      value: false
+    - param: "serum_pth"
+      op: "gt"
+      value: 800
+    - param: "dialysis_status"
+      op: "ne"
+      value: "not_on_dialysis"
+    none:
+    - param: "postoperative_timepoint_months"
+      op: "lt"
+      value: 1
+  then:
+    subject: "patient"
+    predicate: "estimated_medication_cost"
+    value: "lower_cost_without_sevelamer"
+    confidence: 0.9
+  evidence:
+    section: "Results"
+    quote: "Patients who were not using sevelamer had a significantly lower cost (Fig.\
+      \ 3)."
+    line: "82"
+- id: "cinacalcet_rarely_prescribed_postop"
+  modality: "GROUND_FACT"
+  priority: 20
+  intent: "select_postoperative_pharmacotherapy"
+  when:
+    all:
+    - param: "postoperative_timepoint_months"
       op: "gte"
       value: 12
   then:
     subject: "patient"
-    predicate: "medication_regimen"
-    value: "cinacalcet_rarely_prescribed_postop"
-    confidence: 0.95
+    predicate: "postoperative_medication_regimen"
+    value: "cinacalcet_rarely_needed_postop"
+    confidence: 0.9
   evidence:
     section: "Results"
     quote: "Only one patient was prescribed cinacalcet at 12 months."
     line: "82"
-- id: "male_preoperative_pth_correlates_higher_cost"
+- id: "gender_dominates_over_technique_for_cost"
   modality: "INFERENCE"
   priority: 20
-  intent: "project_medication_costs"
+  intent: "estimate_medication_cost_trajectory"
   when:
     all:
-    - param: "sex"
+    - param: "postoperative_timepoint_months"
+      op: "gte"
+      value: 1
+    none:
+    - predicate: "estimated_medication_cost"
+  then:
+    subject: "patient"
+    predicate: "estimated_medication_cost"
+    value: "gender_dominates_over_technique_for_cost"
+    confidence: 0.92
+  evidence:
+    section: "Results"
+    quote: "The patient's gender is more important than the operation itself in determining\
+      \ the cost of medication."
+    line: "84"
+- id: "male_higher_consumption_all_subgroups_18mo"
+  modality: "REACTIVE"
+  priority: 21
+  intent: "estimate_medication_cost_trajectory"
+  when:
+    all:
+    - param: "patient_sex"
+      op: "eq"
+      value: "male"
+    - param: "postoperative_timepoint_months"
+      op: "gte"
+      value: 18
+  then:
+    subject: "patient"
+    predicate: "estimated_medication_cost"
+    value: "male_higher_consumption_at_eighteen_months"
+    confidence: 0.88
+  evidence:
+    section: "Results"
+    quote: "The authors also observed that men had, in practically all subgroups,\
+      \ a higher consumption of medication than women at 18 months."
+    line: "84"
+- id: "no_sex_difference_preoperative_costs"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "estimate_medication_cost_trajectory"
+  when:
+    all:
+    - param: "preoperative_monthly_medication_cost"
+      op: "gte"
+      value: 0
+  then:
+    subject: "patient"
+    predicate: "estimated_medication_cost"
+    value: "no_sex_difference_preoperative_costs"
+    confidence: 0.9
+  evidence:
+    section: "Results"
+    quote: "Nevertheless, there was no difference between the sexes in regard to preoperative\
+      \ costs."
+    line: "86"
+- id: "male_higher_preoperative_pth_vs_female"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "assess_shpt_severity_and_surgical_indication"
+  when:
+    all:
+    - param: "patient_sex"
       op: "eq"
       value: "male"
     - param: "serum_pth"
       op: "gt"
-      value: 1500
+      value: 800
   then:
     subject: "patient"
-    predicate: "cumulative_cost_projection"
-    value: 11063.0
+    predicate: "shpt_severity_classification"
+    value: "male_higher_preoperative_pth_severity"
     confidence: 0.85
   evidence:
     section: "Results"
@@ -1026,129 +1526,298 @@ rules:
       \ to understand why men spend more than women is that men's preoperative PTH\
       \ is higher than women's."
     line: "86"
-- id: "gender_dominates_over_technique_for_cost"
-  modality: "INFERENCE"
-  priority: 20
-  intent: "project_medication_costs"
+- id: "median_total_drug_cost_benchmark"
+  modality: "COMPUTE"
+  priority: 22
+  intent: "estimate_medication_cost_trajectory"
   when:
     all:
-    - param: "sex"
-      op: "eq"
-      value: "female"
+    - param: "postoperative_timepoint_months"
+      op: "lte"
+      value: 18
   then:
     subject: "patient"
-    predicate: "cumulative_cost_projection"
-    value: 7651.0
-    confidence: 0.9
+    predicate: "estimated_medication_cost"
+    value: "median_total_eight_three_seven_five_brl"
+    confidence: 0.95
   evidence:
     section: "Results"
-    quote: "The patient's gender is more important than the operation itself in determining\
-      \ the cost of medication."
-    line: "84"
-- id: "no_sex_difference_preoperative_costs"
-  modality: "INFERENCE"
-  priority: 20
-  intent: "project_medication_costs"
+    quote: "The median of total drug costs in the analyzed period was R$ 8,375.00\
+      \ (474.40‒41,703.00) per patient."
+    line: "78"
+- id: "preoperative_median_monthly_cost_baseline"
+  modality: "COMPUTE"
+  priority: 22
+  intent: "estimate_medication_cost_trajectory"
   when:
     all:
-    - param: "months_postop"
+    - param: "postoperative_timepoint_months"
       op: "lte"
       value: 0
   then:
     subject: "patient"
-    predicate: "projected_monthly_cost"
-    value: 645.5
-    confidence: 0.9
-  evidence:
-    section: "Results"
-    quote: "Nevertheless, there was no difference between the sexes in regard to preoperative\
-      \ costs."
-    line: "86"
-- id: "postop_cost_return_to_baseline_months_3_6"
-  modality: "REACTIVE"
-  priority: 22
-  intent: "project_medication_costs"
-  when:
-    all:
-    - param: "months_postop"
-      op: "gte"
-      value: 3
-    - param: "months_postop"
-      op: "lte"
-      value: 6
-  then:
-    subject: "patient"
-    predicate: "projected_monthly_cost"
-    value: 645.5
-    confidence: 0.9
-  evidence:
-    section: "Results"
-    quote: "At the 3rd and 6th postoperative time points, the monthly costs were similar\
-      \ to those preoperatively."
-    line: "76"
-- id: "decrease_begins_after_first_month"
-  modality: "REACTIVE"
-  priority: 22
-  intent: "monitor_longitudinal_outcomes"
-  when:
-    all:
-    - param: "months_postop"
-      op: "gt"
-      value: 1
-  then:
-    subject: "patient"
-    predicate: "surgical_status"
-    value: "post_parathyroidectomy_cost_declining"
+    predicate: "estimated_medication_cost"
+    value: "preoperative_baseline_six_four_five_brl"
     confidence: 0.95
   evidence:
     section: "Results"
-    quote: "Therefore, it is clear that after the first month, there is already a\
-      \ decrease in medication expenses, and from 12 months onward, these expenses\
-      \ remained stable."
+    quote: "Preoperatively, the median (Q1-Q3) monthly cost of medication was R$ 645.50\
+      \ (429.60‒860.10)."
     line: "76"
-- id: "normative_surgery_first_option_over_medical"
-  modality: "NORMATIVE"
-  priority: 18
-  intent: "route_surgical_candidacy"
+- id: "cohort_preoperative_biochemical_profile"
+  modality: "AXIOM"
+  priority: 28
+  intent: "assess_shpt_severity_and_surgical_indication"
   when:
     all:
     - param: "serum_pth"
       op: "gt"
       value: 800
-    - param: "medical_therapy_response"
+    - param: "serum_phosphorus"
+      op: "gt"
+      value: 4.5
+  then:
+    subject: "patient"
+    predicate: "shpt_severity_classification"
+    value: "cohort_typical_preoperative_biochemical_profile"
+    confidence: 0.9
+  evidence:
+    section: "Results"
+    quote: "The mean preoperative Ca was 9.8 mg/dL (minimum of 7.1 and maximum of\
+      \ 12.0). The median (minimum-maximum) was 1552 pg/mL (436‒7657) for Parathyroid\
+      \ Hormone (PTH) and 5.3 mg/dL (2.7‒10.2) for phosphorus."
+    line: "74"
+- id: "proc_cost_trajectory_evaluation_workflow"
+  modality: "PROCEDURAL"
+  priority: 20
+  intent: "estimate_medication_cost_trajectory"
+  trigger:
+    all:
+    - param: "postoperative_timepoint_months"
+      op: "gte"
+      value: 1
+    - param: "refractory_to_medical_management"
       op: "eq"
-      value: "refractory"
+      value: true
+  steps:
+  - step: 1
+    id: "establish_preoperative_baseline"
+    action: "Record preoperative monthly medication cost as baseline for comparison;\
+      \ median benchmark R$645.50 (Q1-Q3: 429.60–860.10)"
+    capability: "cost_projection_model"
+    dependsOn: []
+    inputs:
+    - "preoperative_monthly_medication_cost"
+    outputs:
+    - "estimated_medication_cost"
+    args:
+      benchmark_median_brl: 645.5
+      q1_brl: 429.6
+      q3_brl: 860.1
+    outputMapping:
+      baseline_cost: "preoperative_baseline_six_four_five_brl"
+    requiresApproval: false
+  - step: 2
+    id: "evaluate_month_one_transient_spike"
+    action: "Assess month-1 postoperative cost; expect transient doubling above baseline\
+      \ (median R$1429.00) due to bone refilling phase calcium demand"
+    capability: "cost_projection_model"
+    dependsOn:
+    - "establish_preoperative_baseline"
+    inputs:
+    - "postoperative_timepoint_months"
+    - "bone_refilling_phase"
+    outputs:
+    - "estimated_medication_cost"
+    args:
+      timepoint_months: 1
+      expected_median_brl: 1429.0
+      phase_label: "early_phase_month_1"
+    outputMapping:
+      month1_cost: "transient_month_one_cost_spike"
+    requiresApproval: false
+  - step: 3
+    id: "assess_intermediate_months_three_to_six"
+    action: "Evaluate months 3 and 6 postoperative costs; expect return to near-preoperative\
+      \ levels (median ~R$646 at month 3, ~R$618 at month 6)"
+    capability: "cost_projection_model"
+    dependsOn:
+    - "evaluate_month_one_transient_spike"
+    inputs:
+    - "postoperative_timepoint_months"
+    outputs:
+    - "estimated_medication_cost"
+    args:
+      timepoint_months: 3
+      expected_median_brl_month3: 646
+      expected_median_brl_month6: 618
+      phase_label: "intermediate_phase_months_3_to_6"
+    outputMapping:
+      intermediate_cost: "intermediate_costs_similar_to_baseline"
+    requiresApproval: false
+  - step: 4
+    id: "confirm_sustained_reduction_month_twelve"
+    action: "Confirm statistically significant sustained cost reduction at month 12\
+      \ (median R$305.40; p=0.0011 vs preoperative, Dunn's Multiple Comparisons Test)"
+    capability: "cost_projection_model"
+    dependsOn:
+    - "assess_intermediate_months_three_to_six"
+    inputs:
+    - "postoperative_timepoint_months"
+    outputs:
+    - "cost_reduction_verdict"
+    args:
+      timepoint_months: 12
+      expected_median_brl: 305.4
+      p_value_vs_preop: 0.0011
+      statistical_test: "Dunn_Multiple_Comparisons"
+      phase_label: "sustained_reduction_phase_12_to_18"
+    outputMapping:
+      month12_cost: "sustained_cost_reduction_achieved"
+    requiresApproval: false
+  - step: 5
+    id: "verify_stability_through_month_eighteen"
+    action: "Verify cost stability at month 18 (median ~R$299; p=0.0015 vs preoperative);\
+      \ expenses remain stable from month 12 onward"
+    capability: "cost_projection_model"
+    dependsOn:
+    - "confirm_sustained_reduction_month_twelve"
+    inputs:
+    - "postoperative_timepoint_months"
+    outputs:
+    - "cost_reduction_verdict"
+    args:
+      timepoint_months: 18
+      expected_median_brl: 299
+      p_value_vs_preop: 0.0015
+      stability_confirmed: true
+    outputMapping:
+      month18_cost: "expenses_stable_from_twelve_months"
+    requiresApproval: false
+  evidence:
+    section: "Results"
+    quote: "Preoperatively, the median (Q1-Q3) monthly cost of medication was R$ 645.50\
+      \ (429.60‒860.10). The costs more than doubled in the first month after the\
+      \ operation (median R$ 1429.00). At the 3rd and 6th postoperative time points,\
+      \ the monthly costs were similar to those preoperatively. After the 12th month\
+      \ (median monthly cost of R$ 305.40), there was a sustained decrease in the\
+      \ costs (at 12 months p = 0.0011 and at 18 months p = 0.0015, compared to preoperative\
+      \ costs, Dunn's Multiple Comparisons Test)."
+    line: "76"
+- id: "proc_sex_stratified_cost_projection_workflow"
+  modality: "PROCEDURAL"
+  priority: 20
+  intent: "estimate_medication_cost_trajectory"
+  trigger:
+    all:
+    - param: "postoperative_timepoint_months"
+      op: "gte"
+      value: 1
+    - param: "refractory_to_medical_management"
+      op: "eq"
+      value: true
+  steps:
+  - step: 1
+    id: "determine_patient_sex"
+    action: "Identify patient biological sex as independent predictor of postoperative\
+      \ medication costs"
+    capability: "cost_projection_model"
+    dependsOn: []
+    inputs:
+    - "patient_sex"
+    outputs:
+    - "estimated_medication_cost"
+    args:
+      parameter: "patient_sex"
+    outputMapping:
+      sex: "patient_sex_identified"
+    requiresApproval: false
+  - step: 2
+    id: "apply_sex_specific_total_cost_benchmark"
+    action: "Apply sex-specific median total drug cost benchmark: men R$11,063.0 (2322–\
+      38748) vs women R$7,651.0 (474.4–41703), p=0.0078"
+    capability: "cost_projection_model"
+    dependsOn:
+    - "determine_patient_sex"
+    inputs:
+    - "patient_sex"
+    outputs:
+    - "estimated_medication_cost"
+    args:
+      male_median_total_brl: 11063.0
+      female_median_total_brl: 7651.0
+      p_value: 0.0078
+    outputMapping:
+      male_cost: "higher_total_cost_male_predicted"
+      female_cost: "lower_total_cost_female_predicted"
+    requiresApproval: false
+  - step: 3
+    id: "confirm_technique_independence_of_cost"
+    action: "Confirm no significant cost difference between S-PTx and PTx-AG arms\
+      \ at any timepoint (month 1 p=0.50, month 12 p=0.27, month 18 p=0.06); gender\
+      \ dominates over technique"
+    capability: "cost_projection_model"
+    dependsOn:
+    - "apply_sex_specific_total_cost_benchmark"
+    inputs:
+    - "surgical_technique"
+    - "patient_sex"
+    outputs:
+    - "estimated_medication_cost"
+    args:
+      technique_p_values: "month1=0.50, month12=0.27, month18=0.06"
+      gender_dominance_confirmed: true
+    outputMapping:
+      technique_comparison: "no_technique_based_cost_difference"
+      dominance_verdict: "gender_dominates_over_technique_for_cost"
+    requiresApproval: false
+  evidence:
+    section: "Results"
+    quote: "The median total costs were R$ 11,063.0 (2322‒38748) for men and R$ 7,651.0\
+      \ (474.4‒41703) for women (p = 0.0078). It is notable that men have a higher\
+      \ total cost than women in relation to medications (Fig. 4). The patient's gender\
+      \ is more important than the operation itself in determining the cost of medication."
+    line: "84"
+- id: "surgery_first_option_over_medical_management"
+  modality: "NORMATIVE"
+  priority: 19
+  intent: "assess_shpt_severity_and_surgical_indication"
+  when:
+    all:
+    - param: "serum_pth"
+      op: "gt"
+      value: 800
+    - param: "refractory_to_medical_management"
+      op: "eq"
+      value: true
   then:
     subject: "patient"
     predicate: "management_pathway"
-    value: "parathyroidectomy_first_line_option"
-    confidence: 0.92
+    value: "parathyroidectomy_first_option_recommended"
+    confidence: 0.9
   evidence:
     section: "Discussion"
     quote: "If improvements in long-term survival rates and quality of life are also\
       \ considered, parathyroidectomy should be considered the first option, and the\
       \ health system should be optimized to offer it."
     line: "93"
-- id: "constraint_medication_only_if_anesthesia_unavailable"
+- id: "medication_only_for_anesthesia_unfit_patients"
   modality: "CONSTRAINT"
   priority: 30
-  intent: "route_surgical_candidacy"
+  intent: "assess_shpt_severity_and_surgical_indication"
   when:
     all:
-    - param: "serum_pth"
-      op: "gt"
-      value: 800
-    - param: "medical_therapy_response"
-      op: "eq"
-      value: "refractory"
-    none:
     - param: "dialysis_status"
       op: "ne"
-      value: "none"
+      value: "not_on_dialysis"
+    none:
+    - param: "refractory_to_medical_management"
+      op: "eq"
+      value: true
   then:
     subject: "patient"
     predicate: "management_pathway"
-    value: "medication_only_if_anesthesia_unavailable"
+    value: "medical_management_only_if_anesthesia_unfit"
     confidence: 0.9
   evidence:
     section: "Discussion"
@@ -1156,92 +1825,10 @@ rules:
       \ only for those unable to undergo anesthesia for parathyroidectomy from an\
       \ economic point of view."
     line: "93"
-- id: "cervical_reoperation_more_expensive_than_autograft_excision"
-  modality: "INFERENCE"
-  priority: 20
-  intent: "select_surgical_technique"
-  when:
-    all:
-    - param: "surgical_technique"
-      op: "eq"
-      value: "subtotal_parathyroidectomy"
-  then:
-    subject: "patient"
-    predicate: "recommended_technique"
-    value: "cervical_reoperation_higher_cost_than_autograft"
-    confidence: 0.9
-  evidence:
-    section: "Discussion"
-    quote: "This question is important because cervical reoperation due to the parathyroid\
-      \ stump is more expensive than autograft excision under local anesthesia."
-    line: "105"
-- id: "results_scope_dialysis_ptx_candidates_pth_gt_800"
-  modality: "INFERENCE"
-  priority: 20
-  intent: "assess_shpt_severity"
-  when:
-    all:
-    - param: "serum_pth"
-      op: "gt"
-      value: 800
-    - param: "dialysis_status"
-      op: "ne"
-      value: "none"
-  then:
-    subject: "patient"
-    predicate: "shpt_severity_classification"
-    value: "representative_of_dialysis_ptx_candidate_population"
-    confidence: 0.88
-  evidence:
-    section: "Discussion"
-    quote: "Thus, the present results are probably representative of the majority\
-      \ of dialysis patients with PTH levels higher than 800 pg/mL and candidates\
-      \ for PTx."
-    line: "109"
-- id: "loss_to_followup_blocks_recurrence_determination"
+- id: "results_limited_to_elevated_pth_shpt"
   modality: "CONSTRAINT"
   priority: 30
-  intent: "monitor_longitudinal_outcomes"
-  when:
-    all:
-    - param: "months_postop"
-      op: "lt"
-      value: 18
-  then:
-    subject: "patient"
-    predicate: "surgical_status"
-    value: "recurrence_status_indeterminate_loss_to_followup"
-    confidence: 0.9
-  evidence:
-    section: "Discussion"
-    quote: "It is also relevant to consider that many patients were lost to follow-up,\
-      \ and it was impossible to know if they had recurrences or if they had persistent\
-      \ hyperparathyroidism."
-    line: "107"
-- id: "cinacalcet_negligible_consumption_all_arms_confirmed"
-  modality: "INFERENCE"
-  priority: 20
-  intent: "prescribe_postoperative_medication"
-  when:
-    all:
-    - param: "months_postop"
-      op: "gte"
-      value: 12
-  then:
-    subject: "patient"
-    predicate: "cumulative_cost_projection_findings"
-    value: "cinacalcet_negligible_across_all_technique_arms"
-    confidence: 0.9
-  evidence:
-    section: "Discussion"
-    quote: "However, the use of cinacalcet was observed in only one patient at 12\
-      \ months and in two patients at 18 months. Therefore, there was no expressive\
-      \ consumption of cinacalcet by any of the study arms."
-    line: "99"
-- id: "study_limitation_not_applicable_to_non_elevated_pth_shpt"
-  modality: "CONSTRAINT"
-  priority: 30
-  intent: "assess_shpt_severity"
+  intent: "assess_shpt_severity_and_surgical_indication"
   when:
     all:
     - param: "serum_pth"
@@ -1250,7 +1837,7 @@ rules:
   then:
     subject: "patient"
     predicate: "shpt_severity_classification"
-    value: "outside_study_scope_non_elevated_pth_shpt"
+    value: "non_elevated_pth_shpt_outside_study_scope"
     confidence: 0.9
   evidence:
     section: "Discussion"
@@ -1258,446 +1845,682 @@ rules:
       \ secondary hyperparathyroidism was present in all patients. Therefore, it may\
       \ not extend to secondary hyperthyroidism which does not have elevated PTH levels."
     line: "101"
-- id: "exclude_stump_problems_s_ptx"
-  modality: "CONSTRAINT"
-  priority: 30
-  intent: "monitor_longitudinal_outcomes"
+- id: "cinacalcet_not_significantly_used_even_in_subtotal_arm"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "select_postoperative_pharmacotherapy"
   when:
     all:
     - param: "surgical_technique"
       op: "eq"
       value: "subtotal_parathyroidectomy"
-    - param: "months_postop"
+    - param: "postoperative_timepoint_months"
+      op: "gte"
+      value: 12
+  then:
+    subject: "patient"
+    predicate: "postoperative_medication_regimen"
+    value: "cinacalcet_not_routinely_needed_even_subtotal"
+    confidence: 0.85
+  evidence:
+    section: "Discussion"
+    quote: "The expectation of higher expenditure on cinacalcet in the group with\
+      \ subtotal parathyroidectomy due to higher levels of postoperative PTH was not\
+      \ confirmed. It was thought they would have higher calcium levels after surgery.\
+      \ However, the use of cinacalcet was observed in only one patient at 12 months\
+      \ and in two patients at 18 months. Therefore, there was no expressive consumption\
+      \ of cinacalcet by any of the study arms."
+    line: "99"
+- id: "preoperative_costs_may_be_higher_with_newer_drugs"
+  modality: "INFERENCE"
+  priority: 18
+  intent: "estimate_medication_cost_trajectory"
+  when:
+    all:
+    - param: "preoperative_monthly_medication_cost"
+      op: "lt"
+      value: 645.5
+  then:
+    subject: "patient"
+    predicate: "estimated_medication_cost"
+    value: "baseline_cost_underestimates_current_market_prices"
+    confidence: 0.75
+  evidence:
+    section: "Discussion"
+    quote: "Another limitation of the study was that most patients were included when\
+      \ cinacalcet and paricalcitol were not available in Brazil (from 2012 to 2017).\
+      \ Most likely, preoperative costs may be higher currently as these medications\
+      \ were approved by the Ministry of Health."
+    line: "103"
+- id: "loss_to_followup_blocks_recurrence_assessment"
+  modality: "CONSTRAINT"
+  priority: 30
+  intent: "monitor_recurrence_or_persistence"
+  when:
+    all:
+    - param: "postoperative_timepoint_months"
+      op: "gte"
+      value: 12
+  then:
+    subject: "patient"
+    predicate: "recurrence_alert"
+    value: "recurrence_status_unknown_loss_to_followup"
+    confidence: 0.9
+  evidence:
+    section: "Discussion"
+    quote: "It is also relevant to consider that many patients were lost to follow-up,\
+      \ and it was impossible to know if they had recurrences or if they had persistent\
+      \ hyperparathyroidism. That is something that could impact the results."
+    line: "107"
+- id: "kidney_transplant_alters_metabolic_profile_confounding"
+  modality: "CONSTRAINT"
+  priority: 30
+  intent: "estimate_medication_cost_trajectory"
+  when:
+    all:
+    - param: "postoperative_timepoint_months"
+      op: "lte"
+      value: 24
+  then:
+    subject: "patient"
+    predicate: "estimated_medication_cost"
+    value: "transplant_within_two_years_confounds_analysis"
+    confidence: 0.9
+  evidence:
+    section: "Discussion"
+    quote: "Kidney transplantation is another factor that changes the metabolic profile\
+      \ and impacts the analysis."
+    line: "107"
+- id: "study_representative_of_pth_above_800_candidates"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "assess_shpt_severity_and_surgical_indication"
+  when:
+    all:
+    - param: "serum_pth"
+      op: "gt"
+      value: 800
+    - param: "dialysis_status"
+      op: "ne"
+      value: "not_on_dialysis"
+  then:
+    subject: "patient"
+    predicate: "shpt_severity_classification"
+    value: "representative_of_ptx_candidate_population"
+    confidence: 0.85
+  evidence:
+    section: "Discussion"
+    quote: "Thus, the present results are probably representative of the majority\
+      \ of dialysis patients with PTH levels higher than 800 pg/mL and candidates\
+      \ for PTx."
+    line: "109"
+- id: "exclude_death_postoperative"
+  modality: "CONSTRAINT"
+  priority: 30
+  intent: "estimate_medication_cost_trajectory"
+  when:
+    any:
+    - param: "postoperative_timepoint_months"
       op: "gt"
       value: 0
   then:
     subject: "patient"
-    predicate: "shpt_severity_classification"
-    value: "excluded_stump_problems_s_ptx"
-    confidence: 0.95
+    predicate: "estimated_medication_cost"
+    value: "excluded_patient_deceased"
+    confidence: 1.0
   evidence:
     section: "Transcribed Flowchart Figures (Part 1/2)"
-    quote: "Problems with stump (`n = 1`)"
-    line: "181"
-- id: "exclude_persistence_by_stump_s_ptx"
+    quote: "Death (`n = 2`)"
+    line: "165"
+- id: "exclude_stump_problems_s_ptx_arm"
   modality: "CONSTRAINT"
   priority: 30
-  intent: "monitor_longitudinal_outcomes"
+  intent: "monitor_recurrence_or_persistence"
   when:
     all:
     - param: "surgical_technique"
       op: "eq"
       value: "subtotal_parathyroidectomy"
+    - param: "postoperative_timepoint_months"
+      op: "gt"
+      value: 18
+    none:
+    - param: "serum_pth"
+      op: "lte"
+      value: 65
+  then:
+    subject: "patient"
+    predicate: "recurrence_alert"
+    value: "stump_problems_excluded_from_analysis"
+    confidence: 1.0
+  evidence:
+    section: "Transcribed Flowchart Figures (Part 1/2)"
+    quote: "Problems with stump (`n = 1`)"
+    line: "183"
+- id: "exclude_persistence_by_stump_s_ptx"
+  modality: "CONSTRAINT"
+  priority: 30
+  intent: "monitor_recurrence_or_persistence"
+  when:
+    all:
+    - param: "surgical_technique"
+      op: "eq"
+      value: "subtotal_parathyroidectomy"
+    - param: "postoperative_timepoint_months"
+      op: "gt"
+      value: 18
+    none:
+    - param: "serum_pth"
+      op: "lte"
+      value: 65
+  then:
+    subject: "patient"
+    predicate: "recurrence_alert"
+    value: "persistent_shpt_by_stump_excluded"
+    confidence: 1.0
+  evidence:
+    section: "Transcribed Flowchart Figures (Part 1/2)"
+    quote: "Persistence by stump (`n = 1`)"
+    line: "184"
+- id: "ptx_ag_45_fragment_technique_route"
+  modality: "NORMATIVE"
+  priority: 26
+  intent: "route_surgical_technique_selection"
+  when:
+    all:
+    - param: "graft_fragment_count"
+      op: "eq"
+      value: 45
     - param: "serum_pth"
       op: "gt"
       value: 800
   then:
     subject: "patient"
-    predicate: "shpt_severity_classification"
-    value: "excluded_persistence_by_stump_s_ptx"
-    confidence: 0.95
+    predicate: "recommended_surgical_technique"
+    value: "total_parathyroidectomy_autograft_45_fragments"
+    confidence: 0.9
   evidence:
     section: "Transcribed Flowchart Figures (Part 1/2)"
-    quote: "Persistence by stump (`n = 1`)"
-    line: "182"
-- id: "exclude_death_all_arms"
-  modality: "CONSTRAINT"
-  priority: 30
-  intent: "monitor_longitudinal_outcomes"
+    quote: "Arm 1: Patients undergoing PTx-AG 45 fragments (`n = 42`)"
+    line: "161"
+- id: "ptx_ag_90_fragment_technique_route"
+  modality: "NORMATIVE"
+  priority: 26
+  intent: "route_surgical_technique_selection"
   when:
     all:
-    - param: "months_postop"
+    - param: "graft_fragment_count"
+      op: "eq"
+      value: 90
+    - param: "serum_pth"
       op: "gt"
-      value: 0
+      value: 800
   then:
     subject: "patient"
-    predicate: "shpt_severity_classification"
-    value: "excluded_death_post_allocation"
-    confidence: 0.95
+    predicate: "recommended_surgical_technique"
+    value: "total_parathyroidectomy_autograft_90_fragments"
+    confidence: 0.9
   evidence:
     section: "Transcribed Flowchart Figures (Part 1/2)"
-    quote: "Death (`n = 2`)"
-    line: "163"
-- id: "compute_calcium_cost_month_one_brl"
+    quote: "Arm 2: Patients undergoing PTx-AG 90 fragments (`n = 46`)"
+    line: "169"
+- id: "female_month_one_median_cost_brl"
   modality: "COMPUTE"
   priority: 22
-  intent: "project_medication_costs"
+  intent: "estimate_medication_cost_trajectory"
   when:
     all:
-    - param: "months_postop"
+    - param: "patient_sex"
+      op: "eq"
+      value: "female"
+    - param: "postoperative_timepoint_months"
       op: "lte"
       value: 1
-    - param: "hungry_bone_phase"
+  then:
+    subject: "patient"
+    predicate: "estimated_medication_cost"
+    value: "female_month_one_median_approximately_1420_brl"
+    confidence: 0.85
+  evidence:
+    section: "Transcribed Flowchart Figures (Part 1/2)"
+    quote: "Med Cost for Females 1mo | Females | 1 month postoperative (`1mo`) | Circle\
+      \ (`●`) | ~1420 | ~1115 | ~1860"
+    line: "266"
+- id: "male_month_one_median_cost_brl"
+  modality: "COMPUTE"
+  priority: 22
+  intent: "estimate_medication_cost_trajectory"
+  when:
+    all:
+    - param: "patient_sex"
+      op: "eq"
+      value: "male"
+    - param: "postoperative_timepoint_months"
+      op: "lte"
+      value: 1
+  then:
+    subject: "patient"
+    predicate: "estimated_medication_cost"
+    value: "male_month_one_median_approximately_1495_brl"
+    confidence: 0.85
+  evidence:
+    section: "Transcribed Flowchart Figures (Part 1/2)"
+    quote: "Med Cost for Males Cost 1mo *(sic)* | Males | 1 month postoperative (`1mo`)\
+      \ | Square (`■`) | ~1495 | ~1060 | ~1860"
+    line: "267"
+- id: "female_twelve_month_median_cost_brl"
+  modality: "COMPUTE"
+  priority: 22
+  intent: "estimate_medication_cost_trajectory"
+  when:
+    all:
+    - param: "patient_sex"
+      op: "eq"
+      value: "female"
+    - param: "postoperative_timepoint_months"
+      op: "gte"
+      value: 12
+    - param: "postoperative_timepoint_months"
+      op: "lt"
+      value: 18
+  then:
+    subject: "patient"
+    predicate: "estimated_medication_cost"
+    value: "female_twelve_month_median_approximately_1455_brl"
+    confidence: 0.85
+  evidence:
+    section: "Transcribed Flowchart Figures (Part 1/2)"
+    quote: "Med Cost for Females 12mo | Females | 12 months postoperative (`12mo`)\
+      \ | Circle (`●`) | ~1455 | ~495 | ~2420"
+    line: "268"
+- id: "male_twelve_month_median_cost_brl"
+  modality: "COMPUTE"
+  priority: 22
+  intent: "estimate_medication_cost_trajectory"
+  when:
+    all:
+    - param: "patient_sex"
+      op: "eq"
+      value: "male"
+    - param: "postoperative_timepoint_months"
+      op: "gte"
+      value: 12
+    - param: "postoperative_timepoint_months"
+      op: "lt"
+      value: 18
+  then:
+    subject: "patient"
+    predicate: "estimated_medication_cost"
+    value: "male_twelve_month_median_approximately_2375_brl"
+    confidence: 0.85
+  evidence:
+    section: "Transcribed Flowchart Figures (Part 1/2)"
+    quote: "Med Cost for Males 12mo | Males | 12 months postoperative (`12mo`) | Square\
+      \ (`■`) | ~2375 | ~1430 | ~3515"
+    line: "269"
+- id: "female_eighteen_month_median_cost_brl"
+  modality: "COMPUTE"
+  priority: 22
+  intent: "estimate_medication_cost_trajectory"
+  when:
+    all:
+    - param: "patient_sex"
+      op: "eq"
+      value: "female"
+    - param: "postoperative_timepoint_months"
+      op: "gte"
+      value: 18
+  then:
+    subject: "patient"
+    predicate: "estimated_medication_cost"
+    value: "female_eighteen_month_median_approximately_1250_brl"
+    confidence: 0.85
+  evidence:
+    section: "Transcribed Flowchart Figures (Part 1/2)"
+    quote: "Med Cost for Females 18mo | Females | 18 months postoperative (`18mo`)\
+      \ | Circle (`●`) | ~1250 | ~370 | ~2995"
+    line: "270"
+- id: "male_eighteen_month_median_cost_brl"
+  modality: "COMPUTE"
+  priority: 22
+  intent: "estimate_medication_cost_trajectory"
+  when:
+    all:
+    - param: "patient_sex"
+      op: "eq"
+      value: "male"
+    - param: "postoperative_timepoint_months"
+      op: "gte"
+      value: 18
+  then:
+    subject: "patient"
+    predicate: "estimated_medication_cost"
+    value: "male_eighteen_month_median_approximately_2945_brl"
+    confidence: 0.85
+  evidence:
+    section: "Transcribed Flowchart Figures (Part 1/2)"
+    quote: "Med Cost for Males 18mo | Males | 18 months postoperative (`18mo`) | Square\
+      \ (`■`) | ~2945 | ~1075 | ~3770"
+    line: "271"
+- id: "cohort_unstratified_twelve_month_cost_brl"
+  modality: "COMPUTE"
+  priority: 22
+  intent: "estimate_medication_cost_trajectory"
+  when:
+    all:
+    - param: "postoperative_timepoint_months"
+      op: "gte"
+      value: 12
+    - param: "postoperative_timepoint_months"
+      op: "lt"
+      value: 18
+  then:
+    subject: "patient"
+    predicate: "estimated_medication_cost"
+    value: "cohort_twelve_month_median_approximately_306_brl"
+    confidence: 0.85
+  evidence:
+    section: "Transcribed Flowchart Figures (Part 1/2)"
+    quote: "12th month (`12th`) | ~306 | ~225 | ~454"
+    line: "238"
+- id: "cohort_unstratified_eighteen_month_cost_brl"
+  modality: "COMPUTE"
+  priority: 22
+  intent: "estimate_medication_cost_trajectory"
+  when:
+    all:
+    - param: "postoperative_timepoint_months"
+      op: "gte"
+      value: 18
+  then:
+    subject: "patient"
+    predicate: "estimated_medication_cost"
+    value: "cohort_eighteen_month_median_approximately_299_brl"
+    confidence: 0.85
+  evidence:
+    section: "Transcribed Flowchart Figures (Part 1/2)"
+    quote: "18th month (`18th`) | ~299 | ~125 | ~504"
+    line: "239"
+- id: "oral_calcium_month_one_peak_cost_phase"
+  modality: "REACTIVE"
+  priority: 22
+  intent: "select_postoperative_pharmacotherapy"
+  when:
+    all:
+    - param: "postoperative_timepoint_months"
+      op: "lte"
+      value: 1
+    - param: "bone_refilling_phase"
       op: "eq"
       value: true
   then:
     subject: "patient"
-    predicate: "projected_monthly_cost"
-    value: 13.5
-    confidence: 0.8
-  evidence:
-    section: "Transcribed Flowchart Figures (Part 1/2)"
-    quote: "Month 1 | Oral Calcium | ~13.5 | ~32.2"
-    line: "203"
-- id: "compute_calcitriol_cost_month_one_brl"
-  modality: "COMPUTE"
-  priority: 22
-  intent: "project_medication_costs"
-  when:
-    all:
-    - param: "months_postop"
-      op: "lte"
-      value: 1
-  then:
-    subject: "patient"
-    predicate: "projected_monthly_cost"
-    value: 10.3
-    confidence: 0.8
-  evidence:
-    section: "Transcribed Flowchart Figures (Part 1/2)"
-    quote: "Month 1 | Calcitriol | ~10.3 | ~16.8"
-    line: "204"
-- id: "compute_sevelamer_cost_month_eighteen_brl"
-  modality: "COMPUTE"
-  priority: 22
-  intent: "project_medication_costs"
-  when:
-    all:
-    - param: "months_postop"
-      op: "gte"
-      value: 18
-  then:
-    subject: "patient"
-    predicate: "projected_monthly_cost"
-    value: 8.4
-    confidence: 0.8
-  evidence:
-    section: "Transcribed Flowchart Figures (Part 1/2)"
-    quote: "Month 18 | Sevelamer | ~8.4 | ~18.4"
-    line: "211"
-- id: "compute_overall_median_cost_month_eighteen_brl"
-  modality: "COMPUTE"
-  priority: 22
-  intent: "project_medication_costs"
-  when:
-    all:
-    - param: "months_postop"
-      op: "gte"
-      value: 18
-  then:
-    subject: "patient"
-    predicate: "cumulative_cost_projection_findings"
-    value: 300.0
+    predicate: "postoperative_medication_regimen"
+    value: "oral_calcium_peak_cost_month_one_phase"
     confidence: 0.85
   evidence:
     section: "Transcribed Flowchart Figures (Part 1/2)"
-    quote: "**18th** (18th month postoperative (`18th`)): Sustained reduction in median\
-      \ medication cost to approximately half of preoperative levels (~305 BZL R$\
-      \ at 12 months; ~300 BZL R$ at 18 months)."
-    line: "240-242"
-- id: "reactive_cost_spike_upper_ci_month_one"
+    quote: "Oral Calcium: Progressively decreases from Month 1 (~13.5 BZL R$) to Month\
+      \ 12 (~4.2 BZL R$) and Month 18 (~3.4 BZL R$)."
+    line: "218"
+- id: "sevelamer_month_eighteen_highest_cost_phase"
   modality: "REACTIVE"
   priority: 22
-  intent: "project_medication_costs"
+  intent: "select_postoperative_pharmacotherapy"
   when:
     all:
-    - param: "months_postop"
-      op: "lte"
+    - param: "postoperative_timepoint_months"
+      op: "gte"
+      value: 18
+    - param: "hyperphosphatemia_present"
+      op: "eq"
+      value: true
+  then:
+    subject: "patient"
+    predicate: "postoperative_medication_regimen"
+    value: "sevelamer_highest_cost_at_eighteen_months"
+    confidence: 0.85
+  evidence:
+    section: "Transcribed Flowchart Figures (Part 1/2)"
+    quote: "Sevelamer (phosphate binder): Progressively increases from Month 1 (~0.5\
+      \ BZL R$) to Month 12 (~6.5 BZL R$) and reaches its highest value at Month 18\
+      \ (~8.3 BZL R$)."
+    line: "220"
+- id: "calcitriol_progressive_decrease_through_eighteen_months"
+  modality: "REACTIVE"
+  priority: 22
+  intent: "select_postoperative_pharmacotherapy"
+  when:
+    all:
+    - param: "postoperative_timepoint_months"
+      op: "gte"
       value: 1
   then:
     subject: "patient"
-    predicate: "cumulative_cost_projection_findings"
-    value: 1815.0
-    confidence: 0.78
+    predicate: "postoperative_medication_regimen"
+    value: "calcitriol_cost_progressively_declining_postop"
+    confidence: 0.85
   evidence:
     section: "Transcribed Flowchart Figures (Part 1/2)"
-    quote: "**1st month postoperative (`1st`)**: Sharp spike in median medication\
-      \ cost to ~1,430 BZL R$ (95% CI: ~1,190–1,815 BZL R$)."
-    line: "240"
-- id: "decomposition_trial_exclusion_reasons_all_arms"
-  modality: "DECOMPOSITION"
-  priority: 15
-  intent: "monitor_longitudinal_outcomes"
+    quote: "Calcitriol: Progressively decreases from Month 1 (~10.3 BZL R$) to Month\
+      \ 12 (~1.8 BZL R$) and Month 18 (~1.2 BZL R$)."
+    line: "219"
+- id: "costs_return_to_preoperative_by_month_three"
+  modality: "REACTIVE"
+  priority: 22
+  intent: "estimate_medication_cost_trajectory"
   when:
     all:
-    - param: "months_postop"
-      op: "gt"
-      value: 0
+    - param: "postoperative_timepoint_months"
+      op: "gte"
+      value: 3
+    - param: "postoperative_timepoint_months"
+      op: "lte"
+      value: 6
   then:
     subject: "patient"
-    predicate: "shpt_severity_classification"
-    value: "trial_exclusion_categories_loss_incomplete_death_persistence"
+    predicate: "cost_reduction_verdict"
+    value: "costs_returned_to_preoperative_baseline"
+    confidence: 0.85
+  evidence:
+    section: "Transcribed Flowchart Figures (Part 1/2)"
+    quote: "Costs return to near-preoperative levels by the **3rd month** (~646 BZL\
+      \ R$) and **6th month** (~618 BZL R$)."
+    line: "243"
+- id: "costs_half_preoperative_by_twelve_months"
+  modality: "REACTIVE"
+  priority: 22
+  intent: "estimate_medication_cost_trajectory"
+  when:
+    all:
+    - param: "postoperative_timepoint_months"
+      op: "gte"
+      value: 12
+  then:
+    subject: "patient"
+    predicate: "postoperative_medication_regimen"
+    value: "costs_reduced_to_half_preoperative_level"
+    confidence: 0.85
+  evidence:
+    section: "Transcribed Flowchart Figures (Part 1/2)"
+    quote: "Costs decline to roughly half of preoperative levels by the **12th month**\
+      \ (~306 BZL R$) and remain reduced at the **18th month** (~299 BZL R$)."
+    line: "244"
+- id: "preoperative_cost_parity_between_sexes"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "estimate_medication_cost_trajectory"
+  when:
+    any:
+    - param: "patient_sex"
+      op: "eq"
+      value: "male"
+    - param: "patient_sex"
+      op: "eq"
+      value: "female"
+    all:
+    - param: "postoperative_timepoint_months"
+      op: "lt"
+      value: 1.0
+  then:
+    subject: "patient"
+    predicate: "estimated_medication_cost"
+    value: "preoperative_costs_parity_six_forty_to_six_forty_five_brl"
     confidence: 0.9
   evidence:
-    section: "Transcribed Flowchart Figures (Part 1/2)"
-    quote: "| **Total** | **133** | **44 excluded** | **89** |"
-    line: "190"
-- id: "compute_male_median_cost_month_one_stratified"
+    section: "Transcribed Flowchart Figures (Part 2/2)"
+    quote: "Med Cost for Females preop | Females | Preoperative (`preop`) | Circle\
+      \ (`●`) | ~645 | ~495 | ~705 | Med Cost for Males preop | Males | Preoperative\
+      \ (`preop`) | Square (`■`) | ~640 | ~570* | ~855"
+    line: "264-265"
+- id: "month_one_spike_confidence_interval_range"
   modality: "COMPUTE"
   priority: 22
-  intent: "project_medication_costs"
+  intent: "estimate_medication_cost_trajectory"
   when:
     all:
-    - param: "sex"
+    - param: "postoperative_timepoint_months"
+      inRange: "early_phase_month_1"
+  then:
+    subject: "patient"
+    predicate: "estimated_medication_cost"
+    value: "month_one_ninety_five_ci_range_approximately_1060_to_1860_brl"
+    confidence: 0.88
+  evidence:
+    section: "Transcribed Flowchart Figures (Part 2/2)"
+    quote: "Med Cost for Females 1mo | Females | 1 month postoperative (`1mo`) | Circle\
+      \ (`●`) | ~1420 | ~1115 | ~1860 | Med Cost for Males Cost 1mo *(sic)* | Males\
+      \ | 1 month postoperative (`1mo`) | Square (`■`) | ~1495 | ~1060 | ~1860"
+    line: "266-267"
+- id: "twelve_month_male_wide_confidence_interval"
+  modality: "COMPUTE"
+  priority: 22
+  intent: "estimate_medication_cost_trajectory"
+  when:
+    all:
+    - param: "patient_sex"
       op: "eq"
       value: "male"
-    - param: "months_postop"
-      op: "lte"
-      value: 1
+    - param: "postoperative_timepoint_months"
+      inRange: "sustained_reduction_phase_12_to_18"
   then:
     subject: "patient"
-    predicate: "projected_monthly_cost"
-    value: 1495.0
-    confidence: 0.85
+    predicate: "estimated_medication_cost"
+    value: "male_twelve_month_ninety_five_ci_1430_to_3515_brl"
+    confidence: 0.87
   evidence:
     section: "Transcribed Flowchart Figures (Part 2/2)"
-    quote: "Med Cost for Males Cost 1mo | Males (`■`) | 1 month postoperative | ~1495\
-      \ | ~1060 | ~1860"
-    line: "261"
-- id: "compute_female_median_cost_month_one_stratified"
+    quote: "Med Cost for Males 12mo | Males | 12 months postoperative (`12mo`) | Square\
+      \ (`■`) | ~2375 | ~1430 | ~3515"
+    line: "269"
+- id: "twelve_month_female_wide_confidence_interval"
   modality: "COMPUTE"
   priority: 22
-  intent: "project_medication_costs"
+  intent: "estimate_medication_cost_trajectory"
   when:
     all:
-    - param: "sex"
+    - param: "patient_sex"
       op: "eq"
       value: "female"
-    - param: "months_postop"
-      op: "lte"
-      value: 1
+    - param: "postoperative_timepoint_months"
+      inRange: "sustained_reduction_phase_12_to_18"
   then:
     subject: "patient"
-    predicate: "projected_monthly_cost"
-    value: 1430.0
-    confidence: 0.85
+    predicate: "estimated_medication_cost"
+    value: "female_twelve_month_ninety_five_ci_495_to_2420_brl"
+    confidence: 0.87
   evidence:
     section: "Transcribed Flowchart Figures (Part 2/2)"
-    quote: "Med Cost for Females 1mo | Females (`●`) | 1 month postoperative | ~1430\
-      \ | ~1120 | ~1860"
-    line: "260"
-- id: "compute_male_median_cost_month_twelve_stratified"
+    quote: "Med Cost for Females 12mo | Females | 12 months postoperative (`12mo`)\
+      \ | Circle (`●`) | ~1455 | ~495 | ~2420"
+    line: "268"
+- id: "eighteen_month_male_widest_confidence_interval"
   modality: "COMPUTE"
   priority: 22
-  intent: "project_medication_costs"
+  intent: "estimate_medication_cost_trajectory"
   when:
     all:
-    - param: "sex"
+    - param: "patient_sex"
       op: "eq"
       value: "male"
-    - param: "months_postop"
+    - param: "postoperative_timepoint_months"
       op: "gte"
-      value: 12
-    - param: "months_postop"
-      op: "lt"
-      value: 18
+      value: 18.0
   then:
     subject: "patient"
-    predicate: "projected_monthly_cost"
-    value: 2375.0
-    confidence: 0.85
+    predicate: "estimated_medication_cost"
+    value: "male_eighteen_month_ninety_five_ci_1075_to_3770_brl"
+    confidence: 0.87
   evidence:
     section: "Transcribed Flowchart Figures (Part 2/2)"
-    quote: "Med Cost for Males 12mo | Males (`■`) | 12 months postoperative | ~2375\
-      \ | ~1430 | ~3515"
-    line: "263"
-- id: "compute_female_median_cost_month_twelve_stratified"
+    quote: "Med Cost for Males 18mo | Males | 18 months postoperative (`18mo`) | Square\
+      \ (`■`) | ~2945 | ~1075 | ~3770"
+    line: "271"
+- id: "eighteen_month_female_confidence_interval"
   modality: "COMPUTE"
   priority: 22
-  intent: "project_medication_costs"
+  intent: "estimate_medication_cost_trajectory"
   when:
     all:
-    - param: "sex"
+    - param: "patient_sex"
       op: "eq"
       value: "female"
-    - param: "months_postop"
+    - param: "postoperative_timepoint_months"
       op: "gte"
-      value: 12
-    - param: "months_postop"
-      op: "lt"
-      value: 18
+      value: 18.0
   then:
     subject: "patient"
-    predicate: "projected_monthly_cost"
-    value: 1460.0
-    confidence: 0.85
+    predicate: "estimated_medication_cost"
+    value: "female_eighteen_month_ninety_five_ci_370_to_2995_brl"
+    confidence: 0.87
   evidence:
     section: "Transcribed Flowchart Figures (Part 2/2)"
-    quote: "Med Cost for Females 12mo | Females (`●`) | 12 months postoperative |\
-      \ ~1460 | ~490 | ~2425"
-    line: "262"
-- id: "compute_male_median_cost_month_eighteen_stratified"
-  modality: "COMPUTE"
-  priority: 22
-  intent: "project_medication_costs"
-  when:
-    all:
-    - param: "sex"
-      op: "eq"
-      value: "male"
-    - param: "months_postop"
-      op: "gte"
-      value: 18
-  then:
-    subject: "patient"
-    predicate: "projected_monthly_cost"
-    value: 2945.0
-    confidence: 0.85
-  evidence:
-    section: "Transcribed Flowchart Figures (Part 2/2)"
-    quote: "Med Cost for Males 18mo | Males (`■`) | 18 months postoperative | ~2945\
-      \ | ~1075 | ~3770"
-    line: "265"
-- id: "compute_female_median_cost_month_eighteen_stratified"
-  modality: "COMPUTE"
-  priority: 22
-  intent: "project_medication_costs"
-  when:
-    all:
-    - param: "sex"
-      op: "eq"
-      value: "female"
-    - param: "months_postop"
-      op: "gte"
-      value: 18
-  then:
-    subject: "patient"
-    predicate: "projected_monthly_cost"
-    value: 1250.0
-    confidence: 0.85
-  evidence:
-    section: "Transcribed Flowchart Figures (Part 2/2)"
-    quote: "Med Cost for Females 18mo | Females (`●`) | 18 months postoperative |\
-      \ ~1250 | ~370 | ~3000"
-    line: "264"
-- id: "compute_male_preoperative_cost_stratified"
-  modality: "COMPUTE"
-  priority: 22
-  intent: "project_medication_costs"
-  when:
-    all:
-    - param: "sex"
-      op: "eq"
-      value: "male"
-    - param: "months_postop"
-      inRange: "preoperative"
-  then:
-    subject: "patient"
-    predicate: "projected_monthly_cost"
-    value: 640.0
-    confidence: 0.85
-  evidence:
-    section: "Transcribed Flowchart Figures (Part 2/2)"
-    quote: "Med Cost for Males preop | Males (`■`) | Preoperative | ~640 | ~560 (at/within\
-      \ lower edge of marker) | ~855"
-    line: "259"
-- id: "compute_female_preoperative_cost_stratified"
-  modality: "COMPUTE"
-  priority: 22
-  intent: "project_medication_costs"
-  when:
-    all:
-    - param: "sex"
-      op: "eq"
-      value: "female"
-    - param: "months_postop"
-      inRange: "preoperative"
-  then:
-    subject: "patient"
-    predicate: "projected_monthly_cost"
-    value: 640.0
-    confidence: 0.85
-  evidence:
-    section: "Transcribed Flowchart Figures (Part 2/2)"
-    quote: "Med Cost for Females preop | Females (`●`) | Preoperative | ~640 | ~490\
-      \ | ~710"
-    line: "258"
-- id: "reactive_sex_cost_divergence_widens_late_postop"
-  modality: "REACTIVE"
-  priority: 22
-  intent: "monitor_longitudinal_outcomes"
-  when:
-    all:
-    - param: "months_postop"
-      op: "gte"
-      value: 12
-  then:
-    subject: "patient"
-    predicate: "surgical_status"
-    value: "sex_cost_gap_widens_late_postop"
-    confidence: 0.85
-  evidence:
-    section: "Transcribed Flowchart Figures (Part 2/2)"
-    quote: "12 months postoperative (`12mo`): Median cost remains near ~1460 BZL R$\
-      \ in Females (95% CI ~490–2425 BZL R$) while rising to ~2375 BZL R$ in Males\
-      \ (95% CI ~1430–3515 BZL R$)."
+    quote: "Med Cost for Females 18mo | Females | 18 months postoperative (`18mo`)\
+      \ | Circle (`●`) | ~1250 | ~370 | ~2995"
     line: "270"
-- id: "reactive_male_cost_upper_ci_month_twelve_stratified"
-  modality: "COMPUTE"
-  priority: 22
-  intent: "project_medication_costs"
+- id: "sex_divergence_widens_over_postoperative_time"
+  modality: "REACTIVE"
+  priority: 21
+  intent: "estimate_medication_cost_trajectory"
   when:
     all:
-    - param: "sex"
+    - param: "postoperative_timepoint_months"
+      op: "gte"
+      value: 12.0
+  then:
+    subject: "patient"
+    predicate: "estimated_medication_cost"
+    value: "sex_cost_divergence_widens_from_twelve_months_onward"
+    confidence: 0.85
+  evidence:
+    section: "Transcribed Flowchart Figures (Part 2/2)"
+    quote: "Med Cost for Females 12mo | Females | 12 months postoperative (`12mo`)\
+      \ | Circle (`●`) | ~1455 | ~495 | ~2420 | Med Cost for Males 12mo | Males |\
+      \ 12 months postoperative (`12mo`) | Square (`■`) | ~2375 | ~1430 | ~3515 |\
+      \ Med Cost for Females 18mo | Females | 18 months postoperative (`18mo`) | Circle\
+      \ (`●`) | ~1250 | ~370 | ~2995 | Med Cost for Males 18mo | Males | 18 months\
+      \ postoperative (`18mo`) | Square (`■`) | ~2945 | ~1075 | ~3770"
+    line: "268-271"
+- id: "male_preoperative_no_visible_lower_whisker"
+  modality: "GROUND_FACT"
+  priority: 20
+  intent: "estimate_medication_cost_trajectory"
+  when:
+    all:
+    - param: "patient_sex"
       op: "eq"
       value: "male"
-    - param: "months_postop"
-      op: "gte"
-      value: 12
-    - param: "months_postop"
+    - param: "postoperative_timepoint_months"
       op: "lt"
-      value: 18
+      value: 1.0
   then:
     subject: "patient"
-    predicate: "cumulative_cost_projection_findings"
-    value: 3515.0
-    confidence: 0.8
+    predicate: "estimated_medication_cost"
+    value: "male_preoperative_marker_bottom_edge_570_brl_no_separate_whisker"
+    confidence: 0.9
   evidence:
     section: "Transcribed Flowchart Figures (Part 2/2)"
-    quote: "Med Cost for Males 12mo | Males (`■`) | 12 months postoperative | ~2375\
-      \ | ~1430 | ~3515"
-    line: "263"
-- id: "reactive_male_cost_upper_ci_month_eighteen_stratified"
-  modality: "COMPUTE"
-  priority: 22
-  intent: "project_medication_costs"
-  when:
-    all:
-    - param: "sex"
-      op: "eq"
-      value: "male"
-    - param: "months_postop"
-      op: "gte"
-      value: 18
-  then:
-    subject: "patient"
-    predicate: "cumulative_cost_projection_findings"
-    value: 3770.0
-    confidence: 0.8
-  evidence:
-    section: "Transcribed Flowchart Figures (Part 2/2)"
-    quote: "Med Cost for Males 18mo | Males (`■`) | 18 months postoperative | ~2945\
-      \ | ~1075 | ~3770"
-    line: "265"
-- id: "reactive_female_cost_upper_ci_month_eighteen_stratified"
-  modality: "COMPUTE"
-  priority: 22
-  intent: "project_medication_costs"
-  when:
-    all:
-    - param: "sex"
-      op: "eq"
-      value: "female"
-    - param: "months_postop"
-      op: "gte"
-      value: 18
-  then:
-    subject: "patient"
-    predicate: "cumulative_cost_projection_findings"
-    value: 3000.0
-    confidence: 0.8
-  evidence:
-    section: "Transcribed Flowchart Figures (Part 2/2)"
-    quote: "Med Cost for Females 18mo | Females (`●`) | 18 months postoperative |\
-      \ ~1250 | ~370 | ~3000"
-    line: "264"
+    quote: "*Note: For `Med Cost for Males preop`, no separate lower whisker cap extends\
+      \ visibly below the square marker (the bottom edge of the square marker sits\
+      \ at ~570 BZL R$)."
+    line: "273"
