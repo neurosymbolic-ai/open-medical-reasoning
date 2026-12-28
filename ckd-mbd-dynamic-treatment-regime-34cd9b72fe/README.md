@@ -16,15 +16,13 @@ This repository directory contains the machine-verifiable **neuro-symbolic AI** 
 > [!NOTE]
 > **AI-Generated Content Notice:** All KnowledgeModules, symbolic rules, formulas, ontology triples, summaries, and documentation in this repository are **AI-generated** via automated symbolization of published medical studies and clinical guidelines. Always verify outputs against the authoritative primary publication.
 
-**KnowledgeModuleID:** `9b411018-16e2-350a-a559-8b50b59538c0` · **Slug:** `ckd-mbd-dynamic-treatment-regime-34cd9b72fe` · **Domain:** `medical/renal/ckd_mineral_bone_disorder` · **Document Type:** `research_article` · **PMID:** [40131582](https://pubmed.ncbi.nlm.nih.gov/40131582/) · **DOI:** [10.1007/s11914-025-00911-8](https://doi.org/10.1007/s11914-025-00911-8) · **License:** `CC-BY-4.0` · **Status:** `active` · **Review:** `auto_reviewed` · **Extracted:** `2026-12-23T21:37:11.197225067Z` (v2.0.0)
+**KnowledgeModuleID:** `9b411018-16e2-350a-a559-8b50b59538c0` · **Slug:** `ckd-mbd-dynamic-treatment-regime-34cd9b72fe` · **Domain:** `medical/renal/ckd_mineral_bone_disorder` · **Document Type:** `research_article` · **PMID:** [40131582](https://pubmed.ncbi.nlm.nih.gov/40131582/) · **DOI:** [10.1007/s11914-025-00911-8](https://doi.org/10.1007/s11914-025-00911-8) · **License:** `CC-BY-4.0` · **Status:** `active` · **Review:** `draft` · **Extracted:** `2026-12-24T21:50:21.085531393Z` (v2.0.0)
 
 - **Domains:** `medical/renal/ckd_mineral_bone_disorder` · `medical/endocrine/hyperparathyroidism` · `medical/pharmacy_specialty/drug_therapy_optimization` · `computing/artificial_intelligence/reinforcement_learning`
 - **Domain Classifications:** **schemaOrg:** `https://schema.org/Renal`, `https://schema.org/Endocrine`, `https://schema.org/PharmacySpecialty`, `https://schema.org/Musculoskeletal` · **mesh:** `http://id.nlm.nih.gov/mesh/D012080`
-- **Keywords:** `CKD-MBD` · `dynamic treatment regime` · `hyperparathyroidism` · `calcimimetic` · `active vitamin D sterol` · `phosphate binder` · `reinforcement learning` · `quantitative systems pharmacology` · `hemodialysis` · `parathyroid hormone` · `hyperphosphatemia` · `hypocalcemia`
+- **Keywords:** `CKD-MBD` · `dynamic treatment regime` · `secondary hyperparathyroidism` · `calcimimetic` · `active vitamin D sterol` · `phosphate binder` · `reinforcement learning` · `quantitative systems pharmacology` · `hemodialysis` · `PTH` · `serum phosphorus` · `serum calcium`
 
-> Review of dynamic treatment regime methods using AI to optimize CKD-MBD care in hemodialysis patients, covering calcimimetics, vitamin D sterols, phosphate binders, and reinforcement learning approaches for iterative treatment adjustment.
-
-This perspective review argues for dynamic treatment regime (DTR) approaches using artificial intelligence to optimize CKD-MBD management in hemodialysis patients. It describes the interrelated biochemical features of CKD-MBD (hyperparathyroidism, hyperphosphatemia, hypocalcemia), current pharmacotherapy options including active vitamin D sterols, calcimimetics, and phosphate binders, and their contrasting off-target effects on serum calcium and phosphorus. The review highlights quantitative systems pharmacology models and reinforcement learning as promising tools for modeling iterative treatment adjustments guided by monthly calcium/phosphorus and quarterly PTH monitoring.
+A perspective review advocating dynamic treatment regime (DTR) approaches—leveraging quantitative systems pharmacology (QSP) models and reinforcement learning—for optimizing CKD-MBD care in hemodialysis patients. Covers inter-related biochemical targets (PTH, calcium, phosphorus), three major treatment classes (active vitamin D sterols, calcimimetics, phosphate binders), their off-target effects, and iterative titration strategies. Highlights that simultaneous control of all three parameters with time-varying treatment adjustments is needed beyond static single-agent trials.
 
 ## Run & Reproduce Locally
 
@@ -37,11 +35,11 @@ This neuro-symbolic AI study and its underlying knowledge module are indexed on 
 
 ### Verification Summary
 
-- **Verification Gate:** **VERIFIED** (`36/36` simulation tests passed · `1588` ontology triples · `79` symbolic rules)
+- **Verification Gate:** **FAILED** (`33/33` simulation tests passed · `1548` ontology triples · `72` symbolic rules)
 
 ## Neuro-Symbolic AI Execution in YPipe
 
-This perspective review advocates for dynamic treatment regime (DTR) approaches using artificial intelligence to model and optimize CKD-MBD management in hemodialysis patients. It describes the interrelated biochemical targets (PTH, calcium, phosphorus), current pharmacotherapy classes with contrasting off-target effects, and quantitative systems pharmacology and reinforcement learning models that can simulate optimal sequential treatment policies balancing immediate and future biochemical goals.
+**Chronic Kidney Disease-Mineral and Bone Disorder Management in 4D: The Case for Dynamic Treatment Regime Methods to Optimize Care** is symbolized as a deterministic **medical/renal/ckd mineral bone disorder** KnowledgeModule comprising **15 typed parameters** and **72 verifiable symbolic rules** deriving `phenotype_classification`, `hyperparathyroidism_assessment`, `therapy_recommendation_status`, `monitoring_response` inside the neuro-symbolic **[YPipe](https://ypipe.com)** platform.
 
 Unlike prompt-only RAG pipelines that approximate numeric cutoffs and multi-condition exclusions with token probabilities, **[YPipe](https://ypipe.com)** (*The Sovereign AI Platform*) executes this KnowledgeModule neuro-symbolically:
 
@@ -67,367 +65,310 @@ Use these example prompts in **[YPipe](https://ypipe.com)** (`YAgent` or `SmartP
 ### 1. Classify Ckd Mbd Phenotype
 
 ```text
-A 58-year-old male on maintenance hemodialysis presents with severely elevated PTH of 950 pg/mL, serum calcium of 8.1 mg/dL (low), and serum phosphorus of 6.2 mg/dL (elevated). He has been on active vitamin D sterol therapy (calcitriol) for 4 months. His prior treatment response is documented as partial_response. He prefers a non-calcium resin phosphate binder. No recent medication changes have been made. Last labs were drawn 1 month ago. Assess whether a combination regimen optimization is warranted and what co-interventions should be considered.
+A 58-year-old patient on maintenance hemodialysis is currently prescribed paricalcitol (active vitamin D sterol) for secondary hyperparathyroidism. Recent labs show serum phosphorus 6.1 mg/dL (elevated), serum calcium 9.4 mg/dL (normal), and PTH 720 pg/mL (severely elevated). The patient is not currently taking any phosphate binder. Per the Fig. 2 dynamic treatment regime schematic, a non-calcium containing phosphate binder should be added to the active vitamin D sterol regimen to control serum phosphorus.
 ```
 
-### 2. Select Initial Pharmacotherapy
+### 2. Assess Secondary Hyperparathyroidism Severity
 
 ```text
-A 54-year-old patient with end-stage renal disease on maintenance hemodialysis presents for initial CKD-MBD management. Laboratory results show: serum calcium 7.8 mg/dL (low), serum phosphorus 5.8 mg/dL (elevated), intact PTH 950 pg/mL (severely elevated). The patient has not been started on any CKD-MBD-directed medications. FGF23 is elevated at 2800 pg/mL. No recent medication changes have been made.
+A 58-year-old male on maintenance hemodialysis presents with severely elevated PTH of 750 pg/mL, serum calcium of 9.0 mg/dL, and serum phosphorus of 5.2 mg/dL. He is not currently on active vitamin D sterols or calcimimetics. His last medication change was 4 months ago. This represents the classic presentation described in the source document where treatment is focused on correction of secondary hyperparathyroidism with severely elevated PTH due to the abnormal internal milieu in kidney failure.
 ```
 
-### 3. Recommend Cointervention Strategy
+### 3. Monitor Longitudinal Treatment Response
 
 ```text
-A 58-year-old male on maintenance hemodialysis presents with secondary hyperparathyroidism (PTH 720 pg/mL), normal serum calcium (9.1 mg/dL), and elevated serum phosphorus (5.8 mg/dL). He was started on active vitamin D sterol (calcitriol) three months ago. His current medication list includes calcitriol only. He has no recent medication changes. What co-intervention strategy is recommended to manage his elevated phosphorus while on active vitamin D sterol therapy?
+Evaluate patient with serum calcium 8.2 mg/dL, serum phosphorus 5.5 mg/dL, pth level 890 pg/mL, dialysis modality peritoneal dialysis, current active vitamin d use not used, current calcimimetic use not used, current phosphate binder type none, hypocalcemia symptomatic present, months since last medication change 6 months, prior trajectory pattern uncontrolled secondary hyperparathyroidism.
 ```
 
-### 4. Optimize Combination Regimen
+### 4. Classify Ckd Mbd Phenotype — Not On Dialysis Excluded
 
 ```text
-A 50-year-old male on hemodialysis has normal laboratory values: serum calcium 9.0 mg/dL, serum phosphorus 3.5 mg/dL, and PTH 180 pg/mL. He is not on any CKD-MBD medications and has no recent medication changes. Given his normal biochemistry, what is the expected co-intervention status?
+A 62-year-old woman with stage 4 chronic kidney disease (eGFR 22 mL/min) who is NOT on dialysis has routine labs showing serum calcium 8.8 mg/dL, serum phosphorus 5.1 mg/dL, and PTH 380 pg/mL. She is being evaluated for CKD-MBD phenotype classification but her renal replacement therapy status is not applicable as she has not yet started dialysis.
 ```
-
-## Diagnoses & Clinical Classifications
-
-| Condition / Classification | Role | Criteria & Threshold Summary | Key Parameters | Verified Codes |
-| --- | --- | --- | --- | --- |
-| **Secondary Hyperparathyroidism** (`secondary_hyperparathyroidism`) | `primary` | Elevated PTH due to abnormal internal milieu in kidney failure; core feature of CKD-MBD characterized by progressive abnormalities in calcium and phosphorus homeostasis leading to steady rises in PTH. | `pth_level`, `serum_calcium`, `serum_phosphorus` | `mesh:D006801`, `mesh:D006874`, `mesh:D006962`, `icd10:E21.1`, `wd:Q3622611` |
-| **Hyperphosphatemia** (`hyperphosphatemia`) | `primary` | Elevated serum phosphorus in the context of CKD-MBD; typically not controlled by thrice-weekly dialysis alone requiring gastrointestinal phosphate binders. | `serum_phosphorus` | `mesh:D054559`, `wd:Q1641062` |
-| **Hypocalcemia** (`hypocalcemia`) | `primary` | Low serum calcium often symptomatic in untreated kidney failure; part of the constellation of CKD-MBD features. | `serum_calcium` | `mesh:D006996`, `icd10:E83.5`, `sctid:5291005`, `wd:Q936382` |
-| **Chronic Kidney Disease-Mineral and Bone Disorder** (`ckd_mbd`) | `primary` | Complex integrated syndrome affecting nearly all patients with kidney failure on dialysis, characterized by inter-related features including hyperparathyroidism, hyperphosphatemia, and hypocalcemia, with changes in mineral homeostasis, hormonal responses, bone, and vascular disease. | `serum_calcium`, `serum_phosphorus`, `pth_level`, `fgf23_level` | `mesh:D012080`, `wd:Q1054718` |
-| **Hyperparathyroidism** (`hyperparathyroidism`) | `subtype` | Inter-related feature of CKD-MBD characterized by elevated parathyroid hormone levels. | `pth_level` | `mesh:D006962`, `icd10:E21.1`, `wd:Q3622611` |
-| **Renal Osteodystrophy** (`renal_osteodystrophy`) | `complication` | Traditional term for serious skeletal complications of CKD-MBD including predictable changes in bone structure due to abnormal calcium and phosphorus homeostasis and hormonal responses. | `serum_calcium`, `serum_phosphorus`, `pth_level` | `wd:Q822598` |
-| **High Turnover Bone Disease** (`high_turnover_bone_disease`) | `complication` | Bone structural change resulting from progressive abnormalities in calcium and phosphorus homeostasis and elevated PTH in CKD-MBD. | `pth_level`, `serum_calcium`, `serum_phosphorus` | — |
-| **Osteitis Fibrosa Cystica** (`osteitis_fibrosis_cystica`) | `complication` | Most severe manifestation of high turnover bone disease in CKD-MBD, recognized as a serious skeletal complication. | `pth_level` | `mesh:D010002`, `icd10:E21.0`, `wd:Q799615` |
-| **Vascular Calcification** (`vascular_calcification`) | `complication` | Diffuse calcification in coronary arteries and calcification/stiffening of large conduit arteries, effects of mineral homeostasis changes in CKD-MBD extending beyond bone to the cardiovascular system. | `serum_calcium`, `serum_phosphorus` | `mesh:D061205`, `wd:Q54911504` |
-| **Hyperphosphatemia in CKD-MBD** (`hyperphosphatemia_ckd_mbd`) | `complication` | Elevated serum phosphorus resulting from insufficient phosphorus removal by three-times-per-week dialysis; treated with gastrointestinal phosphate binders to prevent deposition in skin and vasculature. | `serum_phosphorus` | — |
-| **Hypocalcemia in CKD-MBD** (`hypocalcemia_ckd_mbd`) | `complication` | Low serum calcium often symptomatic in untreated kidney failure; may be caused or worsened by calcimimetic therapy alone, ameliorated by adding active vitamin D sterols or calcium-containing phosphate binders. | `serum_calcium` | — |
-| **Uncontrolled Secondary Hyperparathyroidism Trajectory** (`uncontrolled_secondary_hyperparathyroidism_trajectory`) | `subtype` | One of four PTH trajectory patterns identified by Filipozzi et al. over approximately 2 years in patients with secondary hyperparathyroidism on dialysis, representing failure to achieve PTH control despite treatment. | `pth_level`, `months_since_last_measurement` | — |
 
 ## Parameters, Ranges & Deterministic Formulas
 
 | Parameter | Type & Unit | Ranges / Enum / Formula | Description |
 | --- | --- | --- | --- |
-| `serum_calcium` | number (mg/dL) | `low`: [0.0, 8.4), `normal`: [8.4, 10.2), `elevated`: [10.2, 25.0); Enum: `low`, `normal`, `elevated` | Serum total calcium concentration measured in laboratory; central biomarker for CKD-MBD phenotype classification and treatment monitoring. |
-| `serum_phosphorus` | number (mg/dL) | `low`: [0.0, 2.7), `normal`: [2.7, 4.5), `elevated`: [4.5, 25.0); Enum: `low`, `normal`, `elevated` | Serum inorganic phosphorus concentration measured in laboratory; key biomarker for hyperphosphatemia assessment in CKD-MBD. |
-| `pth_level` | number (pg/mL) | `low`: [0.0, 80.0), `normal`: [80.0, 300.0), `elevated`: [600.0, 900.0), `severely_elevated`: [900.0, 10000.0), `high_titration_trigger`: [300.0, 600.0), `severe_secondary_hyperparathyroidism`: [600.0, 10000.0); Enum: `low`, `normal`, `trial_emulation_inclusion`, `elevated`, `severely_elevated`, `high_titration_trigger`, `severe_secondary_hyperparathyroidism` | Intact parathyroid hormone concentration measured in laboratory; primary biomarker for secondary hyperparathyroidism in CKD-MBD. |
+| `serum_calcium` | number (mg/dL) | `low`: [0.0, 8.5), `normal`: [8.5, 10.2), `elevated`: [10.2, 25.0); Enum: `low`, `normal`, `elevated` | Measured total serum calcium concentration, central to CKD-MBD phenotype classification and treatment titration. Hypocalcemia is a defining feature of CKD-MBD. |
+| `serum_phosphorus` | number (mg/dL) | `low`: [0.0, 2.7), `normal`: [2.7, 4.5), `elevated`: [4.5, 20.0); Enum: `low`, `normal`, `elevated` | Measured serum phosphorus (inorganic phosphate) concentration, key driver of hyperphosphatemia in CKD-MBD. |
+| `pth_level` | number (pg/mL) | `low`: [0.0, 150.0), `target_range`: [150.0, 600.0), `severely_elevated`: [600.0, 5000.0); Enum: `low`, `target_range`, `severely_elevated` | Intact parathyroid hormone level reflecting degree of secondary hyperparathyroidism in CKD-MBD. |
+| `fgf23_level` | number (pg/mL) | — | Fibroblast growth factor 23 level, a phosphorus-regulatory hormone secreted by osteocytes in bone. FGF23 rises progressively as kidney function declines, contributing to phosphorus homeostasis disruption in CKD-MBD. |
 | `dialysis_modality` | string | Enum: `hemodialysis`, `peritoneal_dialysis`, `not_applicable` | Type of renal replacement therapy the patient is receiving. |
-| `fgf23_level` | number (pg/mL) | — | Fibroblast growth factor 23 concentration, a phosphorus-regulatory hormone secreted by osteocytes in bone; rises progressively as kidney function declines. |
-| `current_medications` | string | — | List of currently prescribed CKD-MBD medications including active vitamin D sterols, calcimimetics, and phosphate binders. |
-| `dialysate_calcium` | number (mEq/L) | — | Calcium concentration in hemodialysis dialysate bath; changes in dialysate calcium can be used as an additional intervention to influence serum phosphorus levels. |
-| `binder_type_preference` | string | Enum: `calcium_containing`, `non_calcium_resin`, `iron_based`, `lanthanum`, `tenapanor`, `no_preference` | Preferred class of gastrointestinal phosphate binder for the patient. |
-| `prior_treatment_response` | string | Enum: `good_response`, `partial_response`, `poor_response`, `intolerable_side_effects`, `naive` | Qualitative assessment of patient's prior response to CKD-MBD medications. |
-| `months_since_last_measurement` | number (months) | — | Time elapsed since most recent calcium, phosphorus, and PTH measurements; standard monitoring intervals are monthly for calcium/phosphorus and quarterly for PTH. |
-| `recent_medication_changes` | boolean | — | Whether any CKD-MBD medication has been changed or titrated recently; triggers more frequent laboratory monitoring when true. |
-| `titration_history` | string | Enum: `proactive_upward_titration`, `conservative_no_titration`, `downward_titration_only`, `mixed_pattern`, `no_history` | Summary of prior medication titration patterns and clinician proactiveness in adjusting CKD-MBD therapy. |
-| `titration_window_days` | number (days) | — | Number of days within which medication titration is observed following index PTH measurement in trial emulation context. |
+| `dialysate_calcium` | number (mEq/L) | — | Calcium concentration in hemodialysis dialysate bath, which can be adjusted to influence serum calcium. Changes in dialysate calcium represent an additional lever beyond oral medications for managing CKD-MBD. |
+| `current_active_vitamin_d_use` | string | Enum: `not_used`, `currently_used`, `recently_discontinued` | Current use status of active vitamin D sterols (calcitriol or analogs such as paricalcitol, doxercalciferol). |
+| `current_calcimimetic_use` | string | Enum: `not_used`, `currently_used`, `recently_discontinued` | Current use status of calcimimetic agents (cinacalcet oral or etelcalcetide IV). |
+| `current_phosphate_binder_type` | string | Enum: `none`, `calcium_containing`, `non_calcium_resin`, `iron_based`, `tenapanor`, `multiple_classes` | Class of gastrointestinal phosphate binder currently prescribed. |
+| `hypocalcemia_symptomatic` | boolean | — | Whether the patient has symptomatic hypocalcemia (e.g., perioral tingling, carpopedal spasm, Chvostek sign). |
+| `months_since_last_medication_change` | number (months) | — | Time elapsed since the most recent CKD-MBD medication initiation or dose titration. Used to contextualize monitoring cadence and determine whether laboratory values reflect steady-state or transitional pharmacodynamic effects. |
+| `prior_trajectory_pattern` | string | Enum: `rapid_pth_drop`, `gradual_pth_decrease`, `slow_pth_decrease_high_phosphate`, `uncontrolled_secondary_hyperparathyroidism`, `naive` | Previously identified CKD-MBD biochemical trajectory pattern from longitudinal monitoring, as classified by Filipozzi et al. |
+| `days_since_first_qualifying_pth_result` | number (days) | `within_titration_window`: [0.0, 30.0), `outside_titration_window`: [30.0, 90.0); Enum: `within_titration_window`, `outside_titration_window` | Number of days elapsed since the first qualifying PTH result (300–600 pg/mL) without recent CKD-MBD medication titration. Used to classify whether an upward titration occurred within the 30-day observation window. |
+| `upward_titration_within_30_days` | boolean | — | Whether an upward titration of any CKD-MBD medication was observed within 30 days of the first qualifying PTH result (300–600 pg/mL), classifying the patient as treated with a 'lower PTH target' approach. |
+| `recent_ckd_mbd_medication_titration` | boolean | — | Whether the patient had a recent CKD-MBD medication titration prior to the index PTH measurement. Patients without recent titration were eligible for the trial emulation. |
 
 ## Extracted Symbolic Rules & Evidence Provenance
 
-- **`constraint_not_on_hemodialysis`** (`CONSTRAINT`, priority `30`) → `clinical_exclusion_alert = not_on_hemodialysis_protocol_inapplicable` — **✓ Approved (1):** YPipe Auto-Review
+- **`exclude_not_on_dialysis`** (`CONSTRAINT`, priority `30`) → `clinical_exclusion_alert = not_on_dialysis_excluded`
   - _Section:_ Purpose of Review
   > "Chronic Kidney Disease-Mineral and Bone Disorder (CKD-MBD) is a complex condition impacting patients with kidney failure and characterized by inter-related features such as hyperparathyroidism, hyperphosphatemia, and hypocalcemia."
-- **`constraint_not_on_hemodialysis_verdict`** (`CONSTRAINT`, priority `30`) → `ckd_mbd_phenotype = excluded_not_hemodialysis` — **✓ Approved (1):** YPipe Auto-Review
+- **`ckd_mbd_definitional_axiom`** (`AXIOM`, priority `28`) → `phenotype_classification = abnormality_present`
   - _Section:_ Purpose of Review
   > "Chronic Kidney Disease-Mineral and Bone Disorder (CKD-MBD) is a complex condition impacting patients with kidney failure and characterized by inter-related features such as hyperparathyroidism, hyperphosphatemia, and hypocalcemia."
-- **`axiom_ckd_mbd_integrated_phenotype_definition`** (`AXIOM`, priority `28`) → `ckd_mbd_phenotype = secondary_hyperparathyroidism` — **✓ Approved (1):** YPipe Auto-Review
+- **`no_ckd_mbd_abnormality_conservative`** (`INFERENCE`, priority `10`) → `phenotype_classification = all_parameters_normal`
   - _Section:_ Purpose of Review
   > "Chronic Kidney Disease-Mineral and Bone Disorder (CKD-MBD) is a complex condition impacting patients with kidney failure and characterized by inter-related features such as hyperparathyroidism, hyperphosphatemia, and hypocalcemia."
-- **`inference_interdependent_features_require_integrated_assessment`** (`INFERENCE`, priority `20`) → `ckd_mbd_phenotype = secondary_hyperparathyroidism` — **✓ Approved (1):** YPipe Auto-Review
-  - _Section:_ Purpose of Review
-  > "However, identifying optimal treatment is challenged by interdependency among CKD-MBD features, requiring new approaches to understand dynamic systems."
-- **`normative_treatment_options_available_for_shpt`** (`NORMATIVE`, priority `18`) → `initial_therapy_selected = active_vitamin_d_or_calcimimetic_indicated`
+- **`treatment_classes_available`** (`NORMATIVE`, priority `18`) → `first_line_agent_recommendation = vitamin_d_or_calcimimetic_indicated`
   - _Section:_ Purpose of Review
   > "Current treatments include active vitamin D sterols, calcimimetics, and phosphate binders alone and in combination."
-- **`fallthrough_no_ckd_mbd_phenotype_classifiable`** (`INFERENCE`, priority `10`) → `ckd_mbd_phenotype = no_significant_ckd_mbd_abnormality`
+- **`combination_therapy_interdependency`** (`NORMATIVE`, priority `17`) → `combination_therapy_alert = combination_therapy_warranted`
   - _Section:_ Purpose of Review
-  > "Chronic Kidney Disease-Mineral and Bone Disorder (CKD-MBD) is a complex condition impacting patients with kidney failure and characterized by inter-related features such as hyperparathyroidism, hyperphosphatemia, and hypocalcemia."
-- **`axiom_pathophysiologic_cascade_declining_kidney_function`** (`AXIOM`, priority `28`) → `ckd_mbd_phenotype = progressive_hormonal_rise_ckd_mbd` — **✓ Approved (1):** YPipe Auto-Review
+  > "However, identifying optimal treatment is challenged by interdependency among CKD-MBD features, requiring new approaches to understand dynamic systems."
+- **`progressive_pth_rise_with_declining_kidney_function`** (`INFERENCE`, priority `20`) → `hyperparathyroidism_assessment = secondary_hpt_progressive`
   - _Section:_ Introduction
-  > "As kidney function declines, progressive abnormalities in calcium and phosphorus homeostasis lead to steady rises in the counter-regulatory hormones, parathyroid hormone (PTH) by the parathyroid gland and fibroblast growth factor 23 (FGF23) from osteocytes in bone"
-- **`inference_elevated_pth_high_turnover_bone_disease`** (`INFERENCE`, priority `20`) → `ckd_mbd_phenotype = high_turnover_bone_disease_risk`
+  > "As kidney function declines, progressive abnormalities in calcium and phosphorus homeostasis lead to steady rises in the counter-regulatory hormones, parathyroid hormone (PTH) by the parathyroid gland and fibroblast growth factor 23 (FGF23) from osteocytes in bone [1]."
+- **`severe_skeletal_manifestation_classification`** (`INFERENCE`, priority `20`) → `phenotype_classification = high_turnover_bone_disease_risk`
   - _Section:_ Introduction
   > "The resulting changes lead to predictable changes in bone structure, including high turnover bone disease and its most severe manifestation of osteitis fibrosis cystica."
-- **`normative_four_dimensional_management_required`** (`NORMATIVE`, priority `18`) → `monitoring_response_status = four_dimensional_tracking_required` — **✓ Approved (1):** YPipe Auto-Review
+- **`four_dimensional_framework_requirement`** (`NORMATIVE`, priority `18`) → `therapy_recommendation_status = four_dimensional_monitoring_required`
   - _Section:_ Introduction
   > "This includes treatment focused on control of each of the three major CKD-MBD parameters (calcium, phosphorus, and PTH), with an added focus on how they evolve over time and with treatment."
-- **`inference_integrated_syndrome_definition_ckd_mbd`** (`INFERENCE`, priority `20`) → `ckd_mbd_phenotype = integrated_ckd_mbd_syndrome_confirmed` — **✓ Approved (1):** YPipe Auto-Review
+- **`cardiovascular_risk_integrated_syndrome`** (`INFERENCE`, priority `20`) → `phenotype_classification = integrated_ckd_mbd_syndrome_confirmed`
   - _Section:_ Introduction
-  > "Taken together changes in mineral (i.e., calcium and phosphorus) homeostasis, hormonal responses, bone, and vascular disease were subsequently defined as a more integrated syndrome affecting nearly all patients with kidney failure on dialysis, known as chronic kidney disease mineral and bone disorder, or CKD-MBD"
-- **`inference_vascular_calcification_risk_mineral_abnormalities`** (`INFERENCE`, priority `20`) → `ckd_mbd_phenotype = vascular_calcification_risk_elevated`
+  > "Taken together changes in mineral (i.e., calcium and phosphorus) homeostasis, hormonal responses, bone, and vascular disease were subsequently defined as a more integrated syndrome affecting nearly all patients with kidney failure on dialysis, known as chronic kidney disease mineral and bone disorder, or CKD-MBD [12]."
+- **`fgf23_elevation_as_counter_regulatory_marker`** (`INFERENCE`, priority `20`) → `hyperparathyroidism_assessment = dual_hormonal_response_active`
   - _Section:_ Introduction
-  > "Young adults on dialysis were found to have diffuse calcification in their coronary arteries, changes otherwise uncommon in this age group"
-- **`constraint_severe_hypercalcemia_blocks_vitd_and_ca_binder`** (`CONSTRAINT`, priority `30`) → `clinical_exclusion_alert = severe_hypercalcemia_hold_vitd_ca_binder` — **✓ Approved (1):** YPipe Auto-Review
-  - _Section:_ Chronic Kidney Disease Mineral and Bone Disorder (CKD-MBD) Treatment Options
-  > "Use of active vitamin D best addresses a core pathophysiologic feature of CKD-MBD, which centers on reduced endogenous production of calcitriol, and also helps maintain normo-calcemia."
-- **`constraint_severe_hypercalcemia_verdict_excluded`** (`CONSTRAINT`, priority `30`) → `initial_therapy_selected = excluded_severe_hypercalcemia` — **✓ Approved (1):** YPipe Auto-Review
-  - _Section:_ Chronic Kidney Disease Mineral and Bone Disorder (CKD-MBD) Treatment Options
-  > "Use of active vitamin D best addresses a core pathophysiologic feature of CKD-MBD, which centers on reduced endogenous production of calcitriol, and also helps maintain normo-calcemia."
-- **`inference_untreated_kfr_classic_triad_phenotype`** (`INFERENCE`, priority `27`) → `ckd_mbd_phenotype = shpt_with_hyperphosphatemia_hypocalcemia` — **✓ Approved (1):** YPipe Auto-Review
+  > "As kidney function declines, progressive abnormalities in calcium and phosphorus homeostasis lead to steady rises in the counter-regulatory hormones, parathyroid hormone (PTH) by the parathyroid gland and fibroblast growth factor 23 (FGF23) from osteocytes in bone [1]."
+- **`untreated_kidney_failure_classic_constellation`** (`INFERENCE`, priority `20`) → `phenotype_classification = classic_untreated_constellation`
   - _Section:_ Chronic Kidney Disease Mineral and Bone Disorder (CKD-MBD) Treatment Options
   > "When presenting with untreated kidney failure, most patients will suffer from secondary hyperparathyroidism, hyperphosphatemia, and often symptomatic hypocalcemia as part of the constellation of CKD-MBD."
-- **`inference_shpt_with_hyperphosphatemia_normal_calcium`** (`INFERENCE`, priority `20`) → `ckd_mbd_phenotype = shpt_with_hyperphosphatemia_normocalcemia`
-  - _Section:_ Chronic Kidney Disease Mineral and Bone Disorder (CKD-MBD) Treatment Options
-  > "When presenting with untreated kidney failure, most patients will suffer from secondary hyperparathyroidism, hyperphosphatemia, and often symptomatic hypocalcemia as part of the constellation of CKD-MBD."
-- **`normative_vitd_sterol_mainstay_for_shpt_and_hypocalcemia`** (`NORMATIVE`, priority `18`) → `initial_therapy_selected = active_vitamin_d_sterol_initiated` — **✓ Approved (1):** YPipe Auto-Review
+- **`symptomatic_hypocalcemia_triggers_vitamin_d`** (`NORMATIVE`, priority `18`) → `first_line_agent_recommendation = active_vitamin_d_sterol_indicated`
   - _Section:_ Chronic Kidney Disease Mineral and Bone Disorder (CKD-MBD) Treatment Options
   > "The mainstay of treatment for secondary hyperparathyroidism and hypocalcemia since the 1970s has been active vitamin D sterols (Fig. 1)."
-- **`normative_calcimimetic_alternative_for_shpt`** (`NORMATIVE`, priority `18`) → `initial_therapy_selected = calcimimetic_initiated`
+- **`vitamin_d_lowers_pth_raises_calcium_phosphorus`** (`AXIOM`, priority `28`) → `combination_therapy_alert = phosphate_binder_needed_for_vitamin_d_off_target`
+  - _Section:_ Chronic Kidney Disease Mineral and Bone Disorder (CKD-MBD) Treatment Options
+  > "Use of active vitamin D best addresses a core pathophysiologic feature of CKD-MBD, which centers on reduced endogenous production of calcitriol, and also helps maintain normo-calcemia. Vitamin D analogs are synthetically modified versions of calcitriol that reduce PTH but have a more modest impact on raising calcium"
+- **`calcimimetic_lowers_pth_decreases_calcium`** (`AXIOM`, priority `28`) → `combination_therapy_alert = calcium_containing_binder_or_vitamin_d_to_offset`
+  - _Section:_ Chronic Kidney Disease Mineral and Bone Disorder (CKD-MBD) Treatment Options
+  > "Calcimimetics lower PTH by altering the sensitivity of the calcium-sensing receptor on the parathyroid gland causing a lower calcium threshold to stimulate PTH release"
+- **`calcimimetic_alternative_when_vitamin_d_insufficient`** (`NORMATIVE`, priority `17`) → `first_line_agent_recommendation = calcimimetic_indicated`
   - _Section:_ Chronic Kidney Disease Mineral and Bone Disorder (CKD-MBD) Treatment Options
   > "Calcimimetics are alternatives or adjuncts to active vitamin D sterols to lower PTH."
-- **`normative_phosphate_binder_needed_when_phos_elevated`** (`NORMATIVE`, priority `18`) → `cointervention_recommendation = gi_phosphate_binder_indicated` — **✓ Approved (1):** YPipe Auto-Review
+- **`phosphate_binder_needed_standard_dialysis`** (`NORMATIVE`, priority `18`) → `phosphate_binder_recommendation = gastrointestinal_phosphate_binder_indicated`
   - _Section:_ Chronic Kidney Disease Mineral and Bone Disorder (CKD-MBD) Treatment Options
   > "Typically, three-times per week dialysis does not remove enough phosphorus to maintain neutral balance and thus gastrointestinal phosphate binders are typically needed to prevent hyperphosphatemia and deposition of phosphate in the skin and vasculature"
-- **`normative_non_ca_binder_added_to_vitd_for_phos_control`** (`NORMATIVE`, priority `17`) → `cointervention_recommendation = non_calcium_binder_add_for_phos`
+- **`non_calcium_binder_when_hypercalcemia_risk`** (`NORMATIVE`, priority `16`) → `phosphate_binder_recommendation = switch_to_non_calcium_binder`
   - _Section:_ Chronic Kidney Disease Mineral and Bone Disorder (CKD-MBD) Treatment Options
   > "In the 1990s, alternate calcium-containing binders (e.g., calcium acetate) and non-calcium based resins, such as sevelamer, became available."
-- **`normative_ca_binder_added_to_calcimimetic_for_ca_correction`** (`NORMATIVE`, priority `17`) → `cointervention_recommendation = ca_containing_binder_add_for_ca`
+- **`calcium_binder_with_calcimimetic_normalizes_calcium`** (`NORMATIVE`, priority `16`) → `phosphate_binder_recommendation = calcium_containing_binder_to_normalize_calcium`
   - _Section:_ Chronic Kidney Disease Mineral and Bone Disorder (CKD-MBD) Treatment Options
-  > "At the inception of dialysis, calcium carbonate, magnesium- or aluminum-containing binders were often used."
-- **`reactive_monitoring_interval_monthly_ca_p_quarterly_pth`** (`REACTIVE`, priority `22`) → `monitoring_response_status = monthly_ca_p_assessment_due` — **✓ Approved (1):** YPipe Auto-Review
+  > "A calcium-containing phosphate binder (medication "C") may be added to a calcimimetic to help normalize serum calcium and further lower phos."
+- **`no_binder_needed_phosphorus_normal`** (`INFERENCE`, priority `10`) → `phosphate_binder_recommendation = no_binder_change_indicated`
   - _Section:_ Chronic Kidney Disease Mineral and Bone Disorder (CKD-MBD) Treatment Options
-  > "These core elements have been treated for decades to prevent the most severe disease manifestations."
-- **`fallthrough_no_initial_therapy_indicated`** (`INFERENCE`, priority `10`) → `initial_therapy_selected = no_initial_therapy_indicated`
+  > "Typically, three-times per week dialysis does not remove enough phosphorus to maintain neutral balance and thus gastrointestinal phosphate binders are typically needed to prevent hyperphosphatemia"
+- **`iron_based_binder_available_option`** (`NORMATIVE`, priority `15`) → `phosphate_binder_recommendation = consider_iron_based_or_tenapanor`
   - _Section:_ Chronic Kidney Disease Mineral and Bone Disorder (CKD-MBD) Treatment Options
-  > "When presenting with untreated kidney failure, most patients will suffer from secondary hyperparathyroidism, hyperphosphatemia, and often symptomatic hypocalcemia as part of the constellation of CKD-MBD."
-- **`axiom_calcimimetic_pharmacodynamic_profile`** (`AXIOM`, priority `28`) → `initial_therapy_selected = calcimimetic_initiated` — **✓ Approved (1):** YPipe Auto-Review
+  > "The newest treatments for hyperphosphatemia include iron-containing binders (e.g., succroferric oxyhydroxide; ferric citrate), and a novel agent, tenapanor, that was approved by the US Food and Drug Administration in 2023 to limit gastrointestinal absorption through paracellular transport in the intestine"
+- **`monitoring_cadence_monthly_ca_p_quarterly_pth`** (`NORMATIVE`, priority `18`) → `therapy_recommendation_status = standard_monitoring_cadence_required`
   - _Section:_ CKD-MBD as a Case Study in Dynamic Treatment Regimes
-  > "calcimimetics lower PTH while also lowering calcium and phosphorus"
-- **`axiom_vitd_sterol_pharmacodynamic_profile`** (`AXIOM`, priority `28`) → `initial_therapy_selected = active_vitamin_d_sterol_initiated` — **✓ Approved (1):** YPipe Auto-Review
+  > "In most current hemodialysis practices calcium and phosphorus are measured monthly and PTH is measured quarterly, often with more measurements needed if medication changes are made [32, 43]."
+- **`frequent_monitoring_after_medication_change`** (`REACTIVE`, priority `22`) → `therapy_recommendation_status = increased_monitoring_frequency_indicated`
   - _Section:_ CKD-MBD as a Case Study in Dynamic Treatment Regimes
-  > "active vitamin D sterols lower PTH while raising calcium and phosphorus"
-- **`axiom_phosphate_binder_variable_ca_effect`** (`AXIOM`, priority `27`) → `cointervention_recommendation = binder_type_determines_ca_effect` — **✓ Approved (1):** YPipe Auto-Review
+  > "Typically, these CKD-MBD agents act within days to weeks [30, 41, 42], and thus frequent monitoring and adjustment are a core part of management."
+- **`vitamin_d_added_to_calcimimetic_for_hypocalcemia`** (`NORMATIVE`, priority `17`) → `combination_therapy_alert = add_vitamin_d_sterol_to_offset_hypocalcemia`
   - _Section:_ CKD-MBD as a Case Study in Dynamic Treatment Regimes
-  > "Phosphate binders lower phosphorus and may have neutral effects on calcium, or may raise calcium depending upon the type of binder chosen"
-- **`normative_add_vitd_to_calcimimetic_for_hypocalcemia`** (`NORMATIVE`, priority `17`) → `combination_regimen_optimized = add_vitd_sterol_to_calcimimetic`
+  > "In combination, addition of active vitamin D sterols to a regimen including a calcimimetic may help ameliorate hypocalcemia caused by the calcimimetic alone, while providing additional PTH reduction [40]."
+- **`calcimimetic_added_to_vitamin_d_regimen`** (`NORMATIVE`, priority `17`) → `combination_therapy_alert = add_calcimimetic_to_vitamin_d_regimen`
   - _Section:_ CKD-MBD as a Case Study in Dynamic Treatment Regimes
-  > "In combination, addition of active vitamin D sterols to a regimen including a calcimimetic may help ameliorate hypocalcemia caused by the calcimimetic alone, while providing additional PTH reduction"
-- **`reactive_frequent_monitoring_required_agents_act_rapidly`** (`REACTIVE`, priority `22`) → `monitoring_response_status = increased_frequency_monitoring_needed` — **✓ Approved (1):** YPipe Auto-Review
+  > "For instance, a calcimimetic (medication "B") may be added to the active vitamin D sterol-based treatment with or without a phosphate binder."
+- **`non_calcium_binder_added_to_vitamin_d_for_phosphorus`** (`NORMATIVE`, priority `16`) → `phosphate_binder_recommendation = add_non_calcium_binder_to_control_phosphorus`
   - _Section:_ CKD-MBD as a Case Study in Dynamic Treatment Regimes
-  > "Typically, these CKD-MBD agents act within days to weeks, and thus frequent monitoring and adjustment are a core part of management. In most current hemodialysis practices calcium and phosphorus are measured monthly and PTH is measured quarterly, often with more measurements needed if medication changes are made"
-- **`normative_non_ca_binder_added_to_vitd_stage1`** (`NORMATIVE`, priority `17`) → `cointervention_recommendation = non_ca_binder_add_to_vitd_for_phos` — **✓ Approved (1):** YPipe Auto-Review
+  > "Here, in the first time-step, a non-calcium containing phosphate binder (medication "D") may be added to active vitamin D sterol to control serum phos."
+- **`calcium_binder_added_to_calcimimetic_normalizes_calcium`** (`NORMATIVE`, priority `16`) → `phosphate_binder_recommendation = add_calcium_binder_normalize_calcium_lower_phos`
   - _Section:_ CKD-MBD as a Case Study in Dynamic Treatment Regimes
-  > "a non-calcium containing phosphate binder (medication "D") may be added to active vitamin D sterol to control serum phos"
-- **`normative_ca_binder_added_to_calcimimetic_stage1`** (`NORMATIVE`, priority `17`) → `cointervention_recommendation = ca_binder_add_to_calcimimetic_norm_ca` — **✓ Approved (1):** YPipe Auto-Review
+  > "A calcium-containing phosphate binder (medication "C") may be added to a calcimimetic to help normalize serum calcium and further lower phos."
+- **`suboptimal_control_triggers_combination_evaluation`** (`INFERENCE`, priority `20`) → `monitoring_response = suboptimal_control`
   - _Section:_ CKD-MBD as a Case Study in Dynamic Treatment Regimes
-  > "A calcium-containing phosphate binder (medication "C") may be added to a calcimimetic to help normalize serum calcium and further lower phos"
-- **`normative_add_calcimimetic_to_vitd_regime_stage2`** (`NORMATIVE`, priority `16`) → `combination_regimen_optimized = add_calcimimetic_to_vitd_regime`
+  > "These contrasting 'off-target' effects on serum calcium and phos create the major dose-limiting effects of these drugs, but they can be ameliorated by use in combination or with additional co-interventions as we depict in the more complex panel on the right."
+- **`dialysate_calcium_adjustment_additional_lever`** (`NORMATIVE`, priority `15`) → `combination_therapy_alert = consider_dialysate_calcium_adjustment`
   - _Section:_ CKD-MBD as a Case Study in Dynamic Treatment Regimes
-  > "a calcimimetic (medication "B") may be added to the active vitamin D sterol-based treatment with or without a phosphate binder"
-- **`normative_add_vitd_to_calcimimetic_regime_stage2`** (`NORMATIVE`, priority `16`) → `combination_regimen_optimized = add_vitd_sterol_to_calcimimetic_regime`
+  > "Additional complexity could include changes in dialysate calcium or extension of hemodialysis treatment time, which will lower serum phos."
+- **`hemodialysis_time_extension_lowers_phosphorus`** (`NORMATIVE`, priority `15`) → `phosphate_binder_recommendation = consider_hd_time_extension_to_lower_phos`
   - _Section:_ CKD-MBD as a Case Study in Dynamic Treatment Regimes
-  > "In a calcimimetic-based treatment regime, active vitamin D sterols may be added to counteract effects on serum calcium and phos"
-- **`normative_dialysate_ca_change_lowers_phos`** (`NORMATIVE`, priority `15`) → `cointervention_recommendation = consider_dialysate_ca_or_extended_hd_time`
+  > "Additional complexity could include changes in dialysate calcium or extension of hemodialysis treatment time, which will lower serum phos."
+- **`dynamic_iterative_titration_common_in_hemodialysis`** (`NORMATIVE`, priority `18`) → `monitoring_response = iterative_titration_required`
   - _Section:_ CKD-MBD as a Case Study in Dynamic Treatment Regimes
-  > "Additional complexity could include changes in dialysate calcium or extension of hemodialysis treatment time, which will lower serum phos"
-- **`reactive_evolved_state_drives_med_adjustment`** (`REACTIVE`, priority `22`) → `titration_action_triggered = upward_titration_considered_at_lab_review`
+  > "These are examples depicting the dynamic, iterative treatment adjustment that is common in hemodialysis to maintain control of CKD-MBD."
+- **`no_ckd_mbd_abnormality_conservative_monitoring_section4`** (`INFERENCE`, priority `10`) → `therapy_recommendation_status = conservative_monitoring_no_titration`
   - _Section:_ CKD-MBD as a Case Study in Dynamic Treatment Regimes
-  > "The evolving state (e.g., CKD-MBD laboratories) of the patient is considered after each measurement, resulting in medication adjustment in a dynamic treatment regime"
-- **`proc_ckd_mbd_dynamic_treatment_regime_workflow`** (`PROCEDURAL`, priority `10`) — **✓ Approved (1):** YPipe Auto-Review
-  - _Section:_ CKD-MBD as a Case Study in Dynamic Treatment Regimes
-  > "The evolving state (e.g., CKD-MBD laboratories) of the patient is considered after each measurement, resulting in medication adjustment in a dynamic treatment regime."
-- **`inference_trial_emulation_inclusion_phenotype`** (`INFERENCE`, priority `20`) → `ckd_mbd_phenotype = trial_emulation_inclusion_candidate`
+  > "The evolving state (e.g., CKD-MBD laboratories) of the patient is considered after each measurement, resulting in medication adjustment in a dynamic treatment regime [32, 44]."
+- **`exclude_non_hemodialysis_titration_emulation`** (`CONSTRAINT`, priority `30`) → `clinical_exclusion_alert = non_hemodialysis_titration_emulation_excluded`
   - _Section:_ Limitations of Prior Studies in CKD-MBD
   > "We identified patients on hemodialysis at the time of their first PTH between 300–600 pg/ml who had not had a recent CKD-MBD medication titration."
-- **`inference_proactive_upward_titration_better_outcomes`** (`INFERENCE`, priority `20`) → `titration_action_triggered = proactive_upward_titration_lower_pth_target`
+- **`qualifying_pth_window_eligibility`** (`INFERENCE`, priority `20`) → `therapy_recommendation_status = titration_emulation_eligible_qualifying_pth`
   - _Section:_ Limitations of Prior Studies in CKD-MBD
-  > "Our analysis found improved cardiovascular and mortality outcomes in patients whose clinicians were more proactive in titrating, presumably in pursuit of the lower PTH target [51]."
-- **`reactive_titration_window_30_days_assessment`** (`REACTIVE`, priority `22`) → `monitoring_response_status = out_of_target_range`
+  > "We identified patients on hemodialysis at the time of their first PTH between 300–600 pg/ml who had not had a recent CKD-MBD medication titration."
+- **`upward_titration_30_days_lower_pth_target`** (`REACTIVE`, priority `22`) → `therapy_recommendation_status = lower_pth_target_approach_proactive_titration`
   - _Section:_ Limitations of Prior Studies in CKD-MBD
   > "If we observed an upward titration of a CKD-MBD medication within 30 days of this result, we classified this patient as being treated with a 'lower PTH target' approach versus a patient whose clinician did not titrate in this interval."
-- **`normative_conservative_no_titration_worse_outcomes`** (`NORMATIVE`, priority `17`) → `titration_action_triggered = upward_titration_recommended_not_yet_done`
+- **`proactive_titration_improved_cardiovascular_outcomes`** (`INFERENCE`, priority `20`) → `monitoring_response = improved_cardiovascular_mortality_outcomes_associated`
   - _Section:_ Limitations of Prior Studies in CKD-MBD
   > "Our analysis found improved cardiovascular and mortality outcomes in patients whose clinicians were more proactive in titrating, presumably in pursuit of the lower PTH target [51]."
-- **`constraint_recent_titration_confounds_baseline_phenotype`** (`CONSTRAINT`, priority `30`) → `clinical_exclusion_alert = recent_titration_confounds_baseline_assessment` — **✓ Approved (1):** YPipe Auto-Review
+- **`no_titration_interval_conservative_comparator`** (`INFERENCE`, priority `10`) → `therapy_recommendation_status = no_titration_in_interval_standard_approach`
   - _Section:_ Limitations of Prior Studies in CKD-MBD
-  > "We identified patients on hemodialysis at the time of their first PTH between 300–600 pg/ml who had not had a recent CKD-MBD medication titration."
-- **`constraint_recent_titration_verdict_excluded`** (`CONSTRAINT`, priority `30`) → `ckd_mbd_phenotype = excluded_recent_titration_confounds` — **✓ Approved (1):** YPipe Auto-Review
+  > "If we observed an upward titration of a CKD-MBD medication within 30 days of this result, we classified this patient as being treated with a 'lower PTH target' approach versus a patient whose clinician did not titrate in this interval."
+- **`downstream_biochemical_changes_require_dtr_framework`** (`NORMATIVE`, priority `18`) → `therapy_recommendation_status = dynamic_treatment_regime_framework_needed`
   - _Section:_ Limitations of Prior Studies in CKD-MBD
-  > "We identified patients on hemodialysis at the time of their first PTH between 300–600 pg/ml who had not had a recent CKD-MBD medication titration."
-- **`fallthrough_no_titration_indicated_at_current_pth`** (`INFERENCE`, priority `10`) → `titration_action_triggered = no_titration_indicated_pth_below_trigger`
-  - _Section:_ Limitations of Prior Studies in CKD-MBD
-  > "We identified patients on hemodialysis at the time of their first PTH between 300–600 pg/ml who had not had a recent CKD-MBD medication titration."
-- **`proc_trial_emulation_titration_classification_workflow`** (`PROCEDURAL`, priority `10`) — **✓ Approved (1):** YPipe Auto-Review
-  - _Section:_ Limitations of Prior Studies in CKD-MBD
-  > "We identified patients on hemodialysis at the time of their first PTH between 300–600 pg/ml who had not had a recent CKD-MBD medication titration. If we observed an upward titration of a CKD-MBD medication within 30 days of this result, we classified this patient as being treated with a 'lower PTH target' approach versus a patient whose clinician did not titrate in this interval."
-- **`axiom_dtr_iterative_decision_making_definition`** (`AXIOM`, priority `20`) → `monitoring_response_status = iterative_state_action_assessment_required` — **✓ Approved (1):** YPipe Auto-Review
-  - _Section:_ Artificial Intelligence and Other Tools to Study Dynamic Treatment Regimes
-  > "A dynamic treatment regime can be thought of most simply as an iterative decision-making process, whereby actions taken in a current state may impact the patient's next state, and so on."
-- **`normative_reward_function_simultaneous_control_targets`** (`NORMATIVE`, priority `17`) → `combination_regimen_optimized = simultaneous_pth_ca_phos_target_control`
+  > "However, it remains limited in being able to describe only one aspect of care (e.g., the PTH target), and focusing on an initial titration without being able to capture subsequent downstream biochemical changes and subsequent titrations. In order to fully define and study different treatment approaches that may evolve over time, new approaches are needed for the problem of CKD-MBD using the dynamic treatment regime framework."
+- **`dtr_reward_function_simultaneous_three_parameter_control`** (`NORMATIVE`, priority `18`) → `titration_trigger = simultaneous_three_parameter_target_control`
   - _Section:_ Artificial Intelligence and Other Tools to Study Dynamic Treatment Regimes
   > "In CKD-MBD, a reward function could theoretically be designed for simultaneous control of PTH, calcium, and phosphorus to certain targets."
-- **`normative_rl_balance_immediate_future_rewards`** (`NORMATIVE`, priority `16`) → `titration_action_triggered = balance_immediate_and_future_biochem_targets`
-  - _Section:_ Artificial Intelligence and Other Tools to Study Dynamic Treatment Regimes
-  > "Reinforcement learning can also obtain optimal policies balancing immediate (e.g., expected parameters next month) and future rewards (e.g., expected parameters in several months)."
-- **`normative_past_state_covariate_informs_treatment`** (`NORMATIVE`, priority `16`) → `titration_action_triggered = incorporate_past_state_covariate_info`
+- **`rl_includes_past_state_covariate_info`** (`NORMATIVE`, priority `17`) → `combination_therapy_alert = incorporate_past_state_covariate_context`
   - _Section:_ Artificial Intelligence and Other Tools to Study Dynamic Treatment Regimes
   > "Instead of a simple rules-based treatment algorithm focused exclusively on selecting treatment based on the patient's current state (e.g., CKD-MBD laboratories), the approach can include covariate and past state information (i.e., environment)."
-- **`axiom_rl_ideally_suited_ckd_mbd_dtr`** (`AXIOM`, priority `27`) → `monitoring_response_status = quarterly_pth_review_overdue`
+- **`rl_balances_immediate_and_future_rewards`** (`NORMATIVE`, priority `17`) → `titration_trigger = balance_immediate_and_future_targets`
   - _Section:_ Artificial Intelligence and Other Tools to Study Dynamic Treatment Regimes
-  > "These and related AI approaches are ideally suited to the dynamic treatment regime problem encountered in CKD-MBD care."
-- **`proc_rl_dtr_iterative_optimization_workflow`** (`PROCEDURAL`, priority `10`) — **✓ Approved (1):** YPipe Auto-Review
+  > "Reinforcement learning can also obtain optimal policies balancing immediate (e.g., expected parameters next month) and future rewards (e.g., expected parameters in several months)."
+- **`dtr_iterative_decision_making_axiom`** (`AXIOM`, priority `28`) → `therapy_recommendation_status = iterative_state_action_feedback_loop`
   - _Section:_ Artificial Intelligence and Other Tools to Study Dynamic Treatment Regimes
-  > "The approach uses time series data set up as a series of states, actions, rewards, and next states to learn an optimal policy based on a provided value system. Given any possible patient state, the policy will provide the recommended action that is estimated to provide the greatest long-term value to the agent. Value estimates are calculated based on an explicit reward function, which assigns rewards and penalties based on the next state following the action. In CKD-MBD, a reward function could theoretically be designed for simultaneous control of PTH, calcium, and phosphorus to certain targets."
-- **`normative_casr_model_supports_calcimimetic_vitd_combination`** (`NORMATIVE`, priority `16`) → `combination_regimen_optimized = add_vitd_sterol_to_calcimimetic_per_casr_model`
+  > "A dynamic treatment regime can be thought of most simply as an iterative decision-making process, whereby actions taken in a current state may impact the patient's next state, and so on."
+- **`casr_model_tests_medication_combinations`** (`INFERENCE`, priority `20`) → `combination_therapy_alert = casr_model_supports_calcimimetic_plus_vitamin_d`
   - _Section:_ Applications of AI in CKD-MBD
   > "This model can then be used to test the impact of medication combinations, such as calcimimetics and active vitamin D sterols, by incorporating the mathematical models for those medication effects into the CaSR model."
-- **`constraint_ai_models_not_prospectively_validated`** (`CONSTRAINT`, priority `30`) → `clinical_exclusion_alert = ai_dtr_models_not_prospectively_validated_in_humans` — **✓ Approved (1):** YPipe Auto-Review
-  - _Section:_ Applications of AI in CKD-MBD
-  > "Future steps are needed to validate these promising systems models in empiric human data and to assess their accuracy and utility prospectively."
-- **`constraint_ai_dtr_verdict_excluded_unvalidated`** (`CONSTRAINT`, priority `30`) → `combination_regimen_optimized = excluded_ai_dtr_not_prospectively_validated` — **✓ Approved (1):** YPipe Auto-Review
-  - _Section:_ Applications of AI in CKD-MBD
-  > "Future steps are needed to validate these promising systems models in empiric human data and to assess their accuracy and utility prospectively."
-- **`axiom_rl_state_space_ca_phos_pth`** (`AXIOM`, priority `27`) → `monitoring_response_status = quarterly_pth_review_overdue_rl_state_assessment`
+- **`rl_state_space_three_biochemical_parameters`** (`AXIOM`, priority `28`) → `titration_trigger = rl_state_space_calcium_phosphorus_pth`
   - _Section:_ Applications of AI in CKD-MBD
   > "The reinforcement learning component of this expanded methodology uses the QSP model to represent the environment, then calculates optimal treatment policy using dosage changes in medication classes as the available actions, with the state space consisting of calcium, phosphorus and PTH biochemical parameters."
-- **`proc_casr_model_medication_combination_simulation`** (`PROCEDURAL`, priority `10`) — **✓ Approved (1):** YPipe Auto-Review
+- **`rl_favors_vitamin_d_sterols_over_bc`** (`NORMATIVE`, priority `17`) → `first_line_agent_recommendation = rl_simulation_favors_vitamin_d_sterol`
   - _Section:_ Applications of AI in CKD-MBD
-  > "This model can then be used to test the impact of medication combinations, such as calcimimetics and active vitamin D sterols, by incorporating the mathematical models for those medication effects into the CaSR model. Additionally, as long as there are no overlapping input parameters, this model can be combined with other models, for example a bone model. This allows for further analysis regarding interactions between the two physiological systems, and the impact of various medical treatment combinations on the combined system."
-- **`proc_qsp_rl_optimal_treatment_policy_workflow`** (`PROCEDURAL`, priority `10`) — **✓ Approved (1):** YPipe Auto-Review
+  > "They also noted from the simulation that the reinforcement learning agent used phosphate binders and calcimimetics less frequently than the BC agent, and it used active vitamin D sterols more frequently. This suggests that shifting medication practices towards favoring active vitamin D sterols could improve overall treatment prognosis for CKD-MBD."
+- **`rl_uses_fewer_phosphate_binders_than_bc`** (`NORMATIVE`, priority `16`) → `phosphate_binder_recommendation = rl_simulation_uses_fewer_binders_initiate_cautiously`
+  - _Section:_ Applications of AI in CKD-MBD
+  > "They also noted from the simulation that the reinforcement learning agent used phosphate binders and calcimimetics less frequently than the BC agent, and it used active vitamin D sterols more frequently."
+- **`qsp_model_incorporates_fgf23_parameter`** (`AXIOM`, priority `28`) → `hyperparathyroidism_assessment = qsp_model_fgf23_dual_hormonal_axis`
+  - _Section:_ Applications of AI in CKD-MBD
+  > "They incorporated additional relevant parameters, like the phosphorus-regulatory hormone FGF23, and altered several equations to better simulate the physiology of individuals with kidney failure, including equations related to the parathyroid gland and phosphorus regulation."
+- **`qsp_rl_simulates_guidelines_vs_prevention_strategies`** (`NORMATIVE`, priority `17`) → `combination_therapy_alert = simulate_guidelines_target_vs_pathophysiology_prevention`
+  - _Section:_ Applications of AI in CKD-MBD
+  > "More recently, they have used their QSP and RL approach to simulate different approaches to treating CKD-MBD, including approaches focused on achieving current guidelines targets versus preventing certain unfavorable pathophysiologic processes (e.g., calcium efflux from bone)"
+- **`empirical_validation_required_for_ai_models`** (`NORMATIVE`, priority `18`) → `therapy_recommendation_status = empirical_validation_needed_before_ai_guided_titration`
+  - _Section:_ Applications of AI in CKD-MBD
+  > "Future steps are needed to validate these promising systems models in empiric human data and to assess their accuracy and utility prospectively."
+- **`observed_cl_data_approaches_should_be_developed`** (`NORMATIVE`, priority `18`) → `therapy_recommendation_status = empirical_observed_data_approach_indicated`
+  - _Section:_ Applications of AI in CKD-MBD
+  > "Other empirical approaches that are less reliant on proper simulated model specification and instead use observed clinical data to model dynamic treatment regimes for CKD-MBD should also be developed."
+- **`casr_model_predicts_peridialytic_pth_change`** (`INFERENCE`, priority `20`) → `monitoring_response = casr_model_predicts_peridialytic_pth_trajectory`
+  - _Section:_ Applications of AI in CKD-MBD
+  > "Application of this model in 26 patients with kidney failure on hemodialysis demonstrated initial promising results about the accuracy of the model in anticipating immediate peri-dialytic changes in PTH after calcium loading, and longer-term changes in PTH based on calcium and phosphorus trajectories in 13 patients"
+- **`rl_achieves_desired_state_quicker_than_bc`** (`INFERENCE`, priority `20`) → `monitoring_response = rl_achieves_target_state_faster_than_human_expert`
+  - _Section:_ Applications of AI in CKD-MBD
+  > "They found that the reinforcement learning agent was able to achieve and maintain a desired state quicker and more accurately than the BC agent trained on the simulated human expert dataset."
+- **`proc_qsp_rl_ckd_mbd_optimization`** (`PROCEDURAL`, priority `6`)
   - _Section:_ Applications of AI in CKD-MBD
   > "The reinforcement learning component of this expanded methodology uses the QSP model to represent the environment, then calculates optimal treatment policy using dosage changes in medication classes as the available actions, with the state space consisting of calcium, phosphorus and PTH biochemical parameters."
-- **`inference_multi_abnormality_highest_risk_phenotype`** (`INFERENCE`, priority `29`) → `ckd_mbd_phenotype = multi_abnormality_highest_risk_phenotype`
+- **`proc_casr_model_combination_testing`** (`PROCEDURAL`, priority `12`)
+  - _Section:_ Applications of AI in CKD-MBD
+  > "This model can then be used to test the impact of medication combinations, such as calcimimetics and active vitamin D sterols, by incorporating the mathematical models for those medication effects into the CaSR model. Additionally, as long as there are no overlapping input parameters, this model can be combined with other models, for example a bone model."
+- **`multi_abnormality_phenotype_highest_risk`** (`INFERENCE`, priority `20`) → `phenotype_classification = multi_abnormality_high_risk_phenotype`
   - _Section:_ Key References
   > "The highest risk phenotypes for mortality and hospitalization tended to have more than one CKD-MBD abnormality, suggesting that the features should not be assessed in isolation."
-- **`inference_multi_abnormality_ca_low_pth_high_phenotype`** (`INFERENCE`, priority `25`) → `ckd_mbd_phenotype = hypocalcemia_shpt_multi_abnormality`
+- **`phenotype_combinations_ca_p_pth_all_levels`** (`AXIOM`, priority `28`) → `phenotype_classification = phenotype_classified_by_ca_p_pth_combination`
   - _Section:_ Key References
-  > "The CKD-MBD phenotypes included all potential combinations of calcium, phosphorus and PTH: low, target, or high. The highest risk phenotypes for mortality and hospitalization tended to have more than one CKD-MBD abnormality, suggesting that the features should not be assessed in isolation."
-- **`reactive_uncontrolled_shpt_trajectory_identification`** (`REACTIVE`, priority `22`) → `monitoring_response_status = uncontrolled_shpt_trajectory_confirmed`
-  - _Section:_ Key References
-  > "They identified 4 groups characterized as 'rapid PTH drop', 'gradual PTH decrease', 'slow PTH decrease with high phosphate', and 'uncontrolled secondary hyperparathyroidism'."
-- **`reactive_slow_pth_decrease_high_phosphate_trajectory`** (`REACTIVE`, priority `22`) → `monitoring_response_status = slow_pth_decrease_high_phosphate_trajectory`
+  > "The CKD-MBD phenotypes included all potential combinations of calcium, phosphorus and PTH: low, target, or high."
+- **`trajectory_rapid_pth_drop_classification`** (`REACTIVE`, priority `22`) → `therapy_recommendation_status = trajectory_rapid_pth_drop_monitoring`
   - _Section:_ Key References
   > "They identified 4 groups characterized as 'rapid PTH drop', 'gradual PTH decrease', 'slow PTH decrease with high phosphate', and 'uncontrolled secondary hyperparathyroidism'."
-- **`normative_etelcalcetide_initiates_cointervention_cascade`** (`NORMATIVE`, priority `17`) → `cointervention_recommendation = add_vitd_sterol_and_ca_binder_for_calcimimetic`
+- **`trajectory_slow_pth_decrease_high_phosphate_alert`** (`REACTIVE`, priority `22`) → `combination_therapy_alert = phosphate_binder_optimization_for_slow_pth_trajectory`
+  - _Section:_ Key References
+  > "They identified 4 groups characterized as 'rapid PTH drop', 'gradual PTH decrease', 'slow PTH decrease with high phosphate', and 'uncontrolled secondary hyperparathyroidism'."
+- **`trajectory_uncontrolled_shpt_triggers_titration`** (`REACTIVE`, priority `22`) → `titration_trigger = upward_titration_for_uncontrolled_shpt_trajectory`
+  - _Section:_ Key References
+  > "They identified 4 groups characterized as 'rapid PTH drop', 'gradual PTH decrease', 'slow PTH decrease with high phosphate', and 'uncontrolled secondary hyperparathyroidism'."
+- **`post_etelcalcetide_cointervention_vitamin_d_increase`** (`NORMATIVE`, priority `17`) → `combination_therapy_alert = add_vitamin_d_sterol_post_calcimimetic_initiation`
   - _Section:_ Key References
   > "They also noted increased use of co-interventions such as active vitamin D sterols, calcium-containing phosphorus binders and higher dialysate calcium, demonstrating the integrated and dynamic nature of CKD-MBD management even in studies focused on single agents."
-- **`normative_etelcalcetide_higher_dialysate_ca_cointervention`** (`NORMATIVE`, priority `16`) → `cointervention_recommendation = consider_higher_dialysate_ca_with_calcimimetic`
+- **`post_etelcalcetide_calcium_binder_cointervention`** (`NORMATIVE`, priority `16`) → `phosphate_binder_recommendation = add_calcium_containing_binder_post_calcimimetic`
   - _Section:_ Key References
   > "They also noted increased use of co-interventions such as active vitamin D sterols, calcium-containing phosphorus binders and higher dialysate calcium, demonstrating the integrated and dynamic nature of CKD-MBD management even in studies focused on single agents."
-- **`normative_etelcalcetide_add_vitd_sterol_cointervention`** (`NORMATIVE`, priority `17`) → `combination_regimen_optimized = add_vitd_sterol_to_etelcalcetide_regime`
+- **`post_etelcalcetide_dialysate_calcium_increase`** (`NORMATIVE`, priority `15`) → `combination_therapy_alert = consider_higher_dialysate_calcium_post_calcimimetic`
   - _Section:_ Key References
   > "They also noted increased use of co-interventions such as active vitamin D sterols, calcium-containing phosphorus binders and higher dialysate calcium, demonstrating the integrated and dynamic nature of CKD-MBD management even in studies focused on single agents."
-- **`trigger_proactive_titration_pth_300_600_window`** (`REACTIVE`, priority `22`) → `titration_action_triggered = proactive_upward_titration_within_30d_window`
+- **`proactive_titration_lower_mortality_cv_outcomes`** (`INFERENCE`, priority `20`) → `monitoring_response = proactive_titration_associated_lower_mortality_cv_events`
   - _Section:_ Key References
   > "Evaluating medication titration patterns in response to first PTH 300–600 pg/ml, the investigators determined that patients who had more proactive treatment (e.g., upward titration of CKD-MBD medications) within 30 days of first PTH 300–600 pg/ml had lower rates of mortality and cardiovascular disease over 2 years."
-- **`normative_lower_pth_target_clinical_trial_needed`** (`NORMATIVE`, priority `15`) → `titration_action_triggered = lower_pth_target_approach_indicated`
+- **`rl_rewards_aligned_with_clinical_guidelines`** (`NORMATIVE`, priority `17`) → `titration_trigger = rl_policy_guideline_aligned_targets_indicated`
   - _Section:_ Key References
-  > "This is an observational study but suggests the need for a clinical trial of lower PTH treatment targets in CKD-MBD."
-- **`fallthrough_no_trajectory_classifiable_insufficient_data`** (`INFERENCE`, priority `10`) → `monitoring_response_status = insufficient_longitudinal_data_for_trajectory`
-  - _Section:_ Key References
-  > "Among a cohort of 269 patients with secondary hyperparathyroidism on dialysis, investigators defined trajectories of CKD-MBD laboratories over approximately 2 years, including calcium, phosphorus and PTH."
-- **`inference_severely_elevated_pth_shpt_definition`** (`INFERENCE`, priority `20`) → `ckd_mbd_phenotype = severely_elevated_pth_shpt` — **✓ Approved (1):** YPipe Auto-Review
+  > "They then used Reinforcement Learning (RL) with rewards aligned with clinical practice guidelines. Using synthetic subjects, the authors demonstrated how RL can create policy recommendations for CKD-MBD care that are distinct from an a priori rules-based approach."
+- **`shpt_severe_pth_threshold_definition`** (`AXIOM`, priority `28`) → `hyperparathyroidism_assessment = severely_elevated_pth_shpt_confirmed`
   - _Section:_ Extracted Figure & Algorithm Captions
   > "treatment is focused on correction of secondary hyperparathyroidism, a common component of CKD-MBD in which parathyroid hormone (PTH) is severely elevated because of the abnormal internal milieu in kidney failure"
-- **`normative_first_line_exclusive_two_class_choice`** (`NORMATIVE`, priority `18`) → `initial_therapy_selected = choose_one_of_two_first_line_classes` — **✓ Approved (1):** YPipe Auto-Review
+- **`two_first_line_classes_decomposition`** (`DECOMPOSITION`, priority `15`) → `first_line_agent_recommendation = choose_vitamin_d_or_calcimimetic_first_line`
   - _Section:_ Extracted Figure & Algorithm Captions
   > "Secondary hyperparathyroidism can be treated with one of two first line classes of medications as depicted in the simplified far left panel."
-- **`constraint_off_target_effects_dose_limiting`** (`CONSTRAINT`, priority `30`) → `clinical_exclusion_alert = off_target_effects_dose_limiting_monitor` — **✓ Approved (1):** YPipe Auto-Review
+- **`off_target_effects_dose_limiting_axiom`** (`AXIOM`, priority `28`) → `combination_therapy_alert = off_target_effects_dose_limiting_co_intervention_needed`
   - _Section:_ Extracted Figure & Algorithm Captions
-  > "These contrasting 'off-target' effects on serum calcium and phos create the major dose-limiting effects of these drugs, but they can be ameliorated by use in combination or with additional co-interventions as we depict in the more complex panel on the right."
-- **`normative_pathway_a_plus_b_outcome`** (`NORMATIVE`, priority `16`) → `combination_regimen_optimized = add_calcimimetic_to_vitd_yields_lowered_pth`
+  > "These contrasting 'off-target' effects on serum calcium and phos create the major dose-limiting effects of these drugs, but they can be ameliorated by use in combination or with additional co-interventions"
+- **`second_timestep_calcimimetic_added_to_vitamin_d_with_or_without_binder`** (`NORMATIVE`, priority `17`) → `combination_therapy_alert = add_calcimimetic_to_vitamin_d_with_or_without_binder`
   - _Section:_ Extracted Figure & Algorithm Captions
   > "a calcimimetic (medication "B") may be added to the active vitamin D sterol-based treatment with or without a phosphate binder"
-- **`normative_pathway_a_plus_b_plus_d_outcome`** (`NORMATIVE`, priority `16`) → `combination_regimen_optimized = add_calcimimetic_and_non_ca_binder_to_vitd`
-  - _Section:_ Extracted Figure & Algorithm Captions
-  > "a non-calcium containing phosphate binder (medication "D") may be added to active vitamin D sterol to control serum phos"
-- **`normative_pathway_b_plus_a_outcome`** (`NORMATIVE`, priority `16`) → `combination_regimen_optimized = add_vitd_sterol_to_calcimimetic_counteract_ca`
+- **`second_timestep_vitamin_d_added_to_calcimimetic_regimen`** (`NORMATIVE`, priority `17`) → `combination_therapy_alert = add_vitamin_d_to_calcimimetic_counteract_ca_phos`
   - _Section:_ Extracted Figure & Algorithm Captions
   > "In a calcimimetic-based treatment regime, active vitamin D sterols may be added to counteract effects on serum calcium and phos."
-- **`normative_hd_time_extension_lowers_phos`** (`NORMATIVE`, priority `15`) → `cointervention_recommendation = consider_extending_hd_treatment_time`
+- **`phosphate_binder_mitigates_off_target_of_either_agent`** (`NORMATIVE`, priority `16`) → `phosphate_binder_recommendation = binder_may_be_added_to_mitigate_off_target_effects`
   - _Section:_ Extracted Figure & Algorithm Captions
-  > "Additional complexity could include changes in dialysate calcium or extension of hemodialysis treatment time, which will lower serum phos."
-- **`proc_vitd_stage1_to_calcimimetic_stage2_workflow`** (`PROCEDURAL`, priority `10`) — **✓ Approved (1):** YPipe Auto-Review
+  > "to mitigate impacts of active vitamin D sterols (medication "A") or calcimimetics (medication "B") on serum calcium or phos, gastrointestinal phosphate binders may be added"
+- **`no_shpt_no_first_line_indicated_fallthrough`** (`INFERENCE`, priority `10`) → `first_line_agent_recommendation = no_first_line_agent_indicated_pth_in_target`
   - _Section:_ Extracted Figure & Algorithm Captions
-  > "Here, in the first time-step, a non-calcium containing phosphate binder (medication "D") may be added to active vitamin D sterol to control serum phos. [...] In the second depicted time-step (after the dashed line), further steps may be taken to normalize serum calcium and phos and improve PTH control. For instance, a calcimimetic (medication "B") may be added to the active vitamin D sterol-based treatment with or without a phosphate binder."
-- **`proc_calcimimetic_stage1_to_vitd_stage2_workflow`** (`PROCEDURAL`, priority `10`) — **✓ Approved (1):** YPipe Auto-Review
+  > "Secondary hyperparathyroidism can be treated with one of two first line classes of medications as depicted in the simplified far left panel."
+- **`proc_fig2_first_line_agent_with_binder_mitigation`** (`PROCEDURAL`, priority `5`)
   - _Section:_ Extracted Figure & Algorithm Captions
-  > "A calcium-containing phosphate binder (medication "C") may be added to a calcimimetic to help normalize serum calcium and further lower phos. [...] In a calcimimetic-based treatment regime, active vitamin D sterols may be added to counteract effects on serum calcium and phos."
-- **`normative_pathway_b_plus_c_stage1_outcome`** (`NORMATIVE`, priority `17`) → `cointervention_recommendation = ca_binder_add_to_calcimimetic_norm_ca` — **✓ Approved (1):** YPipe Auto-Review
-  - _Section:_ Transcribed Flowchart Figures
-  > "From `PTH High`, initiating **`B` + `C`** yields `↓ PTH`, `± Calcium`, `↓↓ Phos`; subsequently adding **`A`** yields `↓↓ PTH`, `↑ Calcium`, `↓ Phos`."
-- **`normative_pathway_bc_plus_a_stage2_outcome`** (`NORMATIVE`, priority `16`) → `combination_regimen_optimized = add_vitd_sterol_to_calcimimetic_ca_binder` — **✓ Approved (1):** YPipe Auto-Review
-  - _Section:_ Transcribed Flowchart Figures
-  > "From `PTH High`, initiating **`B` + `C`** yields `↓ PTH`, `± Calcium`, `↓↓ Phos`; subsequently adding **`A`** yields `↓↓ PTH`, `↑ Calcium`, `↓ Phos`."
-- **`normative_pathway_ad_plus_b_convergence`** (`NORMATIVE`, priority `16`) → `combination_regimen_optimized = add_calcimimetic_to_vitd_non_ca_binder` — **✓ Approved (1):** YPipe Auto-Review
-  - _Section:_ Transcribed Flowchart Figures
-  > "From `PTH High`, initiating **`A` + `D`** yields `↓ PTH`, `↑ Calcium`, `↓ Phos`; subsequently adding **`B`** converges on `↓↓ PTH`, `± Calcium`, `↓ Phos`."
-- **`normative_iron_based_binder_available_option`** (`NORMATIVE`, priority `15`) → `cointervention_recommendation = iron_based_binder_option_available`
-  - _Section:_ Transcribed Flowchart Figures
-  > "| 4 | ~2013 | Between `2010` and `2015`, closer to `2015` | Sucroferric Oxyhydroxide | | 5 | ~2014 | Just before `2015` (immediately following Sucroferric Oxyhydroxide) | Ferric citrate |"
-- **`normative_tenapanor_newest_binder_option`** (`NORMATIVE`, priority `15`) → `cointervention_recommendation = tenapanor_paracellular_transport_inhibitor`
-  - _Section:_ Transcribed Flowchart Figures
-  > "| 7 | ~2023 | Between `2020` and `2025`, slightly past midpoint toward `2025` | Tenapanor |"
-- **`fallthrough_no_pathway_triggered_pth_not_high`** (`INFERENCE`, priority `10`) → `initial_therapy_selected = no_initial_therapy_indicated`
-  - _Section:_ Transcribed Flowchart Figures
-  > "**Starting State:** `PTH High`   - **Branch 1 — Therapy `A`:**     - Outcome: `↓ PTH`, `↑ Calcium`, `↑ Phos`   - **Branch 2 — Therapy `B`:**     - Outcome: `↓ PTH`, `↓ Calcium`, `↓ Phos`"
+  > "Secondary hyperparathyroidism can be treated with one of two first line classes of medications as depicted in the simplified far left panel. Active vitamin D sterols, depicted here as medication "A", can lower PTH while also raising serum calcium and phosphorus (phos) primarily by increasing gastrointestinal absorption. Alternatively, secondary hyperparathyroidism can be treated with calcimimetics, which are agonists of the calcium-sensing receptor present on the parathyroid gland and other organs. Calcimimetics are pictured as medication "B" and can lower PTH while tending to decrease serum calcium and phos. These contrasting 'off-target' effects on serum calcium and phos create the major dose-limiting effects of these drugs, but they can be ameliorated by use in combination or with additional co-interventions as we depict in the more complex panel on the right. For instance, to mitigate impacts of active vitamin D sterols (medication "A") or calcimimetics (medication "B") on serum calcium or phos, gastrointestinal phosphate binders may be added. Here, in the first time-step, a non-calcium containing phosphate binder (medication "D") may be added to active vitamin D sterol to control serum phos. A calcium-containing phosphate binder (medication "C") may be added to a calcimimetic to help normalize serum calcium and further lower phos."
+- **`proc_fig2_second_timestep_combination_optimization`** (`PROCEDURAL`, priority `14`)
+  - _Section:_ Extracted Figure & Algorithm Captions
+  > "In the second depicted time-step (after the dashed line), further steps may be taken to normalize serum calcium and phos and improve PTH control. For instance, a calcimimetic (medication "B") may be added to the active vitamin D sterol-based treatment with or without a phosphate binder. In a calcimimetic-based treatment regime, active vitamin D sterols may be added to counteract effects on serum calcium and phos. These are examples depicting the dynamic, iterative treatment adjustment that is common in hemodialysis to maintain control of CKD-MBD. Additional complexity could include changes in dialysate calcium or extension of hemodialysis treatment time, which will lower serum phos."
 
 ## Composite Entity Decompositions
 
-- **Stage 1 Monotherapy: Active Vitamin D Sterols (A) Alone (active_vitamin_d_sterols)** (`1 regimen`)
-  - **Active Vitamin D Sterols (Therapy A)** (`active_vitamin_d_sterols`): 1 agent
-- **Stage 1 Combination: Active Vitamin D Sterols (A) + Non-Calcium Phosphate Binder (D) (active_vitamin_d_sterols_plus_non_calcium_binder)** (`1 regimen`)
-  - **Active Vitamin D Sterols (Therapy A)** (`active_vitamin_d_sterols`): 1 agent
-  - **Non-Calcium Phosphate Binder (Therapy D)** (`non_calcium_phosphate_binder`): 1 agent
-- **Stage 1 Monotherapy: Calcimimetics (B) Alone (calcimimetics)** (`1 regimen`)
-  - **Calcimimetics (Therapy B)** (`calcimimetics`): 1 agent
-- **Stage 1 Combination: Calcimimetics (B) + Calcium-Containing Phosphate Binder (C) (calcimimetics_plus_calcium_binder)** (`1 regimen`)
-  - **Calcimimetics (Therapy B)** (`calcimimetics`): 1 agent
-  - **Calcium-Containing Phosphate Binder (Therapy C)** (`calcium_containing_phosphate_binder`): 1 agent
-- **Sequential Pathway: Stage 1 Active Vitamin D Sterols (A) → Stage 2 Add Calcimimetics (B) (sequential_a_to_ab)** (`1 regimen`)
-  - **Active Vitamin D Sterols (Therapy A) — Stage 1** (`active_vitamin_d_sterols`): 1 agent
-  - **Calcimimetics (Therapy B) — Stage 2 Addition** (`calcimimetics`): 1 agent
-- **Sequential Pathway: Stage 1 Active Vitamin D Sterols (A) + Non-Calcium Binder (D) → Stage 2 Add Calcimimetics (B) (sequential_ad_to_abd)** (`1 regimen`)
-  - **Active Vitamin D Sterols (Therapy A) — Stage 1** (`active_vitamin_d_sterols`): 1 agent
-  - **Non-Calcium Phosphate Binder (Therapy D) — Stage 1** (`non_calcium_phosphate_binder`): 1 agent
-  - **Calcimimetics (Therapy B) — Stage 2 Addition** (`calcimimetics`): 1 agent
-- **Sequential Pathway: Stage 1 Calcimimetics (B) → Stage 2 Add Active Vitamin D Sterols (A) (sequential_b_to_ab)** (`1 regimen`)
-  - **Calcimimetics (Therapy B) — Stage 1** (`calcimimetics`): 1 agent
-  - **Active Vitamin D Sterols (Therapy A) — Stage 2 Addition** (`active_vitamin_d_sterols`): 1 agent
-- **Sequential Pathway: Stage 1 Calcimimetics (B) + Calcium Binder (C) → Stage 2 Add Active Vitamin D Sterols (A) (sequential_bc_to_abc)** (`1 regimen`)
-  - **Calcimimetics (Therapy B) — Stage 1** (`calcimimetics`): 1 agent
-  - **Calcium-Containing Phosphate Binder (Therapy C) — Stage 1** (`calcium_containing_phosphate_binder`): 1 agent
-  - **Active Vitamin D Sterols (Therapy A) — Stage 2 Addition** (`active_vitamin_d_sterols`): 1 agent
+- **Active Vitamin D Sterol + Non-Calcium Phosphate Binder (co_intervention_strategy)** (`1 regimen`)
+  - **Active Vitamin D Sterol (medication A)** (`active_vitamin_d_sterols`): 1 agent
+  - **Non-Calcium Phosphate Binder (medication D)** (`phosphate_binders`): 1 agent
 
 ## Ontology, Taxonomies & Grounded Concepts
 
 ### Domain Taxonomies (`yp:DomainTaxonomy`)
 
-- **`medical/renal/ckd_mineral_bone_disorder`** (parent: `medical`) · `schema:MedicalEntity` — Sub-specialty addressing mineral and bone disorder complications in chronic kidney disease including hyperparathyroidism, hyperphosphatemia, and hypocalcemia.
-- **`medical/endocrine/hyperparathyroidism`** (parent: `medical`) · `schema:MedicalEntity` — Endocrine sub-specialty focused on parathyroid hormone dysregulation including secondary hyperparathyroidism in CKD.
-- **`medical/pharmacy_specialty/drug_therapy_optimization`** (parent: `medical`) · `schema:MedicalEntity` — Pharmacy specialty concerned with optimization of pharmacological regimens including dynamic treatment regimes.
-- **`computing/artificial_intelligence/reinforcement_learning`** (parent: `computing`) · `schema:Intangible` — AI sub-field using reward-based learning to optimize sequential decision-making policies in healthcare applications.
+- **`medical/renal/ckd_mineral_bone_disorder`** (parent: `medical`) · `schema:MedicalEntity` — Specialty concerned with diagnosis and management of mineral and bone disorder complications in chronic kidney disease, including hyperparathyroidism, hyperphosphatemia, and hypocalcemia in dialysis patients.
+- **`computing/artificial_intelligence/reinforcement_learning`** (parent: `computing`) · `schema:Intangible` — Subfield of AI using reward-based learning to develop optimal sequential treatment policies in dynamic treatment regimes.
+- **`medical/endocrine/hyperparathyroidism`** (parent: `medical`) · `schema:MedicalEntity` — Specialty focused on disorders of parathyroid hormone secretion, including secondary hyperparathyroidism driven by CKD-MBD pathophysiology.
+- **`medical/pharmacy_specialty/drug_therapy_optimization`** (parent: `medical`) — Pharmacy specialty involving optimization of drug regimens through dynamic treatment regimes, dose titration, and AI-guided precision medicine.
 
-### Grounded Entities (Top 25 of 114)
+### Grounded Entities (Top 25 of 105)
 
 | Entity ID | Label | Broader (`skos:broader`) | Verified External Codes / Links |
 | --- | --- | --- | --- |
-| `ckd_mbd` | Chronic Kidney Disease–Mineral and Bone Disorder | — | `mesh:D012080`, `wd:Q1054718` |
-| `secondary_hyperparathyroidism` | Secondary Hyperparathyroidism | `ckd_mbd` | `mesh:D006962`, `icd10:E21.1`, `wd:Q3622611` |
+| `ckd_mbd` | Chronic Kidney Disease-Mineral and Bone Disorder | `kidney_failure_complications` | `mesh:D012080`, `mesh:D007674`, `wd:Q1054718` |
+| `hyperparathyroidism` | Hyperparathyroidism | `ckd_mbd` | `mesh:D006961`, `wd:Q1344835` |
 | `hyperphosphatemia` | Hyperphosphatemia | `ckd_mbd` | `mesh:D054559`, `wd:Q1641062` |
 | `hypocalcemia` | Hypocalcemia | `ckd_mbd` | `mesh:D006996`, `icd10:E83.5`, `sctid:5291005`, `wd:Q936382` |
-| `active_vitamin_d_sterols` | Active Vitamin D Sterols | — | `mesh:D014807` |
-| `calcimimetics` | Calcimimetics | — | `mesh:D057966`, `wd:Q5018775` |
-| `phosphate_binders` | Gastrointestinal Phosphate Binders | — | — |
-| `dynamic_treatment_regime` | Dynamic Treatment Regime | — | `wd:Q5319031` |
-| `artificial_intelligence_ckd_mbd` | Artificial Intelligence Applied to CKD-MBD | — | `mesh:D001185` |
-| `quantitative_systems_pharmacology_model` | Quantitative Systems Pharmacology Model | — | — |
-| `serum_calcium_entity` | Serum Calcium Biomarker | — | `loinc:17861-6`, `wd:Q21028902` |
-| `serum_phosphorus_entity` | Serum Phosphorus Biomarker | — | — |
-| `pth_level_entity` | Parathyroid Hormone Biomarker | — | `mesh:D010281`, `wd:Q202476` |
-| `dynamic_treatment_regime_approach` | Dynamic Treatment Regime Approach | `artificial_intelligence_ckd_mbd` | — |
-| `ckd_mbd_management` | CKD-MBD Management | — | — |
+| `active_vitamin_d_sterols` | Active Vitamin D Sterols | `ckd_mbd_treatment_class` | `mesh:D014807`, `mesh:D002117`, `atc:D05AX03`, `wd:Q139195` |
+| `calcimimetics` | Calcimimetics | `ckd_mbd_treatment_class` | `mesh:D057966`, `wd:Q5018775` |
+| `phosphate_binders` | Gastrointestinal Phosphate Binders | `ckd_mbd_treatment_class` | — |
+| `dynamic_treatment_regime` | Dynamic Treatment Regime | `artificial_intelligence_method` | `mesh:D001185`, `wd:Q5319031` |
+| `quantitative_systems_pharmacology_model` | Quantitative Systems Pharmacology Model for CKD-MBD | `computational_model` | — |
+| `dynamic_systems_model` | Dynamic Systems Model | `computational_model` | — |
+| `artificial_intelligence` | Artificial Intelligence | — | `mesh:D001185`, `wd:Q11660` |
+| `clinical_validation_gap` | Clinical Validation Gap | — | — |
+| `secondary_hyperparathyroidism` | Secondary Hyperparathyroidism | `ckd_mbd` | `mesh:D006648`, `mesh:D006962`, `icd10:E21.1`, `wd:Q3622611` |
+| `high_turnover_bone_disease` | High Turnover Bone Disease | `ckd_mbd` | — |
+| `osteitis_fibrosis_cystica` | Osteitis Fibrosa Cystica | `high_turnover_bone_disease` | `mesh:D010002`, `icd10:E21.0`, `wd:Q799615` |
 | `renal_osteodystrophy` | Renal Osteodystrophy | — | `wd:Q822598` |
-| `high_turnover_bone_disease` | High Turnover Bone Disease | — | — |
-| `osteitis_fibrosis_cystica` | Osteitis Fibrosa Cystica | — | `mesh:D010002`, `icd10:E21.0`, `wd:Q799615` |
-| `vascular_calcification` | Vascular Calcification | — | `mesh:D061205`, `wd:Q54911504` |
+| `cardiovascular_calcification` | Cardiovascular Calcification | `ckd_mbd` | `wd:Q141816099` |
 | `parathyroid_hormone` | Parathyroid Hormone | — | `mesh:D010281`, `wd:Q202476` |
-| `fibroblast_growth_factor_23` | Fibroblast Growth Factor 23 | — | `wd:Q14897899` |
-| `serum_calcium_concept` | Serum Calcium | — | `loinc:17861-6`, `wd:Q21028902` |
-| `serum_phosphorus_concept` | Serum Phosphorus | — | `wd:Q674` |
-| `four_dimensional_ckd_mbd_management` | Four-Dimensional (4D) CKD-MBD Management Framework | — | — |
+| `fgf23` | Fibroblast Growth Factor 23 | — | `wd:Q14897899` |
+| `four_dimensional_ckd_mbd_framework` | Four-Dimensional (4D) CKD-MBD Management Framework | — | — |
 | `mineral_homeostasis` | Mineral Homeostasis | — | — |
+| `counter_regulatory_hormonal_response` | Counter-Regulatory Hormonal Response | — | — |
+| `kidney_failure` | Kidney Failure | — | `mesh:D051436`, `mesh:D007674`, `wd:Q1054718` |
+| `calcitriol` | Calcitriol | `active_vitamin_d_sterols` | `mesh:D002117`, `atc:D05AX03`, `wd:Q139195` |
+| `vitamin_d_analogs` | Vitamin D Analogs | `active_vitamin_d_sterols` | — |
 
 ## Module Files
 
@@ -451,7 +392,7 @@ A 50-year-old male on hemodialysis has normal laboratory values: serum calcium 9
 - **Legal & Provenance Files:** [Module `./LICENSE`](./LICENSE) · [Module `./NOTICE`](./NOTICE) · [Module `./ckd-mbd-dynamic-treatment-regime-34cd9b72fe.provenance.ypipe`](./ckd-mbd-dynamic-treatment-regime-34cd9b72fe.provenance.ypipe)
 - **No Endorsement:** Attribution is provided solely to credit the original source(s). No endorsement of [YPipe](https://ypipe.com) or this derived KnowledgeModule by the original authors, medical societies, standards bodies, or publishers is implied.
 - **Domain Disclaimer:** USE AT YOUR OWN RISK — NOT MEDICAL ADVICE: Automated neuro-symbolic clinical symbolization provided "AS IS" without warranty of any kind; may contain extraction, formula, or threshold errors. Never use for patient diagnosis or treatment without independent verification against the primary clinical guideline by a qualified, licensed clinician.
-- **Governance & Review Status:** `auto_reviewed`
+- **Governance & Review Status:** `draft`
 - **Automated Extraction Provenance:** YPipe KnowledgeModule Extractor `v2.0.0` — model `qwen4-35b-a3b` (provider: `alibaba-cloud`)
 
 ### Acquisition Sources
@@ -459,26 +400,25 @@ A 50-year-old male on hemodialysis has normal laboratory values: serum calcium 9
 - **NCBI PubMed E-utilities** (`bibliographic_metadata_and_abstract`): https://pubmed.ncbi.nlm.nih.gov/40131582/
 - **NCBI PubMed Central (JATS XML)** (`full_text_jats`): https://pmc.ncbi.nlm.nih.gov/articles/PMC11937116/
 - **OpenAlex Works API** (`citation_and_license_enrichment`): https://openalex.org/W4408884744
-- **Open-Access Repository PDF** (`full_text_pdf`): https://link.springer.com/content/pdf/10.1007/s11914-025-00911-8.pdf
 
 ## Frequently Asked Questions
 
-### What is the recommended monitoring frequency for calcium, phosphorus, and PTH in hemodialysis patients with CKD-MBD?
+### What laboratory monitoring frequency is recommended for CKD-MBD parameters in hemodialysis patients?
 
-In most current hemodialysis practices, calcium and phosphorus are measured monthly and parathyroid hormone (PTH) is measured quarterly, often with more frequent measurements needed if medication changes are made.
+In most current hemodialysis practices, calcium and phosphorus are measured monthly and PTH is measured quarterly, with more frequent measurements after medication changes. Agents act within days to weeks, requiring iterative titration.
 
-### How do active vitamin D sterols and calcimimetics differ in their effects on PTH, calcium, and phosphorus?
+### Which CKD-MBD medication classes are used by approximately 80% of hemodialysis patients?
 
-Active vitamin D sterols lower PTH while raising serum calcium and phosphorus primarily by increasing gastrointestinal absorption. Calcimimetics lower PTH while tending to decrease serum calcium and phosphorus by altering calcium-sensing receptor sensitivity on the parathyroid gland.
+Approximately 80% of hemodialysis patients use active vitamin D sterols, ~30% use calcimimetics, and >80% use gastrointestinal phosphate binders in the US.
 
-### What percentage of hemodialysis patients in the US use each major class of CKD-MBD medications?
+### How do calcimimetics and active vitamin D sterols differ in their effects on calcium and phosphorus?
 
-Approximately 80% of patients with kidney failure on hemodialysis use active vitamin D sterols, approximately 30% use calcimimetics, and greater than 80% use gastrointestinal phosphate binders.
+Active vitamin D sterols lower PTH while raising calcium and phosphorus; calcimimetics lower PTH while tending to decrease calcium and phosphorus. These contrasting off-target effects create dose-limiting concerns that may require combination therapy or phosphate binders.
 
-### What did the observational trial emulation by Platt et al. find about proactive PTH titration in CKD-MBD patients?
+### What did the Gaweda et al. reinforcement learning simulation demonstrate about CKD-MBD treatment optimization?
 
-An observational trial emulation found that patients whose clinicians were more proactive in titrating CKD-MBD medications upward within 30 days of first PTH between 300-600 pg/mL had improved cardiovascular and mortality outcomes over 2 years compared to patients whose clinicians did not titrate in this interval.
+Gaweda et al. demonstrated that a reinforcement learning agent trained on a QSP model achieved and maintained desired biochemical states quicker and more accurately than behavioral cloning, and suggested shifting toward more active vitamin D sterol use could improve outcomes.
 
 ## Index Terms & Topics
 
-`neuro-symbolic AI` · `neurosymbolic AI` · `YPipe` · `ypipe.com` · `Sovereign AI Platform` · `YPipe Manifold Engine` · `local-first AI` · `on-premise AI` · `deterministic AI rules` · `verifiable AI` · `knowledge graph reasoning` · `Chronic Kidney Disease-Mineral and Bone Disorder Management in 4D: The Case for Dynamic Treatment Regime Methods to Optimize Care` · `medical/renal/ckd mineral bone disorder` · `research article` · `PMID 40131582` · `10.1007/s11914-025-00911-8` · `CKD-MBD` · `dynamic treatment regime` · `hyperparathyroidism` · `calcimimetic` · `active vitamin D sterol` · `phosphate binder` · `reinforcement learning` · `quantitative systems pharmacology` · `hemodialysis` · `parathyroid hormone` · `hyperphosphatemia` · `hypocalcemia` · `serum calcium` · `serum phosphorus` · `pth level` · `dialysis modality` · `fgf23 level` · `current medications` · `ckd mbd phenotype` · `initial therapy selected` · `cointervention recommendation` · `combination regimen optimized`
+`neuro-symbolic AI` · `neurosymbolic AI` · `YPipe` · `ypipe.com` · `Sovereign AI Platform` · `YPipe Manifold Engine` · `local-first AI` · `on-premise AI` · `deterministic AI rules` · `verifiable AI` · `knowledge graph reasoning` · `Chronic Kidney Disease-Mineral and Bone Disorder Management in 4D: The Case for Dynamic Treatment Regime Methods to Optimize Care` · `medical/renal/ckd mineral bone disorder` · `research article` · `PMID 40131582` · `10.1007/s11914-025-00911-8` · `CKD-MBD` · `dynamic treatment regime` · `secondary hyperparathyroidism` · `calcimimetic` · `active vitamin D sterol` · `phosphate binder` · `reinforcement learning` · `quantitative systems pharmacology` · `hemodialysis` · `PTH` · `serum phosphorus` · `serum calcium` · `pth level` · `fgf23 level` · `dialysis modality` · `dialysate calcium` · `phenotype classification` · `hyperparathyroidism assessment` · `therapy recommendation status` · `monitoring response`
