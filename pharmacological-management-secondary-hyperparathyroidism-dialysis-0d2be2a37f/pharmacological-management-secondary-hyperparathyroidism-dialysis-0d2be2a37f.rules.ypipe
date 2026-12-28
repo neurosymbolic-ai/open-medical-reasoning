@@ -17,7 +17,6 @@
 apiVersion: "ypipe.com/v2"
 kind: "KnowledgeModuleRules"
 module: "pharmacological-management-secondary-hyperparathyroidism-dialysis-0d2be2a37f"
-knowledgeModuleId: "fe8c5ae7-40f4-39e4-85f4-d00edd646e55"
 rules:
 - id: "severely_elevated_pth_gcc_hemodialysis"
   modality: "INFERENCE"
@@ -47,7 +46,7 @@ rules:
     all:
     - param: "pth_level"
       op: "lt"
-      value: 120
+      expr: "assay_upper_limit_normal * 2"
   then:
     subject: "patient"
     predicate: "clinical_exclusion_alert"
@@ -66,7 +65,7 @@ rules:
     all:
     - param: "pth_level"
       op: "lt"
-      value: 120
+      expr: "assay_upper_limit_normal * 2"
   then:
     subject: "patient"
     predicate: "diagnostic_verdict"
@@ -146,6 +145,9 @@ rules:
     - param: "current_vitamin_d_agent"
       op: "eq"
       value: "none"
+    - param: "pth_level"
+      op: "gt"
+      expr: "assay_upper_limit_normal * 9"
   then:
     subject: "patient"
     predicate: "severity_classification"
@@ -165,7 +167,7 @@ rules:
     any:
     - param: "pth_level"
       op: "lt"
-      value: 120
+      expr: "assay_upper_limit_normal * 2"
     - param: "pth_level"
       op: "gt"
       value: 700
@@ -185,10 +187,11 @@ rules:
   priority: 22
   intent: "select_phosphate_binder_therapy"
   when:
-    all:
+    any:
     - param: "binder_adherence_score"
-      op: "lt"
-      value: 80.0
+      inRange: "nonadherent"
+    - param: "binder_adherence_score"
+      inRange: "partially_adherent"
   then:
     subject: "patient"
     predicate: "adherence_intervention_recommendation"
@@ -262,7 +265,7 @@ rules:
       value: "adynamic_bone_disease"
     - param: "pth_level"
       op: "lt"
-      value: 120
+      expr: "assay_upper_limit_normal * 2"
   then:
     subject: "patient"
     predicate: "therapy_recommendation"
@@ -360,8 +363,10 @@ rules:
   when:
     all:
     - param: "fgf23_level"
-      op: "gt"
-      value: 85.0
+      inRange: "elevated"
+    - param: "dialysis_modality"
+      op: "ne"
+      value: "not_applicable"
   then:
     subject: "patient"
     predicate: "severity_classification"
@@ -1663,6 +1668,9 @@ rules:
     - param: "biochemical_response_inadequate"
       op: "eq"
       value: false
+    - param: "current_pharmacotherapy_class"
+      op: "ne"
+      value: "none"
     none:
     - param: "bone_biopsy_result"
       op: "eq"
@@ -1773,6 +1781,9 @@ rules:
   intent: "optimize_combination_therapy"
   when:
     all:
+    - param: "current_pharmacotherapy_class"
+      op: "contains"
+      value: "calcimimetic"
     - param: "biochemical_response_inadequate"
       op: "eq"
       value: false
@@ -1842,10 +1853,11 @@ rules:
   priority: 18
   intent: "select_phosphate_binder_therapy"
   when:
-    all:
+    any:
     - param: "binder_adherence_score"
-      op: "lt"
-      value: 80.0
+      inRange: "nonadherent"
+    - param: "binder_adherence_score"
+      inRange: "partially_adherent"
   then:
     subject: "patient"
     predicate: "adherence_intervention_recommendation"
