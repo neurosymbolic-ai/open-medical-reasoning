@@ -16,15 +16,15 @@ This repository directory contains the machine-verifiable **neuro-symbolic AI** 
 > [!NOTE]
 > **AI-Generated Content Notice:** All KnowledgeModules, symbolic rules, formulas, ontology triples, summaries, and documentation in this repository are **AI-generated** via automated symbolization of published medical studies and clinical guidelines. Always verify outputs against the authoritative primary publication.
 
-**KnowledgeModuleID:** `52ccf475-0119-36c1-8508-6ca2efb4a32e` · **Slug:** `ga68-trivehexin-avb6-pet-imaging-53d36c8983` · **Domain:** `medical/radiography/nuclear_medicine/molecular_imaging` · **Document Type:** `research_article` · **PMID:** [40361431](https://pubmed.ncbi.nlm.nih.gov/40361431/) · **DOI:** [10.3390/cancers17091504](https://doi.org/10.3390/cancers17091504) · **License:** `CC-BY-4.0` · **Status:** `active` · **Review:** `auto_reviewed` · **Extracted:** `2026-12-23T20:47:51.014386004Z` (v2.0.0)
+**KnowledgeModuleID:** `52ccf475-0119-36c1-8508-6ca2efb4a32e` · **Slug:** `ga68-trivehexin-avb6-pet-imaging-53d36c8983` · **Domain:** `medical/radiography/nuclear_medicine/pet_imaging` · **Document Type:** `research_article` · **PMID:** [40361431](https://pubmed.ncbi.nlm.nih.gov/40361431/) · **DOI:** [10.3390/cancers17091504](https://doi.org/10.3390/cancers17091504) · **License:** `CC-BY-4.0` · **Status:** `active` · **Review:** `auto_reviewed` · **Extracted:** `2026-12-24T21:11:12.159237208Z` (v2.0.0)
 
-- **Domains:** `medical/radiography/nuclear_medicine/molecular_imaging` · `medical/oncologic/pancreatic_cancer` · `medical/oncologic/head_neck_cancer` · `medical/endocrine/hyperparathyroidism`
-- **Domain Classifications:** **schemaOrg:** `https://schema.org/Radiography`, `https://schema.org/Oncologic`, `https://schema.org/Endocrine`
-- **Keywords:** `68Ga-Trivehexin` · `αvβ6-integrin` · `PET/CT` · `PDAC` · `HNSCC` · `idiopathic pulmonary fibrosis` · `primary hyperparathyroidism` · `SUVmax` · `radiochemical purity` · `differential diagnosis` · `molecular imaging` · `TRAP chelator`
+- **Domains:** `medical/radiography/nuclear_medicine/pet_imaging` · `medical/oncologic/pancreatic_cancer` · `medical/oncologic/head_neck_cancer` · `medical/radiography/molecular_imaging`
+- **Domain Classifications:** **schemaOrg:** `https://schema.org/Radiography`, `https://schema.org/Oncologic`
+- **Keywords:** `68Ga-Trivehexin` · `αvβ6-integrin` · `PET/CT` · `PDAC` · `HNSCC` · `idiopathic pulmonary fibrosis` · `primary hyperparathyroidism` · `SUVmax` · `radiochemical purity` · `molecular imaging` · `TRAP chelator` · `differential diagnosis`
 
-> Review of 68Ga-Trivehexin PET/CT for avb6-integrin imaging in PDAC, HNSCC, IPF, and PHP; covers radiochemistry, dosimetry, optimal timing at 60 min p.i., and sensitivity/specificity data.
+> Review of 68Ga-Trivehexin PET/CT for αvβ6-integrin imaging: optimal scan ≥60 min p.i., RCP >95%, sensitivity 92.5%/specificity 100% in HNC/PDAC, 18-fold affinity gain over monomers, and applications in IPF and PHP.
 
-Review of [68Ga]Ga-Trivehexin PET/CT for αvβ6-integrin imaging in epithelial cancers (PDAC, HNSCC) and non-oncological conditions (IPF, primary hyperparathyroidism). Covers radiochemical optimization yielding 18-fold binding improvement over monomeric tracers, optimal scan timing at ≥60 min post-injection, dosimetry (effective dose 1.67–3.36 × 10⁻² mSv/MBq), sensitivity/specificity of 92.5%/100% in HNC/PDAC, and superior differential diagnosis versus [18F]FDG PET/CT for distinguishing malignant from inflammatory lesions.
+Review of [68Ga]Ga-Trivehexin PET/CT as a target-specific radiotracer for αvβ6-integrin imaging in epithelial cancers (PDAC, HNSCC) and non-oncological conditions (IPF, primary hyperparathyroidism). Key diagnostic thresholds include optimal scan timing at ≥60 min post-injection, radiochemical purity >95%, sensitivity 92.5% and specificity 100% in HNC/PDAC cohorts, and an 18-fold binding affinity improvement over monomeric tracers. Differential diagnosis advantage over [18F]FDG PET/CT lies in ruling out inflammatory mimics and detecting αvβ6-positive lesions that are FDG-negative.
 
 ## Run & Reproduce Locally
 
@@ -37,11 +37,11 @@ This neuro-symbolic AI study and its underlying knowledge module are indexed on 
 
 ### Verification Summary
 
-- **Verification Gate:** **VERIFIED** (`34/34` simulation tests passed · `1430` ontology triples · `42` symbolic rules)
+- **Verification Gate:** **VERIFIED** (`35/35` simulation tests passed · `1337` ontology triples · `82` symbolic rules)
 
 ## Neuro-Symbolic AI Execution in YPipe
 
-[68Ga]Ga-Trivehexin is a trimeric αvβ6-integrin-targeted PET probe with 18-fold enhanced binding affinity, >95% radiochemical purity, and favorable pharmacokinetics enabling high-contrast imaging of epithelial cancers. Clinical data across 124 patients demonstrate 92.5% sensitivity and 100% specificity in HNC/PDAC, superior differential diagnosis versus [18F]FDG, and promising results in IPF and primary hyperparathyroidism with a 94.1% parathyroid adenoma detection rate.
+[68Ga]Ga-Trivehexin is a trimeric αvβ6-integrin-targeted PET probe with 18-fold enhanced binding affinity, optimized pharmacokinetics (logD7.4 = −2.1), and radiochemical purity >95%. Clinical evidence across 124 patients demonstrates high sensitivity (92.5%) and specificity (100%) in HNC and PDAC, superior differential diagnosis versus [18F]FDG PET/CT, and emerging utility in IPF and primary hyperparathyroidism. Optimal imaging timing is ≥60 min post-injection to minimize non-specific gastric and intestinal uptake.
 
 Unlike prompt-only RAG pipelines that approximate numeric cutoffs and multi-condition exclusions with token probabilities, **[YPipe](https://ypipe.com)** (*The Sovereign AI Platform*) executes this KnowledgeModule neuro-symbolically:
 
@@ -64,247 +64,384 @@ Download **[YPipe Free (macOS, Windows, Linux)](https://ypipe.com/download)** or
 
 Use these example prompts in **[YPipe](https://ypipe.com)** (`YAgent` or `SmartPipes`) with `ga68-trivehexin-avb6-pet-imaging-53d36c8983.knowledgemodule.ypipe` loaded to test deterministic rule firing and verbatim source citations:
 
-### 1. Assess Avb6 Tumor Avidity
+### 1. Assess Trivehexin Pet Candidate
 
 ```text
-Evaluate patient with tumor histology pdac, tumor differentiation grade moderately differentiated, prior fdg result negative, suvmax primary tumor 14.2 SUV, liver metastases present present, ihc avb6 expression high expression, anatomic site pancreas, trivehexin lesion avidity intense focal uptake.
+A 62-year-old male with biopsy-confirmed pancreatic ductal adenocarcinoma (PDAC), moderately differentiated on histology, presents for staging. His prior [18F]FDG PET/CT was negative. The radiopharmacy reports that the [68Ga]Ga-Trivehexin preparation achieved a radiochemical purity of 97% after C8 cartridge purification. αvβ6-integrin IHC on the biopsy specimen is positive. He is scheduled for a Trivehexin PET/CT scan at 65 minutes post-injection with 148 MBq injected activity.
 ```
 
-### 2. Stage Metastatic Burden
+### 2. Interpret Trivehexin Scan
 
 ```text
-A 62-year-old male with biopsy-confirmed moderately differentiated pancreatic ductal adenocarcinoma (PDAC) underwent 68Ga-Trivehexin PET/CT at 65 minutes post-injection of 139 MBq. The primary tumor in the pancreatic head showed an SUVmax of 12.6. Whole-body imaging identified lymph node metastases, hepatic metastases, and peritoneal deposits consistent with the multi-site staging pattern reported in the Rehm et al. cohort. Prior 18F-FDG PET/CT was negative. No poorly differentiated histology was identified on biopsy.
+Evaluate patient with tumor histology pdac, suspected disease indication pdac staging, avb6 ihc status positive, tumor differentiation grade moderately differentiated, scan time post injection 65 minutes, injected activity mbq 148 MBq, suvmax value 14.2, anatomical site pancreas, primary tumor site pancreas, biopsy confirmation available present, target to background ratio trivehexin 8.7, radiochemical purity pct 97 %.
 ```
 
-### 3. Resolve Fdg Equivocal Finding
+### 3. Differentiate Inflammatory Vs Oncological
 
 ```text
-Evaluate patient with tumor histology hnscc, prior fdg interpretation indeterminate on fdg, trivehexin lesion avidity no specific uptake, anatomic site head neck, tumor differentiation grade moderately differentiated.
+A 58-year-old male with known head and neck squamous cell carcinoma (HNSCC) of the oropharynx, status post chemoradiation 8 months ago, presents with a new FDG-avid cervical lymph node on surveillance [18F]FDG PET/CT raising suspicion for locoregional recurrence. Clinical examination suggests possible post-treatment inflammatory changes near the tracheostomy site. [68Ga]Ga-Trivehexin PET/CT is performed at 65 minutes post-injection of 160 MBq. The suspicious cervical node shows SUVmax of 1.4 (background level). Biopsy confirmation is available and histological_confirmation_status is pending. There is clinical suspicion of concurrent inflammation.
 ```
 
-### 4. Detect Parathyroid Adenoma
+### 4. Stage Metastatic Burden
 
 ```text
-A 58-year-old woman with biochemically confirmed primary hyperparathyroidism (elevated PTH, hypercalcemia) underwent 99mTc-MIBI SPECT/CT which was negative for parathyroid adenoma localization. She subsequently received 185 MBq of 68Ga-Trivehexin IV and underwent PET/CT at 60 minutes post-injection. The scan demonstrated focal radiotracer uptake in the right inferior parathyroid gland consistent with adenoma. This mirrors the Kuyumcu et al. cohort where Trivehexin identified 7 additional parathyroid lesions compared to MIBI SPECT/CT in PHP patients.
+Evaluate patient with tumor histology ovarian carcinoma, primary tumor site ovary, scan time post injection 65 minutes, injected activity mbq 150 MBq, tumor differentiation grade moderately differentiated, peritoneal metastases present present, lymph node metastases count 4.
 ```
 
 ## Diagnoses & Clinical Classifications
 
 | Condition / Classification | Role | Criteria & Threshold Summary | Key Parameters | Verified Codes |
 | --- | --- | --- | --- | --- |
-| **Pancreatic Ductal Adenocarcinoma** (`pdac`) | `primary` | Epithelial pancreatic malignancy with αvβ6-integrin overexpression; primary indication for 68Ga-Trivehexin PET/CT among oncological patients. | `tumor_histology`, `suvmax_primary_tumor`, `liver_metastases_present`, `anatomic_site` | — |
-| **Head and Neck Cancer / Head and Neck Squamous Cell Carcinoma** (`hnc_hnscc`) | `primary` | Epithelial head and neck malignancy expressing αvβ6-integrin; 68Ga-Trivehexin PET/CT offers improved differential diagnosis vs FDG for inflammatory vs oncologic findings. | `tumor_histology`, `trivehexin_lesion_avidity` | — |
-| **Idiopathic Pulmonary Fibrosis** (`idiopathic_pulmonary_fibrosis`) | `primary` | Progressive fibrotic lung disease with excessive ECM deposition; associated with diffuse intense 68Ga-Trivehexin uptake reflecting αvβ6-integrin overexpression via TGF-β pathway. | `confirmed_ipf_diagnosis`, `pulmonary_uptake_pattern` | — |
-| **Primary Hyperparathyroidism** (`primary_hyperparathyroidism`) | `primary` | Endocrine condition characterized by parathyroid adenoma(s); 68Ga-Trivehexin PET/CT detected more adenomas than 99mTc-MIBI SPECT/CT and 18F-choline PET/CT in preliminary reports. | `confirmed_php`, `prior_mibi_result`, `prior_choline_pet_result`, `trivehexin_lesion_avidity` | — |
-| **Head and Neck Squamous Cell Carcinoma** (`hnscc`) | `primary` | Histologically confirmed head and neck squamous cell carcinoma; 68Ga-Trivehexin PET/CT shows intense uptake in most cases except tracheal carcinoma. Advantage over FDG in differentiating oncological from inflammatory findings in lymph nodes. | `tumor_histology`, `anatomic_site`, `prior_fdg_result`, `prior_fdg_interpretation` | — |
-| **Primary Hyperparathyroidism** (`php`) | `primary` | Biochemically confirmed primary hyperparathyroidism (elevated PTH with hypercalcemia); 68Ga-Trivehexin PET/CT detection rate 94.1% (11/13 patients), identifying 16 parathyroid adenomas total, 7 more than 99mTc-MIBI SPECT/CT. Positive in 2/3 patients negative on 18F-fluorocholine PET/CT. | `confirmed_php`, `prior_mibi_result`, `prior_choline_pet_result`, `anatomic_site` | — |
-| **Idiopathic Pulmonary Fibrosis** (`ipf`) | `primary` | Confirmed diagnosis of IPF characterized by progressive ECM deposition in lungs; associated with diffuse intense 68Ga-Trivehexin uptake on PET/CT, enabling visualization of fibrosis extent and potential monitoring of antifibrotic therapy response. | `confirmed_ipf_diagnosis`, `pulmonary_uptake_pattern` | — |
-| **Poorly Differentiated PDAC with Potential False-Negative Trivehexin Result** (`poorly_differentiated_pdac_false_negative`) | `differential_exclusion` | Poorly differentiated PDAC demonstrated negative or lower uptake on 68Ga-Trivehexin PET/CT despite confirmed malignancy, likely due to insufficient αvβ6-integrin expression. Two cases in Das et al. showed discordance with histology confirming poor differentiation. | `tumor_histology`, `tumor_differentiation_grade`, `trivehexin_lesion_avidity`, `ihc_avb6_expression` | — |
-| **Non-Epithelial Malignancy Lacking αvβ6-Integrin Expression** (`non_epithelial_no_avb6`) | `differential_exclusion` | Tumors lacking αvβ6-integrin expression (e.g., MDA-MB-231 triple-negative breast cancer xenografts) show no specific 68Ga-Trivehexin uptake, confirmed by both PET imaging and β6-IHC. These represent inappropriate indications for Trivehexin PET/CT. | `tumor_histology`, `ihc_avb6_expression`, `trivehexin_lesion_avidity` | — |
-| **Pancreatic Ductal Adenocarcinoma Staging** (`pdac_staging`) | `primary` | 68Ga-Trivehexin PET/CT identifies primary tumor (40/44 cases), lymph node metastases (21), liver metastases (39), peritoneal metastases (17), and other-site metastases (14) in PDAC patients. Average SUVmax at primary tumor = 12.6 (range 5.1–30.8). | `tumor_histology`, `suvmax_primary_tumor`, `liver_metastases_present`, `anatomic_site` | — |
-| **Head and Neck Squamous Cell Carcinoma Staging** (`hnscc_staging`) | `primary` | 68Ga-Trivehexin PET/CT shows intense uptake in all HNSCC cases except tracheal carcinoma. Demonstrates higher TBR than FDG PET/CT with sensitivity 92.5% and specificity 100%. Can rule out suspected recurrence as inflammatory when Trivehexin-negative. | `tumor_histology`, `trivehexin_lesion_avidity`, `prior_fdg_result`, `anatomic_site` | — |
-| **FDG-Indeterminate Lesion: Inflammatory vs Malignant Resolution** (`fdg_indeterminate_inflammatory_vs_malignant`) | `differential_exclusion` | In two HNSCC patients, suspected recurrence detected at FDG PET/CT was ruled out by negative Trivehexin PET/CT and confirmed as inflammatory changes at biopsy. Many case reports emphasize ability to exclude cancer persistence in FDG-positive inflammatory findings. | `prior_fdg_result`, `prior_fdg_interpretation`, `trivehexin_lesion_avidity`, `tumor_histology` | — |
-| **False-Negative Trivehexin Result in Poorly Differentiated Carcinoma** (`poorly_differentiated_false_negative`) | `complication` | Both PDAC cases negative on Trivehexin PET/CT (one completely negative, one with lower uptake than FDG) had poorly differentiated histology, indicating insufficient αvβ6-integrin expression for tracer binding. | `tumor_differentiation_grade`, `trivehexin_lesion_avidity`, `ihc_avb6_expression` | — |
-| **Brain Metastasis Detection Advantage** (`brain_metastasis_detection`) | `primary` | 68Ga-Trivehexin PET/CT detected brain metastasis in cerebellopontine angle from HNSCC that would be difficult to identify at FDG PET/CT due to high physiological gray matter uptake. Very low background at Trivehexin enables easy detection. | `anatomic_site`, `trivehexin_lesion_avidity`, `tumor_histology` | — |
-| **Idiopathic Pulmonary Fibrosis Assessment** (`ipf_fibrosis_imaging`) | `primary` | IPF is associated with diffuse, intense 68Ga-Trivehexin uptake reflecting excessive uncontrolled ECM deposition in lungs. Potential for monitoring treatment response to nintedanib. | `confirmed_ipf_diagnosis`, `pulmonary_uptake_pattern` | — |
-| **Parathyroid Adenoma Localization in Primary Hyperparathyroidism** (`parathyroid_adenoma_localization`) | `primary` | 68Ga-Trivehexin PET/CT positive in 11/13 PHP patients (94.1% detection rate), detecting 16 parathyroid adenomas — 7 more than 99mTc-MIBI SPECT/CT. Also positive in 2 patients with negative 18F-choline PET/CT. | `confirmed_php`, `prior_mibi_result`, `prior_choline_pet_result`, `anatomic_site` | — |
-| **Parathyroid Adenoma Localization** (`parathyroid_adenoma_detection`) | `subtype` | Focal 68Ga-Trivehexin uptake identifying hyperfunctioning parathyroid tissue; can be detected incidentally or as targeted indication in PHP patients with negative or inconclusive prior MIBI or choline imaging. | `confirmed_php`, `prior_mibi_result`, `prior_choline_pet_result`, `anatomic_site` | — |
-| **Poorly Differentiated Carcinoma — False-Negative Risk** (`poorly_differentiated_carbon_false_negative`) | `complication` | Poorly differentiated PDAC or other carcinomas may lack sufficient αvβ6-integrin expression, leading to negative or low 68Ga-Trivehexin uptake despite confirmed malignancy; histology demonstrating poor differentiation should alert the clinician to potential discordance. | `tumor_differentiation_grade`, `ihc_avb6_expression`, `trivehexin_lesion_avidity` | — |
+| **Pancreatic Ductal Adenocarcinoma** (`pdac`) | `primary` | Epithelial pancreatic malignancy with αvβ6-integrin overexpression; [68Ga]Ga-Trivehexin PET/CT detects primary tumor and metastases (liver, lymph nodes, peritoneum). Highest SUVmax observed at primary pancreatic tumor (average 12.6, range 5.1–30.8). Sensitivity 92.5%, specificity 100% vs biopsy-confirmed lesions. | `tumor_histology`, `suvmax_value`, `primary_tumor_site`, `liver_metastases_count`, `lymph_node_metastases_count`, `peritoneal_metastases_present` | `wd:Q18555956` |
+| **Head and Neck Squamous Cell Carcinoma** (`hnscc`) | `primary` | Epithelial head and neck malignancy with αvβ6-integrin overexpression. [68Ga]Ga-Trivehexin PET/CT shows intense uptake in most cases except tracheal carcinoma. Key advantage over FDG: lower inflammatory uptake surrounding tracheostomy and ability to rule out reactive lymph nodes. | `tumor_histology`, `suvmax_value`, `primary_tumor_site`, `prior_fdg_pet_result`, `clinical_context_inflammation` | `wd:Q1783924` |
+| **Idiopathic Pulmonary Fibrosis** (`idiopathic_pulmonary_fibrosis`) | `primary` | Progressive fibrotic lung disease with excessive uncontrolled ECM deposition. Associated with diffuse, intense [68Ga]Ga-Trivehexin uptake reflecting αvβ6-integrin overexpression linked to TGF-β pathway and ECM remodeling. | `pulmonary_fibrosis_pattern`, `suspected_disease_indication`, `suvmax_value` | `wd:Q2290446` |
+| **Primary Hyperparathyroidism** (`primary_hyperparathyroidism`) | `primary` | Endocrine disorder typically caused by parathyroid adenoma. [68Ga]Ga-Trivehexin PET/CT detected parathyroid adenomas with 94.1% detection rate, identifying 7 more lesions than [99mTc]Tc-MIBI SPECT/CT and positive scans in 2 patients negative at [18F]F-choline PET/CT. | `suspected_disease_indication`, `prior_technetium_mibi_result`, `prior_fluorocholine_pet_result`, `anatomical_site` | `mesh:D049950`, `sctid:36348003`, `wd:Q2919083` |
+| **Poorly Differentiated Pancreatic Ductal Adenocarcinoma** (`poorly_differentiated_pdac`) | `complication` | Subtype of PDAC with low αvβ6-integrin expression leading to false-negative [68Ga]Ga-Trivehexin PET/CT. Two cases in Das et al. showed negative or inferior uptake compared to [18F]FDG PET/CT, with histology confirming poor differentiation. | `tumor_differentiation_grade`, `tumor_histology` | — |
+| **Salivary Duct Carcinoma** (`salivary_duct_carcinoma`) | `subtype` | Rare epithelial malignancy of salivary glands expressing αvβ6-integrin. Detected by [68Ga]Ga-Trivehexin PET/CT with lower inflammatory findings compared to FDG PET/CT. | `tumor_histology`, `suvmax_value` | — |
+| **Non-Small Cell Lung Cancer** (`nsclc`) | `subtype` | Epithelial lung malignancy with αvβ6-integrin expression. [68Ga]Ga-Trivehexin PET/CT detected brain metastases from NSCLC and showed higher uptake than FDG in mucinous lung adenocarcinoma. | `tumor_histology`, `brain_metastasis_present`, `suvmax_value` | — |
+| **Ovarian Carcinoma** (`ovarian_carcinoma`) | `subtype` | Epithelial ovarian malignancy potentially expressing αvβ6-integrin. Case report demonstrated utility of [68Ga]Ga-Trivehexin PET/CT to define disease extension in metastatic ovarian carcinoma. | `tumor_histology`, `primary_tumor_site` | — |
+| **Breast Cancer** (`breast_cancer`) | `subtype` | Epithelial breast malignancy. [68Ga]Ga-Trivehexin PET/CT detected primary breast cancer, internal mammary and axillary lymph node metastases with higher tracer uptake than FDG, and ruled out mediastinal involvement confirmed reactive at cytology. | `tumor_histology`, `primary_tumor_site`, `lymph_node_metastases_count` | — |
+| **Bronchial Mucoepidermoid Carcinoma** (`bronchial_mucoepidermoid_carcinoma`) | `subtype` | Rare bronchial tumor. [68Ga]Ga-Trivehexin PET demonstrated higher target-to-background ratio than FDG PET/CT (10.1 vs 2.5). | `tumor_histology`, `suvmax_value` | — |
+| **Solid Pseudopapillary Neoplasm of the Pancreas** (`sppnp`) | `subtype` | Low-grade pancreatic neoplasm. [68Ga]Ga-Trivehexin PET/CT was negative despite high uptake at FDG and Ga-FAPI PET/CT, suggesting lack of αvβ6-integrin expression in this histotype. | `tumor_histology`, `suvmax_value` | — |
+| **Papillary Thyroid Carcinoma** (`papillary_thyroid_carcinoma`) | `subtype` | Differentiated thyroid carcinoma. [68Ga]Ga-Trivehexin PET/CT was more accurate than FDG PET/CT to define disease extension. | `tumor_histology`, `primary_tumor_site` | — |
+| **Parathyroid Adenoma** (`parathyroid_adenoma`) | `target_state` | Benign parathyroid tumor causing primary hyperparathyroidism. Detected as focal radiotracer uptake on [68Ga]Ga-Trivehexin PET/CT. Detection rate 94.1%, superior to MIBI SPECT/CT and F-choline PET/CT. | `suspected_disease_indication`, `anatomical_site`, `prior_technetium_mibi_result`, `prior_fluorocholine_pet_result`, `suvmax_value` | — |
+| **Uterine Fibroid (Incidental Finding)** (`uterine_fibroid_incidental`) | `complication` | Benign uterine smooth muscle tumor noted as incidental uptake on [68Ga]Ga-Trivehexin PET/CT, indicating integrin expression in fibroid tissue. | `anatomical_site` | — |
+| **Colon Cancer** (`colon_cancer`) | `subtype` | Epithelial colon malignancy. One case of colon cancer infiltrating the pancreatic head was imaged in Das et al. cohort. | `tumor_histology`, `primary_tumor_site` | `wd:Q188874` |
+| **PDAC Primary Lesion Detected on Trivehexin PET/CT** (`pdac_primary_lesion_detected`) | `primary` | Focal [68Ga]Ga-Trivehexin uptake at the pancreatic primary tumor site. In Das et al., 8 of 9 PDAC cases showed focal uptake; in Rehm et al., primary tumor identified in 40/44 cases with average SUVmax = 12.6 (range 5.1–30.8). | `tumor_histology`, `suvmax_value`, `anatomical_site`, `primary_tumor_site` | — |
+| **HNSCC Primary Lesion Detected on Trivehexin PET/CT** (`hnscc_primary_lesion_detected`) | `primary` | Intense [68Ga]Ga-Trivehexin uptake at head and neck primary tumor site. In Das et al., intense uptake seen in all HNSCC cases except one tracheal carcinoma. | `tumor_histology`, `suvmax_value`, `anatomical_site`, `primary_tumor_site` | — |
+| **False-Negative Trivehexin PET/CT in Poorly Differentiated PDAC** (`poorly_differentiated_pdac_false_negative`) | `complication` | Poorly differentiated PDAC exhibits low αvβ6-integrin expression leading to negative or inferior [68Ga]Ga-Trivehexin uptake compared to [18F]FDG PET/CT. Two such cases confirmed by histology in Das et al. | `tumor_differentiation_grade`, `tumor_histology`, `suvmax_value`, `avb6_ihc_status` | — |
+| **Inflammatory Mimic Ruled Out by Trivehexin PET/CT** (`inflammatory_mimic_ruled_out`) | `differential_exclusion` | Suspected recurrence detected at [18F]FDG PET/CT ruled out by negative [68Ga]Ga-Trivehexin PET/CT and later confirmed as inflammatory changes at biopsy. Two HNSCC patients in Das et al. demonstrated this pattern. | `prior_fdg_pet_result`, `suvmax_value`, `histological_confirmation_status`, `clinical_context_inflammation` | — |
+| **Brain Metastasis Detected on Trivehexin PET/CT** (`brain_metastasis_detected`) | `complication` | High [68Ga]Ga-Trivehexin uptake in brain (e.g., cerebellopontine angle) detected in a patient with concurrent HNSCC and PDAC. Trivehexin advantage over FDG due to very low physiological background in gray matter. | `brain_metastasis_present`, `anatomical_site`, `suvmax_value` | — |
+| **Liver Metastases Detected on Trivehexin PET/CT** (`liver_metastases_detected`) | `complication` | Hepatic metastatic lesions detected on [68Ga]Ga-Trivehexin PET/CT. In PDAC, Trivehexin detected more liver metastases than conventional CT (39 liver metastases in Rehm et al. cohort of 44 patients). | `liver_metastases_count`, `primary_tumor_site`, `suvmax_value` | — |
+| **Peritoneal Metastases Detected on Trivehexin PET/CT** (`peritoneal_metastases_detected`) | `complication` | Peritoneal metastatic deposits detected on [68Ga]Ga-Trivehexin PET/CT (17 peritoneal metastases in Rehm et al. PDAC cohort). | `peritoneal_metastases_present`, `primary_tumor_site` | — |
+| **Lymph Node Metastases Detected on Trivehexin PET/CT** (`lymph_node_metastases_detected`) | `complication` | Lymph node metastatic lesions detected on [68Ga]Ga-Trivehexin PET/CT (21 lymph node metastases in Rehm et al. PDAC cohort). | `lymph_node_metastases_count`, `primary_tumor_site` | — |
+| **Salivary Duct Carcinoma Lesion Detected on Trivehexin PET/CT** (`salivary_duct_carcinoma_lesion_detected`) | `primary` | [68Ga]Ga-Trivehexin PET/CT detected same oncological lesions as [18F]FDG PET/CT in salivary duct carcinoma but with lower inflammatory uptake and no mediastinal reactive lymph nodes. | `tumor_histology`, `suvmax_value`, `anatomical_site` | — |
+| **False-Negative Trivehexin PET/CT in Tracheal Carcinoma** (`tracheal_carcinoma_false_negative`) | `complication` | One HNSCC case (tracheal carcinoma) showed no intense [68Ga]Ga-Trivehexin uptake in Das et al., representing a false-negative result possibly related to low αvβ6 expression in this histological subtype. | `tumor_histology`, `suvmax_value`, `anatomical_site` | — |
+| **Inflammatory vs Oncological Differential in Head and Neck Cancer** (`inflammatory_vs_oncological_hnc`) | `target_state` | FDG-avid inflammatory lymph nodes or reactive tissues in HNC are αvβ6-negative and therefore show no Trivehexin uptake, enabling differential diagnosis; Trivehexin ruled out suspected recurrences confirmed as inflammatory at biopsy. | `prior_fdg_pet_result`, `clinical_context_inflammation`, `tumor_histology`, `suspected_disease_indication` | — |
 
 ## Parameters, Ranges & Deterministic Formulas
 
 | Parameter | Type & Unit | Ranges / Enum / Formula | Description |
 | --- | --- | --- | --- |
-| `tumor_histology` | string | Enum: `pdac`, `hnscc`, `salivary_duct_carcinoma`, `nsclc`, `ovarian_carcinoma`, `breast_cancer`, `colon_cancer`, `papillary_thyroid_carcinoma`, `bronchial_mucoepidermoid_carcinoma`, `sppnp`, `other_epithelial`, `non_epithelial` | Primary histopathological classification of the tumor being evaluated for 68Ga-Trivehexin PET/CT suitability. |
-| `tumor_differentiation_grade` | string | Enum: `well_differentiated`, `moderately_differentiated`, `poorly_differentiated`, `unknown` | Histological differentiation grade of the tumor, which correlates with αvβ6-integrin expression levels. |
-| `suvmax_primary_tumor` | number (SUV) | `low_uptake`: [0.0, 5.0), `moderate_uptake`: [5.0, 15.0), `high_uptake`: [15.0, 50.0); Enum: `low_uptake`, `moderate_uptake`, `high_uptake` | Maximum standardized uptake value at the primary tumor site on 68Ga-Trivehexin PET/CT. Average SUVmax in PDAC primary tumors was 12.6 (range 5.1–30.8). |
-| `planned_injected_activity_mbq` | number (MBq) | `low`: [0.0, 100.0), `standard`: [100.0, 150.0), `high`: [150.0, 200.0); Enum: `low`, `standard`, `high` | Planned or administered activity of 68Ga-Trivehexin for PET/CT. Clinical studies used ranges from 84 to 185 MBq, with weight-based dosing of 1.85–2.22 MBq/kg in some protocols. |
-| `time_post_injection_minutes` | number (minutes) | `early_suboptimal`: [0.0, 60.0), `optimal`: [60.0, 90.0), `late_decay_risk`: [90.0, 180.0); Enum: `early_suboptimal`, `optimal`, `late_decay_risk` | Time elapsed between intravenous injection of 68Ga-Trivehexin and PET/CT acquisition. Optimal timing is ≥60 minutes post-injection based on highest target-to-background ratio. |
-| `prior_fdg_result` | string | Enum: `positive_malignant`, `indeterminate`, `negative`, `not_performed` | Result of prior or concurrent 18F-FDG PET/CT for the same lesion or disease site, used as comparator for differential diagnosis. |
-| `prior_fdg_interpretation` | string | Enum: `indeterminate_on_fdg`, `equivocal_lymph_node`, `equivocal_distant_lesion`, `discordant_with_clinical_suspicion` | Clinical interpretation category of the FDG finding triggering the need for Trivehexin-based differential resolution. |
-| `trivehexin_lesion_avidity` | string | Enum: `intense_focal_uptake`, `moderate_uptake`, `mild_uptake`, `no_specific_uptake`, `diffuse_uptake` | Qualitative assessment of 68Ga-Trivehexin uptake at the lesion of interest relative to background tissue. |
-| `ihc_avb6_expression` | string | Enum: `high_expression`, `moderate_expression`, `low_expression`, `negative`, `not_performed` | Immunohistochemistry assessment of αvβ6-integrin protein expression in biopsy specimens, correlating with PET tracer uptake. |
-| `liver_metastases_present` | boolean | — | Presence of hepatic metastases detected on 68Ga-Trivehexin PET/CT. |
-| `anatomic_site` | string | Enum: `pancreas`, `head_neck`, `lung`, `brain`, `thyroid`, `parathyroid`, `breast`, `ovary`, `colon`, `other` | Anatomical location of the lesion or region of interest being evaluated. |
-| `confirmed_php` | boolean | — | Confirmed diagnosis of primary hyperparathyroidism based on biochemical criteria (elevated PTH with hypercalcemia) prior to 68Ga-Trivehexin PET/CT. |
-| `prior_mibi_result` | string | Enum: `positive_single_adenoma`, `positive_multiglandular`, `negative`, `inconclusive`, `not_performed` | Result of prior 99mTc-MIBI SPECT/CT for parathyroid localization. |
-| `prior_choline_pet_result` | string | Enum: `positive`, `negative`, `not_performed` | Result of prior 18F-fluorocholine PET/CT for parathyroid localization. |
-| `confirmed_ipf_diagnosis` | boolean | — | Confirmed diagnosis of idiopathic pulmonary fibrosis prior to 68Ga-Trivehexin PET/CT evaluation. |
-| `pulmonary_uptake_pattern` | string | Enum: `diffuse_intense`, `patchy`, `focal`, `minimal`, `absent` | Distribution pattern of 68Ga-Trivehexin uptake in the lungs, reflecting extracellular matrix deposition in fibrotic disease. |
-| `radiochemical_purity_percent` | number (%) | `below_threshold`: [0.0, 95.0), `clinical_grade`: [95.0, 100.0); Enum: `below_threshold`, `clinical_grade` | Radiochemical purity of the prepared 68Ga-Trivehexin batch; must exceed 95% for safe clinical use per synthesis protocol optimization. |
+| `tumor_histology` | string | Enum: `pdac`, `hnscc`, `salivary_duct_carcinoma`, `nsclc`, `ovarian_carcinoma`, `breast_cancer`, `colon_cancer`, `papillary_thyroid_carcinoma`, `bronchial_mucoepidermoid_carcinoma`, `sppnp`, `other_epithelial`, `non_epithelial` | Primary tumor histological type determining αvβ6-integrin expression likelihood and suitability for Trivehexin imaging. |
+| `suspected_disease_indication` | string | Enum: `pdac_staging`, `hnc_staging`, `hnc_recurrence_evaluation`, `lung_cancer_staging`, `ipf_assessment`, `php_localization`, `other_avb6_suspected` | Clinical indication prompting [68Ga]Ga-Trivehexin PET/CT, encompassing both oncological and non-oncological αvβ6-related conditions. |
+| `prior_fdg_pet_result` | string | Enum: `positive_malignant`, `indeterminate_inflammatory`, `negative`, `not_performed` | Result of prior [18F]FDG PET/CT used as comparator for differential diagnosis and to identify discordant findings amenable to Trivehexin resolution. |
+| `avb6_ihc_status` | string | Enum: `positive`, `negative`, `not_performed` | Immunohistochemistry status for αvβ6-integrin expression in biopsy specimens, serving as the biological reference standard for tracer uptake correlation. |
+| `tumor_differentiation_grade` | string | Enum: `well_differentiated`, `moderately_differentiated`, `poorly_differentiated`, `unknown` | Histological differentiation grade of the tumor, as poorly differentiated tumors show reduced αvβ6 expression and may yield false-negative Trivehexin scans. |
+| `scan_time_post_injection` | number (minutes) | `too_early`: [0.0, 60.0), `optimal`: [60.0, 120.0); Enum: `too_early`, `optimal` | Time elapsed between intravenous injection of [68Ga]Ga-Trivehexin and PET/CT acquisition. Optimal timing is ≥60 minutes to minimize non-specific background uptake in gastric mucosa and small intestine. |
+| `injected_activity_mbq` | number (MBq) | `low`: [0.0, 84.0), `standard`: [84.0, 185.0), `high`: [185.0, 400.0); Enum: `low`, `standard`, `high` | Administered activity of [68Ga]Ga-Trivehexin in megabecquerels. Typical clinical range is [84, 185) MBq based on published studies. |
+| `suvmax_value` | number | `negative_or_background`: [0.0, 2.0), `moderate_uptake`: [2.0, 10.0), `high_uptake`: [10.0, 100.0); Enum: `negative_or_background`, `moderate_uptake`, `high_uptake` | Maximum standardized uptake value at the lesion of interest on [68Ga]Ga-Trivehexin PET/CT. Correlates positively with αvβ6-integrin IHC expression (p < 0.0001). Average SUVmax in PDAC primary tumors was 12.6 (range 5.1–30.8). |
+| `anatomical_site` | string | Enum: `pancreas`, `head_and_neck`, `lung`, `breast`, `ovary`, `thyroid`, `parathyroid`, `brain`, `other` | Primary anatomical site of the lesion being evaluated on [68Ga]Ga-Trivehexin PET/CT. |
+| `lymph_node_metastases_count` | number | — | Number of lymph node metastatic lesions detected on [68Ga]Ga-Trivehexin PET/CT for staging purposes. |
+| `liver_metastases_count` | number | — | Number of hepatic metastatic lesions detected on [68Ga]Ga-Trivehexin PET/CT. In PDAC, Trivehexin detected more liver metastases than conventional CT. |
+| `peritoneal_metastases_present` | boolean | — | Presence of peritoneal metastatic deposits detected on [68Ga]Ga-Trivehexin PET/CT. |
+| `brain_metastasis_present` | boolean | — | Presence of brain metastasis detected on [68Ga]Ga-Trivehexin PET/CT. Trivehexin offers advantage over FDG in brain due to very low physiological background in gray matter. |
+| `primary_tumor_site` | string | Enum: `pancreas`, `head_and_neck`, `lung`, `breast`, `ovary`, `thyroid`, `parathyroid`, `colon`, `other` | Anatomical origin of the primary tumor driving staging and management decisions. |
+| `prior_technetium_mibi_result` | string | Enum: `positive_single_adenoma`, `positive_multiglandular`, `negative`, `not_performed` | Result of prior [99mTc]Tc-MIBI SPECT/CT for parathyroid localization in patients with primary hyperparathyroidism being evaluated with Trivehexin. |
+| `prior_fluorocholine_pet_result` | string | Enum: `positive`, `negative`, `not_performed` | Result of prior [18F]F-choline PET/CT for parathyroid adenoma detection, used as comparator in PHP workup. |
+| `pulmonary_fibrosis_pattern` | string | Enum: `diffuse_intense`, `focal`, `absent`, `not_assessed` | Pattern of [68Ga]Ga-Trivehexin uptake in the lungs relevant to idiopathic pulmonary fibrosis assessment. |
+| `clinical_context_inflammation` | boolean | — | Clinical suspicion or evidence of concurrent inflammatory process that could confound interpretation of FDG-avid findings when using Trivehexin for differential diagnosis. |
+| `biopsy_confirmation_available` | boolean | — | Whether histological or cytological confirmation is available for the lesion being evaluated, providing a reference standard for Trivehexin interpretation. |
+| `histological_confirmation_status` | string | Enum: `confirmed_malignant`, `confirmed_benign`, `pending`, `not_biopsied` | Current status of histological confirmation for guiding post-imaging management recommendations. |
+| `radiochemical_purity_pct` | number (%) | `insufficient`: [0.0, 95.0), `acceptable`: [95.0, 100.0); Enum: `insufficient`, `acceptable` | Radiochemical purity of [68Ga]Ga-Trivehexin preparation required for safe clinical administration. Must exceed 95% per synthesis protocol optimization. |
+| `binding_affinity_ic50_pm` | number (pM) | `high_affinity`: [0.0, 1.0), `moderate_affinity`: [1.0, 10.0), `low_affinity`: [10.0, 1000.0); Enum: `high_affinity`, `moderate_affinity`, `low_affinity` | Half-maximal inhibitory concentration (IC50) for αvβ6-integrin binding of the peptide ligand or radiotracer conjugate, measured in picomolar units. Lower values indicate higher binding affinity. |
+| `log_d_7_4` | number | `highly_hydrophilic`: [-10.0, -1.5), `moderately_hydrophilic`: [-1.5, 0.0), `lipophilic`: [0.0, 10.0); Enum: `highly_hydrophilic`, `moderately_hydrophilic`, `lipophilic` | Distribution coefficient at physiological pH 7.4 (logD7.4), measuring lipophilicity/hydrophilicity of the radiotracer conjugate. More negative values indicate greater hydrophilicity, which correlates with faster renal clearance and lower non-specific tissue uptake. |
+| `plasma_stability_hours` | number (hours) | — | Duration of full stability of the peptide ligand in human plasma, indicating metabolic resistance and suitability for in vivo imaging before degradation occurs. |
+| `fold_affinity_enhancement` | number | — | Fold increase in αvβ6-integrin binding affinity achieved through multimerization relative to the monomeric reference compound. Trimerization yielded an 18-fold enhancement; dimer ~2-fold; trimer [68Ga]Ga-TRAP(AvB6)3 ~11-fold vs monomer. |
+| `effective_dose_msv_per_mbq` | number (mSv/MBq) | `low_dose`: [0.0, 0.02), `moderate_dose`: [0.02, 0.05), `high_dose`: [0.05, 1.0); Enum: `low_dose`, `moderate_dose`, `high_dose` | Effective dose coefficient for [68Ga]Ga-Trivehexin calculated using OLINDA V1.1 with ICRP 60 model. Reported values: 3.36 × 10⁻² mSv/MBq (Quigley et al.) and 1.67 × 10⁻² mSv/MBq (Wang et al.). |
+| `target_to_background_ratio_trivehexin` | number | `low_tbr`: [0.0, 2.0), `moderate_tbr`: [2.0, 5.0), `high_tbr`: [5.0, 100.0); Enum: `low_tbr`, `moderate_tbr`, `high_tbr` | Target-to-background ratio measured on [68Ga]Ga-Trivehexin PET/CT. Demonstrated to be higher than [18F]FDG PET/CT in both HNSCC and PDAC, contributing to improved lesion delineation. |
 
 ## Extracted Symbolic Rules & Evidence Provenance
 
-- **`exclude_non_epithelial_no_avb6`** (`CONSTRAINT`, priority `30`) → `diagnostic_verdict = ineligible_non_epithelial_no_avb6` — **✓ Approved (1):** YPipe Auto-Review
+- **`avb6_epithelial_histology_axiom`** (`AXIOM`, priority `28`) → `candidate_verdict = suitable_candidate_epithelial_avb6` — **✓ Approved (1):** YPipe Auto-Review
   - _Section:_ 1. Introduction
   > "Its expression is typical of epithelial cancer cells, while its levels are almost absent in normal tissues [22]."
-- **`alert_false_negative_poorly_differentiated`** (`CONSTRAINT`, priority `30`) → `false_negative_risk_alert = poorly_differentiated_low_avb6_expression` — **✓ Approved (1):** YPipe Auto-Review
-  - _Section:_ 1. Introduction
-  > "Overexpression of αvβ6-integrin is related to the transforming growth factor β (TGF-β) pathway and activates tumorigenesis [25]."
-- **`exclude_poorly_differentiated_from_avidity_assessment`** (`CONSTRAINT`, priority `30`) → `diagnostic_verdict = excluded_poorly_differentiated_false_negative_risk` — **✓ Approved (1):** YPipe Auto-Review
-  - _Section:_ 1. Introduction
-  > "Overexpression of αvβ6-integrin is related to the transforming growth factor β (TGF-β) pathway and activates tumorigenesis [25]."
-- **`infer_likely_avid_epithelial_carcinoma`** (`INFERENCE`, priority `20`) → `diagnostic_verdict = likely_avid`
+- **`avb6_target_pdac_hnc_colon_indication`** (`INFERENCE`, priority `22`) → `candidate_verdict = suitable_candidate_primary_indication` — **✓ Approved (1):** YPipe Auto-Review
   - _Section:_ 1. Introduction
   > "Therefore, αvβ6-integrin is a suitable target for selective molecular imaging of epithelial carcinomas, in particular pancreatic cancer, head and neck carcinomas and colon cancer [26]."
-- **`infer_ipf_fibrosis_avb6_overexpression`** (`INFERENCE`, priority `20`) → `fibrosis_extent_assessment = avb6_overexpression_ecm_remodeling_expected`
+- **`ipf_non_oncological_avb6_indication`** (`INFERENCE`, priority `22`) → `candidate_verdict = suitable_candidate_ipf_indication`
   - _Section:_ 1. Introduction
   > "Moreover, since TGF-β is correlated to extracellular matrix (ECM) remodeling, αvβ6-integrin is also overexpressed in some non-oncological conditions, in particular idiopathic pulmonary fibrosis (IPF) [27]."
-- **`constraint_scan_timing_early_suboptimal`** (`CONSTRAINT`, priority `30`) → `protocol_recommendation = scan_timing_suboptimal_delay_to_60min` — **✓ Approved (1):** YPipe Auto-Review
-  - _Section:_ 3. [68Ga]Ga-Trivehexin: Normal Biodistribution and Dosimetry
-  > "They imaged 20 patients with head and neck cancer (HNC) and PDAC and found that [68Ga]Ga-Trivehexin PET should ideally be performed at time points >60 min post-injection."
-- **`constraint_scan_timing_late_decay_risk`** (`CONSTRAINT`, priority `30`) → `protocol_recommendation = late_scan_decay_risk_image_quality_degraded` — **✓ Approved (1):** YPipe Auto-Review
-  - _Section:_ 3. [68Ga]Ga-Trivehexin: Normal Biodistribution and Dosimetry
-  > "Notably, the highest target-to-background ratio was observed at 45 min, thus justifying the late scan at 1 h post-injection performed by most authors in the published literature."
-- **`normative_optimal_scan_timing_60min`** (`NORMATIVE`, priority `20`) → `protocol_recommendation = optimal_scan_window_60_to_90_min_pi` — **✓ Approved (1):** YPipe Auto-Review
-  - _Section:_ 3. [68Ga]Ga-Trivehexin: Normal Biodistribution and Dosimetry
-  > "They imaged 20 patients with head and neck cancer (HNC) and PDAC and found that [68Ga]Ga-Trivehexin PET should ideally be performed at time points >60 min post-injection."
-- **`normative_injected_activity_standard_range`** (`NORMATIVE`, priority `20`) → `protocol_recommendation = injected_activity_within_clinical_range_84_185mbq` — **✓ Approved (1):** YPipe Auto-Review
-  - _Section:_ 3. [68Ga]Ga-Trivehexin: Normal Biodistribution and Dosimetry
-  > "Thakral et al. [36] performed whole-body PET/CT scans at variable time points (10, 60 and 90 min) post-intravenous (i.v.) injection of 84–185 MBq of 68Ga-Trivehexin to assess its biodistribution and maximum uptake time."
-- **`constraint_radiochemical_purity_below_threshold`** (`CONSTRAINT`, priority `30`) → `protocol_recommendation = batch_rejected_rcp_below_95_percent` — **✓ Approved (1):** YPipe Auto-Review
-  - _Section:_ 2. [68Ga]Ga-Trivehexin: A Radiochemical Insight (Part 2/2)
-  > "This optimization was essential to ensure high yield and high radiochemical purity (RCP) in a clinical setting [36]."
-- **`infer_pdac_staging_multi_site_metastases`** (`INFERENCE`, priority `20`) → `staging_classification = pdac_staging_assess_ln_liver_peritoneal_other_mets`
-  - _Section:_ 4. [68Ga]Ga-Trivehexin: Preliminary Clinical Experiences
-  > "[68Ga]Ga-Trivehexin PET/CT demonstrated high accuracy for the detection ofαvβ6-integrin expression in pancreatic cancer andmetastases (lymph node, liver, peritoneal and other sites)."
-- **`infer_pdac_liver_mets_detected`** (`INFERENCE`, priority `20`) → `staging_classification = pdac_with_hepatic_metastases_confirmed`
-  - _Section:_ 4. [68Ga]Ga-Trivehexin: Preliminary Clinical Experiences
-  > "In PDAC, [68Ga]Ga-Trivehexin PET/CT revealed more liver metastases than CT."
-- **`infer_hnscc_fdg_equivocal_resolve_as_inflammatory`** (`INFERENCE`, priority `20`) → `differential_resolution = fdg_indeterminate_resolved_as_inflammatory`
-  - _Section:_ 4. [68Ga]Ga-Trivehexin: Preliminary Clinical Experiences
-  > "Conversely, in two patients with HNSCC, a suspected recurrence detected at [18F]FDG PET/CT was ruled out by [68Ga]Ga-Trivehexin PET/CT and later confirmed as inflammatory changes at biopsy."
-- **`infer_hnscc_fdg_equivocal_resolve_as_malignant`** (`INFERENCE`, priority `20`) → `differential_resolution = fdg_indeterminate_resolved_as_malignant`
-  - _Section:_ 4. [68Ga]Ga-Trivehexin: Preliminary Clinical Experiences
-  > "Among HNSCC, [68Ga]Ga-Trivehexin PET/CT showed intense uptake in all cases except one (tracheal carcinoma)."
-- **`infer_php_parathyroid_adenoma_detection_mibi_negative`** (`INFERENCE`, priority `20`) → `parathyroid_detection_report = php_mibi_negative_trivehexin_high_detection_yield`
-  - _Section:_ 4. [68Ga]Ga-Trivehexin: Preliminary Clinical Experiences
-  > "In comparison to [99mTc]Tc-MIBI scintigraphy-SPECT/CT, [68Ga]Ga-Trivehexin PET/CT identified 7 additional parathyroid lesions."
-- **`infer_php_parathyroid_adenoma_choline_negative`** (`INFERENCE`, priority `20`) → `parathyroid_detection_report = php_choline_negative_trivehexin_positive_incremental_yield`
-  - _Section:_ 4. [68Ga]Ga-Trivehexin: Preliminary Clinical Experiences
-  > "[68Ga]Ga-Trivehexin PET/CT identified hyperfunctioning parathyroids in 2 out of 3 PHP patients negative at [18F]fluorocholine PET/CT."
-- **`infer_ipf_diffuse_intense_uptake_fibrosis_extent`** (`INFERENCE`, priority `20`) → `fibrosis_extent_assessment = ipf_diffuse_intense_ecm_deposition_confirmed`
-  - _Section:_ 4. [68Ga]Ga-Trivehexin: Preliminary Clinical Experiences
-  > "[68Ga]Ga-Trivehexin demonstrated diffuse intense uptake in IPF."
-- **`infer_brain_metastasis_low_background_advantage`** (`INFERENCE`, priority `20`) → `comparative_advantage_finding = brain_met_detected_low_trivehexin_background_vs_fdg`
-  - _Section:_ 4. [68Ga]Ga-Trivehexin: Preliminary Clinical Experiences
-  > "[68Ga]Ga-Trivehexin PET/CT detected a brain metastasis from HNSCC."
-- **`infer_sppnp_false_negative_alert`** (`INFERENCE`, priority `20`) → `false_negative_risk_alert = sppnp_trivehexin_negative_fdg_positive_discordance`
-  - _Section:_ 4. [68Ga]Ga-Trivehexin: Preliminary Clinical Experiences
-  > "[68Ga]Ga-Trivehexin PET/CT was negative in a patient with SPPNP with high uptake at [18F]FDG and [68Ga]Ga-FAPI PET/CT."
-- **`infer_hnscc_comparative_advantage_over_fdg`** (`INFERENCE`, priority `20`) → `comparative_advantage_finding = hnscc_trivehexin_superior_differential_vs_fdg`
-  - _Section:_ 4. [68Ga]Ga-Trivehexin: Preliminary Clinical Experiences
-  > "[68Ga]Ga-Trivehexin PET/CT detected the same oncological lesions visible at [18F]FDG PET/CT but with lower inflammatory findings in HNSCC and salivary duct carcinoma."
-- **`proc_validate_scan_protocol_parameters`** (`PROCEDURAL`, priority `10`) — **✓ Approved (1):** YPipe Auto-Review
-  - _Section:_ 2. [68Ga]Ga-Trivehexin: A Radiochemical Insight (Part 2/2) / 3. [68Ga]Ga-Trivehexin: Normal Biodistribution and Dosimetry
-  > "Thakral et al. [36] performed whole-body PET/CT scans at variable time points (10, 60 and 90 min) post-intravenous (i.v.) injection of 84–185 MBq of 68Ga-Trivehexin to assess its biodistribution and maximum uptake time. They imaged 20 patients with head and neck cancer (HNC) and PDAC and found that [68Ga]Ga-Trivehexin PET should ideally be performed at time points >60 min post-injection."
-- **`infer_pdac_fdg_negative_trivehexin_positive`** (`INFERENCE`, priority `20`) → `diagnostic_verdict = likely_avid` — **✓ Approved (1):** YPipe Auto-Review
-  - _Section:_ 4.1. Oncological Diseases
-  > "Among nine PDAC imaged, eight showed focal [68Ga]Ga-Trivehexin uptake, and two of those were negative at [18F]FDG PET/CT."
-- **`infer_pdac_liver_mets_exceed_ct_detection`** (`INFERENCE`, priority `20`) → `comparative_advantage_finding = pdac_trivehexin_detects_more_liver_mets_than_ct` — **✓ Approved (1):** YPipe Auto-Review
-  - _Section:_ 4.1. Oncological Diseases
-  > "In the PDAC patient, [68Ga]Ga-Trivehexin PET/CT detected more liver metastases than CT."
-- **`infer_hnscc_tracheal_carcinoma_low_avidity`** (`INFERENCE`, priority `20`) → `false_negative_risk_alert = tracheal_carcinoma_possible_false_negative`
-  - _Section:_ 4.1. Oncological Diseases
-  > "Among HNSCC, [68Ga]Ga-Trivehexin PET/CT showed intense uptake in all cases except one (tracheal carcinoma)."
-- **`infer_suvmax_ihc_positive_correlation`** (`COMPUTE`, priority `22`) → `diagnostic_verdict = likely_avid` — **✓ Approved (1):** YPipe Auto-Review
+- **`tgf_beta_pathway_avb6_overexpression_axiom`** (`AXIOM`, priority `27`) → `candidate_verdict = avb6_tgf_beta_pathway_likely_positive` — **✓ Approved (1):** YPipe Auto-Review
+  - _Section:_ 1. Introduction
+  > "Overexpression of αvβ6-integrin is related to the transforming growth factor β (TGF-β) pathway and activates tumorigenesis [25]."
+- **`non_epithelial_histology_exclusion_alert`** (`CONSTRAINT`, priority `30`) → `exclusion_alert = non_epithelial_histology_avb6_negative` — **✓ Approved (1):** YPipe Auto-Review
+  - _Section:_ 1. Introduction
+  > "Its expression is typical of epithelial cancer cells, while its levels are almost absent in normal tissues [22]."
+- **`non_epithelial_histology_candidate_excluded`** (`CONSTRAINT`, priority `30`) → `candidate_verdict = ineligible_non_epithelial_histology` — **✓ Approved (1):** YPipe Auto-Review
+  - _Section:_ 1. Introduction
+  > "Its expression is typical of epithelial cancer cells, while its levels are almost absent in normal tissues [22]."
+- **`no_trivehexin_indicated_fallthrough`** (`INFERENCE`, priority `10`) → `candidate_verdict = not_indicated_insufficient_avb6_basis`
+  - _Section:_ 1. Introduction
+  > "Therefore, αvβ6-integrin is a suitable target for selective molecular imaging of epithelial carcinomas, in particular pancreatic cancer, head and neck carcinomas and colon cancer [26]."
+- **`poorly_differentiated_pdac_false_negative_constraint`** (`CONSTRAINT`, priority `30`) → `exclusion_alert = poorly_differentiated_pdac_low_avb6` — **✓ Approved (1):** YPipe Auto-Review
+  - _Section:_ 2. [68Ga]Ga-Trivehexin: A Radiochemical Insight (Part 1/2)
+  > "In both cases, histology demonstrated a poorly differentiated PDAC."
+- **`poorly_differentiated_pdac_candidate_excluded`** (`CONSTRAINT`, priority `30`) → `candidate_verdict = ineligible_poorly_differentiated_pdac` — **✓ Approved (1):** YPipe Auto-Review
+  - _Section:_ 2. [68Ga]Ga-Trivehexin: A Radiochemical Insight (Part 1/2)
+  > "In both cases, histology demonstrated a poorly differentiated PDAC."
+- **`avb6_ihc_negative_candidate_excluded`** (`CONSTRAINT`, priority `30`) → `exclusion_alert = avb6_ihc_negative_no_uptake` — **✓ Approved (1):** YPipe Auto-Review
+  - _Section:_ 2. [68Ga]Ga-Trivehexin: A Radiochemical Insight (Part 1/2)
+  > "no uptake was observed in MDA-MB-231 breast cancer cells, which lack αvβ6-integrin expression"
+- **`avb6_ihc_negative_candidate_verdict_excluded`** (`CONSTRAINT`, priority `30`) → `candidate_verdict = ineligible_avb6_ihc_negative` — **✓ Approved (1):** YPipe Auto-Review
+  - _Section:_ 2. [68Ga]Ga-Trivehexin: A Radiochemical Insight (Part 1/2)
+  > "no uptake was observed in MDA-MB-231 breast cancer cells, which lack αvβ6-integrin expression"
+- **`suboptimal_scan_timing_constraint`** (`CONSTRAINT`, priority `30`) → `exclusion_alert = scan_too_early_nonspecific_uptake` — **✓ Approved (1):** YPipe Auto-Review
+  - _Section:_ 2. [68Ga]Ga-Trivehexin: A Radiochemical Insight (Part 1/2)
+  > "the low diffuse uptake detectable in the gastric mucosa and in the small intestine at the early scan decreased progressively in images acquired after 44 min and was nearly absent in images acquired 97 min post injection"
+- **`suboptimal_scan_timing_interpretation_blocked`** (`CONSTRAINT`, priority `30`) → `diagnostic_verdict = scan_timing_suboptimal_unreliable` — **✓ Approved (1):** YPipe Auto-Review
+  - _Section:_ 2. [68Ga]Ga-Trivehexin: A Radiochemical Insight (Part 1/2)
+  > "the optimal time point for a scan with [68Ga]Ga-Trivehexin PET/CT should be at least 60 min post injection"
+- **`insufficient_radiochemical_purity_constraint`** (`CONSTRAINT`, priority `30`) → `exclusion_alert = insufficient_radiochemical_purity_unsafe` — **✓ Approved (1):** YPipe Auto-Review
+  - _Section:_ 2. [68Ga]Ga-Trivehexin: A Radiochemical Insight (Part 1/2)
+  > "yielding [68Ga]Ga-Trivehexin with a radiochemical efficiency exceeding 95% and a purity of over 99%"
+- **`insufficient_radiochemical_purity_candidate_excluded`** (`CONSTRAINT`, priority `30`) → `candidate_verdict = ineligible_insufficient_radiochemical_purity` — **✓ Approved (1):** YPipe Auto-Review
+  - _Section:_ 2. [68Ga]Ga-Trivehexin: A Radiochemical Insight (Part 1/2)
+  > "yielding [68Ga]Ga-Trivehexin with a radiochemical efficiency exceeding 95% and a purity of over 99%"
+- **`high_affinity_binding_threshold_compute`** (`COMPUTE`, priority `23`) → `candidate_verdict = suitable_candidate_high_affinity_ligand` — **✓ Approved (1):** YPipe Auto-Review
+  - _Section:_ 2. [68Ga]Ga-Trivehexin: A Radiochemical Insight (Part 1/2)
+  > "a highly potent αvβ6 ligand with a binding affinity of 0.26 nM"
+- **`hydrophilicity_logd74_threshold_compute`** (`COMPUTE`, priority `22`) → `comparator_advantage_finding = highly_hydrophilic_favorable_pharmacokinetics` — **✓ Approved (1):** YPipe Auto-Review
+  - _Section:_ 2. [68Ga]Ga-Trivehexin: A Radiochemical Insight (Part 1/2)
+  > "[68Ga]Ga-Trivehexin demonstrated the anticipated increase in hydrophilicity, with a logD7.4 value of −2.1 ± 0.1"
+- **`fold_affinity_enhancement_trimerization_compute`** (`COMPUTE`, priority `22`) → `comparator_advantage_finding = trimeric_avidity_18_fold_enhanced_binding` — **✓ Approved (1):** YPipe Auto-Review
+  - _Section:_ 2. [68Ga]Ga-Trivehexin: A Radiochemical Insight (Part 1/2)
+  > "trimerization effectively compensated for the reduced affinity, yielding an 18-fold increase in αvβ6-integrin binding and a notable improvement in selectivity"
+- **`plasma_stability_minimum_compute`** (`COMPUTE`, priority `22`) → `candidate_verdict = suitable_candidate_adequate_plasma_stability`
+  - _Section:_ 2. [68Ga]Ga-Trivehexin: A Radiochemical Insight (Part 1/2)
+  > "it exhibited full stability in human plasma for up to three hours"
+- **`optimal_scan_timing_normative_recommendation`** (`NORMATIVE`, priority `18`) → `management_recommendation = perform_scan_at_least_60min_post_injection` — **✓ Approved (1):** YPipe Auto-Review
+  - _Section:_ 2. [68Ga]Ga-Trivehexin: A Radiochemical Insight (Part 1/2)
+  > "the optimal time point for a scan with [68Ga]Ga-Trivehexin PET/CT should be at least 60 min post injection"
+- **`suvmax_correlates_avb6_ihc_positive_inference`** (`INFERENCE`, priority `21`) → `diagnostic_verdict = positive_lesion_detected` — **✓ Approved (1):** YPipe Auto-Review
   - _Section:_ 4.1. Oncological Diseases
   > "Among biopsy-confirmed cancer lesions, a positive correlation between SUVmax at [68Ga]Ga-Trivehexin PET/CT and αvβ6-integrin expression at IHC was found (p < 0.0001)."
-- **`infer_peripheral_uptake_pattern_avb6_analogy`** (`INFERENCE`, priority `20`) → `comparative_advantage_finding = peripheral_uptake_correlates_with_avb6_expression`
-  - _Section:_ 4.1. Oncological Diseases
-  > "Noteworthy, the [68Ga]Ga-Trivehexin uptake was often more intense at the periphery of the cancer lesion, in analogy with αvβ6-integrin expression."
-- **`infer_higher_tbr_vs_fdg_both_cancers`** (`INFERENCE`, priority `20`) → `comparative_advantage_finding = higher_tbr_than_fdg_in_hnc_and_pdac` — **✓ Approved (1):** YPipe Auto-Review
-  - _Section:_ 4.1. Oncological Diseases
-  > "Overall, [68Ga]Ga-Trivehexin PET/CT demonstrated a higher target-to-background ratio than [18F]FDG PET/CT in both types of cancer, with a sensitivity and specificity of 92.5% and 100%, respectively."
-- **`infer_exclude_cancer_persistence_inflammatory_fdg_positive`** (`INFERENCE`, priority `20`) → `differential_resolution = fdg_positive_resolved_as_inflammatory_not_malignant` — **✓ Approved (1):** YPipe Auto-Review
-  - _Section:_ 4.1. Oncological Diseases
-  > "Many of these case reports emphasize the ability of [68Ga]Ga-Trivehexin PET/CT to exclude cancer persistence in inflammatory findings positive at [18F]FDG PET/CT."
-- **`infer_salivary_duct_carcinoma_no_reactive_ln`** (`INFERENCE`, priority `20`) → `differential_resolution = mediastinal_reactive_ln_ruled_out_by_trivehexin`
-  - _Section:_ 4.1. Oncological Diseases
-  > "Of note, [68Ga]Ga-Trivehexin PET/CT showed lower inflammatory uptake surrounding the tracheostomy of the HNSCC patient and did not show mediastinal reactive lymph nodes in the patient with salivary duct carcinoma."
-- **`infer_colon_cancer_pancreatic_head_indication`** (`INFERENCE`, priority `20`) → `diagnostic_verdict = likely_avid`
-  - _Section:_ 4.1. Oncological Diseases
-  > "The authors imaged 5 patients without a history of cancer and 32 oncological patients (20 HNSCC, 9 PDAC, 2 other histotypes of pancreatic cancers and 1 colon cancer infiltrating the pancreatic head) with [68Ga]Ga-Trivehexin PET/CT."
-- **`infer_pdac_primary_tumor_detection_rate`** (`INFERENCE`, priority `20`) → `staging_classification = pdac_primary_tumor_detected_with_quantifiable_suvmax` — **✓ Approved (1):** YPipe Auto-Review
+- **`brain_metastasis_detection_advantage_over_fdg`** (`INFERENCE`, priority `20`) → `comparator_advantage_finding = brain_metastasis_detected_low_fdg_background` — **✓ Approved (1):** YPipe Auto-Review
+  - _Section:_ 2. [68Ga]Ga-Trivehexin: A Radiochemical Insight (Part 1/2)
+  > "the identification of that finding would have been very difficult at [18F]FDG PET/CT due to the high physiological tracer uptake in the gray matter. Conversely, the very low background at [68Ga]Ga-Trivehexin PET/CT enabled an easy detection of the brain metastasis."
+- **`liver_metastases_more_than_ct_pdac_inference`** (`INFERENCE`, priority `20`) → `staging_finding = liver_metastases_detected_exceeding_ct`
+  - _Section:_ 2. [68Ga]Ga-Trivehexin: A Radiochemical Insight (Part 1/2)
+  > "In the PDAC patient, [68Ga]Ga-Trivehexin PET/CT detected more liver metastases than CT."
+- **`inflammatory_mimic_ruled_out_fdg_positive_trivehexin_negative`** (`INFERENCE`, priority `20`) → `differential_diagnosis_verdict = inflammatory_mimic_ruled_out` — **✓ Approved (1):** YPipe Auto-Review
+  - _Section:_ 2. [68Ga]Ga-Trivehexin: A Radiochemical Insight (Part 1/2)
+  > "in two patients with HNSCC, a suspected recurrence detected at [18F]FDG PET/CT was ruled out by [68Ga]Ga-Trivehexin PET/CT and later confirmed as inflammatory changes at biopsy"
+- **`php_detection_superior_to_mibi_inference`** (`INFERENCE`, priority `20`) → `comparator_advantage_finding = trivehexin_detects_adenomas_missed_by_mibi` — **✓ Approved (1):** YPipe Auto-Review
+  - _Section:_ 2. [68Ga]Ga-Trivehexin: A Radiochemical Insight (Part 1/2)
+  > "[68Ga]Ga-Trivehexin PET/CT was positive in 11 out of 13 PHP patients, detecting a total of 16 parathyroid adenomas, 7 more than [99mTc]Tc-MIBI SPECT/CT."
+- **`php_detection_superior_to_fluorocholine_inference`** (`INFERENCE`, priority `20`) → `comparator_advantage_finding = trivehexin_positive_where_fluorocholine_negative`
+  - _Section:_ 2. [68Ga]Ga-Trivehexin: A Radiochemical Insight (Part 1/2)
+  > "[68Ga]Ga-Trivehexin PET/CT yielded positive scans in 2 patients with negative [18F]F-choline PET/CT."
+- **`ipf_diffuse_intense_uptake_pattern_inference`** (`INFERENCE`, priority `20`) → `diagnostic_verdict = ipf_confirmed_diffuse_avb6_uptake`
+  - _Section:_ 2. [68Ga]Ga-Trivehexin: A Radiochemical Insight (Part 1/2)
+  > "idiopathic pulmonary fibrosis (IPF)—a progressive disease with poor prognosis, sustained by the development of fibrosis due to an excessive uncontrolled deposition of ECM in the lungs—is associated with diffuse, intense [68Ga]Ga-Trivehexin uptake"
+- **`pdac_primary_lesion_detected_staging_trigger`** (`INFERENCE`, priority `20`) → `diagnostic_verdict = positive_lesion_detected` — **✓ Approved (1):** YPipe Auto-Review
   - _Section:_ 4.1. Oncological Diseases
   > "[68Ga]Ga-Trivehexin PET/CT identified the primary tumor in 40 out of 44 cases. Furthermore, 21 lymph node metastases, 39 liver metastases, 17 peritoneal metastases and 14 metastases in other sites were identified. The highest uptake intensity—expressed in terms of maximum standardized uptake value (SUVmax)—was identified in correspondence with the primary pancreatic tumor with an average SUVmax = 12.6 (5.1–30.8)."
-- **`axiom_avb6_negative_in_inflammatory_lymph_nodes`** (`AXIOM`, priority `28`) → `comparative_advantage_finding = avb6_negative_in_inflammatory_ln_enables_differential` — **✓ Approved (1):** YPipe Auto-Review
-  - _Section:_ 5. Discussion
-  > "[68Ga]Ga-Trivehexin directly targets αvβ6-integrin, which is overexpressed in epithelial cancers but negative in inflammatory lymph nodes or reactive tissues, which are frequently associated with HNC [58]."
-- **`normative_pdac_complementary_role_distant_mets`** (`NORMATIVE`, priority `18`) → `comparative_advantage_finding = trivehexin_complementary_to_ct_mri_for_distant_mets`
-  - _Section:_ 5. Discussion
-  > "In PDAC patients, [68Ga]Ga-Trivehexin PET/CT might play a complementary role to conventional radiologic imaging (i.e., CT or magnetic resonance imaging), in particular for the detection of distant metastases [39]."
-- **`normative_php_head_to_head_trial_desirable`** (`NORMATIVE`, priority `16`) → `parathyroid_detection_report = choline_comparison_data_insufficient_head_to_head_trial_needed`
-  - _Section:_ 5. Discussion
-  > "However, [18F]F-choline PET/CT was performed only in a few patients. Therefore, a head-to-head trial comparing the detection rates of [18F]F-choline and [68Ga]Ga-Trivehexin PET/CT is desirable to define if [68Ga]Ga-Trivehexin PET/CT might have a role among imaging procedures of patients with PHP."
-- **`constraint_scan_timing_early_gastric_intestinal_artifact`** (`CONSTRAINT`, priority `30`) → `protocol_recommendation = early_scan_impaired_by_gastric_small_intestine_uptake` — **✓ Approved (1):** YPipe Auto-Review
-  - _Section:_ 5. Discussion
-  > "Too early acquisition may be impaired by non-specific tracer distribution (i.e., in the gastric mucosa and in the small intestine) [20]."
-- **`constraint_scan_timing_late_ga68_decay`** (`CONSTRAINT`, priority `30`) → `protocol_recommendation = late_scan_poor_quality_ga68_short_half_life` — **✓ Approved (1):** YPipe Auto-Review
+- **`hnscc_lesion_detected_staging_trigger`** (`INFERENCE`, priority `20`) → `diagnostic_verdict = positive_lesion_detected` — **✓ Approved (1):** YPipe Auto-Review
+  - _Section:_ 2. [68Ga]Ga-Trivehexin: A Radiochemical Insight (Part 1/2)
+  > "Among HNSCC, [68Ga]Ga-Trivehexin PET/CT showed intense uptake in all cases except one (tracheal carcinoma)."
+- **`peritoneal_metastases_staging_finding`** (`INFERENCE`, priority `20`) → `staging_finding = peritoneal_metastases_detected_on_trivehexin`
+  - _Section:_ 2. [68Ga]Ga-Trivehexin: A Radiochemical Insight (Part 1/2)
+  > "Furthermore, 21 lymph node metastases, 39 liver metastases, 17 peritoneal metastases and 14 metastases in other sites were identified."
+- **`lymph_node_metastases_staging_finding`** (`INFERENCE`, priority `20`) → `staging_finding = lymph_node_metastases_detected_on_trivehexin`
+  - _Section:_ 2. [68Ga]Ga-Trivehexin: A Radiochemical Insight (Part 1/2)
+  > "Furthermore, 21 lymph node metastases, 39 liver metastases, 17 peritoneal metastases and 14 metastases in other sites were identified."
+- **`biopsy_confirmation_recommended_for_indeterminate_finding`** (`NORMATIVE`, priority `17`) → `management_recommendation = biopsy_confirmation_recommended_for_lesion`
+  - _Section:_ 2. [68Ga]Ga-Trivehexin: A Radiochemical Insight (Part 1/2)
+  > "biopsies were performed in the primary tumor and/or metastases, thus representing an ideal standard of reference"
+- **`pdac_primary_tumor_high_suvmax_staging_trigger`** (`INFERENCE`, priority `20`) → `diagnostic_verdict = positive_lesion_detected` — **✓ Approved (1):** YPipe Auto-Review
+  - _Section:_ 4. [68Ga]Ga-Trivehexin: Preliminary Clinical Experiences
+  > "[68Ga]Ga-Trivehexin PET/CT identified the primary tumor in 40 out of 44 cases. Furthermore, 21 lymph node metastases, 39 liver metastases, 17 peritoneal metastases and 14 metastases in other sites were identified. The highest uptake intensity—expressed in terms of maximum standardized uptake value (SUVmax)—was identified in correspondence with the primary pancreatic tumor with an average SUVmax = 12.6 (5.1–30.8)."
+- **`hnscc_intense_uptake_positive_lesion_trigger`** (`INFERENCE`, priority `20`) → `diagnostic_verdict = positive_lesion_detected` — **✓ Approved (1):** YPipe Auto-Review
+  - _Section:_ 4. [68Ga]Ga-Trivehexin: Preliminary Clinical Experiences
+  > "Among HNSCC, [68Ga]Ga-Trivehexin PET/CT showed intense uptake in all cases except one (tracheal carcinoma)."
+- **`sppnp_avb6_negative_false_negative_constraint`** (`CONSTRAINT`, priority `30`) → `exclusion_alert = sppnp_low_avb6_expression_false_negative_risk`
+  - _Section:_ Table 1
+  > "[68Ga]Ga-Trivehexin PET/CT was negative in a patient with SPPNP with high uptake at [18F]FDG and [68Ga]Ga-FAPI PET/CT."
+- **`sppnp_candidate_verdict_excluded`** (`CONSTRAINT`, priority `30`) → `candidate_verdict = ineligible_sppnp_low_avb6`
+  - _Section:_ Table 1
+  > "[68Ga]Ga-Trivehexin PET/CT was negative in a patient with SPPNP with high uptake at [18F]FDG and [68Ga]Ga-FAPI PET/CT."
+- **`breast_cancer_mediastinal_reactive_nodes_inflammatory_ruled_out`** (`INFERENCE`, priority `20`) → `differential_diagnosis_verdict = mediastinal_reactive_nodes_inflammatory_confirmed` — **✓ Approved (1):** YPipe Auto-Review
+  - _Section:_ Table 1
+  > "[68Ga]Ga-Trivehexin PET/CT detected the primary BC, left internal mammary and axillary lymph node metastases with a higher tracer uptake than [18F]FDG PET/CT. Moreover, ruled out disease involvement in mediastinal [18F]FDG-avid lymph nodes, confirmed reactive at cytology."
+- **`bronchial_mucoepidermoid_tbr_advantage_over_fdg`** (`INFERENCE`, priority `20`) → `comparator_advantage_finding = higher_tbr_than_fdg_bronchial_mucoepidermoid` — **✓ Approved (1):** YPipe Auto-Review
+  - _Section:_ Table 1
+  > "[68Ga]Ga-Trivehexin PET demonstrated higher TBR than [18F]FDG PET/CT in a patient with bronchial mucoepidermoid carcinoma (10.1 vs. 2.5, respectively)."
+- **`php_parathyroid_adenoma_detection_positive_verdict`** (`INFERENCE`, priority `20`) → `diagnostic_verdict = positive_lesion_detected` — **✓ Approved (1):** YPipe Auto-Review
+  - _Section:_ 4. [68Ga]Ga-Trivehexin: Preliminary Clinical Experiences
+  > "[68Ga]Ga-Trivehexin PET/CT was positive in 11 out of 13 PHP patients, detecting a total of 16 parathyroid adenomas, 7 more than [99mTc]Tc-MIBI SPECT/CT. Overall, the detection rate of [68Ga]Ga-Trivehexin PET/CT was 94.1%."
+- **`ipf_diffuse_intense_pulmonary_uptake_diagnostic`** (`INFERENCE`, priority `20`) → `diagnostic_verdict = positive_lesion_detected`
+  - _Section:_ 4. [68Ga]Ga-Trivehexin: Preliminary Clinical Experiences
+  > "Wu and colleagues [51] showed that idiopathic pulmonary fibrosis (IPF)—a progressive disease with poor prognosis, sustained by the development of fibrosis due to an excessive uncontrolled deposition of ECM in the lungs—is associated with diffuse, intense [68Ga]Ga-Trivehexin uptake"
+- **`uterine_fibroid_incidental_uptake_benign_alert`** (`INFERENCE`, priority `18`) → `exclusion_alert = incidental_uterine_fibroid_benign_uptake_noted`
+  - _Section:_ 3. [68Ga]Ga-Trivehexin: Normal Biodistribution and Dosimetry
+  > "Incidental uptake in uterine fibroids with integrin PET imaging was also noted [37,38]."
+- **`pdac_liver_metastases_exceeding_ct_staging_finding`** (`INFERENCE`, priority `20`) → `staging_finding = liver_metastases_detected_exceeding_conventional_ct` — **✓ Approved (1):** YPipe Auto-Review
+  - _Section:_ Table 1
+  > "In PDAC, [68Ga]Ga-Trivehexin PET/CT revealed more liver metastases than CT."
+- **`brain_metastasis_low_fdg_background_comparator_advantage`** (`INFERENCE`, priority `20`) → `comparator_advantage_finding = brain_metastasis_detected_low_fdg_gray_matter_background` — **✓ Approved (1):** YPipe Auto-Review
+  - _Section:_ 4. [68Ga]Ga-Trivehexin: Preliminary Clinical Experiences
+  > "Along with both primary tumors, the scan detected a brain metastasis in the cerebellopontine angle with high [68Ga]Ga-Trivehexin uptake. Indeed, the identification of that finding would have been very difficult at [18F]FDG PET/CT due to the high physiological tracer uptake in the gray matter. Conversely, the very low background at [68Ga]Ga-Trivehexin PET/CT enabled an easy detection of the brain metastasis."
+- **`peritoneal_metastases_pdac_staging_finding_section3`** (`INFERENCE`, priority `20`) → `staging_finding = peritoneal_metastases_detected_on_trivehexin_pdac` — **✓ Approved (1):** YPipe Auto-Review
+  - _Section:_ 4. [68Ga]Ga-Trivehexin: Preliminary Clinical Experiences
+  > "Furthermore, 21 lymph node metastases, 39 liver metastases, 17 peritoneal metastases and 14 metastases in other sites were identified."
+- **`lymph_node_metastases_pdac_staging_finding_section3`** (`INFERENCE`, priority `20`) → `staging_finding = lymph_node_metastases_detected_on_trivehexin_pdac` — **✓ Approved (1):** YPipe Auto-Review
+  - _Section:_ 4. [68Ga]Ga-Trivehexin: Preliminary Clinical Experiences
+  > "Furthermore, 21 lymph node metastases, 39 liver metastases, 17 peritoneal metastases and 14 metastases in other sites were identified."
+- **`dosimetry_effective_dose_moderate_range_compute`** (`COMPUTE`, priority `22`) → `comparator_advantage_finding = moderate_effective_dose_safe_clinical_use` — **✓ Approved (1):** YPipe Auto-Review
+  - _Section:_ 3. [68Ga]Ga-Trivehexin: Normal Biodistribution and Dosimetry
+  > "With a biological half-life of 10 h (renal excretion) and an assumed urinary bladder residence of 0.07 h, dosimetry calculations using OLINDA V1.1 yielded a moderate effective dose (ICRP 60) of 3.36 × 10−2 mSv/MBq, or 4.7 mSv for an injection of 148 MBq (4 mCi) [68Ga]Ga-Trivehexin [20]."
+- **`papillary_thyroid_carcinoma_more_accurate_than_fdg`** (`INFERENCE`, priority `20`) → `comparator_advantage_finding = more_accurate_than_fdg_for_disease_extension`
+  - _Section:_ Table 1
+  > "[68Ga]Ga-Trivehexin PET/CT was more accurate than [18F]FDG PET/CT to define disease extension in a patient with papillary thyroid carcinoma."
+- **`ovarian_carcinoma_disease_extension_definition`** (`INFERENCE`, priority `20`) → `staging_finding = disease_extension_defined_in_metastatic_ovarian_carcinoma`
+  - _Section:_ Table 1
+  > "[68Ga]Ga-Trivehexin PET/CT may be useful to define disease extension in metastatic ovarian carcinoma."
+- **`mucinous_lung_adenocarcinoma_higher_uptake_than_fdg`** (`INFERENCE`, priority `20`) → `comparator_advantage_finding = mucinous_lung_cancer_higher_uptake_than_fdg`
+  - _Section:_ Table 1
+  > "A mucinous lung cancer demonstrated higher uptake at [68Ga]Ga-Trivehexin than at [18F]FDG PET/CT."
+- **`hnscc_inflammatory_uptake_lower_than_fdg_comparator_advantage`** (`INFERENCE`, priority `20`) → `comparator_advantage_finding = lower_inflammatory_uptake_than_fdg_hnscc` — **✓ Approved (1):** YPipe Auto-Review
+  - _Section:_ Table 1
+  > "[68Ga]Ga-Trivehexin PET/CT detected the same oncological lesions visible at [18F]FDG PET/CT but with lower inflammatory findings in HNSCC and salivary duct carcinoma."
+- **`salivary_duct_carcinoma_no_mediastinal_reactive_nodes`** (`INFERENCE`, priority `20`) → `differential_diagnosis_verdict = no_mediastinal_reactive_lymph_nodes_on_trivehexin`
+  - _Section:_ Table 1
+  > "[68Ga]Ga-Trivehexin PET/CT detected the same oncological lesions visible at [18F]FDG PET/CT but with lower inflammatory findings in HNSCC and salivary duct carcinoma."
+- **`suvmax_avb6_ihc_positive_correlation_interpret_support`** (`INFERENCE`, priority `20`) → `diagnostic_verdict = positive_lesion_detected` — **✓ Approved (1):** YPipe Auto-Review
+  - _Section:_ 4. [68Ga]Ga-Trivehexin: Preliminary Clinical Experiences
+  > "Among biopsy-confirmed cancer lesions, a positive correlation between SUVmax at [68Ga]Ga-Trivehexin PET/CT and αvβ6-integrin expression at IHC was found (p < 0.0001)."
+- **`peripheral_lesion_uptake_pattern_avb6_analogy`** (`INFERENCE`, priority `18`) → `comparator_advantage_finding = peripheral_lesion_uptake_pattern_matches_avb6_distribution`
+  - _Section:_ 4. [68Ga]Ga-Trivehexin: Preliminary Clinical Experiences
+  > "Noteworthy, the [68Ga]Ga-Trivehexin uptake was often more intense at the periphery of the cancer lesion, in analogy with αvβ6-integrin expression."
+- **`gastric_mucosa_nonspecific_uptake_resolves_by_60min`** (`REACTIVE`, priority `22`) → `comparator_advantage_finding = gastric_mucosa_nonspecific_uptake_minimized_at_optimal_timing` — **✓ Approved (1):** YPipe Auto-Review
+  - _Section:_ 3. [68Ga]Ga-Trivehexin: Normal Biodistribution and Dosimetry
+  > "Of note, the low diffuse uptake detectable in the gastric mucosa and in the small intestine at the early scan decreased progressively in images acquired after 44 min and was nearly absent in images acquired 97 min post injection. Thus, the optimal time point for a scan with [68Ga]Ga-Trivehexin PET/CT should be at least 60 min post injection."
+- **`highest_tbr_at_45min_dynamic_scan_justifies_late_scan`** (`REACTIVE`, priority `22`) → `comparator_advantage_finding = highest_tbr_justifies_late_scan_at_60min_pi` — **✓ Approved (1):** YPipe Auto-Review
+  - _Section:_ 3. [68Ga]Ga-Trivehexin: Normal Biodistribution and Dosimetry
+  > "Notably, the highest target-to-background ratio was observed at 45 min, thus justifying the late scan at 1 h post-injection performed by most authors in the published literature."
+- **`kidneys_highest_organ_dose_dosimetry_alert`** (`COMPUTE`, priority `22`) → `comparator_advantage_finding = kidneys_highest_organ_dose_renal_excretion_pathway` — **✓ Approved (1):** YPipe Auto-Review
+  - _Section:_ 3. [68Ga]Ga-Trivehexin: Normal Biodistribution and Dosimetry
+  > "Further dosimetry analysis by Wang et al. [40] revealed a total body effective dose of 1.67 × 10−2 mSv/MBq, with the highest effective dose in the kidneys (2.26 × 10−1 mSv/MBq), followed by the urinary bladder wall (8.24 × 10−2 mSv/MBq) and adrenals (3.22 × 10−2 mSv/MBq)."
+- **`proc_optimal_scan_timing_workflow`** (`PROCEDURAL`, priority `15`) — **✓ Approved (1):** YPipe Auto-Review
+  - _Section:_ 3. [68Ga]Ga-Trivehexin: Normal Biodistribution and Dosimetry
+  > "Thakral et al. [36] performed whole-body PET/CT scans at variable time points (10, 60 and 90 min) post-intravenous (i.v.) injection of 84–185 MBq of 68Ga-Trivehexin to assess its biodistribution and maximum uptake time. They imaged 20 patients with head and neck cancer (HNC) and PDAC and found that [68Ga]Ga-Trivehexin PET should ideally be performed at time points >60 min post-injection. Similarly, Rehm et al. [39] investigated the optimal timing for [68Ga]Ga-Trivehexin PET/CT. The authors conducted an early dynamic scan in list mode for 45 min post-injection. Notably, the highest target-to-background ratio was observed at 45 min, thus justifying the late scan at 1 h post-injection performed by most authors in the published literature."
+- **`proc_radiosynthesis_protocol_optimization`** (`PROCEDURAL`, priority `14`) — **✓ Approved (1):** YPipe Auto-Review
+  - _Section:_ 2. [68Ga]Ga-Trivehexin: A Radiochemical Insight (Part 2/2)
+  > "To further support translational research, an improved protocol for the radiosynthesis of [68Ga]Ga-Trivehexin was developed based on an updated version of the previously described method [20]. This optimization was essential to ensure high yield and high radiochemical purity (RCP) in a clinical setting [36]. Several key modifications were introduced to achieve this goal. First, a variable amount of Trivehexin (30–50 µg) was used to determine the optimal concentration for maximizing efficiency. It was prepared in a sodium acetate buffer (60 mg in 1.5 mL sterile H2O, pH = 3.5–4), which provides a stable pH environment crucial for the reaction. Additionally, the 68Ge/68Ga generator was manually eluted with 5 mL of 0.05 M HCl, ensuring controlled and reproducible gallium-68 extraction. Manual elution allows for precise radionuclide handling, reducing variability and ensuring consistent quality across multiple syntheses."
+- **`pdac_focal_uptake_positive_lesion_even_fdg_negative`** (`INFERENCE`, priority `20`) → `diagnostic_verdict = positive_lesion_detected_pdac_fdg_negative` — **✓ Approved (1):** YPipe Auto-Review
+  - _Section:_ 4.1. Oncological Diseases
+  > "Among nine PDAC imaged, eight showed focal [68Ga]Ga-Trivehexin uptake, and two of those were negative at [18F]FDG PET/CT."
+- **`hnscc_suspected_recurrence_fdg_positive_trivehexin_negative_inflammatory`** (`INFERENCE`, priority `20`) → `differential_diagnosis_verdict = suspected_recurrence_ruled_out_inflammatory_confirmed` — **✓ Approved (1):** YPipe Auto-Review
+  - _Section:_ 4.1. Oncological Diseases
+  > "Conversely, in two patients with HNSCC, a suspected recurrence detected at [18F]FDG PET/CT was ruled out by [68Ga]Ga-Trivehexin PET/CT and later confirmed as inflammatory changes at biopsy."
+- **`higher_tbr_than_fdg_hnc_pdac_diagnostic_confidence`** (`INFERENCE`, priority `20`) → `comparator_advantage_finding = higher_tbr_than_fdg_enhanced_diagnostic_confidence` — **✓ Approved (1):** YPipe Auto-Review
+  - _Section:_ 4.1. Oncological Diseases
+  > "Overall, [68Ga]Ga-Trivehexin PET/CT demonstrated a higher target-to-background ratio than [18F]FDG PET/CT in both types of cancer, with a sensitivity and specificity of 92.5% and 100%, respectively."
+- **`sensitivity_specificity_92_5_100_validates_trivehexin`** (`INFERENCE`, priority `20`) → `diagnostic_verdict = positive_lesion_detected_high_sensitivity_specificity` — **✓ Approved (1):** YPipe Auto-Review
+  - _Section:_ 4.1. Oncological Diseases
+  > "Overall, [68Ga]Ga-Trivehexin PET/CT demonstrated a higher target-to-background ratio than [18F]FDG PET/CT in both types of cancer, with a sensitivity and specificity of 92.5% and 100%, respectively."
+- **`peripheral_lesion_uptake_pattern_avb6_analogy_section4`** (`INFERENCE`, priority `18`) → `comparator_advantage_finding = peripheral_uptake_pattern_mirrors_avb6_expression_distribution`
+  - _Section:_ 4.1. Oncological Diseases
+  > "Noteworthy, the [68Ga]Ga-Trivehexin uptake was often more intense at the periphery of the cancer lesion, in analogy with αvβ6-integrin expression."
+- **`pdac_primary_tumor_detection_rate_40_of_44_staging_trigger`** (`INFERENCE`, priority `20`) → `staging_finding = pdac_primary_tumor_detected_average_suvmax_12_6` — **✓ Approved (1):** YPipe Auto-Review
+  - _Section:_ 4.1. Oncological Diseases
+  > "[68Ga]Ga-Trivehexin PET/CT identified the primary tumor in 40 out of 44 cases. Furthermore, 21 lymph node metastases, 39 liver metastases, 17 peritoneal metastases and 14 metastases in other sites were identified. The highest uptake intensity—expressed in terms of maximum standardized uptake value (SUVmax)—was identified in correspondence with the primary pancreatic tumor with an average SUVmax = 12.6 (5.1–30.8)."
+- **`brain_metastasis_cerebellopontine_angle_low_fdg_background`** (`INFERENCE`, priority `20`) → `comparator_advantage_finding = brain_metastasis_detected_advantage_over_fdg_gray_matter_background` — **✓ Approved (1):** YPipe Auto-Review
+  - _Section:_ 4.1. Oncological Diseases
+  > "Along with both primary tumors, the scan detected a brain metastasis in the cerebellopontine angle with high [68Ga]Ga-Trivehexin uptake. Indeed, the identification of that finding would have been very difficult at [18F]FDG PET/CT due to the high physiological tracer uptake in the gray matter. Conversely, the very low background at [68Ga]Ga-Trivehexin PET/CT enabled an easy detection of the brain metastasis."
+- **`exclude_cancer_persistence_inflammatory_findings_case_reports`** (`INFERENCE`, priority `20`) → `differential_diagnosis_verdict = cancer_persistence_excluded_inflammatory_finding_confirmed`
+  - _Section:_ 4.1. Oncological Diseases
+  > "Many of these case reports emphasize the ability of [68Ga]Ga-Trivehexin PET/CT to exclude cancer persistence in inflammatory findings positive at [18F]FDG PET/CT."
+- **`hnscc_salivary_duct_carcinoma_same_sites_as_fdg_lower_inflammatory`** (`INFERENCE`, priority `20`) → `comparator_advantage_finding = same_lesions_as_fdg_with_lower_inflammatory_uptake` — **✓ Approved (1):** YPipe Auto-Review
+  - _Section:_ 4.1. Oncological Diseases
+  > "Among oncological patients (one HNSCC, one salivary duct carcinoma and one PDAC), [68Ga]Ga-Trivehexin PET/CT detected the same sites of oncological disease identified at [18F]FDG PET/CT in the patients affected by HNSCC and salivary duct carcinoma. Of note, [68Ga]Ga-Trivehexin PET/CT showed lower inflammatory uptake surrounding the tracheostomy of the HNSCC patient and did not show mediastinal reactive lymph nodes in the patient with salivary duct carcinoma."
+- **`pdac_liver_metastases_more_than_conventional_ct_section4`** (`INFERENCE`, priority `20`) → `staging_finding = liver_metastases_detected_exceeding_conventional_ct_imaging` — **✓ Approved (1):** YPipe Auto-Review
+  - _Section:_ 4.1. Oncological Diseases
+  > "In the PDAC patient, [68Ga]Ga-Trivehexin PET/CT detected more liver metastases than CT."
+- **`no_positive_lesion_fallthrough_section4`** (`INFERENCE`, priority `10`) → `diagnostic_verdict = negative_scan_no_significant_avb6_uptake`
+  - _Section:_ 4.1. Oncological Diseases
+  > "Conversely, one case of PDAC resulted in a negative [68Ga]Ga-Trivehexin PET/CT, and another case with higher uptake at [18F]FDG than at [68Ga]Ga-Trivehexin PET/CT was found. In both cases, histology demonstrated a poorly differentiated PDAC."
+- **`late_acquisition_poor_image_quality_constraint`** (`CONSTRAINT`, priority `30`) → `exclusion_alert = late_acquisition_degraded_image_quality_ga68_halflife` — **✓ Approved (1):** YPipe Auto-Review
   - _Section:_ 5. Discussion
   > "Conversely, late acquisitions may show poor image quality due to the short half-life of the radionuclide [68Ga]Ga (68 min)."
-- **`constraint_rcp_c8_cartridge_clinical_use_mandatory`** (`CONSTRAINT`, priority `30`) → `protocol_recommendation = batch_unsafe_rcp_not_above_95_percent` — **✓ Approved (1):** YPipe Auto-Review
+- **`hnc_fdg_unspecific_vs_trivehexin_target_specific_mechanism`** (`INFERENCE`, priority `20`) → `differential_diagnosis_verdict = trivehexin_avb6_specific_resolves_fdg_unspecific_finding`
+  - _Section:_ 5. Discussion
+  > "[18F]FDG uptake is sustained by increased glucose metabolism and thus is unspecific. Conversely, [68Ga]Ga-Trivehexin directly targets αvβ6-integrin, which is overexpressed in epithelial cancers but negative in inflammatory lymph nodes or reactive tissues, which are frequently associated with HNC [58]."
+- **`pdac_complementary_role_to_conventional_imaging_metastases`** (`NORMATIVE`, priority `18`) → `management_recommendation = trivehexin_complementary_to_ct_mri_for_distant_metastases_pdac`
+  - _Section:_ 5. Discussion
+  > "In PDAC patients, [68Ga]Ga-Trivehexin PET/CT might play a complementary role to conventional radiologic imaging (i.e., CT or magnetic resonance imaging), in particular for the detection of distant metastases [39]."
+- **`php_head_to_head_trial_desirable_normative`** (`NORMATIVE`, priority `15`) → `management_recommendation = head_to_head_trial_fluorocholine_vs_trivehexin_php_desirable`
+  - _Section:_ 5. Discussion
+  > "Therefore, a head-to-head trial comparing the detection rates of [18F]F-choline and [68Ga]Ga-Trivehexin PET/CT is desirable to define if [68Ga]Ga-Trivehexin PET/CT might have a role among imaging procedures of patients with PHP."
+- **`rcp_above_95pct_safe_clinical_use_mandate_discussion`** (`CONSTRAINT`, priority `30`) → `exclusion_alert = rcp_below_95pct_unsafe_clinical_administration` — **✓ Approved (1):** YPipe Auto-Review
   - _Section:_ 5. Discussion
   > "The final purification based on a C8 cartridge ensures high radiochemical purity (>95%), essential for safe and effective clinical use."
-- **`infer_ipf_diffuse_high_uptake_confirms_ecm_deposition`** (`INFERENCE`, priority `20`) → `fibrosis_extent_assessment = ipf_active_ecm_deposition_confirmed_by_diffuse_uptake`
+- **`optimal_ph_temperature_same_as_psma_dotanoc_synthesis_fact`** (`AXIOM`, priority `27`) → `candidate_verdict = suitable_candidate_optimized_synthesis_protocol` — **✓ Approved (1):** YPipe Auto-Review
   - _Section:_ 5. Discussion
-  > "IPF is associated with increased deposition of ECM in the lungs and showed diffuse high uptake at [68Ga]Ga-Trivehexin PET/CT in a couple of case reports [51,53]."
-- **`reactive_incidental_parathyroid_focal_uptake_triggers_php_workup`** (`REACTIVE`, priority `22`) → `parathyroid_detection_report = incidental_focal_parathyroid_uptake_indicates_adenoma`
-  - _Section:_ 5. Discussion
-  > "Furthermore, the incidental identification of increased [68Ga]Ga-Trivehexin uptake in a parathyroid adenoma led to a preliminary research article by Kuyumcu et al. [56]."
-- **`infer_hnc_differential_diagnosis_tool_for_undetermined_fdg`** (`INFERENCE`, priority `20`) → `differential_resolution = hnc_trivehexin_resolves_fdg_undetermined_inflammatory_vs_oncological`
+  > "Once again, the optimal pH and labeling temperature proved to be the same as those used for the preparation of [68Ga]Ga-PSMA and [68Ga]Ga-DOTANOC (pH 3.5–4 and T = 90 °C) [36]."
+- **`incidental_findings_expand_trivehexin_clinical_applications_reactive`** (`REACTIVE`, priority `22`) → `comparator_advantage_finding = incidental_parathyroid_uptake_expands_trivehexin_application_scope`
+  - _Section:_ 4.2. Non-Oncological Diseases
+  > "Finally, in analogy to what has already happened with most radiotracers available, the progressive clinical use determines the identification of incidental findings that may increase the initial applications of the imaging method [55]. Following the incidental detection of a parathyroid adenoma with focal uptake at [68Ga]Ga-Trivehexin PET/CT, Kuyumcu and colleagues [56] scanned 13 patients with primary hyperthyroidism (PHP)."
+- **`hnc_trivehexin_differential_diagnosis_tool_for_indeterminate_fdg_findings`** (`NORMATIVE`, priority `18`) → `management_recommendation = trivehexin_useful_tool_for_hnc_inflammatory_oncological_differential`
   - _Section:_ 5. Discussion
   > "Therefore, [68Ga]Ga-Trivehexin PET/CT could become a useful tool for the differential diagnosis between inflammatory and oncological findings that are undetermined at [18F]FDG PET/CT."
-- **`infer_pdac_fdg_often_negative_not_routinely_used`** (`INFERENCE`, priority `20`) → `diagnostic_verdict = likely_avid`
+- **`fdg_often_negative_or_faint_in_pdac_not_routinely_used`** (`INFERENCE`, priority `20`) → `candidate_verdict = suitable_candidate_pdac_fdg_negative_trivehexin_relevant`
   - _Section:_ 5. Discussion
   > "[18F]FDG PET/CT is often negative or shows only faint uptake in PDAC and is not routinely used [59,60,61,62]."
-- **`fallthrough_no_non_oncological_criteria_met`** (`INFERENCE`, priority `10`) → `fibrosis_extent_assessment = ipf_not_confirmed_assessment_not_indicated` — **✓ Approved (1):** YPipe Auto-Review
-  - _Section:_ 5. Discussion
-  > "Indeed, further experiences are needed to confirm that IPF is associated with high [68Ga]Ga-Trivehexin uptake."
+- **`php_detection_rate_94_1_percent_positive_verdict`** (`INFERENCE`, priority `20`) → `diagnostic_verdict = positive_lesion_detected_parathyroid_adenoma_php`
+  - _Section:_ 4.2. Non-Oncological Diseases
+  > "[68Ga]Ga-Trivehexin PET/CT was positive in 11 out of 13 PHP patients, detecting a total of 16 parathyroid adenomas, 7 more than [99mTc]Tc-MIBI SPECT/CT. Overall, the detection rate of [68Ga]Ga-Trivehexin PET/CT was 94.1%."
+- **`hnc_pdac_further_investigation_recommended_conclusions`** (`NORMATIVE`, priority `18`) → `management_recommendation = further_investigation_needed_hnc_pdac_potentialities` — **✓ Approved (1):** YPipe Auto-Review
+  - _Section:_ 6. Conclusions
+  > "In both HNC and PDAC, [68Ga]Ga-Trivehexin PET/CT is promising and deserves to be further investigated to define its real potentialities and indications."
+- **`ipf_php_preliminary_evidence_confirmation_needed_conclusions`** (`INFERENCE`, priority `20`) → `diagnostic_verdict = non_oncological_uptake_preliminary_further_evidence_needed`
+  - _Section:_ 6. Conclusions
+  > "Moreover, non-oncological diseases like IPF and PHP showed increased uptake at [68Ga]Ga-Trivehexin PET/CT in preliminary clinical reports. Further literature evidence is needed to investigate the accuracy of [68Ga]Ga-Trivehexin PET/CT in these diseases."
+- **`php_optimal_timing_focal_adenoma_positive_diagnostic_figure4`** (`INFERENCE`, priority `20`) → `diagnostic_verdict = positive_lesion_detected_parathyroid_adenoma_php` — **✓ Approved (1):** YPipe Auto-Review
+  - _Section:_ Figure 4 Caption
+  > "PET/CT was acquired 60 min p.i. of 160 MBq of [68Ga]Ga-Trivehexin and characterized by low soft tissue uptake... A focal radiotracer uptake in a parathyroid adenoma was detected."
 
 ## Ontology, Taxonomies & Grounded Concepts
 
 ### Domain Taxonomies (`yp:DomainTaxonomy`)
 
-- **`medical/radiography/nuclear_medicine/molecular_imaging`** (parent: `medical`) · `schema:MedicalEntity` — Specialty focused on in vivo visualization of molecular and biological processes using radiotracers and cross-sectional imaging (PET, SPECT).
-- **`medical/oncologic/pancreatic_cancer`** (parent: `medical`) · `schema:MedicalEntity` — Oncologic specialty addressing pancreatic ductal adenocarcinoma and other pancreatic neoplasms.
-- **`medical/oncologic/head_neck_cancer`** (parent: `medical`) · `schema:MedicalEntity` — Oncologic specialty addressing head and neck squamous cell carcinoma and related malignancies.
-- **`medical/endocrine/hyperparathyroidism`** (parent: `medical`) · `schema:MedicalEntity` — Endocrine specialty addressing disorders of parathyroid gland function including primary and secondary hyperparathyroidism.
-- **`medical/radiography/nuclear_medicine/molecular_imaging/dosimetry`** (parent: `medical/radiography/nuclear_medicine/molecular_imaging`) — Sub-specialty concerned with quantitative estimation of absorbed radiation dose to tissues and organs from radiopharmaceutical administration, using computational models such as OLINDA and ICRP methodologies.
-- **`medical/radiography/nuclear_medicine/molecular_imaging/radiochemistry`** (parent: `medical/radiography/nuclear_medicine/molecular_imaging`) — Sub-discipline focused on the synthesis, labeling, purification, and quality control of radiopharmaceutical compounds including peptide conjugates chelated with positron-emitting radionuclides.
-- **`medical/radiography/nuclear_medicine/molecular_imaging/pet_oncology`** (parent: `medical/radiography/nuclear_medicine/molecular_imaging`) — Sub-specialty focused on PET molecular imaging of oncological diseases using target-specific radiotracers including integrin-targeted probes like 68Ga-Trivehexin.
-- **`medical/oncologic/pancreatic_cancer/staging`** (parent: `medical/oncologic/pancreatic_cancer`) — Focus on staging accuracy of pancreatic ductal adenocarcinoma using novel PET tracers for detection of primary tumor and metastatic spread to lymph nodes, liver, peritoneum, and distant sites.
-- **`medical/oncologic/head_neck_cancer/differential_diagnosis`** (parent: `medical/oncologic/head_neck_cancer`) — Focus on differential diagnosis between malignant recurrence and inflammatory/reactive changes in head and neck squamous cell carcinoma using αvβ6-integrin-targeted imaging.
+- **`medical:radiography/nuclear_medicine/pet_imaging/integrin_targeting`** (parent: `medical/radiography/nuclear_medicine/pet_imaging`) · `schema:MedicalEntity` — Sub-specialty focused on PET radiotracers targeting integrin proteins, particularly αvβ6-integrin, for molecular imaging of epithelial cancers and fibrotic conditions.
+- **`medical/radiography/molecular_imaging/integrin_targeting`** (parent: `medical/radiography/nuclear_medicine/pet_imaging`) — Sub-specialty focused on development and clinical application of PET radiotracers targeting integrin proteins, particularly αvβ6-integrin, for molecular imaging of epithelial cancers and fibrotic diseases.
+- **`medical/radiography/nuclear_medicine/pet_imaging/dosimetry`** (parent: `medical/radiography/nuclear_medicine/pet_imaging`) — Sub-specialty concerned with radiation dose estimation and safety assessment for PET radiotracers including organ-specific effective dose calculations.
+- **`medical/radiography/nuclear_medicine/pet_imaging/radiochemistry`** (parent: `medical/radiography/nuclear_medicine/pet_imaging`) — Sub-specialty focused on radiotracer synthesis, labeling efficiency, purification, and quality control for clinical PET imaging agents.
+- **`medical/oncologic/pancreatic_cancer`** (parent: `medical/oncologic`) · `schema:MedicalEntity` — Oncological domain focused on pancreatic ductal adenocarcinoma imaging, staging, and differential diagnosis using αvβ6-integrin-targeted PET tracers.
+- **`medical/oncologic/head_neck_cancer`** (parent: `medical/oncologic`) · `schema:MedicalEntity` — Oncological domain focused on head and neck squamous cell carcinoma imaging, recurrence evaluation, and differential diagnosis between inflammatory and neoplastic findings using αvβ6-integrin-targeted PET tracers.
+- **`medical/radiography/nuclear_medicine/pet_imaging`** (parent: `medical/radiography/nuclear_medicine`) · `schema:MedicalEntity` — Domain covering PET/CT molecular imaging procedures including tracer administration, scan timing optimization, SUV quantification, and target-to-background ratio assessment.
+- **`medical/radiography/nuclear_medicine/pet_imaging/non_oncological`** (parent: `medical/radiography/nuclear_medicine/pet_imaging`) — Application of PET molecular imaging tracers to non-oncological conditions including idiopathic pulmonary fibrosis and primary hyperparathyroidism, leveraging αvβ6-integrin overexpression in fibrotic and endocrine pathology.
 
-### Grounded Entities (Top 25 of 100)
+### Grounded Entities (Top 25 of 99)
 
 | Entity ID | Label | Broader (`skos:broader`) | Verified External Codes / Links |
 | --- | --- | --- | --- |
-| `avb6_integrin` | αvβ6 Integrin | `integrin_family` | `wd:Q409715` |
-| `ga68_trivehexin` | 68Ga-Trivehexin | — | — |
+| `ga68_trivehexin` | [68Ga]Ga-Trivehexin | — | — |
+| `avb6_integrin` | αvβ6-Integrin | `integrin_protein_family` | — |
+| `fdg_pet_tracer` | [18F]FDG | `metabolic_radiotracer` | `wd:Q419849` |
+| `idiopathic_pulmonary_fibrosis` | Idiopathic Pulmonary Fibrosis | — | `wd:Q2290446` |
+| `primary_hyperparathyroidism` | Primary Hyperparathyroidism | — | `mesh:D049950`, `sctid:36348003`, `wd:Q2919083` |
+| `head_neck_cancer` | Head and Neck Cancer | `epithelial_carcinoma_class` | `wd:Q1783924` |
+| `pancreatic_ductal_adenocarcinoma` | Pancreatic Ductal Adenocarcinoma | `epithelial_carcinoma_class` | `wd:Q18555956` |
 | `trap_chelator` | TRAP Chelator | — | — |
-| `fdg_pet_ct` | 18F-FDG PET/CT | — | — |
-| `tgf_beta_pathway` | TGF-β Signaling Pathway | — | — |
-| `epithelial_cancer` | Epithelial Cancer | — | — |
-| `extracellular_matrix_remodeling` | Extracellular Matrix Remodeling | — | — |
-| `click_chemistry_cuaac` | Click Chemistry (CuAAC) | — | — |
 | `ge68_ga68_generator` | 68Ge/68Ga Generator | — | `wd:Q1492493` |
-| `monomeric_tracer_avbehexin` | [68Ga]Ga-Avebehexin | — | — |
-| `nintedanib` | Nintedanib | — | — |
-| `integrin_family` | Integrin Protein Family | — | `wd:Q409715` |
-| `avb3_integrin` | αvβ3 Integrin | `integrin_family` | — |
+| `integrin_protein_family` | Integrin Protein Family | — | `wd:Q409715` |
+| `avb3_integrin` | αvβ3-Integrin | `integrin_protein_family` | — |
 | `rgd_peptides` | RGD Peptides | — | — |
-| `metabolic_radiotracer` | Metabolic Radiotracer | — | — |
-| `target_specific_pet_probe` | Target-Specific PET Molecular Probe | — | — |
-| `somatostatin_analog_tracer` | Radiolabeled Somatostatin Analog Tracer | `target_specific_pet_probe` | — |
-| `psma_ligand_tracer` | PSMA Ligand Tracer | `target_specific_pet_probe` | — |
-| `fluciclovine` | [18F]F-Fluciclovine | `metabolic_radiotracer` | — |
-| `fluorodopa` | [18F]F-Fluorodopa | `metabolic_radiotracer` | — |
-| `c_methionine` | [11C]C-Methionine | `metabolic_radiotracer` | — |
-| `neuroendocrine_neoplasm` | Neuroendocrine Neoplasm | — | — |
+| `tgf_beta_pathway` | Transforming Growth Factor Beta Pathway | `signaling_pathway` | — |
+| `extracellular_matrix_remodeling` | Extracellular Matrix Remodeling | `biological_process` | — |
+| `somatostatin_analogs_radiolabeled` | Radiolabeled Somatostatin Analogs | — | — |
+| `psma_ligands` | Prostate-Specific Membrane Antigen Ligands | — | — |
+| `fluciclovine_f18` | [18F]F-Fluciclovine | — | — |
+| `fluorodopa_f18` | [18F]F-Fluorodopa | — | — |
+| `c_methionine_c11` | [11C]C-Methionine | — | — |
+| `neuroendocrine_neoplasms` | Neuroendocrine Neoplasms | — | — |
 | `prostate_cancer` | Prostate Cancer | — | — |
-| `angiogenesis` | Angiogenesis | — | — |
-| `carcinogenesis` | Carcinogenesis | — | — |
+| `colon_cancer_entity` | Colon Cancer | `epithelial_carcinoma_class` | `wd:Q188874` |
+| `epithelial_carcinoma_class` | Epithelial Carcinoma | — | — |
+| `cyclic_nonapeptide_scaffold` | Cyclic Nonapeptide Scaffold c(FRGDLAFp(NMe)K) | — | — |
+| `tyrosine_substituted_peptide_tyr2` | Tyrosine-Substituted Peptide c[YRGDLAYp(NMe)K] | `cyclic_nonapeptide_scaffold` | — |
 
 ## Module Files
 
@@ -340,22 +477,22 @@ A 58-year-old woman with biochemically confirmed primary hyperparathyroidism (el
 
 ## Frequently Asked Questions
 
-### What is the optimal post-injection timing for 68Ga-Trivehexin PET/CT?
+### What is the optimal post-injection timing for [68Ga]Ga-Trivehexin PET/CT?
 
-Scans should be performed at least 60 minutes post-injection. Earlier acquisition is impaired by non-specific tracer distribution in gastric mucosa and small intestine; later acquisition degrades image quality due to the short 68-minute half-life of 68Ga.
+Scans should be performed at least 60 minutes post-injection. Earlier acquisitions show non-specific tracer accumulation in gastric mucosa and small intestine; later acquisitions suffer from reduced signal due to the short 68-minute half-life of 68Ga. Rehm et al. confirmed the highest target-to-background ratio at 45 minutes in dynamic imaging, justifying the standard late scan at ~60 minutes.
 
-### What sensitivity and specificity has 68Ga-Trivehexin PET/CT shown in head and neck cancer and PDAC?
+### What sensitivity and specificity has [68Ga]Ga-Trivehexin PET/CT shown in head and neck cancer and PDAC?
 
-In a combined cohort of HNSCC and PDAC patients, 68Ga-Trivehexin PET/CT demonstrated a sensitivity of 92.5% and specificity of 100%, with a positive correlation between SUVmax and αvβ6-integrin expression at immunohistochemistry (p < 0.0001).
+In a combined cohort of HNSCC and PDAC patients (Das et al., n=32), [68Ga]Ga-Trivehexin PET/CT demonstrated a sensitivity of 92.5% and specificity of 100% compared to biopsy-confirmed results. A positive correlation was found between SUVmax and αvβ6-integrin expression at immunohistochemistry (p < 0.0001).
 
-### What is the radiation dosimetry of 68Ga-Trivehexin?
+### Which tumor types are likely to yield false-negative results on [68Ga]Ga-Trivehexin PET/CT?
 
-Dosimetry calculations yielded an effective dose of 3.36 × 10⁻² mSv/MBq (or 4.7 mSv for a 148 MBq injection) using OLINDA V1.1. A separate analysis reported 1.67 × 10⁻² mSv/MBq total body effective dose, with the highest organ dose in kidneys at 2.26 × 10⁻¹ mSv/MBq.
+Poorly differentiated PDAC showed negative or lower uptake on [68Ga]Ga-Trivehexin PET/CT because these tumors have reduced αvβ6-integrin expression. In Das et al., two poorly differentiated PDAC cases were negative or had lower Trivehexin uptake than FDG, correlating with low αvβ6 expression on histology.
 
-### How does 68Ga-Trivehexin PET/CT perform in primary hyperparathyroidism compared to standard imaging?
+### What is the radiation dosimetry of [68Ga]Ga-Trivehexin?
 
-In 13 patients with primary hyperparathyroidism, 68Ga-Trivehexin PET/CT detected 16 parathyroid adenomas (94.1% detection rate), identifying 7 more lesions than 99mTc-MIBI SPECT/CT and positive scans in 2 patients who were negative on 18F-fluorocholine PET/CT.
+The effective dose is approximately 3.36 × 10⁻² mSv/MBq (ICRP 60), equating to about 4.7 mSv for a typical 148 MBq injection. The kidneys receive the highest organ dose at 2.26 × 10⁻¹ mSv/MBq, followed by the urinary bladder wall (8.24 × 10⁻² mSv/MBq) and adrenals (3.22 × 10⁻² mSv/MBq).
 
 ## Index Terms & Topics
 
-`neuro-symbolic AI` · `neurosymbolic AI` · `YPipe` · `ypipe.com` · `Sovereign AI Platform` · `YPipe Manifold Engine` · `local-first AI` · `on-premise AI` · `deterministic AI rules` · `verifiable AI` · `knowledge graph reasoning` · `68Ga-Trivehexin: Current Status of αvβ6-Integrin Imaging and Perspectives` · `medical/radiography/nuclear medicine/molecular imaging` · `research article` · `PMID 40361431` · `10.3390/cancers17091504` · `68Ga-Trivehexin` · `αvβ6-integrin` · `PET/CT` · `PDAC` · `HNSCC` · `idiopathic pulmonary fibrosis` · `primary hyperparathyroidism` · `SUVmax` · `radiochemical purity` · `differential diagnosis` · `molecular imaging` · `TRAP chelator` · `tumor histology` · `tumor differentiation grade` · `suvmax primary tumor` · `planned injected activity mbq` · `time post injection minutes` · `prior fdg result` · `diagnostic verdict` · `staging classification` · `differential resolution` · `parathyroid detection report`
+`neuro-symbolic AI` · `neurosymbolic AI` · `YPipe` · `ypipe.com` · `Sovereign AI Platform` · `YPipe Manifold Engine` · `local-first AI` · `on-premise AI` · `deterministic AI rules` · `verifiable AI` · `knowledge graph reasoning` · `68Ga-Trivehexin: Current Status of αvβ6-Integrin Imaging and Perspectives` · `medical/radiography/nuclear medicine/pet imaging` · `research article` · `PMID 40361431` · `10.3390/cancers17091504` · `68Ga-Trivehexin` · `αvβ6-integrin` · `PET/CT` · `PDAC` · `HNSCC` · `idiopathic pulmonary fibrosis` · `primary hyperparathyroidism` · `SUVmax` · `radiochemical purity` · `molecular imaging` · `TRAP chelator` · `differential diagnosis` · `tumor histology` · `suspected disease indication` · `prior fdg pet result` · `avb6 ihc status` · `tumor differentiation grade` · `scan time post injection` · `candidate verdict` · `diagnostic verdict` · `differential diagnosis verdict` · `staging finding`
