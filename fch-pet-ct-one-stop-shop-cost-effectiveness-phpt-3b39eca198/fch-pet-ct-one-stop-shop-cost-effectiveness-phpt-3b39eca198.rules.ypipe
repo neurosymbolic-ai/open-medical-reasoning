@@ -17,7 +17,6 @@
 apiVersion: "ypipe.com/v2"
 kind: "KnowledgeModuleRules"
 module: "fch-pet-ct-one-stop-shop-cost-effectiveness-phpt-3b39eca198"
-knowledgeModuleId: "a3a4520f-6dd6-49ca-a081-76a9a2e891af"
 rules:
 - id: "phpt_biochemical_entry_condition"
   modality: "AXIOM"
@@ -26,11 +25,9 @@ rules:
   when:
     all:
     - param: "serum_calcium"
-      op: "gt"
-      value: 10.2
+      inRange: "elevated"
     - param: "intact_pth"
-      op: "gte"
-      value: 65.0
+      inRange: "elevated"
     none:
     - subject: "patient"
       predicate: "clinical_exclusion_alert"
@@ -170,11 +167,9 @@ rules:
   when:
     all:
     - param: "serum_calcium"
-      op: "gt"
-      value: 10.2
+      inRange: "elevated"
     - param: "intact_pth"
-      op: "gt"
-      value: 65.0
+      inRange: "elevated"
     none:
     - param: "surgery_declined_or_contraindicated"
       op: "eq"
@@ -277,11 +272,9 @@ rules:
   when:
     all:
     - param: "serum_calcium"
-      op: "gt"
-      value: 10.2
+      inRange: "elevated"
     - param: "intact_pth"
-      op: "gt"
-      value: 65.0
+      inRange: "elevated"
     - param: "imaging_localization_result"
       op: "ne"
       value: "not_performed"
@@ -300,10 +293,10 @@ rules:
       \ and parathyroid scintigraphy with 2-phase single-photon emission computed\
       \ tomography and computed tomography (SPECT/CT) using [99mTc]Tc-methoxy isobutyl\
       \ isonitrile (MIBI) as radiopharmaceutical [9, 10]."
-    line: "30"
     cites:
     - "ref_9"
     - "ref_10"
+    line: "30"
 - id: "biochemical_testing_phpt_diagnostic_hallmark"
   modality: "AXIOM"
   priority: 28
@@ -311,11 +304,9 @@ rules:
   when:
     all:
     - param: "serum_calcium"
-      op: "gt"
-      value: 10.2
+      inRange: "elevated"
     - param: "intact_pth"
-      op: "gt"
-      value: 65.0
+      inRange: "elevated"
     - param: "renal_function_status"
       op: "eq"
       value: "normal"
@@ -702,6 +693,10 @@ rules:
   intent: "select_preoperative_imaging_strategy"
   when:
     all:
+    - param: "serum_calcium"
+      inRange: "elevated"
+    - param: "intact_pth"
+      inRange: "elevated"
     - param: "imaging_localization_result"
       op: "eq"
       value: "not_performed"
@@ -718,9 +713,9 @@ rules:
       \ in the case of coexisting (suspected) malignant nodules [9]. Therefore, in\
       \ a separate simulation, we slightly adjusted the one-stop-shop strategy by\
       \ including preoperative US."
-    line: "40"
     cites:
     - "ref_9"
+    line: "40"
 - id: "drug_confounder_lithium_thiazide_washout_constraint"
   modality: "CONSTRAINT"
   priority: 30
@@ -853,44 +848,6 @@ rules:
     quote: "PHPT is an endocrine disorder characterised by the parathyroid glands'\
       \ autonomous secretion of parathyroid hormone (PTH)."
     line: "28"
-- id: "vitamin_d_deficiency_secondary_hpt_exclusion"
-  modality: "CONSTRAINT"
-  priority: 30
-  intent: "diagnose_primary_hyperparathyroidism"
-  when:
-    all:
-    - param: "serum_vitamin_d"
-      op: "lt"
-      value: 15.0
-  then:
-    subject: "patient"
-    predicate: "clinical_exclusion_alert"
-    value: "secondary_hpt_vitamin_d_deficiency"
-    confidence: 1.0
-  evidence:
-    section: "Introduction"
-    quote: "PHPT is an endocrine disorder characterised by the parathyroid glands'\
-      \ autonomous secretion of parathyroid hormone (PTH)."
-    line: "28"
-- id: "vitamin_d_deficiency_blocks_phpt_diagnosis"
-  modality: "CONSTRAINT"
-  priority: 30
-  intent: "diagnose_primary_hyperparathyroidism"
-  when:
-    all:
-    - param: "serum_vitamin_d"
-      op: "lt"
-      value: 15.0
-  then:
-    subject: "patient"
-    predicate: "diagnostic_verdict"
-    value: "excluded_secondary_cause_vitamin_d"
-    confidence: 1.0
-  evidence:
-    section: "Introduction"
-    quote: "PHPT is an endocrine disorder characterised by the parathyroid glands'\
-      \ autonomous secretion of parathyroid hormone (PTH)."
-    line: "28"
 - id: "no_confounding_medications_phpt_diagnosis_confirmed"
   modality: "INFERENCE"
   priority: 20
@@ -977,9 +934,8 @@ rules:
   intent: "monitor_long_term_outcomes_and_recurrence"
   when:
     all:
-    - param: "postoperative_pth_nadir"
-      op: "lt"
-      value: 15.0
+    - param: "intact_pth"
+      inRange: "low"
   then:
     subject: "patient"
     predicate: "follow_up_alert"
@@ -1093,6 +1049,9 @@ rules:
   intent: "monitor_long_term_outcomes_and_recurrence"
   when:
     all:
+    - param: "time_since_initial_treatment"
+      op: "gt"
+      value: 0
     - param: "secondary_disorder_present"
       op: "eq"
       value: "none"
@@ -1109,12 +1068,12 @@ rules:
     quote: "Typically, cured PHPT patients will experience a better QoL (mean value\
       \ of 0.84) [6] than the patients suffering from neurological, cardiovascular,\
       \ bone or renal events (mean values of 0.59–0.78) [7, 8, 33]."
-    line: "55"
     cites:
     - "ref_6"
     - "ref_7"
     - "ref_8"
     - "ref_33"
+    line: "55"
 - id: "non_curative_secondary_disorders_lower_qol"
   modality: "REACTIVE"
   priority: 22
@@ -1504,10 +1463,19 @@ rules:
   priority: 20
   intent: "assess_cost_effectiveness_of_imaging_strategy"
   when:
-    none:
+    all:
     - param: "treatment_setting"
       op: "eq"
-      value: "iopth_monitored"
+      value: "traditional_no_iopth"
+    - param: "local_fch_pet_ct_tariff"
+      op: "gte"
+      value: 600.0
+    - param: "local_fch_pet_ct_tariff"
+      op: "lte"
+      value: 1445.0
+    none:
+    - subject: "patient"
+      predicate: "clinical_exclusion_alert"
   then:
     subject: "patient"
     predicate: "cost_effectiveness_verdict"
@@ -1864,9 +1832,13 @@ rules:
   priority: 30
   intent: "select_preoperative_imaging_strategy"
   when:
-    none:
+    all:
+    - param: "serum_calcium"
+      inRange: "elevated"
+    - param: "intact_pth"
+      inRange: "elevated"
     - param: "local_fch_pet_ct_tariff"
-      op: "gt"
+      op: "lte"
       value: 0
   then:
     subject: "patient"
@@ -1874,7 +1846,7 @@ rules:
     value: "one_stop_shop_blocked_no_scanner_access"
     confidence: 0.9
   evidence:
-    section: "Discussion (Part 1/2)"
+    section: "Discussion"
     quote: "Of course, the availability of [18F]FCH PET/CT scanners, radiopharmaceuticals\
       \ and personnel should be taken into consideration when opting for the one-stop-shop\
       \ strategy."
