@@ -18,152 +18,21 @@
 apiVersion: "ypipe.com/v2"
 kind: "KnowledgeModuleRules"
 module: "global-shpt-prevalence-ckd-meta-analysis-dbe4a9b5bc"
-knowledgeModuleId: "c0d07223-c440-3061-a034-ab8b55015c76"
 rules:
-- id: "global_shpt_prevalence_ckd_patient"
-  modality: "INFERENCE"
-  priority: 20
-  intent: "estimate_shpt_prevalence_risk"
-  when:
-    all:
-    - param: "ckd_stage"
-      op: "contains"
-      value: "stage"
-  then:
-    subject: "patient"
-    predicate: "shpt_prevalence_estimate"
-    value: "global_pooled_49_5_percent"
-    confidence: 0.9
-  evidence:
-    section: "Results"
-    quote: "Our results revealed that the estimated global prevalence of SHPT due\
-      \ to CKD was 49.5% (95% CI 30.20–68.18), regardless of the diagnostic criteria."
-    line: "8"
-- id: "southern_asia_highest_shpt_prevalence"
-  modality: "INFERENCE"
-  priority: 20
-  intent: "assess_geographic_and_demographic_risk_modifiers"
-  when:
-    all:
-    - param: "geographic_region"
-      op: "eq"
-      value: "southern_asia"
-  then:
-    subject: "patient"
-    predicate: "geographic_risk_modifier"
-    value: "highest_regional_prevalence_84_pct"
-    confidence: 0.9
-  evidence:
-    section: "Results"
-    quote: "For subgroup analysis, Southern Asia (84.36%, 95% CI 79.35–88.34) had\
-      \ a significantly higher SHPT prevalence than other geographic regions."
-    line: "8"
-- id: "china_highest_country_shpt_prevalence"
-  modality: "INFERENCE"
-  priority: 20
-  intent: "assess_geographic_and_demographic_risk_modifiers"
-  when:
-    all:
-    - param: "geographic_region"
-      op: "eq"
-      value: "eastern_asia"
-  then:
-    subject: "patient"
-    predicate: "geographic_risk_modifier"
-    value: "china_highest_85_pct_prevalence"
-    confidence: 0.9
-  evidence:
-    section: "Results"
-    quote: "SHPT due to CKD was most prevalent in China (85.14%, 95% CI 81.74–88.00)."
-    line: "8"
-- id: "heterogeneity_warning_extreme_i_squared"
-  modality: "REACTIVE"
-  priority: 22
-  intent: "estimate_shpt_prevalence_risk"
-  when:
-    all:
-    - param: "ckd_stage"
-      op: "contains"
-      value: "stage"
-  then:
-    subject: "patient"
-    predicate: "heterogeneity_warning"
-    value: "extreme_heterogeneity_i2_100pct"
-    confidence: 0.95
-  evidence:
-    section: "Results"
-    quote: "Our results revealed that the estimated global prevalence of SHPT due\
-      \ to CKD was 49.5% (95% CI 30.20–68.18), regardless of the diagnostic criteria."
-    line: "8"
-- id: "random_effects_model_axiom"
+- id: "classify_hpt_types_differential"
   modality: "AXIOM"
-  priority: 25
-  intent: "estimate_shpt_prevalence_risk"
+  priority: 29
+  intent: "exclude_primary_tertiary_hpt"
   when:
     all:
-    - param: "ckd_stage"
-      op: "contains"
-      value: "stage"
-  then:
-    subject: "patient"
-    predicate: "shpt_prevalence_estimate"
-    value: "derived_via_random_effects_logit"
-    confidence: 0.95
-  evidence:
-    section: "Methods"
-    quote: "Pooled prevalence was calculated using the DerSimonian-Laird random effects\
-      \ model with a logit transformation."
-    line: "6"
-- id: "exclude_primary_hpt_hypercalcemia"
-  modality: "CONSTRAINT"
-  priority: 30
-  intent: "diagnose_secondary_hyperparathyroidism"
-  when:
-    all:
-    - param: "serum_calcium"
-      inRange: "hypercalcemia"
-  then:
-    subject: "patient"
-    predicate: "shpt_diagnosis_confirmed"
-    value: "excluded_primary_hpt_active"
-    confidence: 0.95
-  evidence:
-    section: "Introduction"
-    quote: "Hyperparathyroidism (HPT) is classified as primary, secondary, and tertiary."
-    line: "30"
-- id: "alert_primary_hpt_differential"
-  modality: "CONSTRAINT"
-  priority: 30
-  intent: "diagnose_secondary_hyperparathyroidism"
-  when:
-    all:
-    - param: "serum_calcium"
-      inRange: "hypercalcemia"
-  then:
-    subject: "patient"
-    predicate: "clinical_exclusion_alert"
-    value: "primary_hpt_differential_active"
-    confidence: 0.95
-  evidence:
-    section: "Introduction"
-    quote: "Hyperparathyroidism (HPT) is classified as primary, secondary, and tertiary."
-    line: "30"
-- id: "exclude_tertiary_hpt_long_dialysis"
-  modality: "CONSTRAINT"
-  priority: 30
-  intent: "diagnose_secondary_hyperparathyroidism"
-  when:
-    all:
-    - param: "dialysis_vintage"
+    - param: "pth_level"
       op: "gt"
-      value: 60
-    - param: "ipth_level"
-      inRange: "severely_elevated"
+      value: 65
   then:
     subject: "patient"
-    predicate: "shpt_diagnosis_confirmed"
-    value: "excluded_tertiary_hpt_suspected"
-    confidence: 0.8
+    predicate: "diagnostic_verdict"
+    value: "hpt_type_requires_differential"
+    confidence: 1.0
   evidence:
     section: "Introduction"
     quote: "Hyperparathyroidism (HPT) is classified as primary, secondary, and tertiary."
@@ -171,351 +40,288 @@ rules:
 - id: "exclude_non_ckd_secondary_causes"
   modality: "CONSTRAINT"
   priority: 30
-  intent: "diagnose_secondary_hyperparathyroidism"
+  intent: "exclude_primary_tertiary_hpt"
   when:
+    all:
+    - param: "pth_level"
+      op: "gt"
+      value: 65
+    - param: "egfr"
+      op: "gte"
+      value: 60
     none:
     - param: "ckd_stage"
-      op: "ne"
-      value: "stage_1"
+      op: "eq"
+      value: "stage_3a"
     - param: "ckd_stage"
-      op: "ne"
-      value: "stage_2"
+      op: "eq"
+      value: "stage_3b"
     - param: "ckd_stage"
-      op: "ne"
-      value: "stage_3"
-    - param: "ckd_stage"
-      op: "ne"
+      op: "eq"
       value: "stage_4"
     - param: "ckd_stage"
-      op: "ne"
+      op: "eq"
       value: "stage_5"
-  then:
-    subject: "patient"
-    predicate: "shpt_diagnosis_confirmed"
-    value: "excluded_non_ckd_secondary_cause"
-    confidence: 0.85
-  evidence:
-    section: "Introduction"
-    quote: "The causes of secondary hyperparathyroidism (SHPT) include chronic kidney\
-      \ disease (CKD), deficiencies of vitamin D, rickets, and other factors (1, 2)."
-    line: "30"
-- id: "alert_non_ckd_secondary_cause"
-  modality: "CONSTRAINT"
-  priority: 30
-  intent: "diagnose_secondary_hyperparathyroidism"
-  when:
-    none:
     - param: "ckd_stage"
-      op: "ne"
-      value: "stage_1"
-    - param: "ckd_stage"
-      op: "ne"
-      value: "stage_2"
-    - param: "ckd_stage"
-      op: "ne"
-      value: "stage_3"
-    - param: "ckd_stage"
-      op: "ne"
-      value: "stage_4"
-    - param: "ckd_stage"
-      op: "ne"
-      value: "stage_5"
+      op: "eq"
+      value: "dialysis"
   then:
     subject: "patient"
     predicate: "clinical_exclusion_alert"
-    value: "non_ckd_secondary_cause_possible"
-    confidence: 0.85
+    value: "non_ckd_secondary_cause_suspected"
+    confidence: 0.9
   evidence:
     section: "Introduction"
     quote: "The causes of secondary hyperparathyroidism (SHPT) include chronic kidney\
       \ disease (CKD), deficiencies of vitamin D, rickets, and other factors (1, 2)."
     line: "30"
-- id: "ckd_leading_cause_shpt_axiom"
-  modality: "AXIOM"
-  priority: 25
-  intent: "diagnose_secondary_hyperparathyroidism"
+- id: "block_shpt_attribution_without_ckd"
+  modality: "CONSTRAINT"
+  priority: 30
+  intent: "assess_shpt_prevalence_risk"
   when:
     all:
+    - param: "pth_level"
+      op: "gt"
+      value: 65
+    - param: "egfr"
+      op: "gte"
+      value: 60
+    none:
     - param: "ckd_stage"
-      op: "ne"
-      value: ""
+      op: "eq"
+      value: "stage_3a"
+    - param: "ckd_stage"
+      op: "eq"
+      value: "stage_3b"
+    - param: "ckd_stage"
+      op: "eq"
+      value: "stage_4"
+    - param: "ckd_stage"
+      op: "eq"
+      value: "stage_5"
+    - param: "ckd_stage"
+      op: "eq"
+      value: "dialysis"
   then:
     subject: "patient"
-    predicate: "shpt_prevalence_estimate"
-    value: "ckd_leading_cause_of_shpt"
-    confidence: 0.95
+    predicate: "diagnostic_verdict"
+    value: "excluded_secondary_cause"
+    confidence: 0.9
   evidence:
     section: "Introduction"
     quote: "CKD, considered an abnormality of kidney structure or function, is widely\
       \ recognized as the leading cause of SHPT."
     line: "30"
-- id: "confirm_shpt_biochemical_triad"
+- id: "shpt_biochemical_triad_profile"
   modality: "INFERENCE"
-  priority: 20
-  intent: "diagnose_secondary_hyperparathyroidism"
+  priority: 30
+  intent: "assess_shpt_prevalence_risk"
   when:
     all:
-    - param: "ipth_level"
+    - param: "pth_level"
       op: "gt"
       value: 65
     - param: "serum_calcium"
-      op: "lte"
-      value: 10.2
-    none:
-    - param: "serum_calcium"
-      inRange: "hypercalcemia"
-    - subject: "patient"
-      predicate: "shpt_diagnosis_confirmed"
-  then:
-    subject: "patient"
-    predicate: "shpt_diagnosis_confirmed"
-    value: true
-    confidence: 0.85
-  evidence:
-    section: "Introduction"
-    quote: "SHPT, characterized by elevated parathyroid hormone (PTH), hypocalcemia,\
-      \ and hyperphosphatemia, affects cardiovascular, nervous, skeletal, blood, and\
-      \ other systems."
-    line: "30"
-- id: "no_shpt_diagnosis_insufficient_criteria"
-  modality: "INFERENCE"
-  priority: 10
-  intent: "diagnose_secondary_hyperparathyroidism"
-  when:
-    all:
-    - param: "ipth_level"
-      op: "lte"
-      value: 65
-    none:
-    - subject: "patient"
-      predicate: "shpt_diagnosis_confirmed"
-  then:
-    subject: "patient"
-    predicate: "shpt_diagnosis_confirmed"
-    value: false
-    confidence: 0.85
-  evidence:
-    section: "Introduction"
-    quote: "SHPT, characterized by elevated parathyroid hormone (PTH), hypocalcemia,\
-      \ and hyperphosphatemia, affects cardiovascular, nervous, skeletal, blood, and\
-      \ other systems."
-    line: "30"
-- id: "geographic_modifier_europe_americas_prevalence"
-  modality: "INFERENCE"
-  priority: 20
-  intent: "assess_geographic_and_demographic_risk_modifiers"
-  when:
-    any:
-    - param: "geographic_region"
-      op: "eq"
-      value: "western_europe"
-    - param: "geographic_region"
-      op: "eq"
-      value: "eastern_europe"
-    - param: "geographic_region"
-      op: "eq"
-      value: "northern_europe"
-    - param: "geographic_region"
-      op: "eq"
-      value: "northern_america"
-    - param: "geographic_region"
-      op: "eq"
-      value: "south_america"
-  then:
-    subject: "patient"
-    predicate: "geographic_risk_modifier"
-    value: "europe_americas_30_to_54_pct"
-    confidence: 0.8
-  evidence:
-    section: "Introduction"
-    quote: "A systematic review has documented that the prevalence of SHPT due to\
-      \ CKD ranges from 30% to 54% in Europe, Australia, and the Americas, but this\
-      \ rate reaches as low as 11.5%–28% in Asia (10)."
-    line: "32"
-- id: "geographic_modifier_asia_lower_prevalence"
-  modality: "INFERENCE"
-  priority: 20
-  intent: "assess_geographic_and_demographic_risk_modifiers"
-  when:
-    any:
-    - param: "geographic_region"
-      op: "eq"
-      value: "southern_asia"
-    - param: "geographic_region"
-      op: "eq"
-      value: "eastern_asia"
-    - param: "geographic_region"
-      op: "eq"
-      value: "western_asia"
-  then:
-    subject: "patient"
-    predicate: "geographic_risk_modifier"
-    value: "asia_11_5_to_28_pct_prevalence"
-    confidence: 0.8
-  evidence:
-    section: "Introduction"
-    quote: "A systematic review has documented that the prevalence of SHPT due to\
-      \ CKD ranges from 30% to 54% in Europe, Australia, and the Americas, but this\
-      \ rate reaches as low as 11.5%–28% in Asia (10)."
-    line: "32"
-- id: "screen_advanced_ckd_for_shpt"
-  modality: "NORMATIVE"
-  priority: 18
-  intent: "recommend_shpt_screening_and_monitoring"
-  when:
-    all:
+      inRange: "hypocalcemia"
+    - param: "serum_phosphorus"
+      op: "gt"
+      value: 4.5
     - param: "ckd_stage"
+      op: "ne"
+      value: ""
+    none:
+    - param: "diabetes_status"
       op: "eq"
-      value: "stage_4"
+      value: true
   then:
     subject: "patient"
-    predicate: "screening_recommendation"
-    value: "screen_ipth_calcium_phosphorus_routinely"
-    confidence: 0.8
+    predicate: "diagnostic_verdict"
+    value: "shpt_confirmed"
+    confidence: 0.85
   evidence:
     section: "Introduction"
-    quote: "SHPT, as one of the common comorbidities associated with advanced CKD,\
-      \ has become almost universal in CKD patients (2)."
+    quote: "SHPT, characterized by elevated parathyroid hormone (PTH), hypocalcemia,\
+      \ and hyperphosphatemia, affects cardiovascular, nervous, skeletal, blood, and\
+      \ other systems."
     line: "30"
-- id: "screen_end_stage_ckd_for_shpt"
-  modality: "NORMATIVE"
-  priority: 18
-  intent: "recommend_shpt_screening_and_monitoring"
+- id: "ckd_prerequisite_for_shpt_attribution"
+  modality: "AXIOM"
+  priority: 31
+  intent: "assess_shpt_prevalence_risk"
   when:
     all:
+    - param: "pth_level"
+      op: "gt"
+      value: 65
     - param: "ckd_stage"
       op: "eq"
       value: "stage_5"
   then:
     subject: "patient"
-    predicate: "screening_recommendation"
-    value: "monitor_shpt_frequently_end_stage_ckd"
-    confidence: 0.85
+    predicate: "diagnostic_verdict"
+    value: "shpt_candidate_ckd_present"
+    confidence: 0.9
   evidence:
     section: "Introduction"
     quote: "SHPT, as one of the common comorbidities associated with advanced CKD,\
       \ has become almost universal in CKD patients (2)."
     line: "30"
-- id: "monitor_bone_mineral_markers_shpt_confirmed"
-  modality: "DECOMPOSITION"
-  priority: 15
-  intent: "recommend_shpt_screening_and_monitoring"
+- id: "shpt_complications_burden_alert"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "identify_shpt_risk_factors"
   when:
     all:
-    - subject: "patient"
-      predicate: "shpt_diagnosis_confirmed"
+    - param: "pth_level"
+      op: "gt"
+      value: 65
+    - param: "alkaline_phosphatase"
+      op: "gt"
+      value: 120
+    - param: "ckd_stage"
+      op: "eq"
+      value: "stage_4"
   then:
     subject: "patient"
-    predicate: "screening_recommendation"
-    value: "monitor_bone_mineral_turnover_markers"
+    predicate: "risk_factor_alert"
+    value: "high_bone_turnover_and_calcification_risk"
     confidence: 0.8
   evidence:
     section: "Introduction"
     quote: "As a result, SHPT may contribute to the development of bone demineralization,\
       \ high bone turnover, and extraskeletal calcification (3)."
     line: "30"
-- id: "stratify_ckd_mbd_risk_low_egfr"
-  modality: "REACTIVE"
-  priority: 22
-  intent: "stratify_ckd_mineral_bone_disorder_risk"
-  when:
-    all:
-    - param: "egfr"
-      op: "lt"
-      value: 30
-  then:
-    subject: "patient"
-    predicate: "ckd_mbd_risk_stratum"
-    value: "high_risk_severe_egfr_decline"
-    confidence: 0.8
-  evidence:
-    section: "Introduction"
-    quote: "CKD, considered an abnormality of kidney structure or function, is widely\
-      \ recognized as the leading cause of SHPT."
-    line: "30"
-- id: "risk_factor_diabetes_shpt"
+- id: "shpt_adverse_clinical_events_alert"
   modality: "INFERENCE"
   priority: 20
-  intent: "estimate_shpt_prevalence_risk"
+  intent: "identify_shpt_risk_factors"
   when:
     all:
-    - param: "has_diabetes"
-      op: "eq"
-      value: true
+    - param: "pth_level"
+      op: "gt"
+      value: 65
+    - param: "serum_phosphorus"
+      op: "gt"
+      value: 4.5
     - param: "ckd_stage"
       op: "ne"
       value: ""
+    none:
+    - param: "ckd_stage"
+      op: "eq"
+      value: "stage_1"
+    - param: "ckd_stage"
+      op: "eq"
+      value: "stage_2"
   then:
     subject: "patient"
-    predicate: "shpt_prevalence_estimate"
-    value: "elevated_risk_with_diabetes_comorbidity"
-    confidence: 0.75
+    predicate: "risk_factor_alert"
+    value: "cardiovascular_renal_skeletal_complication_risk"
+    confidence: 0.8
   evidence:
     section: "Introduction"
-    quote: "SHPT, as one of the common comorbidities associated with advanced CKD,\
-      \ has become almost universal in CKD patients (2)."
+    quote: "Patients with SHPT may suffer from severe cardiovascular calcification,\
+      \ renal osteopathy, fractures, erythropoietin resistance, and other adverse\
+      \ clinical events (3)."
     line: "30"
-- id: "risk_driver_hyperphosphatemia_shpt"
-  modality: "GROUND_FACT"
-  priority: 20
-  intent: "estimate_shpt_prevalence_risk"
+- id: "no_shpt_insufficient_evidence_fallthrough"
+  modality: "INFERENCE"
+  priority: 10
+  intent: "assess_shpt_prevalence_risk"
   when:
     all:
-    - param: "serum_phosphorus"
-      inRange: "hyperphosphatemia"
+    - param: "pth_level"
+      op: "lte"
+      value: 65
   then:
     subject: "patient"
-    predicate: "shpt_prevalence_estimate"
-    value: "elevated_risk_hyperphosphatemia_driver"
-    confidence: 0.85
+    predicate: "diagnostic_verdict"
+    value: "insufficient_evidence_for_shpt"
+    confidence: 0.75
   evidence:
     section: "Introduction"
     quote: "SHPT, characterized by elevated parathyroid hormone (PTH), hypocalcemia,\
       \ and hyperphosphatemia, affects cardiovascular, nervous, skeletal, blood, and\
       \ other systems."
     line: "30"
-- id: "risk_marker_elevated_alkaline_phosphatase"
-  modality: "GROUND_FACT"
-  priority: 20
-  intent: "estimate_shpt_prevalence_risk"
-  when:
-    all:
-    - param: "alkaline_phosphatase"
-      inRange: "elevated"
-  then:
-    subject: "patient"
-    predicate: "shpt_prevalence_estimate"
-    value: "elevated_risk_high_bone_turnover"
-    confidence: 0.75
-  evidence:
-    section: "Introduction"
-    quote: "As a result, SHPT may contribute to the development of bone demineralization,\
-      \ high bone turnover, and extraskeletal calcification (3)."
-    line: "30"
-- id: "geographic_modifier_western_europe_prevalence"
+- id: "risk_factor_hyperphosphatemia_hypocalcemia_elevated_alp"
   modality: "INFERENCE"
   priority: 20
-  intent: "assess_geographic_and_demographic_risk_modifiers"
+  intent: "identify_shpt_risk_factors"
   when:
-    all:
-    - param: "geographic_region"
-      op: "eq"
-      value: "western_europe"
+    any:
+    - param: "serum_phosphorus"
+      op: "gt"
+      value: 4.5
+    - param: "serum_calcium"
+      inRange: "hypocalcemia"
+    - param: "alkaline_phosphatase"
+      op: "gt"
+      value: 120
   then:
     subject: "patient"
-    predicate: "geographic_risk_modifier"
-    value: "western_europe_67_pct_prevalence"
+    predicate: "risk_factor_alert"
+    value: "biochemical_shpt_risk_factors_present"
     confidence: 0.9
   evidence:
-    section: "SHPT prevalence"
-    quote: "The highest SHPT prevalence was found in Southern Asia with an estimated\
-      \ rate of 84.36% (95% CI 79.35–88.34, Figure 3B ), followed by Western Europe\
-      \ (67.24%, 95% CI 62.54–71.61)"
-    line: "53"
-- id: "geographic_modifier_eastern_asia_prevalence"
+    section: "Discussion"
+    quote: "Hyperphosphatemia, hypocalcemia, and elevated alkaline phosphatase levels\
+      \ are identified as risk factors for SHPT (13)."
+    line: "62"
+- id: "risk_factor_low_egfr_young_age_male_diabetes"
   modality: "INFERENCE"
   priority: 20
-  intent: "assess_geographic_and_demographic_risk_modifiers"
+  intent: "identify_shpt_risk_factors"
+  when:
+    any:
+    - param: "egfr"
+      inRange: "impaired"
+    - param: "age"
+      op: "lt"
+      value: 45
+    - param: "sex"
+      op: "eq"
+      value: "male"
+    - param: "diabetes_status"
+      op: "eq"
+      value: true
+  then:
+    subject: "patient"
+    predicate: "risk_factor_alert"
+    value: "strong_shpt_risk_factors_present"
+    confidence: 0.9
+  evidence:
+    section: "Discussion"
+    quote: "Additionally, a low estimated glomerular filtration rate, young age, male\
+      \ sex, and diabetes are strong risk factors for SHPT development (6)."
+    line: "62"
+- id: "risk_factor_serum_creatinine_phosphorus_association"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "identify_shpt_risk_factors"
+  when:
+    any:
+    - param: "serum_creatinine"
+      op: "gt"
+      value: 1.2
+    - param: "serum_phosphorus"
+      op: "gt"
+      value: 4.5
+  then:
+    subject: "patient"
+    predicate: "risk_factor_alert"
+    value: "creatinine_phosphorus_shpt_association"
+    confidence: 0.8
+  evidence:
+    section: "Discussion"
+    quote: "Previous studies have also highlighted that serum creatinine and phosphorus\
+      \ are independently associated with SHPT (29)."
+    line: "62"
+- id: "prevalence_context_china_highest_country"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "stratify_regional_prevalence_context"
   when:
     all:
     - param: "geographic_region"
@@ -523,18 +329,132 @@ rules:
       value: "eastern_asia"
   then:
     subject: "patient"
-    predicate: "geographic_risk_modifier"
-    value: "eastern_asia_60_pct_prevalence"
-    confidence: 0.9
+    predicate: "prevalence_context_estimate"
+    value: 85.14
+    confidence: 0.95
   evidence:
-    section: "SHPT prevalence"
-    quote: "followed by Western Europe (67.24%, 95% CI 62.54–71.61), Eastern Asia\
-      \ (60.48%, 95% CI 10.26–95.35)"
-    line: "53"
-- id: "geographic_modifier_eastern_europe_prevalence"
+    section: "Discussion"
+    quote: "More importantly, our results revealed significant differences among geographic\
+      \ regions and countries, with Southern Asia and China having the highest prevalence\
+      \ rates (84.36%, 95% CI 79.35–88.34) and (85.14%, 95% CI 81.74–88.00), respectively."
+    line: "56"
+- id: "prevalence_context_western_europe"
   modality: "INFERENCE"
   priority: 20
-  intent: "assess_geographic_and_demographic_risk_modifiers"
+  intent: "stratify_regional_prevalence_context"
+  when:
+    all:
+    - param: "geographic_region"
+      op: "eq"
+      value: "western_europe"
+  then:
+    subject: "patient"
+    predicate: "prevalence_context_estimate"
+    value: 67.24
+    confidence: 0.95
+  evidence:
+    section: "Discussion"
+    quote: "In contrast, we observed that Southern Asia led with the highest prevalence\
+      \ (84.36%), followed by Western Europe (67.24%)."
+    line: "58"
+- id: "sex_comparable_prevalence_no_differential"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "assess_shpt_prevalence_risk"
+  when:
+    any:
+    - param: "sex"
+      op: "eq"
+      value: "male"
+    - param: "sex"
+      op: "eq"
+      value: "female"
+  then:
+    subject: "patient"
+    predicate: "risk_factor_alert"
+    value: "sex_not_significant_prevalence_modifier"
+    confidence: 0.75
+  evidence:
+    section: "Discussion"
+    quote: "Unexpectedly, in the current study, we observed a comparable prevalence\
+      \ of SHPT between men and women."
+    line: "60"
+- id: "screening_recommendation_high_prevalence_region"
+  modality: "NORMATIVE"
+  priority: 18
+  intent: "recommend_shpt_screening_strategy"
+  when:
+    all:
+    - param: "ckd_stage"
+      op: "ne"
+      value: ""
+    - param: "geographic_region"
+      op: "eq"
+      value: "southern_asia"
+    none:
+    - param: "pth_level"
+      op: "lt"
+      value: 20.0
+  then:
+    subject: "patient"
+    predicate: "screening_recommendation"
+    value: "enhanced_shpt_screening_high_prevalence_region"
+    confidence: 0.8
+  evidence:
+    section: "Discussion"
+    quote: "In contrast, we observed that Southern Asia led with the highest prevalence\
+      \ (84.36%), followed by Western Europe (67.24%)."
+    line: "58"
+- id: "management_pathway_confirmed_shpt_ckd"
+  modality: "NORMATIVE"
+  priority: 18
+  intent: "recommend_shpt_screening_strategy"
+  when:
+    all:
+    - param: "pth_level"
+      op: "gt"
+      value: 65
+    - param: "ckd_stage"
+      op: "ne"
+      value: ""
+    none:
+    - param: "serum_calcium"
+      inRange: "hypercalcemia"
+  then:
+    subject: "patient"
+    predicate: "management_pathway"
+    value: "shpt_management_and_monitoring_initiated"
+    confidence: 0.85
+  evidence:
+    section: "Discussion"
+    quote: "It has been demonstrated that various factors are correlated with the\
+      \ development of SHPT. Hyperphosphatemia, hypocalcemia, and elevated alkaline\
+      \ phosphatase levels are identified as risk factors for SHPT (13)."
+    line: "62"
+- id: "prevalence_context_eastern_asia"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "stratify_regional_prevalence_context"
+  when:
+    all:
+    - param: "geographic_region"
+      op: "eq"
+      value: "eastern_asia"
+  then:
+    subject: "patient"
+    predicate: "prevalence_context_estimate"
+    value: "60.48"
+    confidence: 0.9
+  evidence:
+    section: "Transcribed Flowchart Figures (Part 2/4)"
+    quote: "**Eastern Asia** | **Random effects model** | — | **640** | **0.6048**\
+      \ | **[0.1026; 0.9535]** | **9.5%** | $I^2 = 99\\%$, $\\tau^2 = 3.4788$, $p\
+      \ < 0.01$"
+    line: "259"
+- id: "prevalence_context_eastern_europe"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "stratify_regional_prevalence_context"
   when:
     all:
     - param: "geographic_region"
@@ -542,18 +462,18 @@ rules:
       value: "eastern_europe"
   then:
     subject: "patient"
-    predicate: "geographic_risk_modifier"
-    value: "eastern_europe_57_pct_prevalence"
+    predicate: "prevalence_context_estimate"
+    value: "56.52"
     confidence: 0.9
   evidence:
-    section: "SHPT prevalence"
-    quote: "Eastern Asia (60.48%, 95% CI 10.26–95.35), Eastern Europe (56.52%, 95%\
-      \ CI 47.34–65.27)"
-    line: "53"
-- id: "geographic_modifier_western_africa_prevalence"
+    section: "Transcribed Flowchart Figures (Part 2/4)"
+    quote: "**Eastern Europe** | **Random effects model** | — | **115** | **0.5652**\
+      \ | **[0.4734; 0.6527]** | **4.7%** | Not applicable"
+    line: "249"
+- id: "prevalence_context_western_africa"
   modality: "INFERENCE"
   priority: 20
-  intent: "assess_geographic_and_demographic_risk_modifiers"
+  intent: "stratify_regional_prevalence_context"
   when:
     all:
     - param: "geographic_region"
@@ -561,18 +481,19 @@ rules:
       value: "western_africa"
   then:
     subject: "patient"
-    predicate: "geographic_risk_modifier"
-    value: "western_africa_53_pct_prevalence"
+    predicate: "prevalence_context_estimate"
+    value: "53.29"
     confidence: 0.9
   evidence:
-    section: "SHPT prevalence"
-    quote: "Eastern Europe (56.52%, 95% CI 47.34–65.27), Western Africa (53.29%, 95%\
-      \ CI 40.88–65.31)"
-    line: "53"
-- id: "geographic_modifier_western_asia_prevalence"
+    section: "Transcribed Flowchart Figures (Part 2/4)"
+    quote: "**Western Africa** | **Random effects model** | — | **2,090** | **0.5329**\
+      \ | **[0.4088; 0.6531]** | **23.7%** | $I^2 = 93\\%$, $\\tau^2 = 0.2826$, $p\
+      \ < 0.01$"
+    line: "239"
+- id: "prevalence_context_western_asia"
   modality: "INFERENCE"
   priority: 20
-  intent: "assess_geographic_and_demographic_risk_modifiers"
+  intent: "stratify_regional_prevalence_context"
   when:
     all:
     - param: "geographic_region"
@@ -580,18 +501,18 @@ rules:
       value: "western_asia"
   then:
     subject: "patient"
-    predicate: "geographic_risk_modifier"
-    value: "western_asia_45_pct_prevalence"
+    predicate: "prevalence_context_estimate"
+    value: "45.00"
     confidence: 0.9
   evidence:
-    section: "SHPT prevalence"
-    quote: "Western Africa (53.29%, 95% CI 40.88–65.31), Western Asia (45.00%, 95%\
-      \ CI 34.50–55.97)"
-    line: "53"
-- id: "geographic_modifier_northern_america_prevalence"
+    section: "Transcribed Flowchart Figures (Part 2/4)"
+    quote: "**Western Asia** | **Random effects model** | — | **80** | **0.4500**\
+      \ | **[0.3450; 0.5597]** | **4.7%** | Not applicable"
+    line: "256"
+- id: "prevalence_context_northern_america"
   modality: "INFERENCE"
   priority: 20
-  intent: "assess_geographic_and_demographic_risk_modifiers"
+  intent: "stratify_regional_prevalence_context"
   when:
     all:
     - param: "geographic_region"
@@ -599,18 +520,19 @@ rules:
       value: "northern_america"
   then:
     subject: "patient"
-    predicate: "geographic_risk_modifier"
-    value: "northern_america_37_pct_prevalence"
+    predicate: "prevalence_context_estimate"
+    value: "37.08"
     confidence: 0.9
   evidence:
-    section: "SHPT prevalence"
-    quote: "Western Asia (45.00%, 95% CI 34.50–55.97), Northern America (37.08%, 95%\
-      \ CI 6.31–83.76)"
-    line: "53"
-- id: "geographic_modifier_northern_europe_prevalence"
+    section: "Transcribed Flowchart Figures (Part 2/4)"
+    quote: "**Northern America** | **Random effects model** | — | **72,211** | **0.3708**\
+      \ | **[0.0631; 0.8376]** | **33.5%** | $I^2 = 100\\%$, $\\tau^2 = 8.5607$, $p\
+      \ = 0$"
+    line: "247"
+- id: "prevalence_context_northern_europe"
   modality: "INFERENCE"
   priority: 20
-  intent: "assess_geographic_and_demographic_risk_modifiers"
+  intent: "stratify_regional_prevalence_context"
   when:
     all:
     - param: "geographic_region"
@@ -618,58 +540,18 @@ rules:
       value: "northern_europe"
   then:
     subject: "patient"
-    predicate: "geographic_risk_modifier"
-    value: "northern_europe_31_pct_prevalence"
+    predicate: "prevalence_context_estimate"
+    value: "30.67"
     confidence: 0.9
   evidence:
-    section: "SHPT prevalence"
-    quote: "Northern America (37.08%, 95% CI 6.31–83.76), Northern Europe (30.67%,\
-      \ 95% CI 28.911–32.49)"
-    line: "53"
-- id: "geographic_modifier_south_america_lowest_prevalence"
+    section: "Transcribed Flowchart Figures (Part 2/4)"
+    quote: "**Northern Europe** | **Random effects model** | — | **2,556** | **0.3067**\
+      \ | **[0.2891; 0.3249]** | **4.8%** | Not applicable"
+    line: "251"
+- id: "prevalence_context_high_income_countries"
   modality: "INFERENCE"
   priority: 20
-  intent: "assess_geographic_and_demographic_risk_modifiers"
-  when:
-    all:
-    - param: "geographic_region"
-      op: "eq"
-      value: "south_america"
-  then:
-    subject: "patient"
-    predicate: "geographic_risk_modifier"
-    value: "south_america_lowest_11_pct_prevalence"
-    confidence: 0.9
-  evidence:
-    section: "SHPT prevalence"
-    quote: "Northern Europe (30.67%, 95% CI 28.911–32.49), and South America (10.73%,\
-      \ 95% CI 10.40–11.08)"
-    line: "53"
-- id: "income_modifier_lower_middle_higher_prevalence"
-  modality: "INFERENCE"
-  priority: 20
-  intent: "assess_geographic_and_demographic_risk_modifiers"
-  when:
-    all:
-    - param: "country_income_level"
-      op: "eq"
-      value: "lower_middle_income"
-  then:
-    subject: "patient"
-    predicate: "geographic_risk_modifier"
-    value: "lower_middle_income_59_pct_prevalence"
-    confidence: 0.9
-  evidence:
-    section: "SHPT prevalence"
-    quote: "Considering the country income, SHPT prevalence was higher in lower-middle-income\
-      \ countries (58.63%, 95% CI 43.44–72.34, Figure 3D ) than in high-income countries\
-      \ (39.59%, 95% CI 11.49–76.80, Figure 3D ) or upper-middle-income countries\
-      \ (49.03%, 95% CI 5.67–93.90, Figure 3D ), although without a significant difference."
-    line: "53"
-- id: "income_modifier_high_income_prevalence"
-  modality: "INFERENCE"
-  priority: 20
-  intent: "assess_geographic_and_demographic_risk_modifiers"
+  intent: "stratify_regional_prevalence_context"
   when:
     all:
     - param: "country_income_level"
@@ -677,17 +559,18 @@ rules:
       value: "high_income"
   then:
     subject: "patient"
-    predicate: "geographic_risk_modifier"
-    value: "high_income_40_pct_prevalence"
+    predicate: "prevalence_context_estimate"
+    value: "39.59"
     confidence: 0.9
   evidence:
-    section: "SHPT prevalence"
-    quote: "than in high-income countries (39.59%, 95% CI 11.49–76.80, Figure 3D )"
-    line: "53"
-- id: "income_modifier_upper_middle_prevalence"
+    section: "Transcribed Flowchart Figures (Part 2/4)"
+    quote: "**High** | *Random effects model* | — | 75176 | **0.3959** | **[0.1149;\
+      \ 0.7680]** | **43.0%** | $I^2 = 100\\%$, $\\tau^2 = 6.1349$, $p = 0$"
+    line: "325"
+- id: "prevalence_context_upper_middle_income"
   modality: "INFERENCE"
   priority: 20
-  intent: "assess_geographic_and_demographic_risk_modifiers"
+  intent: "stratify_regional_prevalence_context"
   when:
     all:
     - param: "country_income_level"
@@ -695,18 +578,18 @@ rules:
       value: "upper_middle_income"
   then:
     subject: "patient"
-    predicate: "geographic_risk_modifier"
-    value: "upper_middle_income_49_pct_prevalence"
+    predicate: "prevalence_context_estimate"
+    value: "49.03"
     confidence: 0.9
   evidence:
-    section: "SHPT prevalence"
-    quote: "or upper-middle-income countries (49.03%, 95% CI 5.67–93.90, Figure 3D\
-      \ )"
-    line: "53"
-- id: "development_modifier_developing_higher_prevalence"
+    section: "Transcribed Flowchart Figures (Part 2/4)"
+    quote: "**Upper middle** | *Random effects model* | — | 32877 | **0.4903** | **[0.0567;\
+      \ 0.9390]** | **14.3%** | $I^2 = 100\\%$, $\\tau^2 = 5.9888$, $p < 0.01$"
+    line: "339"
+- id: "prevalence_context_developing_countries"
   modality: "INFERENCE"
   priority: 20
-  intent: "assess_geographic_and_demographic_risk_modifiers"
+  intent: "stratify_regional_prevalence_context"
   when:
     all:
     - param: "development_status"
@@ -714,19 +597,19 @@ rules:
       value: "developing"
   then:
     subject: "patient"
-    predicate: "geographic_risk_modifier"
-    value: "developing_country_56_pct_prevalence"
+    predicate: "prevalence_context_estimate"
+    value: "56.29"
     confidence: 0.9
   evidence:
-    section: "SHPT prevalence"
-    quote: "The SHPT prevalence was 56.29% (95% CI, 33.05%–53.3%, Figure 3E ) and\
-      \ 39.59% (95% CI, 11.49%–76.80%, Figure 3E ) in developing and developed countries,\
+    section: "Transcribed Flowchart Figures (Part 2/4)"
+    quote: "The SHPT prevalence was 56.29% (95% CI, 33.05%–53.3%, Figure 3E) and 39.59%\
+      \ (95% CI, 11.49%–76.80%, Figure 3E) in developing and developed countries,\
       \ respectively."
     line: "53"
-- id: "development_modifier_developed_lower_prevalence"
+- id: "prevalence_context_developed_countries"
   modality: "INFERENCE"
   priority: 20
-  intent: "assess_geographic_and_demographic_risk_modifiers"
+  intent: "stratify_regional_prevalence_context"
   when:
     all:
     - param: "development_status"
@@ -734,283 +617,287 @@ rules:
       value: "developed"
   then:
     subject: "patient"
-    predicate: "geographic_risk_modifier"
-    value: "developed_country_40_pct_prevalence"
+    predicate: "prevalence_context_estimate"
+    value: "39.59"
     confidence: 0.9
   evidence:
-    section: "SHPT prevalence"
-    quote: "The SHPT prevalence was 56.29% (95% CI, 33.05%–53.3%, Figure 3E ) and\
-      \ 39.59% (95% CI, 11.49%–76.80%, Figure 3E ) in developing and developed countries,\
+    section: "Transcribed Flowchart Figures (Part 2/4)"
+    quote: "The SHPT prevalence was 56.29% (95% CI, 33.05%–53.3%, Figure 3E) and 39.59%\
+      \ (95% CI, 11.49%–76.80%, Figure 3E) in developing and developed countries,\
       \ respectively."
     line: "53"
-- id: "sex_modifier_male_prevalence"
+- id: "prevalence_context_global_pooled_overall"
   modality: "INFERENCE"
   priority: 20
-  intent: "estimate_shpt_prevalence_risk"
+  intent: "stratify_regional_prevalence_context"
   when:
     all:
-    - param: "sex"
-      op: "eq"
-      value: "male"
-  then:
-    subject: "patient"
-    predicate: "shpt_prevalence_estimate"
-    value: "male_prevalence_40_pct_comparable_female"
-    confidence: 0.9
-  evidence:
-    section: "SHPT prevalence"
-    quote: "When stratifying data by sex, the SHPT prevalence was 39.88% (95% CI 19.14–\
-      65.01, Figure 3G ) in men and 38.47% (95% CI 17.35–65.07, Figure 3G ) in women."
-    line: "53"
-- id: "sex_modifier_female_prevalence"
-  modality: "INFERENCE"
-  priority: 20
-  intent: "estimate_shpt_prevalence_risk"
-  when:
-    all:
-    - param: "sex"
-      op: "eq"
-      value: "female"
-  then:
-    subject: "patient"
-    predicate: "shpt_prevalence_estimate"
-    value: "female_prevalence_38_pct_comparable_male"
-    confidence: 0.9
-  evidence:
-    section: "SHPT prevalence"
-    quote: "When stratifying data by sex, the SHPT prevalence was 39.88% (95% CI 19.14–\
-      65.01, Figure 3G ) in men and 38.47% (95% CI 17.35–65.07, Figure 3G ) in women."
-    line: "53"
-- id: "statistical_significance_threshold_p_value"
-  modality: "AXIOM"
-  priority: 25
-  intent: "estimate_shpt_prevalence_risk"
-  then:
-    subject: "patient"
-    predicate: "heterogeneity_warning"
-    value: "p_values_below_0_05_significant_subgroup_differences"
-    confidence: 1.0
-  evidence:
-    section: "Statistical analysis"
-    quote: "P values were used for the evaluation of the difference between subgroup\
-      \ analyses. P values <0.05 indicated a significant difference."
-    line: "47"
-- id: "study_quality_score_stratification"
-  modality: "INFERENCE"
-  priority: 20
-  intent: "estimate_shpt_prevalence_risk"
-  then:
-    subject: "patient"
-    predicate: "heterogeneity_warning"
-    value: "quality_scores_6_to_8_no_exclusion_applied"
-    confidence: 0.9
-  evidence:
-    section: "Study characteristics"
-    quote: "The quality scores of all studies ranged from 6 to 8. As a result, the\
-      \ majority of the included studies had a cross-sectional design."
-    line: "50"
-- id: "risk_factor_hypocalcemia_shpt"
-  modality: "INFERENCE"
-  priority: 20
-  intent: "estimate_shpt_prevalence_risk"
-  when:
-    all:
-    - param: "serum_calcium"
-      inRange: "hypocalcemia"
-  then:
-    subject: "patient"
-    predicate: "shpt_prevalence_estimate"
-    value: "elevated_risk_with_hypocalcemia"
-    confidence: 0.85
-  evidence:
-    section: "Discussion"
-    quote: "Hyperphosphatemia, hypocalcemia, and elevated alkaline phosphatase levels\
-      \ are identified as risk factors for SHPT (13)."
-    line: "62"
-- id: "risk_factor_low_egfr_shpt"
-  modality: "INFERENCE"
-  priority: 20
-  intent: "stratify_ckd_mineral_bone_disorder_risk"
-  when:
-    all:
-    - param: "egfr"
-      op: "lt"
-      value: 60
-  then:
-    subject: "patient"
-    predicate: "ckd_mbd_risk_stratum"
-    value: "high_risk_low_egfr_shpt_driver"
-    confidence: 0.85
-  evidence:
-    section: "Discussion"
-    quote: "Additionally, a low estimated glomerular filtration rate, young age, male\
-      \ sex, and diabetes are strong risk factors for SHPT development (6)."
-    line: "62"
-- id: "risk_factor_young_age_shpt"
-  modality: "INFERENCE"
-  priority: 20
-  intent: "estimate_shpt_prevalence_risk"
-  when:
-    all:
-    - param: "age"
-      op: "lt"
-      value: 45
-  then:
-    subject: "patient"
-    predicate: "shpt_prevalence_estimate"
-    value: "elevated_risk_young_age_shpt"
-    confidence: 0.78
-  evidence:
-    section: "Discussion"
-    quote: "Additionally, a low estimated glomerular filtration rate, young age, male\
-      \ sex, and diabetes are strong risk factors for SHPT development (6)."
-    line: "62"
-- id: "serum_creatinine_independent_shpt_association"
-  modality: "INFERENCE"
-  priority: 20
-  intent: "diagnose_secondary_hyperparathyroidism"
-  when:
-    all:
-    - param: "egfr"
-      op: "lt"
-      value: 60
-    - param: "ipth_level"
-      op: "gt"
-      value: 65
-    none:
-    - param: "serum_calcium"
-      inRange: "hypercalcemia"
-  then:
-    subject: "patient"
-    predicate: "shpt_diagnosis_confirmed"
-    value: "supported_by_creatinine_phosphorus_association"
-    confidence: 0.75
-  evidence:
-    section: "Discussion"
-    quote: "Previous studies have also highlighted that serum creatinine and phosphorus\
-      \ are independently associated with SHPT (29)."
-    line: "62"
-- id: "geographic_discrepancy_dialysis_duration"
-  modality: "INFERENCE"
-  priority: 20
-  intent: "assess_geographic_and_demographic_risk_modifiers"
-  when:
-    all:
-    - param: "dialysis_vintage"
-      op: "gt"
-      value: 0
-  then:
-    subject: "patient"
-    predicate: "geographic_risk_modifier"
-    value: "dialysis_duration_contributes_to_regional_variation"
-    confidence: 0.75
-  evidence:
-    section: "Discussion"
-    quote: "This discrepancy might be attributed to differences in cutoff values for\
-      \ diagnostic criteria, cultural traditions, population selection, and duration\
-      \ of dialysis (29)."
-    line: "58"
-- id: "heterogeneity_variable_diagnostic_cutoffs_publication_bias"
-  modality: "REACTIVE"
-  priority: 22
-  intent: "estimate_shpt_prevalence_risk"
-  when:
-    all:
-    - param: "diagnostic_criteria_used"
-      op: "ne"
-      value: "ipth_gt_65"
-  then:
-    subject: "patient"
-    predicate: "heterogeneity_warning"
-    value: "variable_cutoffs_may_introduce_publication_bias"
-    confidence: 0.8
-  evidence:
-    section: "Discussion"
-    quote: "Third, the different cutoff values for diagnostic criteria could result\
-      \ in publication bias."
-    line: "64"
-- id: "limited_data_caveat_specific_regions"
-  modality: "REACTIVE"
-  priority: 22
-  intent: "assess_geographic_and_demographic_risk_modifiers"
-  when:
-    any:
     - param: "geographic_region"
       op: "eq"
-      value: "western_europe"
+      value: "other"
+    - param: "ckd_stage"
+      op: "ne"
+      value: ""
+    - param: "pth_level"
+      op: "gt"
+      value: 65
+  then:
+    subject: "patient"
+    predicate: "prevalence_context_estimate"
+    value: "49.5"
+    confidence: 0.9
+  evidence:
+    section: "Transcribed Flowchart Figures (Part 2/4)"
+    quote: "**Overall** | **Random effects model** | — | **110,977** | **0.4905**\
+      \ | **[0.3020; 0.6818]** | **100.0%** | $I^2 = 100\\%$, $\\tau^2 = 3.4720$,\
+      \ $p = 0$; Residual heterogeneity: $I^2 = 100\\%$, $p = 0$"
+    line: "262"
+- id: "prevalence_context_nigeria"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "stratify_regional_prevalence_context"
+  when:
+    all:
+    - param: "geographic_region"
+      op: "eq"
+      value: "western_africa"
+  then:
+    subject: "patient"
+    predicate: "prevalence_context_estimate"
+    value: 54.77
+    confidence: 0.9
+  evidence:
+    section: "Transcribed Flowchart Figures (Part 3/4)"
+    quote: "**Nigeria** | *Random effects model* | — | 1972 | **0.5477** | **[0.3884;\
+      \ 0.6978]** | **18.9%** | $I^2 = 95\\%$, $\\tau^2 = 0.3858$, $p < 0.01$"
+    line: "282"
+- id: "prevalence_context_usa"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "stratify_regional_prevalence_context"
+  when:
+    all:
+    - param: "geographic_region"
+      op: "eq"
+      value: "northern_america"
+  then:
+    subject: "patient"
+    predicate: "prevalence_context_estimate"
+    value: 37.08
+    confidence: 0.9
+  evidence:
+    section: "Transcribed Flowchart Figures (Part 3/4)"
+    quote: "**USA** | *Random effects model* | — | 72211 | **0.3708** | **[0.0631;\
+      \ 0.8376]** | **33.5%** | $I^2 = 100\\%$, $\\tau^2 = 8.5607$, $p = 0$"
+    line: "290"
+- id: "prevalence_context_senegal"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "stratify_regional_prevalence_context"
+  when:
+    all:
+    - param: "geographic_region"
+      op: "eq"
+      value: "western_africa"
+  then:
+    subject: "patient"
+    predicate: "prevalence_context_estimate"
+    value: 48.31
+    confidence: 0.9
+  evidence:
+    section: "Transcribed Flowchart Figures (Part 3/4)"
+    quote: "**Senegal** | Seck SM | 57 | 118 | 0.4831 | [0.3901; 0.5769] | 4.8% |\
+      \ —"
+    line: "291"
+- id: "prevalence_context_romania"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "stratify_regional_prevalence_context"
+  when:
+    all:
     - param: "geographic_region"
       op: "eq"
       value: "eastern_europe"
+  then:
+    subject: "patient"
+    predicate: "prevalence_context_estimate"
+    value: 56.52
+    confidence: 0.9
+  evidence:
+    section: "Transcribed Flowchart Figures (Part 3/4)"
+    quote: "**Romania** | Capusa C | 65 | 115 | 0.5652 | [0.4696; 0.6574] | 4.7% |\
+      \ —"
+    line: "293"
+- id: "prevalence_context_sweden"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "stratify_regional_prevalence_context"
+  when:
+    all:
     - param: "geographic_region"
       op: "eq"
       value: "northern_europe"
+  then:
+    subject: "patient"
+    predicate: "prevalence_context_estimate"
+    value: 30.67
+    confidence: 0.9
+  evidence:
+    section: "Transcribed Flowchart Figures (Part 3/4)"
+    quote: "**Sweden** | Xu Y | 784 | 2556 | 0.3067 | [0.2889; 0.3250] | 4.8% | —"
+    line: "295"
+- id: "prevalence_context_india"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "stratify_regional_prevalence_context"
+  when:
+    all:
+    - param: "geographic_region"
+      op: "eq"
+      value: "southern_asia"
+  then:
+    subject: "patient"
+    predicate: "prevalence_context_estimate"
+    value: 84.36
+    confidence: 0.9
+  evidence:
+    section: "Transcribed Flowchart Figures (Part 3/4)"
+    quote: "**India** | *Random effects model* | — | 612 | **0.8436** | **[0.7935;\
+      \ 0.8834]** | **9.5%** | $I^2 = 44\\%$, $\\tau^2 = 0.0298$, $p = 0.18$"
+    line: "299"
+- id: "prevalence_context_iran"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "stratify_regional_prevalence_context"
+  when:
+    all:
     - param: "geographic_region"
       op: "eq"
       value: "western_asia"
+  then:
+    subject: "patient"
+    predicate: "prevalence_context_estimate"
+    value: 45.0
+    confidence: 0.9
+  evidence:
+    section: "Transcribed Flowchart Figures (Part 3/4)"
+    quote: "**Iran** | Rahimian M | 36 | 80 | 0.4500 | [0.3385; 0.5653] | 4.7% | —"
+    line: "300"
+- id: "prevalence_context_philippines"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "stratify_regional_prevalence_context"
+  when:
+    all:
+    - param: "geographic_region"
+      op: "eq"
+      value: "eastern_asia"
+  then:
+    subject: "patient"
+    predicate: "prevalence_context_estimate"
+    value: 28.87
+    confidence: 0.9
+  evidence:
+    section: "Transcribed Flowchart Figures (Part 3/4)"
+    quote: "**Philippine** | Chua CC | 41 | 142 | 0.2887 | [0.2158; 0.3707] | 4.8%\
+      \ | —"
+    line: "302"
+- id: "prevalence_context_brazil"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "stratify_regional_prevalence_context"
+  when:
+    all:
     - param: "geographic_region"
       op: "eq"
       value: "south_america"
   then:
     subject: "patient"
-    predicate: "heterogeneity_warning"
-    value: "limited_data_reduces_prevalence_accuracy"
-    confidence: 0.8
+    predicate: "prevalence_context_estimate"
+    value: 10.73
+    confidence: 0.9
   evidence:
-    section: "Discussion"
-    quote: "Second, limited data from Western Europe, Eastern Europe, Northern Europe,\
-      \ Western Asia, and South America made it challenging to accurately estimate\
-      \ SHPT prevalence in these continents."
-    line: "64"
-- id: "no_pooled_estimates_ckd_stage_dialysis_vintage_comorbidities"
-  modality: "REACTIVE"
-  priority: 22
-  intent: "estimate_shpt_prevalence_risk"
-  when:
-    any:
-    - param: "ckd_stage"
-      op: "ne"
-      value: "stage_3"
-    - param: "dialysis_vintage"
-      op: "gt"
-      value: 0
-    - param: "has_diabetes"
-      op: "eq"
-      value: true
-  then:
-    subject: "patient"
-    predicate: "heterogeneity_warning"
-    value: "insufficient_data_for_stratified_subgroup_estimates"
-    confidence: 0.8
-  evidence:
-    section: "Discussion"
-    quote: "Additionally, this study failed to pool and estimate some stratified data\
-      \ due to the limited number of studies on CKD stage, dialysis vintage, co-morbidities\
-      \ such as diabetics, hypertension, and race."
-    line: "64"
-- id: "monitor_bone_mineral_turnover_markers"
-  modality: "DECOMPOSITION"
-  priority: 15
-  intent: "recommend_shpt_screening_and_monitoring"
+    section: "Transcribed Flowchart Figures (Part 3/4)"
+    quote: "**Brazil** | Oliveira RB | 3463 | 32264 | 0.1073 | [0.1040; 0.1108] |\
+      \ 4.8% | —"
+    line: "304"
+- id: "prevalence_context_lower_middle_income_panel2"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "stratify_regional_prevalence_context"
   when:
     all:
-    - param: "ipth_level"
+    - param: "country_income_level"
+      op: "eq"
+      value: "lower_middle_income"
+  then:
+    subject: "patient"
+    predicate: "prevalence_context_estimate"
+    value: 58.63
+    confidence: 0.9
+  evidence:
+    section: "Transcribed Flowchart Figures (Part 3/4)"
+    quote: "**Lower middle** | *Random effects model* | — | 2924 | **0.5863** | **[0.4344;\
+      \ 0.7234]** | **42.6%** | $I^2 = 97\\%$, $\\tau^2 = 0.8356$, $p < 0.01$"
+    line: "335"
+- id: "prevalence_context_high_income_panel2"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "stratify_regional_prevalence_context"
+  when:
+    all:
+    - param: "country_income_level"
+      op: "eq"
+      value: "high_income"
+  then:
+    subject: "patient"
+    predicate: "prevalence_context_estimate"
+    value: 39.59
+    confidence: 0.9
+  evidence:
+    section: "Transcribed Flowchart Figures (Part 3/4)"
+    quote: "**High** | *Random effects model* | — | 75176 | **0.3959** | **[0.1149;\
+      \ 0.7680]** | **43.0%** | $I^2 = 100\\%$, $\\tau^2 = 6.1349$, $p = 0$"
+    line: "325"
+- id: "prevalence_context_upper_middle_income_panel2"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "stratify_regional_prevalence_context"
+  when:
+    all:
+    - param: "country_income_level"
+      op: "eq"
+      value: "upper_middle_income"
+  then:
+    subject: "patient"
+    predicate: "prevalence_context_estimate"
+    value: 49.03
+    confidence: 0.9
+  evidence:
+    section: "Transcribed Flowchart Figures (Part 3/4)"
+    quote: "**Upper middle** | *Random effects model* | — | 32877 | **0.4903** | **[0.0567;\
+      \ 0.9390]** | **14.3%** | $I^2 = 100\\%$, $\\tau^2 = 5.9888$, $p < 0.01$"
+    line: "339"
+- id: "primary_hpt_differential_when_hypercalcemic"
+  modality: "CONSTRAINT"
+  priority: 30
+  intent: "exclude_primary_tertiary_hpt"
+  when:
+    all:
+    - param: "pth_level"
       op: "gt"
       value: 65
     - param: "serum_calcium"
-      op: "lte"
-      value: 10.2
-    none:
-    - param: "serum_calcium"
       inRange: "hypercalcemia"
-    - subject: "patient"
-      predicate: "shpt_diagnosis_confirmed"
+    - param: "ckd_stage"
+      op: "ne"
+      value: ""
   then:
     subject: "patient"
-    predicate: "screening_recommendation"
-    value: "monitor_bone_mineral_turnover_markers"
-    confidence: 0.8
+    predicate: "clinical_exclusion_alert"
+    value: "primary_hpt_differential_required"
+    confidence: 0.9
   evidence:
     section: "Introduction"
-    quote: "As a result, SHPT may contribute to the development of bone demineralization,\
-      \ high bone turnover, and extraskeletal calcification (3)."
+    quote: "Hyperparathyroidism (HPT) is classified as primary, secondary, and tertiary."
     line: "30"
