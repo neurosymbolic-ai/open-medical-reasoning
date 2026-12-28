@@ -18,7 +18,6 @@
 apiVersion: "ypipe.com/v2"
 kind: "KnowledgeModuleRules"
 module: "mb-nirf-parathyroid-surgery-34122f746f"
-knowledgeModuleId: "ad25b3aa-42c6-3ce8-85b6-e64ba3d5ad8c"
 rules:
 - id: "ssri_contraindication_exclusion"
   modality: "CONSTRAINT"
@@ -264,9 +263,15 @@ rules:
   intent: "assess_parathyroid_viability"
   when:
     all:
+    - param: "autofluorescence_present"
+      op: "eq"
+      value: true
     - param: "post_mb_fluorescence_change"
       op: "eq"
       value: "no_change"
+    - param: "observation_window_minutes"
+      op: "gte"
+      value: 7
   then:
     subject: "patient"
     predicate: "viability_verdict"
@@ -311,6 +316,9 @@ rules:
     - param: "post_mb_fluorescence_change"
       op: "eq"
       value: "no_change"
+    - param: "surgery_type"
+      op: "eq"
+      value: "thyroidectomy"
   then:
     subject: "patient"
     predicate: "surgical_recommendation"
@@ -577,10 +585,18 @@ rules:
   priority: 30
   intent: "classify_tissue_fluorescence"
   when:
-    none:
+    all:
     - param: "autofluorescence_present"
       op: "eq"
-      value: true
+      value: false
+    any:
+    - param: "surgery_type"
+      op: "eq"
+      value: "thyroidectomy"
+    - param: "surgery_type"
+      op: "eq"
+      value: "parathyroidectomy"
+    none:
     - param: "pg_muscle_ratio"
       op: "gt"
       value: 1.0
@@ -603,6 +619,16 @@ rules:
     - param: "gland_pathology_status"
       op: "ne"
       value: "undetermined"
+    - param: "gland_size_category"
+      op: "ne"
+      value: "normal"
+    any:
+    - param: "surgery_type"
+      op: "eq"
+      value: "thyroidectomy"
+    - param: "surgery_type"
+      op: "eq"
+      value: "parathyroidectomy"
   then:
     subject: "patient"
     predicate: "surgical_recommendation"
@@ -615,7 +641,7 @@ rules:
     line: "25"
 - id: "mb_endocrine_uptake_supports_protocol_eligibility"
   modality: "INFERENCE"
-  priority: 25
+  priority: 28
   intent: "assess_mb_dose_eligibility"
   when:
     all:
@@ -635,9 +661,6 @@ rules:
     quote: "Methylene blue is likely to be favourable for use in thyroid and/or parathyroid\
       \ surgery as it is taken up readily by endocrine tissues [20, 21]."
     line: "31"
-    cites:
-    - "ref_20"
-    - "ref_21"
 - id: "high_dose_blue_staining_field_discoloration_exclusion"
   modality: "CONSTRAINT"
   priority: 35
@@ -737,6 +760,13 @@ rules:
     - param: "autofluorescence_present"
       op: "eq"
       value: false
+    any:
+    - param: "surgery_type"
+      op: "eq"
+      value: "thyroidectomy"
+    - param: "surgery_type"
+      op: "eq"
+      value: "parathyroidectomy"
     none:
     - subject: "patient"
       predicate: "parathyroid_identification_status"
@@ -1273,8 +1303,7 @@ rules:
   when:
     all:
     - param: "oxygen_saturation_nadir_pct"
-      op: "lt"
-      value: 80.0
+      inRange: "critical"
     - param: "pseudohypoxia_duration_seconds"
       op: "lte"
       value: 30.0
@@ -1287,7 +1316,8 @@ rules:
     section: "Results"
     quote: "There was a predictable, transient and spurious fall in oxygen saturation\
       \ (pseudohypoxia) within the first minute of administration of MB, which recovered\
-      \ completely in all patients within 30 s."
+      \ completely in all patients within 30 s. Oxygen saturations were shown to fall\
+      \ briefly to as low as 65%."
     line: "63"
 - id: "enlarged_pg_increased_fluorescence_vs_normal"
   modality: "COMPUTE"
@@ -1389,6 +1419,19 @@ rules:
     - param: "mb_dose_mg_per_kg"
       op: "eq"
       value: 0.4
+    - any:
+      - param: "surgery_type"
+        op: "eq"
+        value: "thyroidectomy"
+      - param: "surgery_type"
+        op: "eq"
+        value: "parathyroidectomy"
+      - param: "surgery_type"
+        op: "eq"
+        value: "combined_procedure"
+    - param: "gland_pathology_status"
+      op: "ne"
+      value: "undetermined"
   then:
     subject: "patient"
     predicate: "mb_administration_status"
@@ -1405,6 +1448,20 @@ rules:
   priority: 25
   intent: "assess_mb_dose_eligibility"
   when:
+    all:
+    - param: "anesthesia_complications"
+      op: "eq"
+      value: "none"
+    any:
+    - param: "surgery_type"
+      op: "eq"
+      value: "thyroidectomy"
+    - param: "surgery_type"
+      op: "eq"
+      value: "parathyroidectomy"
+    - param: "surgery_type"
+      op: "eq"
+      value: "combined_procedure"
     none:
     - param: "ssri_use"
       op: "eq"
@@ -1581,6 +1638,16 @@ rules:
     - param: "mb_dose_mg_per_kg"
       op: "lte"
       value: 0.5
+    any:
+    - param: "surgery_type"
+      op: "eq"
+      value: "thyroidectomy"
+    - param: "surgery_type"
+      op: "eq"
+      value: "parathyroidectomy"
+    - param: "surgery_type"
+      op: "eq"
+      value: "combined_procedure"
   then:
     subject: "patient"
     predicate: "mb_administration_status"
@@ -2095,13 +2162,29 @@ rules:
     - param: "mb_dose_mg_per_kg"
       op: "lte"
       value: 0.5
+    - param: "autofluorescence_present"
+      op: "eq"
+      value: true
+    - param: "gland_pathology_status"
+      op: "ne"
+      value: "undetermined"
+    any:
+    - param: "surgery_type"
+      op: "eq"
+      value: "thyroidectomy"
+    - param: "surgery_type"
+      op: "eq"
+      value: "parathyroidectomy"
+    - param: "surgery_type"
+      op: "eq"
+      value: "combined_procedure"
   then:
     subject: "patient"
     predicate: "mb_administration_status"
     value: "optimal_dose_reliable_thyroid_pg_fluorescence"
     confidence: 0.9
   evidence:
-    section: "Discussion (Part 1/2)"
+    section: "Discussion"
     quote: "The dose of 0.4 mg/kg MB appears to be the optimum level at which both\
       \ thyroid and PGs reliably fluoresce for a clinically useful period of time."
     line: "74"
@@ -2168,13 +2251,23 @@ rules:
     - param: "mb_dose_mg_per_kg"
       op: "lte"
       value: 0.5
+    - param: "autofluorescence_present"
+      op: "eq"
+      value: true
+    any:
+    - param: "surgery_type"
+      op: "eq"
+      value: "thyroidectomy"
+    - param: "surgery_type"
+      op: "eq"
+      value: "parathyroidectomy"
   then:
     subject: "patient"
     predicate: "tissue_classification_result"
     value: "pg_differentiated_from_brown_fat_lymph_nodes"
     confidence: 0.85
   evidence:
-    section: "Discussion (Part 1/2)"
+    section: "Discussion"
     quote: "MB fluorescence can also be used to differentiate between PG and surrounding\
       \ soft tissue such as lobules of brown fat or lymph nodes."
     line: "80"
@@ -2336,13 +2429,23 @@ rules:
     - param: "mb_dose_mg_per_kg"
       op: "lte"
       value: 0.5
+    any:
+    - param: "surgery_type"
+      op: "eq"
+      value: "thyroidectomy"
+    - param: "surgery_type"
+      op: "eq"
+      value: "parathyroidectomy"
+    - param: "surgery_type"
+      op: "eq"
+      value: "combined_procedure"
   then:
     subject: "patient"
     predicate: "tissue_classification_result"
     value: "normal_and_abnormal_pg_identifiable_optimal_dose"
     confidence: 0.88
   evidence:
-    section: "Discussion (Part 1/2)"
+    section: "Discussion"
     quote: "Our study has shown that both normal and abnormal PGs can be identified\
       \ at doses as low as 0.4 mg/kg (around 7.5–17.5 times lower than doses previously\
       \ used for macroscopic blue staining)."
@@ -2359,13 +2462,23 @@ rules:
     - param: "mb_dose_mg_per_kg"
       op: "lte"
       value: 0.5
+    - param: "autofluorescence_present"
+      op: "eq"
+      value: true
+    any:
+    - param: "surgery_type"
+      op: "eq"
+      value: "thyroidectomy"
+    - param: "surgery_type"
+      op: "eq"
+      value: "parathyroidectomy"
   then:
     subject: "patient"
     predicate: "viability_verdict"
     value: "viability_confirmable_at_optimal_dose"
     confidence: 0.88
   evidence:
-    section: "Discussion (Part 1/2)"
+    section: "Discussion"
     quote: "At this dose, the viability of a parathyroid gland can be confirmed and\
       \ it may be possible to differentiate parathyroid adenoma from normal glands\
       \ during a neck exploration."
