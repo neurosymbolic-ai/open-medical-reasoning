@@ -17,7 +17,6 @@
 apiVersion: "ypipe.com/v2"
 kind: "KnowledgeModuleRules"
 module: "phpt-diagnosis-medical-management-2021-5a6f2588a4"
-knowledgeModuleId: "58a8a3a5-f209-4659-abdd-bbe78ee8d55a"
 rules:
 - id: "symptomatic_phpt_surgery_indicated"
   modality: "NORMATIVE"
@@ -38,24 +37,36 @@ rules:
     - param: "significant_hypercalcemia"
       op: "eq"
       value: true
+    none:
+    - param: "cccr"
+      op: "lt"
+      value: 0.01
+    - subject: "patient"
+      predicate: "management_pathway"
+      value: "surgery_contraindicated_fhh"
+    - subject: "patient"
+      predicate: "clinical_exclusion_alert"
+      value: "low_cccr_confounder_not_fhh"
   then:
     subject: "patient"
     predicate: "management_pathway"
     value: "surgery_recommended"
     confidence: 0.95
   evidence:
+    section: "1. Introduction"
     quote: "Surgery is clearly the option of choice for those with symptomatic disease\
       \ and may also be suitable for those with asymptomatic disease in the absence\
       \ of comorbidities, as it is the only curative treatment strategy [7]."
-    section: "1. Introduction"
     line: "7"
-    cites:
-    - "ref_7"
 - id: "asymptomatic_phpt_surgery_conditional_no_comorbidities"
   modality: "INFERENCE"
   priority: 20
   intent: "route_surgical_vs_medical_management"
   when:
+    all:
+    - subject: "patient"
+      predicate: "diagnostic_verdict"
+      value: "phpt_confirmed_hypercalcemia_elevated_pth"
     none:
     - param: "surgical_comorbidity_barrier"
       op: "eq"
@@ -66,12 +77,33 @@ rules:
     - param: "prior_parathyroidectomy"
       op: "eq"
       value: true
+    - param: "nephrolithiasis_present"
+      op: "eq"
+      value: true
+    - param: "fracture_history"
+      op: "eq"
+      value: true
+    - param: "osteoporosis_present"
+      op: "eq"
+      value: true
+    - param: "significant_hypercalcemia"
+      op: "eq"
+      value: true
+    - param: "egfr"
+      op: "lt"
+      value: 60
+    - param: "age_years"
+      op: "lt"
+      value: 50
     - subject: "patient"
       predicate: "clinical_exclusion_alert"
       value: "fhh_suspected"
     - subject: "patient"
       predicate: "management_pathway"
       value: "surgery_contraindicated_fhh"
+    - subject: "patient"
+      predicate: "clinical_exclusion_alert"
+      value: "low_cccr_confounder_not_fhh"
   then:
     subject: "patient"
     predicate: "management_pathway"
@@ -83,8 +115,6 @@ rules:
       \ and may also be suitable for those with asymptomatic disease in the absence\
       \ of comorbidities, as it is the only curative treatment strategy [7]."
     line: "7"
-    cites:
-    - "ref_7"
 - id: "constraint_surgical_comorbidity_barrier_blocks_surgery"
   modality: "CONSTRAINT"
   priority: 30
@@ -163,19 +193,23 @@ rules:
     - param: "significant_hypercalcemia"
       op: "eq"
       value: true
+    - subject: "patient"
+      predicate: "management_pathway"
+      value: "surgery_contraindicated_fhh"
+    - subject: "patient"
+      predicate: "clinical_exclusion_alert"
+      value: "low_cccr_confounder_not_fhh"
   then:
     subject: "patient"
     predicate: "management_pathway"
     value: "conservative_observation"
     confidence: 0.85
   evidence:
+    section: "1. Introduction"
     quote: "Approximately 70–80% of patients now present at an asymptomatic stage\
       \ [6] and do not meet traditional criteria for surgery and may be followed with\
       \ medical intervention if and as needed."
-    section: "1. Introduction"
     line: "7"
-    cites:
-    - "ref_6"
 - id: "overt_skeletal_renal_manifestations_classify_symptomatic"
   modality: "AXIOM"
   priority: 25
@@ -775,8 +809,11 @@ rules:
   when:
     all:
     - param: "trabecular_bone_score"
-      op: "lt"
-      value: 1.2
+      op: "ne"
+      value: "not_measured"
+    - subject: "patient"
+      predicate: "diagnostic_verdict"
+      value: "phpt_confirmed_hypercalcemia_elevated_pth"
     none:
     - subject: "patient"
       predicate: "diagnostic_verdict"
@@ -793,10 +830,6 @@ rules:
       \ in the trabecular compartment as well as the cortical compartment [18,19],\
       \ and both indices correlate with fracture risk independent of BMD values [20]."
     line: "22"
-    cites:
-    - "ref_18"
-    - "ref_19"
-    - "ref_20"
 - id: "post_ptx_skeletal_protection_fracture_reduction"
   modality: "NORMATIVE"
   priority: 20
@@ -813,6 +846,9 @@ rules:
     - subject: "patient"
       predicate: "management_pathway"
       value: "surgery_contraindicated_fhh"
+    - subject: "patient"
+      predicate: "clinical_exclusion_alert"
+      value: "low_cccr_confounder_not_fhh"
   then:
     subject: "patient"
     predicate: "management_pathway"
@@ -825,8 +861,6 @@ rules:
       \ decrease in the incidence of fractures, seen as early as one year after successful\
       \ surgical intervention."
     line: "22"
-    cites:
-    - "ref_24"
 - id: "conservative_followup_cortical_bone_loss_emerges"
   modality: "REACTIVE"
   priority: 22
@@ -910,6 +944,16 @@ rules:
     - param: "egfr"
       op: "lt"
       value: 60
+    none:
+    - param: "cccr"
+      op: "lt"
+      value: 0.01
+    - subject: "patient"
+      predicate: "management_pathway"
+      value: "surgery_contraindicated_fhh"
+    - subject: "patient"
+      predicate: "clinical_exclusion_alert"
+      value: "low_cccr_confounder_not_fhh"
   then:
     subject: "patient"
     predicate: "management_pathway"
@@ -922,8 +966,6 @@ rules:
       \ below 60 mL/min in one cross-sectional study of 294 patients [35], and it\
       \ appears to be related to the severity and duration of hypercalcemia."
     line: "29"
-    cites:
-    - "ref_35"
 - id: "egfr_below_70_severe_bmd_decline_supports_surgery"
   modality: "INFERENCE"
   priority: 20
@@ -933,6 +975,16 @@ rules:
     - param: "egfr"
       op: "lt"
       value: 70
+    none:
+    - param: "cccr"
+      op: "lt"
+      value: 0.01
+    - subject: "patient"
+      predicate: "management_pathway"
+      value: "surgery_contraindicated_fhh"
+    - subject: "patient"
+      predicate: "clinical_exclusion_alert"
+      value: "low_cccr_confounder_not_fhh"
   then:
     subject: "patient"
     predicate: "management_pathway"
@@ -946,9 +998,6 @@ rules:
       \ BMD support the surgical indication in PHPT patients with chronic kidney disease\
       \ (CKD) [36]."
     line: "29"
-    cites:
-    - "ref_27"
-    - "ref_36"
 - id: "ptx_prevents_renal_function_decline"
   modality: "NORMATIVE"
   priority: 20
@@ -965,6 +1014,15 @@ rules:
     - param: "surgery_declined_or_contraindicated"
       op: "eq"
       value: true
+    - param: "cccr"
+      op: "lt"
+      value: 0.01
+    - subject: "patient"
+      predicate: "management_pathway"
+      value: "surgery_contraindicated_fhh"
+    - subject: "patient"
+      predicate: "clinical_exclusion_alert"
+      value: "low_cccr_confounder_not_fhh"
   then:
     subject: "patient"
     predicate: "management_pathway"
@@ -975,8 +1033,6 @@ rules:
     quote: "Moreover, PTX was shown to prevent further decline in renal function in\
       \ patients with preexisting renal impairment [37]."
     line: "29"
-    cites:
-    - "ref_37"
 - id: "nephrocalcinosis_not_surgical_indication"
   modality: "CONSTRAINT"
   priority: 30
@@ -1012,6 +1068,9 @@ rules:
     - param: "significant_hypercalcemia"
       op: "eq"
       value: false
+    - subject: "patient"
+      predicate: "diagnostic_verdict"
+      value: "phpt_confirmed_hypercalcemia_elevated_pth"
   then:
     subject: "patient"
     predicate: "management_pathway"
@@ -1031,6 +1090,9 @@ rules:
     - param: "significant_hypercalcemia"
       op: "eq"
       value: false
+    - subject: "patient"
+      predicate: "diagnostic_verdict"
+      value: "phpt_confirmed_hypercalcemia_elevated_pth"
   then:
     subject: "patient"
     predicate: "renal_involvement_finding"
@@ -1101,6 +1163,9 @@ rules:
     - param: "significant_hypercalcemia"
       op: "eq"
       value: false
+    - subject: "patient"
+      predicate: "diagnostic_verdict"
+      value: "phpt_confirmed_hypercalcemia_elevated_pth"
   then:
     subject: "patient"
     predicate: "renal_involvement_finding"
@@ -1113,9 +1178,6 @@ rules:
       \ blood pressure control as a primary outcome did not demonstrate differences\
       \ between the groups [45]."
     line: "34"
-    cites:
-    - "ref_44"
-    - "ref_45"
 - id: "constraint_thiazide_avoided_in_phpt_treatment"
   modality: "CONSTRAINT"
   priority: 30
@@ -1383,6 +1445,9 @@ rules:
     - subject: "patient"
       predicate: "management_pathway"
       value: "surgery_contraindicated_fhh"
+    - subject: "patient"
+      predicate: "clinical_exclusion_alert"
+      value: "low_cccr_confounder_not_fhh"
   then:
     subject: "patient"
     predicate: "management_pathway"
