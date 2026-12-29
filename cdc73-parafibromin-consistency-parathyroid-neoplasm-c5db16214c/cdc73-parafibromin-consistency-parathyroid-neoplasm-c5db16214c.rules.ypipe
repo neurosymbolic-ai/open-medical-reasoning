@@ -18,30 +18,33 @@
 apiVersion: "ypipe.com/v2"
 kind: "KnowledgeModuleRules"
 module: "cdc73-parafibromin-consistency-parathyroid-neoplasm-c5db16214c"
-knowledgeModuleId: "36144196-235e-36f7-b41b-31fc071a35a5"
 rules:
 - id: "exclude_age_under_18"
   modality: "CONSTRAINT"
   priority: 30
-  intent: "assess_cdc73_parafibromin_consistency"
+  intent: "assess_molecular_concordance"
   when:
     all:
-    - param: "patient_age"
-      op: "lt"
-      value: 18
+    - param: "cdc73_mutation_status"
+      op: "ne"
+      value: "not_tested"
+    none:
+    - subject: "patient"
+      predicate: "concordance_verdict"
   then:
     subject: "patient"
     predicate: "clinical_exclusion_alert"
-    value: "excluded_minor_age"
+    value: "ineligible_age_under_18"
     confidence: 1.0
   evidence:
     section: "2.2. Study Selections"
-    quote: "the age of patients < 18 or pregnant"
+    quote: "Studies were excluded if they were as follows: ... (4) the age of patients\
+      \ < 18 or pregnant"
     line: "17"
-- id: "exclude_missing_parafibromin_ihc"
+- id: "exclude_no_parafibromin_ihc"
   modality: "CONSTRAINT"
   priority: 30
-  intent: "assess_cdc73_parafibromin_consistency"
+  intent: "assess_molecular_concordance"
   when:
     all:
     - param: "parafibromin_ihc_result"
@@ -50,28 +53,47 @@ rules:
   then:
     subject: "patient"
     predicate: "clinical_exclusion_alert"
-    value: "excluded_no_parafibromin_ihc"
+    value: "excluded_no_ihc_data"
     confidence: 1.0
   evidence:
     section: "2.2. Study Selections"
-    quote: "parafibromin IHC staining of tumor tissue was absent"
+    quote: "Studies were excluded if they were as follows: (1) parafibromin IHC staining\
+      \ of tumor tissue was absent or only WBC (white blood cell) DNA was sequenced\
+      \ without identified mutation"
     line: "17"
-- id: "pc_diagnosis_local_invasion"
-  modality: "AXIOM"
-  priority: 28
-  intent: "classify_parathyroid_neoplasm_subtype"
+- id: "exclude_no_cdc73_sequencing"
+  modality: "CONSTRAINT"
+  priority: 30
+  intent: "assess_molecular_concordance"
   when:
-    any:
-    - param: "local_invasion"
+    all:
+    - param: "sequencing_method"
       op: "eq"
-      value: true
-    - param: "metastasis"
-      op: "eq"
-      value: true
+      value: "not_performed"
   then:
     subject: "patient"
-    predicate: "malignancy_risk_alert"
-    value: "pc_confirmed_by_who_criteria"
+    predicate: "clinical_exclusion_alert"
+    value: "excluded_no_sequencing_data"
+    confidence: 1.0
+  evidence:
+    section: "2.2. Study Selections"
+    quote: "Studies were excluded if they were as follows: (1) parafibromin IHC staining\
+      \ of tumor tissue was absent or only WBC (white blood cell) DNA was sequenced\
+      \ without identified mutation"
+    line: "17"
+- id: "axiom_who_pc_criteria"
+  modality: "AXIOM"
+  priority: 25
+  intent: "stratify_malignancy_risk"
+  when:
+    all:
+    - param: "pathological_diagnosis"
+      op: "eq"
+      value: "parathyroid_carcinoma"
+  then:
+    subject: "patient"
+    predicate: "malignancy_risk_category"
+    value: "high_risk"
     confidence: 1.0
   evidence:
     section: "1. Introduction"
@@ -80,10 +102,10 @@ rules:
       \ lymphatic invasion, perineural (or intraneural) invasion, or histologically\
       \ confirmed metastasis"
     line: "7"
-- id: "apt_classification_uncertain_malignant_potential"
+- id: "axiom_apt_uncertain_malignant_potential"
   modality: "AXIOM"
-  priority: 27
-  intent: "classify_parathyroid_neoplasm_subtype"
+  priority: 25
+  intent: "stratify_malignancy_risk"
   when:
     all:
     - param: "pathological_diagnosis"
@@ -91,718 +113,77 @@ rules:
       value: "atypical_parathyroid_tumor"
   then:
     subject: "patient"
-    predicate: "malignancy_risk_alert"
-    value: "apt_uncertain_malignant_potential"
+    predicate: "malignancy_risk_category"
+    value: "intermediate_risk"
     confidence: 0.9
   evidence:
     section: "1. Introduction"
     quote: "Atypical parathyroid tumors (APTs) are parathyroid neoplasms with atypical\
       \ histological features and uncertain malignant potential"
     line: "7"
-- id: "consistent_both_mutated_negative_ihc"
-  modality: "INFERENCE"
-  priority: 20
-  intent: "assess_cdc73_parafibromin_consistency"
-  when:
-    none:
-    - param: "patient_age"
-      op: "lt"
-      value: 18
-    - param: "parafibromin_ihc_result"
-      op: "eq"
-      value: "not_performed"
-  then:
-    subject: "patient"
-    predicate: "consistency_verdict"
-    value: "consistent"
-    confidence: 0.95
-  evidence:
-    section: "1. Introduction"
-    quote: "CDC73 mutations may result in defective function or truncation of the\
-      \ parafibromin peptide, leading to loss of parafibromin expression in the nucleus\
-      \ of tumor cells."
-    line: "9"
-- id: "consistent_both_wildtype_positive_ihc"
-  modality: "INFERENCE"
-  priority: 20
-  intent: "assess_cdc73_parafibromin_consistency"
-  when:
-    all:
-    - param: "cdc73_mutation_status"
-      op: "eq"
-      value: "wild_type"
-    - param: "parafibromin_ihc_result"
-      op: "eq"
-      value: "positive"
-    none:
-    - param: "patient_age"
-      op: "lt"
-      value: 18
-    - param: "parafibromin_ihc_result"
-      op: "eq"
-      value: "not_performed"
-  then:
-    subject: "patient"
-    predicate: "consistency_verdict"
-    value: "consistent"
-    confidence: 0.95
-  evidence:
-    section: "1. Introduction"
-    quote: "CDC73 mutations may result in defective function or truncation of the\
-      \ parafibromin peptide, leading to loss of parafibromin expression in the nucleus\
-      \ of tumor cells."
-    line: "9"
-- id: "inconsistent_mutated_positive_ihc"
-  modality: "INFERENCE"
-  priority: 20
-  intent: "assess_cdc73_parafibromin_consistency"
-  when:
-    all:
-    - param: "cdc73_mutation_status"
-      op: "eq"
-      value: "mutated"
-    - param: "parafibromin_ihc_result"
-      op: "eq"
-      value: "positive"
-    none:
-    - param: "patient_age"
-      op: "lt"
-      value: 18
-    - param: "parafibromin_ihc_result"
-      op: "eq"
-      value: "not_performed"
-  then:
-    subject: "patient"
-    predicate: "consistency_verdict"
-    value: "inconsistent"
-    confidence: 0.95
-  evidence:
-    section: "1. Introduction"
-    quote: "Cetani and Zhu et al. reported discrepant results of CDC73 sequencing\
-      \ and parafibromin IHC staining"
-    line: "9-11"
-- id: "inconsistent_wildtype_negative_ihc"
-  modality: "INFERENCE"
-  priority: 20
-  intent: "assess_cdc73_parafibromin_consistency"
-  when:
-    all:
-    - param: "cdc73_mutation_status"
-      op: "eq"
-      value: "wild_type"
-    - param: "parafibromin_ihc_result"
-      op: "eq"
-      value: "negative"
-    none:
-    - param: "patient_age"
-      op: "lt"
-      value: 18
-    - param: "parafibromin_ihc_result"
-      op: "eq"
-      value: "not_performed"
-  then:
-    subject: "patient"
-    predicate: "consistency_verdict"
-    value: "inconsistent"
-    confidence: 0.95
-  evidence:
-    section: "1. Introduction"
-    quote: "Cetani and Zhu et al. reported discrepant results of CDC73 sequencing\
-      \ and parafibromin IHC staining"
-    line: "9-11"
-- id: "recommend_ngs_for_pc"
-  modality: "NORMATIVE"
-  priority: 20
+- id: "axiom_sanger_sequencing_definition"
+  modality: "AXIOM"
+  priority: 25
   intent: "recommend_sequencing_strategy"
   when:
     all:
-    - param: "pathological_diagnosis"
+    - param: "sequencing_method"
       op: "eq"
-      value: "parathyroid_carcinoma"
-    none:
-    - param: "patient_age"
-      op: "lt"
-      value: 18
-    - param: "parafibromin_ihc_result"
-      op: "eq"
-      value: "not_performed"
+      value: "sanger"
   then:
     subject: "patient"
     predicate: "sequencing_recommendation"
-    value: "prioritize_ngs_sequencing"
+    value: "consider_upgrade_to_ngs"
     confidence: 0.85
   evidence:
-    section: "1. Introduction"
-    quote: "Based on next-generation sequencing (NGS) and parafibromin staining of\
-      \ 23 PCs, our previous studies found high consistency between CDC73 and parafibromin\
-      \ and suggested that CDC73 status may also play a prognostic role"
-    line: "11"
-- id: "synergistic_molecular_ihc_required"
-  modality: "NORMATIVE"
-  priority: 17
-  intent: "assess_cdc73_parafibromin_consistency"
-  when:
-    all:
-    - param: "pathological_diagnosis"
-      op: "ne"
-      value: "parathyroid_hyperplasia"
-    none:
-    - param: "patient_age"
-      op: "lt"
-      value: 18
-    - param: "parafibromin_ihc_result"
-      op: "eq"
-      value: "not_performed"
-  then:
-    subject: "patient"
-    predicate: "sequencing_recommendation"
-    value: "combined_molecular_and_ihc_assessment"
-    confidence: 0.85
-  evidence:
-    section: "1. Introduction"
-    quote: "the synergistic application of molecular screening and IHC is essential\
-      \ to achieve optimal diagnostic efficacy"
-    line: "11"
-- id: "cdc73_prognostic_role_pc"
-  modality: "INFERENCE"
-  priority: 20
-  intent: "monitor_prognostic_markers"
-  when:
-    all:
-    - param: "pathological_diagnosis"
-      op: "eq"
-      value: "parathyroid_carcinoma"
-    - param: "serum_calcium"
-      op: "gt"
-      value: 2.65
-    none:
-    - param: "patient_age"
-      op: "lt"
-      value: 18
-  then:
-    subject: "patient"
-    predicate: "prognostic_finding"
-    value: "cdc73_dysregulation_aggressive_behavior"
-    confidence: 0.8
-  evidence:
-    section: "1. Introduction"
-    quote: "Dysregulated expression of CDC73 correlates with aggressive behavior of\
-      \ malignancies and unfavorable prognosis of PC"
-    line: "9"
-- id: "parafibromin_recurrence_metastasis_marker"
-  modality: "INFERENCE"
-  priority: 20
-  intent: "monitor_prognostic_markers"
-  when:
-    all:
-    - param: "pathological_diagnosis"
-      op: "eq"
-      value: "parathyroid_carcinoma"
-    - param: "parafibromin_ihc_result"
-      op: "eq"
-      value: "negative"
-    none:
-    - param: "patient_age"
-      op: "lt"
-      value: 18
-  then:
-    subject: "patient"
-    predicate: "prognostic_finding"
-    value: "parafibromin_loss_recurrence_mortality_risk"
-    confidence: 0.8
-  evidence:
-    section: "1. Introduction"
-    quote: "Parafibromin is not only regarded as diagnostic biomarker for PC but also\
-      \ reported to be closely related to the recurrence, metastasis, and mortality\
-      \ of PC"
-    line: "11"
-- id: "hpt_jt_germline_mutation_context"
-  modality: "INFERENCE"
-  priority: 20
-  intent: "classify_parathyroid_neoplasm_subtype"
-  when:
-    all:
-    - param: "mutation_type"
-      op: "eq"
-      value: "germline"
-    - param: "family_history"
-      op: "eq"
-      value: true
-    none:
-    - param: "patient_age"
-      op: "lt"
-      value: 18
-  then:
-    subject: "patient"
-    predicate: "malignancy_risk_alert"
-    value: "hpt_jt_syndrome_suspected"
-    confidence: 0.85
-  evidence:
-    section: "1. Introduction"
-    quote: "Inactivating mutations in CDC73 were first discovered in hyperparathyroidism-jaw\
-      \ tumor syndrome (HPT-JT), an autosomal dominant genetic disease featuring parathyroid\
-      \ tumors with fibro-osseous jaw tumors as well as uterine and renal lesions"
-    line: "9"
-- id: "no_consistency_assessment_eligible_adult"
-  modality: "INFERENCE"
-  priority: 10
-  intent: "assess_cdc73_parafibromin_consistency"
-  when:
-    all:
-    - param: "patient_age"
-      op: "gte"
-      value: 18
-    - param: "parafibromin_ihc_result"
-      op: "ne"
-      value: "not_performed"
-    - param: "cdc73_mutation_status"
-      op: "ne"
-      value: "unknown"
-    none:
-    - subject: "patient"
-      predicate: "clinical_exclusion_alert"
-  then:
-    subject: "patient"
-    predicate: "consistency_verdict"
-    value: "assessment_eligible_pending_results"
-    confidence: 0.9
-  evidence:
-    section: "2.2. Study Selections"
-    quote: "patients in the study were diagnosed with pHPT clinically and diagnosed\
-      \ with PA, PC, parathyroid hyperplasia, or APT histologically according to the\
-      \ WHO 2017 criteria or WHO 2004 criteria"
-    line: "17"
-- id: "proc_assess_consistency_workflow"
-  modality: "PROCEDURAL"
-  priority: 10
-  intent: "assess_cdc73_parafibromin_consistency"
-  trigger:
-    all:
-    - subject: "patient"
-      predicate: "cdc73_mutation_status"
-    - subject: "patient"
-      predicate: "parafibromin_ihc_result"
-  steps:
-  - step: 1
-    id: "extract_molecular_results"
-    action: "Extract CDC73 mutation status from tumor tissue sequencing and parafibromin\
-      \ IHC staining result from immunohistochemistry report"
-    capability: "evaluate_molecular_pathological_concordance"
-    dependsOn: []
-    inputs:
-    - "cdc73_mutation_status"
-    - "parafibromin_ihc_result"
-    outputs:
-    - "consistency_verdict"
-    args:
-      sequencing_source: "tumor_tissue"
-      ihc_target: "parafibromin_nuclear_staining"
-    outputMapping:
-      sequencing_result: "cdc73_mutation_status"
-      ihc_staining_result: "parafibromin_ihc_result"
-    requiresApproval: false
-  - step: 2
-    id: "classify_concordance_pattern"
-    action: "Classify patient into one of four concordance patterns: CDC73(+)/parafibromin(−\
-      ) consistent, CDC73(−)/parafibromin(+) consistent, CDC73(+)/parafibromin(+)\
-      \ inconsistent, or CDC73(−)/parafibromin(−) inconsistent"
-    capability: "evaluate_molecular_pathological_concordance"
-    dependsOn:
-    - "extract_molecular_results"
-    inputs:
-    - "cdc73_mutation_status"
-    - "parafibromin_ihc_result"
-    outputs:
-    - "consistency_verdict"
-    args:
-      pattern_mutated_positive: "CDC73(+)/parafibromin(+)"
-      pattern_wildtype_negative: "CDC73(−)/parafibromin(−)"
-    outputMapping:
-      concordance_classification: "consistency_verdict"
-    requiresApproval: false
-  - step: 3
-    id: "determine_final_consistency"
-    action: "Determine final consistency verdict as 'consistent' or 'inconsistent'\
-      \ based on classified concordance pattern"
-    capability: "evaluate_molecular_pathological_concordance"
-    dependsOn:
-    - "classify_concordance_pattern"
-    inputs:
-    - "consistency_verdict"
-    outputs:
-    - "consistency_verdict"
-    args:
-      consistent_patterns: "CDC73(+)/parafibromin(−),CDC73(−)/parafibromin(+)"
-      inconsistent_patterns: "CDC73(+)/parafibromin(+),CDC73(−)/parafibromin(−)"
-    outputMapping:
-      final_verdict: "consistency_verdict"
-    requiresApproval: false
-  evidence:
-    section: "3.2. CDC73 Mutation and Parafibromin Staining Loss"
-    quote: "Patients who harbored CDC73 mutation but showed positive parafibromin\
-      \ staining were identified as CDC73 (+)/parafibromin (+), and patients who had\
-      \ no CDC73 mutation but showed negative parafibromin staining were identified\
-      \ as CDC73 (−)/parafibromin (−). A total of 25 patients were CDC73 (+)/parafibromin\
-      \ (+), and 33 patients were CDC73 (−)/parafibromin (−)."
-    line: "32"
-- id: "proc_evaluate_inconsistency_risk_factors"
-  modality: "PROCEDURAL"
-  priority: 8
-  intent: "evaluate_inconsistency_risk_factors"
-  trigger:
-    all:
-    - subject: "patient"
-      predicate: "consistency_verdict"
-      value: "inconsistent"
-    - subject: "patient"
-      predicate: "pathological_diagnosis"
-    - subject: "patient"
-      predicate: "sequencing_method"
-  steps:
-  - step: 1
-    id: "assess_pathological_subtype_risk"
-    action: "Evaluate whether patient has parathyroid carcinoma (PC) pathology, which\
-      \ is an independent predictor of inconsistency (multivariate p<0.001)"
-    capability: "compute_inconsistency_probability"
-    dependsOn: []
-    inputs:
-    - "pathological_diagnosis"
-    outputs:
-    - "inconsistency_risk_level"
-    args:
-      pc_inconsistency_rate: "25.15%"
-      non_pc_inconsistency_rate: "12.50%"
-      multivariate_p_value: "<0.001"
-    outputMapping:
-      pathology_risk_assessment: "inconsistency_risk_level"
-    requiresApproval: false
-  - step: 2
-    id: "assess_sequencing_method_risk"
-    action: "Evaluate whether non-NGS sequencing was used, which is an independent\
-      \ predictor of inconsistency (multivariate p=0.006)"
-    capability: "compute_inconsistency_probability"
-    dependsOn: []
-    inputs:
-    - "sequencing_method"
-    outputs:
-    - "inconsistency_risk_level"
-    args:
-      ngs_inconsistency_rate: "8.51%"
-      non_ngs_inconsistency_rate: "21.43%"
-      multivariate_p_value: "0.006"
-    outputMapping:
-      sequencing_risk_assessment: "inconsistency_risk_level"
-    requiresApproval: false
-  - step: 3
-    id: "integrate_risk_factors"
-    action: "Integrate pathological subtype and sequencing method risk assessments\
-      \ to compute overall inconsistency probability using multivariate logistic regression\
-      \ parameters"
-    capability: "compute_inconsistency_probability"
-    dependsOn:
-    - "assess_pathological_subtype_risk"
-    - "assess_sequencing_method_risk"
-    inputs:
-    - "inconsistency_risk_level"
-    outputs:
-    - "inconsistency_risk_level"
-    args:
-      model_type: "logistic_regression"
-      significant_predictors: "pathologic_diagnosis,sequencing_method"
-    outputMapping:
-      integrated_risk_score: "inconsistency_risk_level"
-    requiresApproval: false
-  evidence:
-    section: "3.4. Multivariate Analysis of the Reason for the Inconsistency"
-    quote: "With logistic regression, the observed inconsistent result was found to\
-      \ be closely related to the pathologic diagnosis (p < 0.001) and sequencing\
-      \ method (p = 0.006). Other factors such as the scoring criteria (p = 0.946)\
-      \ or the IHC antibody type (p = 0.888) were not related to the inconsistent\
-      \ results in multivariate analysis."
-    line: "50"
-- id: "proc_monitor_prognostic_markers"
-  modality: "PROCEDURAL"
-  priority: 7
-  intent: "monitor_prognostic_markers"
-  trigger:
-    all:
-    - subject: "patient"
-      predicate: "consistency_verdict"
-      value: "inconsistent"
-    - subject: "patient"
-      predicate: "serum_calcium"
-  steps:
-  - step: 1
-    id: "measure_serum_calcium_context"
-    action: "Measure serum total calcium concentration at first diagnosis and compare\
-      \ against normal range (2.15–2.65 mmol/L)"
-    capability: "interpret_prognostic_biomarker_context"
-    dependsOn: []
-    inputs:
-    - "serum_calcium"
-    outputs:
-    - "prognostic_finding"
-    args:
-      normal_range_low: "2.15"
-      normal_range_high: "2.65"
-      unit: "mmol/L"
-    outputMapping:
-      calcium_measurement: "serum_calcium"
-    requiresApproval: false
-  - step: 2
-    id: "correlate_calcium_with_consistency"
-    action: "Correlate serum calcium elevation with CDC73/parafibromin consistency\
-      \ status; inconsistency group shows significantly higher calcium (3.48±0.58\
-      \ vs 3.24±0.54 mmol/L, p=0.026)"
-    capability: "interpret_prognostic_biomarker_context"
-    dependsOn:
-    - "measure_serum_calcium_context"
-    inputs:
-    - "serum_calcium"
-    - "consistency_verdict"
-    outputs:
-    - "prognostic_finding"
-    args:
-      inconsistency_group_mean: "3.48"
-      consistency_group_mean: "3.24"
-      p_value: "0.026"
-    outputMapping:
-      calcium_consistency_correlation: "prognostic_finding"
-    requiresApproval: false
-  - step: 3
-    id: "generate_prognostic_alert"
-    action: "Generate prognostic finding indicating that molecular-pathological discordance\
-      \ correlates with more severe hypercalcemia and potential disease severity requiring\
-      \ intensified surveillance"
-    capability: "interpret_prognostic_biomarker_context"
-    dependsOn:
-    - "correlate_calcium_with_consistency"
-    inputs:
-    - "prognostic_finding"
-    outputs:
-    - "prognostic_finding"
-    args:
-      clinical_implication: "discordance_associated_with_severe_hypercalcemia"
-    outputMapping:
-      surveillance_recommendation: "prognostic_finding"
-    requiresApproval: false
-  evidence:
-    section: "3.2. CDC73 Mutation and Parafibromin Staining Loss"
-    quote: "A significant difference (p=0.026) in serum calcium levels was showed\
-      \ between the consistency group (3.24 ± 0.54 mmol/L) and the inconsistency group\
-      \ (3.48 ± 0.58 mmol/L)."
-    line: "32"
-- id: "proc_route_management_by_pathology"
-  modality: "PROCEDURAL"
-  priority: 9
-  intent: "route_management_by_pathology"
-  trigger:
-    all:
-    - param: "pathological_diagnosis"
-      op: "ne"
-      value: ""
-  steps:
-  - step: 1
-    id: "classify_neoplasm_subtype"
-    action: "Classify parathyroid neoplasm into histopathological subtype (PA, PC,\
-      \ APT, or PH) according to WHO 2017 or WHO 2004 criteria"
-    capability: "classify_parathyroid_histopathology"
-    dependsOn: []
-    inputs:
-    - "pathological_diagnosis"
-    outputs:
-    - "management_pathway"
-    args:
-      classification_criteria: "WHO_2017_or_WHO_2004"
-      subtypes: "parathyroid_adenoma,parathyroid_carcinoma,atypical_parathyroid_tumor,parathyroid_hyperplasia"
-    outputMapping:
-      histopathological_classification: "pathological_diagnosis"
-    requiresApproval: false
-  - step: 2
-    id: "route_surgical_management"
-    action: "Route clinical management pathway based on classified subtype: aggressive\
-      \ surgical intervention for PC versus standard approaches for PA/APT/PH"
-    capability: "route_clinical_management"
-    dependsOn:
-    - "classify_neoplasm_subtype"
-    inputs:
-    - "pathological_diagnosis"
-    outputs:
-    - "management_pathway"
-    args:
-      pc_management: "aggressive_surgical_intervention"
-      pa_management: "standard_surgical_approach"
-      apt_management: "standard_with_close_surveillance"
-    outputMapping:
-      clinical_routing_decision: "management_pathway"
-    requiresApproval: true
-  evidence:
-    section: "3.1. Eligible Articles and Patients"
-    quote: "Of the 299 cases, PC, PA, and APT accounted for 54.52%, 39.13%, and 6.35%,\
-      \ respectively."
-    line: "29"
-- id: "proc_recommend_sequencing_strategy"
-  modality: "PROCEDURAL"
-  priority: 8
+    section: "2.3. Sequencing Methods"
+    quote: "Sanger sequencing, also known as the chain-termination method, is a method\
+      \ that identifies the order of nucleotide bases in DNA based on chain termination\
+      \ by modified nucleotides called dideoxynucleotide triphosphates (ddNTPs)."
+    line: "20"
+- id: "axiom_mlpa_detection_scope"
+  modality: "AXIOM"
+  priority: 25
   intent: "recommend_sequencing_strategy"
-  trigger:
+  when:
     all:
-    - param: "pathological_diagnosis"
+    - param: "sequencing_method"
       op: "eq"
-      value: "parathyroid_carcinoma"
-  steps:
-  - step: 1
-    id: "assess_current_sequencing_method"
-    action: "Assess current CDC73 sequencing method used (NGS, Sanger, MLPA, or other)\
-      \ and evaluate detection sensitivity limitations"
-    capability: "optimize_sequencing_modality_selection"
-    dependsOn: []
-    inputs:
-    - "sequencing_method"
-    outputs:
-    - "sequencing_recommendation"
-    args:
-      ngs_sensitivity: "high_throughput_millions_fragments"
-      sanger_limitation: "chain_termination_single_fragment"
-      mlpa_scope: "copy_number_variations_point_mutations"
-    outputMapping:
-      current_method_assessment: "sequencing_method"
-    requiresApproval: false
-  - step: 2
-    id: "evaluate_pc_specific_requirement"
-    action: "For parathyroid carcinoma patients, prioritize NGS due to higher inconsistency\
-      \ rate with non-NGS methods (21.43% vs 8.51%, p=0.006) and need for comprehensive\
-      \ mutation detection"
-    capability: "optimize_sequencing_modality_selection"
-    dependsOn:
-    - "assess_current_sequencing_method"
-    inputs:
-    - "pathological_diagnosis"
-    - "sequencing_method"
-    outputs:
-    - "sequencing_recommendation"
-    args:
-      pc_ngs_recommendation: "prioritize_ngs_for_pc"
-      esmo_guideline: "NGS_recommended_for_malignancies_2020"
-    outputMapping:
-      pc_sequencing_priority: "sequencing_recommendation"
-    requiresApproval: false
-  - step: 3
-    id: "generate_sequencing_recommendation"
-    action: "Generate final sequencing recommendation prioritizing NGS for optimal\
-      \ CDC73 mutation detection sensitivity, especially for PC cases"
-    capability: "optimize_sequencing_modality_selection"
-    dependsOn:
-    - "evaluate_pc_specific_requirement"
-    inputs:
-    - "sequencing_recommendation"
-    outputs:
-    - "sequencing_recommendation"
-    args:
-      recommended_method: "next_generation_sequencing"
-      rationale: "higher_detection_sensitivity_reduce_false_negatives"
-    outputMapping:
-      final_recommendation: "sequencing_recommendation"
-    requiresApproval: false
+      value: "mlpa"
+  then:
+    subject: "patient"
+    predicate: "sequencing_recommendation"
+    value: "consider_upgrade_to_ngs"
+    confidence: 0.85
   evidence:
-    section: "3.3.2. Sequencing Methods"
-    quote: "Of the 47 patients for whom NGS was performed, 4 (8.51%) patients had\
-      \ inconsistent results, while 54 (21.43%) inconsistent results were found in\
-      \ 252 patients for whom non-NGS was performed. Compared with NGS, more inconsistent\
-      \ results were found in patients with non-NGS (p = 0.040)."
-    line: "38"
-- id: "ngs_reduces_discordance_vs_sanger"
-  modality: "INFERENCE"
-  priority: 20
+    section: "2.3. Sequencing Methods"
+    quote: "Multiplex ligation-dependent probe amplification (MLPA) is a technique\
+      \ that detects copy number variations and point mutations in DNA based on polymerase\
+      \ chain reaction (PCR)."
+    line: "20"
+- id: "axiom_ngs_high_throughput"
+  modality: "AXIOM"
+  priority: 25
   intent: "recommend_sequencing_strategy"
   when:
     all:
     - param: "sequencing_method"
       op: "eq"
       value: "ngs"
-    none:
-    - param: "patient_age"
-      op: "lt"
-      value: 18.0
-    - param: "parafibromin_ihc_result"
-      op: "eq"
-      value: "not_performed"
   then:
     subject: "patient"
     predicate: "sequencing_recommendation"
-    value: "ngs_preferred_over_sanger"
-    confidence: 0.92
+    value: "ngs_optimal_method"
+    confidence: 0.9
   evidence:
-    section: "4. Discussion"
-    quote: "NGS can increase the detection sensitivity of CDC73 mutations, resulting\
-      \ in a significant decrease in the number of patients with CDC73 (−)/parafibromin\
-      \ (−). Previous studies have confirmed that the sensitivity of NGS is higher\
-      \ than that of Sanger sequencing."
-    line: "55"
-- id: "large_fragment_deletion_detection_needed_aggressive_tumor"
-  modality: "NORMATIVE"
-  priority: 20
-  intent: "recommend_sequencing_strategy"
-  when:
-    all:
-    - param: "pathological_diagnosis"
-      op: "eq"
-      value: "parathyroid_carcinoma"
-    - param: "cdc73_mutation_status"
-      op: "eq"
-      value: "wild_type"
-    - param: "parafibromin_ihc_result"
-      op: "eq"
-      value: "negative"
-    none:
-    - param: "patient_age"
-      op: "lt"
-      value: 18
-  then:
-    subject: "patient"
-    predicate: "sequencing_recommendation"
-    value: "detect_large_fragment_deletions"
-    confidence: 0.85
-  evidence:
-    section: "4. Discussion"
-    quote: "Detection of large fragment deletions is needed in tumors with aggressive\
-      \ behavior and may further improve the rate of consistency."
-    line: "57"
-- id: "epigenetic_methylation_confounder_pc"
+    section: "2.3. Sequencing Methods"
+    quote: "NGS, also known as high-throughput sequencing, is a robust platform that\
+      \ can sequence millions of DNA fragments simultaneously."
+    line: "20"
+- id: "infer_cdc73_mutation_parafibromin_loss"
   modality: "INFERENCE"
   priority: 20
-  intent: "evaluate_inconsistency_risk_factors"
-  when:
-    all:
-    - param: "pathological_diagnosis"
-      op: "eq"
-      value: "parathyroid_carcinoma"
-    - param: "cdc73_mutation_status"
-      op: "eq"
-      value: "wild_type"
-    - param: "parafibromin_ihc_result"
-      op: "eq"
-      value: "negative"
-    none:
-    - param: "patient_age"
-      op: "lt"
-      value: 18.0
-  then:
-    subject: "patient"
-    predicate: "inconsistency_risk_level"
-    value: "epigenetic_methylation_possible"
-    confidence: 0.78
-  evidence:
-    section: "4. Discussion"
-    quote: "PCs are characterized by global hypermethylation, and methylation of the\
-      \ CDC73 gene promoter has been identified in 2/11 PC patients. Overexpression\
-      \ of Wilms tumor suppressor 1 was found to reduce CDC73 expression by methylation\
-      \ of the CDC73 promoter in PC."
-    line: "57"
-- id: "low_impact_mutation_positive_ihc_explanation"
-  modality: "INFERENCE"
-  priority: 20
-  intent: "assess_cdc73_parafibromin_consistency"
+  intent: "assess_molecular_concordance"
   when:
     all:
     - param: "cdc73_mutation_status"
@@ -812,112 +193,291 @@ rules:
       op: "eq"
       value: "positive"
     none:
-    - param: "patient_age"
-      op: "lt"
-      value: 18.0
     - param: "parafibromin_ihc_result"
       op: "eq"
       value: "not_performed"
   then:
     subject: "patient"
-    predicate: "inconsistency_risk_level"
-    value: "inconsistent_low_impact_mutation"
-    confidence: 0.82
+    predicate: "concordance_verdict"
+    value: "discordant_cdc73_pos_ihc_pos"
+    confidence: 0.85
   evidence:
-    section: "4. Discussion"
-    quote: "Li et al. proposed that CDC73 mutations could be divided into two types,\
-      \ high-impact and low-impact mutations, and that low-impact mutations may not\
-      \ affect or have unknown effects on expression of parafibromin."
-    line: "59"
-- id: "intratumor_heterogeneity_pc_focal_loss"
+    section: "1. Introduction"
+    quote: "CDC73 mutations may result in defective function or truncation of the\
+      \ parafibromin peptide, leading to loss of parafibromin expression in the nucleus\
+      \ of tumor cells."
+    line: "9"
+- id: "infer_wild_type_ihc_negative_discordant"
   modality: "INFERENCE"
   priority: 20
-  intent: "evaluate_inconsistency_risk_factors"
+  intent: "assess_molecular_concordance"
+  when:
+    all:
+    - param: "cdc73_mutation_status"
+      op: "eq"
+      value: "wild_type"
+    - param: "parafibromin_ihc_result"
+      op: "eq"
+      value: "negative"
+    none:
+    - param: "parafibromin_ihc_result"
+      op: "eq"
+      value: "not_performed"
+  then:
+    subject: "patient"
+    predicate: "concordance_verdict"
+    value: "discordant_cdc73_neg_ihc_neg"
+    confidence: 0.85
+  evidence:
+    section: "1. Introduction"
+    quote: "CDC73 mutations may result in defective function or truncation of the\
+      \ parafibromin peptide, leading to loss of parafibromin expression in the nucleus\
+      \ of tumor cells."
+    line: "9"
+- id: "infer_concordant_mutated_ihc_negative"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "assess_molecular_concordance"
+  when:
+    all:
+    - param: "cdc73_mutation_status"
+      op: "eq"
+      value: "mutated"
+    - param: "parafibromin_ihc_result"
+      op: "eq"
+      value: "negative"
+    none:
+    - param: "parafibromin_ihc_result"
+      op: "eq"
+      value: "not_performed"
+  then:
+    subject: "patient"
+    predicate: "concordance_verdict"
+    value: "concordant_mutated_staining_loss"
+    confidence: 0.9
+  evidence:
+    section: "1. Introduction"
+    quote: "CDC73 mutations may result in defective function or truncation of the\
+      \ parafibromin peptide, leading to loss of parafibromin expression in the nucleus\
+      \ of tumor cells."
+    line: "9"
+- id: "infer_concordant_wild_type_ihc_positive"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "assess_molecular_concordance"
+  when:
+    all:
+    - param: "cdc73_mutation_status"
+      op: "eq"
+      value: "wild_type"
+    - param: "parafibromin_ihc_result"
+      op: "eq"
+      value: "positive"
+    none:
+    - param: "parafibromin_ihc_result"
+      op: "eq"
+      value: "not_performed"
+  then:
+    subject: "patient"
+    predicate: "concordance_verdict"
+    value: "concordant_wild_type_staining_retained"
+    confidence: 0.9
+  evidence:
+    section: "1. Introduction"
+    quote: "CDC73 mutations may result in defective function or truncation of the\
+      \ parafibromin peptide, leading to loss of parafibromin expression in the nucleus\
+      \ of tumor cells."
+    line: "9"
+- id: "germline_mutation_genetic_counseling"
+  modality: "NORMATIVE"
+  priority: 15
+  intent: "route_clinical_management"
+  when:
+    all:
+    - param: "germline_mutation_status"
+      op: "eq"
+      value: "germline_mutated"
+  then:
+    subject: "patient"
+    predicate: "genetic_counseling_indication"
+    value: true
+    confidence: 1.0
+  evidence:
+    section: "1. Introduction"
+    quote: "Inactivating mutations in CDC73 were first discovered in hyperparathyroidism-jaw\
+      \ tumor syndrome (HPT-JT), an autosomal dominant genetic disease featuring parathyroid\
+      \ tumors with fibro-osseous jaw tumors as well as uterine and renal lesions"
+    line: "9"
+- id: "family_history_genetic_counseling"
+  modality: "NORMATIVE"
+  priority: 15
+  intent: "route_clinical_management"
+  when:
+    all:
+    - param: "family_history"
+      op: "eq"
+      value: true
+  then:
+    subject: "patient"
+    predicate: "genetic_counseling_indication"
+    value: true
+    confidence: 0.9
+  evidence:
+    section: "1. Introduction"
+    quote: "Most pHPTs are caused by sporadic neoplasms, whereas up to 10% of patients\
+      \ have a familial history of pHPT or harbor germline mutations"
+    line: "7"
+- id: "normative_synergistic_testing"
+  modality: "NORMATIVE"
+  priority: 15
+  intent: "assess_molecular_concordance"
+  when:
+    all:
+    - param: "cdc73_mutation_status"
+      op: "ne"
+      value: "not_tested"
+    - param: "parafibromin_ihc_result"
+      op: "ne"
+      value: "not_performed"
+  then:
+    subject: "patient"
+    predicate: "management_pathway"
+    value: "synergistic_molecular_ihc_required"
+    confidence: 0.9
+  evidence:
+    section: "1. Introduction"
+    quote: "However, the synergistic application of molecular screening and IHC is\
+      \ essential to achieve optimal diagnostic efficacy"
+    line: "11"
+- id: "pc_elevated_calcium_risk"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "stratify_malignancy_risk"
   when:
     all:
     - param: "pathological_diagnosis"
       op: "eq"
       value: "parathyroid_carcinoma"
-    none:
-    - param: "patient_age"
-      op: "lt"
-      value: 18.0
+    - param: "serum_calcium"
+      inRange: "elevated"
   then:
     subject: "patient"
-    predicate: "inconsistency_risk_level"
-    value: "intratumor_heterogeneity_high"
-    confidence: 0.88
+    predicate: "malignancy_risk_category"
+    value: "high_risk"
+    confidence: 0.85
+  evidence:
+    section: "1. Introduction"
+    quote: "Dysregulated expression of CDC73 correlates with aggressive behavior of\
+      \ malignancies and unfavorable prognosis of PC"
+    line: "9"
+- id: "no_concordance_assessment_possible"
+  modality: "INFERENCE"
+  priority: 10
+  intent: "assess_molecular_concordance"
+  when:
+    any:
+    - param: "cdc73_mutation_status"
+      op: "eq"
+      value: "not_tested"
+    - param: "parafibromin_ihc_result"
+      op: "eq"
+      value: "not_performed"
+  then:
+    subject: "patient"
+    predicate: "concordance_verdict"
+    value: "insufficient_data_for_assessment"
+    confidence: 0.95
+  evidence:
+    section: "2.2. Study Selections"
+    quote: "A study was included if it met all of the following criteria: ... (2)\
+      \ results of CDC73 sequencing and parafibromin IHC staining of tumor samples\
+      \ could be extracted."
+    line: "17"
+- id: "constraint_intratumor_heterogeneity_pc"
+  modality: "CONSTRAINT"
+  priority: 30
+  intent: "assess_molecular_concordance"
+  when:
+    all:
+    - param: "pathological_diagnosis"
+      op: "eq"
+      value: "parathyroid_carcinoma"
+  then:
+    subject: "patient"
+    predicate: "clinical_exclusion_alert"
+    value: "intratumor_heterogeneity_confounder_active"
+    confidence: 0.9
   evidence:
     section: "4. Discussion"
     quote: "Patients with PC are likely to show inconsistent results, and a possible\
       \ reason is the higher extent of intratumor heterogeneity in PC compared to\
-      \ PA. Intratumor heterogeneity, including clonal heterogeneity and proteome\
-      \ heterogeneity, has been found in PC. Intratumor heterogeneity of parafibromin\
-      \ IHC in PC was verified by a higher proportion of focal loss."
+      \ PA."
     line: "61"
-- id: "sc33638_antibody_lower_sensitivity_pc"
-  modality: "INFERENCE"
-  priority: 20
-  intent: "evaluate_inconsistency_risk_factors"
+- id: "constraint_sc33638_lower_sensitivity_pc"
+  modality: "CONSTRAINT"
+  priority: 30
+  intent: "assess_molecular_concordance"
   when:
     all:
-    - param: "antibody_type"
+    - param: "ihc_antibody_type"
       op: "eq"
-      value: "sc33638"
-    - param: "ihc_scoring_criteria"
-      op: "eq"
-      value: "total_loss"
+      value: "sc_33638"
     - param: "pathological_diagnosis"
       op: "eq"
       value: "parathyroid_carcinoma"
-    none:
-    - param: "patient_age"
-      op: "lt"
-      value: 18.0
   then:
     subject: "patient"
-    predicate: "inconsistency_risk_level"
-    value: "antibody_sensitivity_limitation"
-    confidence: 0.75
+    predicate: "clinical_exclusion_alert"
+    value: "sc33638_lower_sensitivity_pc"
+    confidence: 0.85
   evidence:
     section: "4. Discussion"
     quote: "However, our previous meta-analysis indicated that the use of an antibody\
       \ (sc-33638) and strict IHC scoring criteria have lower sensitivity for diagnosis\
-      \ of PC, which may increase the rate of CDC73 (−)/parafibromin (−)."
+      \ of PC [53], which may increase the rate of CDC73 (−)/parafibromin (−)."
     line: "63"
-- id: "need_higher_specificity_antibodies"
+    cites:
+    - "ref_53"
+- id: "normative_ngs_prioritized_parathyroid_neoplasms"
   modality: "NORMATIVE"
-  priority: 20
+  priority: 18
   intent: "recommend_sequencing_strategy"
   when:
     all:
-    - param: "pathological_diagnosis"
+    - param: "cdc73_mutation_status"
+      op: "ne"
+      value: "not_tested"
+    - param: "parafibromin_ihc_result"
+      op: "ne"
+      value: "not_performed"
+    any:
+    - param: "prior_sequencing_method"
       op: "eq"
-      value: "parathyroid_carcinoma"
-    - param: "antibody_type"
+      value: "sanger"
+    - param: "prior_sequencing_method"
       op: "eq"
-      value: "sc33638"
-    - param: "ihc_scoring_criteria"
+      value: "mlpa"
+    - param: "prior_sequencing_method"
       op: "eq"
-      value: "total_loss"
+      value: "none"
     none:
-    - param: "patient_age"
-      op: "lt"
-      value: 18
+    - param: "cdc73_mutation_status"
+      op: "eq"
+      value: "not_tested"
     - param: "parafibromin_ihc_result"
       op: "eq"
       value: "not_performed"
   then:
     subject: "patient"
     predicate: "sequencing_recommendation"
-    value: "optimize_antibody_selection"
-    confidence: 0.8
+    value: "ngs_should_be_prioritized"
+    confidence: 0.95
   evidence:
     section: "4. Discussion"
-    quote: "Antibodies with higher specificity and sensitivity are needed to decrease\
-      \ the rate of inconsistent results."
-    line: "67"
-- id: "esmo_ngs_recommendation_clinical_practice"
+    quote: "Therefore, NGS should also be prioritized for future clinical research\
+      \ in parathyroid neoplasms."
+    line: "55"
+- id: "normative_ngs_applied_pc_clinical_practice"
   modality: "NORMATIVE"
   priority: 18
   intent: "recommend_sequencing_strategy"
@@ -926,52 +486,51 @@ rules:
     - param: "pathological_diagnosis"
       op: "eq"
       value: "parathyroid_carcinoma"
-    none:
-    - param: "patient_age"
-      op: "lt"
-      value: 18
-    - param: "parafibromin_ihc_result"
-      op: "eq"
-      value: "not_performed"
   then:
     subject: "patient"
-    predicate: "inconsistency_risk_level"
-    value: "apply_ngs_clinical_practice"
-    confidence: 0.9
+    predicate: "sequencing_recommendation"
+    value: "ngs_required_for_pc"
+    confidence: 0.95
   evidence:
     section: "4. Discussion"
-    quote: "In 2020, the European Society for Medical Oncology (ESMO) recommended\
-      \ the use of NGS for a variety of malignancies in clinical practice. Therefore,\
-      \ NGS should also be prioritized for future clinical research in parathyroid\
-      \ neoplasms."
-    line: "55"
-- id: "pc_more_likely_inconsistent_results"
-  modality: "INFERENCE"
-  priority: 20
-  intent: "evaluate_inconsistency_risk_factors"
+    quote: "In summary, NGS may reduce the inconsistency of CDC73 sequencing and parafibromin\
+      \ staining. NGS should be applied for clinical practice and research studies\
+      \ in PC."
+    line: "67"
+- id: "normative_large_fragment_deletion_detection_aggressive_tumor"
+  modality: "NORMATIVE"
+  priority: 17
+  intent: "recommend_sequencing_strategy"
   when:
     all:
     - param: "pathological_diagnosis"
       op: "eq"
       value: "parathyroid_carcinoma"
-    none:
-    - param: "patient_age"
-      op: "lt"
-      value: 18.0
+    - param: "sequencing_method"
+      op: "eq"
+      value: "ngs"
+    - param: "cdc73_mutation_status"
+      op: "eq"
+      value: "wild_type"
+    - param: "parafibromin_ihc_result"
+      op: "eq"
+      value: "negative"
   then:
     subject: "patient"
-    predicate: "inconsistency_risk_level"
-    value: "pc_higher_inconsistency_probability"
-    confidence: 0.95
+    predicate: "sequencing_recommendation"
+    value: "large_fragment_deletion_assay_needed"
+    confidence: 0.8
   evidence:
     section: "4. Discussion"
-    quote: "Compared to other pathology types, PC is more likely to show inconsistent\
-      \ results."
-    line: "67"
-- id: "truncated_parafibromin_defective_function"
+    quote: "Detection of large fragment deletions is needed in tumors with aggressive\
+      \ behavior and may further improve the rate of consistency [48]."
+    line: "57"
+    cites:
+    - "ref_48"
+- id: "infer_low_impact_mutation_explains_discordant_pos_pos"
   modality: "INFERENCE"
   priority: 20
-  intent: "assess_cdc73_parafibromin_consistency"
+  intent: "assess_molecular_concordance"
   when:
     all:
     - param: "cdc73_mutation_status"
@@ -981,137 +540,423 @@ rules:
       op: "eq"
       value: "positive"
     none:
-    - param: "patient_age"
-      op: "lt"
-      value: 18.0
+    - param: "pathological_diagnosis"
+      op: "eq"
+      value: "parathyroid_carcinoma"
   then:
     subject: "patient"
-    predicate: "consistency_verdict"
-    value: "inconsistent_truncated_parafibromin"
-    confidence: 0.78
+    predicate: "concordance_verdict"
+    value: "discordant_cdc73_pos_ihc_pos"
+    confidence: 0.8
+  evidence:
+    section: "4. Discussion"
+    quote: "Li et al. proposed that CDC73 mutations could be divided into two types,\
+      \ high-impact and low-impact mutations, and that low-impact mutations may not\
+      \ affect or have unknown effects on expression of parafibromin [7]."
+    line: "59"
+    cites:
+    - "ref_7"
+- id: "infer_truncated_parafibromin_specific_sites"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "assess_molecular_concordance"
+  when:
+    all:
+    - param: "cdc73_mutation_status"
+      op: "eq"
+      value: "mutated"
+    - param: "parafibromin_ihc_result"
+      op: "eq"
+      value: "positive"
+  then:
+    subject: "patient"
+    predicate: "concordance_verdict"
+    value: "discordant_cdc73_pos_ihc_pos"
+    confidence: 0.75
   evidence:
     section: "4. Discussion"
     quote: "CDC73 mutations that were identified in some specific sites may result\
-      \ in expression of truncated parafibromin. Therefore, some CDC73 mutations might\
-      \ lead to production of defective parafibromin but do not result in negative\
+      \ in expression of truncated parafibromin [51]. Therefore, some CDC73 mutations\
+      \ might lead to production of defective parafibromin but do not result in negative\
       \ staining of parafibromin."
     line: "59"
-- id: "manage_pa_standard_surgical"
+    cites:
+    - "ref_51"
+- id: "route_pc_discordant_enhanced_surveillance"
   modality: "NORMATIVE"
+  priority: 16
+  intent: "initiate_longitudinal_surveillance"
+  when:
+    all:
+    - param: "pathological_diagnosis"
+      op: "eq"
+      value: "parathyroid_carcinoma"
+    - param: "post_surgical_status"
+      op: "eq"
+      value: "post_resection"
+  then:
+    subject: "patient"
+    predicate: "surveillance_protocol"
+    value: "enhanced_surveillance_pc_post_resection"
+    confidence: 0.8
+  evidence:
+    section: "4. Discussion"
+    quote: "Parafibromin is not only regarded as diagnostic biomarker for PC but also\
+      \ reported to be closely related to the recurrence, metastasis, and mortality\
+      \ of PC [8–10]."
+    line: "11"
+    cites:
+    - "ref_8"
+    - "ref_9"
+    - "ref_10"
+- id: "fallthrough_non_pc_concordance_interpretable"
+  modality: "INFERENCE"
+  priority: 10
+  intent: "assess_molecular_concordance"
+  when:
+    all:
+    - param: "cdc73_mutation_status"
+      op: "ne"
+      value: "not_tested"
+    - param: "parafibromin_ihc_result"
+      op: "ne"
+      value: "not_performed"
+    none:
+    - param: "pathological_diagnosis"
+      op: "eq"
+      value: "parathyroid_carcinoma"
+  then:
+    subject: "patient"
+    predicate: "concordance_verdict"
+    value: "concordance_interpretable_non_pc"
+    confidence: 0.8
+  evidence:
+    section: "4. Discussion"
+    quote: "Patients with PC are likely to show inconsistent results, and a possible\
+      \ reason is the higher extent of intratumor heterogeneity in PC compared to\
+      \ PA."
+    line: "61"
+- id: "proc_discordant_ngs_deletion_assay_workflow"
+  modality: "PROCEDURAL"
+  priority: 14
+  intent: "recommend_sequencing_strategy"
+  trigger:
+    any:
+    - subject: "patient"
+      predicate: "concordance_verdict"
+      value: "discordant_cdc73_pos_ihc_pos"
+    - subject: "patient"
+      predicate: "concordance_verdict"
+      value: "discordant_cdc73_neg_ihc_neg"
+    - subject: "patient"
+      predicate: "concordance_verdict"
+      value: "concordant_mutated_staining_loss"
+    - subject: "patient"
+      predicate: "concordance_verdict"
+      value: "concordant_wild_type_staining_retained"
+  steps:
+  - step: 1
+    id: "confirm_persistent_discordance_after_ngs"
+    action: "Confirm that CDC73(-)/parafibromin(-) discordance persists despite NGS\
+      \ sequencing, ruling out standard sequencing sensitivity limitations."
+    capability: "evaluate_molecular_concordance"
+    dependsOn: []
+    inputs:
+    - "cdc73_mutation_status"
+    - "parafibromin_ihc_result"
+    - "sequencing_method"
+    outputs:
+    - "concordance_verdict"
+    args:
+      expected_discordance_pattern: "discordant_cdc73_neg_ihc_neg"
+      sequencing_method_confirmed: "ngs"
+    outputMapping:
+      concordance_result: "concordance_verdict"
+    requiresApproval: false
+  - step: 2
+    id: "assess_large_fragment_deletion_need"
+    action: "Evaluate whether large fragment deletions in CDC73 may explain persistent\
+      \ discordance, as these cannot be detected by standard NGS."
+    capability: "recommend_sequencing_method"
+    dependsOn:
+    - "confirm_persistent_discordance_after_ngs"
+    inputs:
+    - "concordance_verdict"
+    - "pathological_diagnosis"
+    outputs:
+    - "sequencing_recommendation"
+    args:
+      deletion_detection_required: true
+      rationale: "large_fragment_deletions_not_detected_by_standard_ngs"
+    outputMapping:
+      recommended_additional_assay: "sequencing_recommendation"
+    requiresApproval: false
+  - step: 3
+    id: "consider_epigenetic_confounder_evaluation"
+    action: "Consider epigenetic mechanisms including CDC73 promoter methylation or\
+      \ microRNA regulation as alternative explanations for parafibromin staining\
+      \ loss without detectable genetic mutation."
+    capability: "apply_differential_exclusions"
+    dependsOn:
+    - "assess_large_fragment_deletion_need"
+    inputs:
+    - "pathological_diagnosis"
+    - "concordance_verdict"
+    outputs:
+    - "clinical_exclusion_alert"
+    args:
+      epigenetic_mechanisms_to_consider: "cdc73_promoter_methylation,micro_rna_regulation"
+      context: "pc_global_hypermethylation"
+    outputMapping:
+      epigenetic_confounder_flag: "clinical_exclusion_alert"
+    requiresApproval: false
+  evidence:
+    section: "4. Discussion"
+    quote: "However, NGS could not resolve all problems such as cases with CDC73 (−\
+      )/parafibromin (−). Of all patients for whom NGS was performed, 3 patients still\
+      \ showed CDC73 (−)/parafibromin (−). The reason may be that some large fragment\
+      \ deletions cannot be detected by NGS. Detection of large fragment deletions\
+      \ is needed in tumors with aggressive behavior and may further improve the rate\
+      \ of consistency [48]. Other possible reasons may include epigenetic abnormalities\
+      \ beyond genetic mutations."
+    line: "57"
+- id: "proc_pc_sequencing_and_management_workflow"
+  modality: "PROCEDURAL"
   priority: 15
-  intent: "route_management_by_pathology"
+  intent: "route_clinical_management"
+  trigger:
+    all:
+    - param: "pathological_diagnosis"
+      op: "eq"
+      value: "parathyroid_carcinoma"
+  steps:
+  - step: 1
+    id: "prioritize_ngs_for_pc"
+    action: "Prioritize NGS sequencing for CDC73 mutation detection in parathyroid\
+      \ carcinoma, given its higher sensitivity over Sanger sequencing and lower discordance\
+      \ rates (8.51% vs 21.43%)."
+    capability: "recommend_sequencing_method"
+    dependsOn: []
+    inputs:
+    - "pathological_diagnosis"
+    - "prior_sequencing_method"
+    outputs:
+    - "sequencing_recommendation"
+    args:
+      tumor_type: "parathyroid_carcinoma"
+      recommended_method: "ngs"
+      basis: "esmo_guideline_and_systematic_review_evidence"
+    outputMapping:
+      ngs_priority_recommendation: "sequencing_recommendation"
+    requiresApproval: false
+  - step: 2
+    id: "assess_concordance_with_intratumor_heterogeneity_awareness"
+    action: "Assess CDC73/parafibromin concordance while accounting for intratumor\
+      \ heterogeneity in PC, which causes focal parafibromin staining loss and differential\
+      \ expression across subclones."
+    capability: "evaluate_molecular_concordance"
+    dependsOn:
+    - "prioritize_ngs_for_pc"
+    inputs:
+    - "cdc73_mutation_status"
+    - "parafibromin_ihc_result"
+    - "pathological_diagnosis"
+    outputs:
+    - "concordance_verdict"
+    args:
+      heterogeneity_context: "pc_intratumor_heterogeneity_active"
+      ihc_interpretation_note: "focal_staining_loss_common_in_pc"
+    outputMapping:
+      concordance_with_heterogeneity_flag: "concordance_verdict"
+    requiresApproval: false
+  - step: 3
+    id: "stratify_malignancy_risk_pc"
+    action: "Stratify malignancy risk integrating pathological diagnosis of PC, molecular\
+      \ concordance status, and serum calcium levels (elevated in discordant group:\
+      \ 3.48±0.58 mmol/L)."
+    capability: "calculate_malignancy_risk"
+    dependsOn:
+    - "assess_concordance_with_intratumor_heterogeneity_awareness"
+    inputs:
+    - "pathological_diagnosis"
+    - "concordance_verdict"
+    - "serum_calcium"
+    - "serum_pth"
+    outputs:
+    - "malignancy_risk_category"
+    args:
+      baseline_risk: "high_risk_pc"
+      calcium_threshold_elevated: 2.65
+    outputMapping:
+      risk_stratification_result: "malignancy_risk_category"
+    requiresApproval: false
+  - step: 4
+    id: "determine_pc_management_pathway"
+    action: "Route clinical management for PC based on integrated molecular concordance,\
+      \ malignancy risk category, family history, and germline mutation status to\
+      \ determine surgical extent, surveillance intensity, and genetic counseling\
+      \ referral."
+    capability: "determine_management_pathway"
+    dependsOn:
+    - "stratify_malignancy_risk_pc"
+    inputs:
+    - "pathological_diagnosis"
+    - "concordance_verdict"
+    - "malignancy_risk_category"
+    - "family_history"
+    - "germline_mutation_status"
+    outputs:
+    - "management_pathway"
+    - "genetic_counseling_indication"
+    args:
+      pc_management_defaults: "enhanced_surveillance_genetic_counseling_if_germline_positive"
+    outputMapping:
+      clinical_routing_result: "management_pathway"
+      counseling_referral_flag: "genetic_counseling_indication"
+    requiresApproval: false
+  evidence:
+    section: "4. Discussion"
+    quote: "In summary, NGS may reduce the inconsistency of CDC73 sequencing and parafibromin\
+      \ staining. NGS should be applied for clinical practice and research studies\
+      \ in PC. Compared to other pathology types, PC is more likely to show inconsistent\
+      \ results."
+    line: "67"
+- id: "proc_discordant_pos_pos_mutation_impact_workflow"
+  modality: "PROCEDURAL"
+  priority: 13
+  intent: "assess_molecular_concordance"
+  trigger:
+    all:
+    - param: "cdc73_mutation_status"
+      op: "eq"
+      value: "mutated"
+    - param: "parafibromin_ihc_result"
+      op: "eq"
+      value: "positive"
+  steps:
+  - step: 1
+    id: "classify_mutation_impact_level"
+    action: "Classify the identified CDC73 mutation as high-impact or low-impact per\
+      \ Li et al. classification, determining whether the mutation is expected to\
+      \ affect parafibromin structure/function and antigenic determinant binding."
+    capability: "evaluate_molecular_concordance"
+    dependsOn: []
+    inputs:
+    - "cdc73_mutation_status"
+    outputs:
+    - "concordance_verdict"
+    args:
+      classification_framework: "li_et_al_high_low_impact"
+      discordance_pattern: "cdc73_pos_ihc_pos"
+    outputMapping:
+      mutation_impact_classification: "concordance_verdict"
+    requiresApproval: false
+  - step: 2
+    id: "evaluate_truncated_parafibromin_expression"
+    action: "Evaluate whether the specific CDC73 mutation site may result in expression\
+      \ of truncated parafibromin that retains antigenicity but is functionally defective,\
+      \ explaining positive IHC staining despite inactivating mutation."
+    capability: "evaluate_molecular_concordance"
+    dependsOn:
+    - "classify_mutation_impact_level"
+    inputs:
+    - "cdc73_mutation_status"
+    - "parafibromin_ihc_result"
+    outputs:
+    - "concordance_verdict"
+    args:
+      mechanism: "truncated_parafibromin_retained_antigenicity"
+      note: "some_mutations_do_not_affect_antigenic_determinant"
+    outputMapping:
+      truncation_assessment_result: "concordance_verdict"
+    requiresApproval: false
+  evidence:
+    section: "4. Discussion"
+    quote: "The reason for the positive staining in the patient with the CDC73 inactivating\
+      \ mutation may be that some gene mutations may not have a significant impact\
+      \ on the structure or function of parafibromin. Some mutations do not affect\
+      \ the antigenic determinant identified and bound by a specified IHC antibody.\
+      \ Li et al. proposed that CDC73 mutations could be divided into two types, high-impact\
+      \ and low-impact mutations, and that low-impact mutations may not affect or\
+      \ have unknown effects on expression of parafibromin [7]."
+    cites:
+    - "ref_7"
+    line: "59"
+- id: "infer_low_risk_non_pc_non_apt"
+  modality: "INFERENCE"
+  priority: 10
+  intent: "stratify_malignancy_risk"
   when:
     all:
     - param: "pathological_diagnosis"
       op: "eq"
       value: "parathyroid_adenoma"
     none:
-    - param: "patient_age"
-      op: "lt"
-      value: 18
-  then:
-    subject: "patient"
-    predicate: "management_pathway"
-    value: "standard_surgical_approach"
-    confidence: 0.9
-  evidence:
-    section: "3.1. Eligible Articles and Patients"
-    quote: "Of the 299 cases, PC, PA, and APT accounted for 54.52%, 39.13%, and 6.35%,\
-      \ respectively."
-    line: "29"
-- id: "manage_apt_close_surveillance"
-  modality: "NORMATIVE"
-  priority: 15
-  intent: "route_management_by_pathology"
-  when:
-    all:
+    - param: "pathological_diagnosis"
+      op: "eq"
+      value: "parathyroid_carcinoma"
     - param: "pathological_diagnosis"
       op: "eq"
       value: "atypical_parathyroid_tumor"
-    none:
-    - param: "patient_age"
-      op: "lt"
-      value: 18
+    - param: "pathological_diagnosis"
+      op: "eq"
+      value: "parathyroid_hyperplasia"
   then:
     subject: "patient"
-    predicate: "management_pathway"
-    value: "standard_with_close_surveillance"
-    confidence: 0.85
+    predicate: "malignancy_risk_category"
+    value: "low_risk"
+    confidence: 0.9
   evidence:
     section: "1. Introduction"
-    quote: "Atypical parathyroid tumors (APTs) are parathyroid neoplasms with atypical\
-      \ histological features and uncertain malignant potential"
+    quote: "Most sporadic neoplasms are parathyroid adenoma (PA), with parathyroid\
+      \ carcinoma (PC) accounting for approximately 1% of pHPT cases"
     line: "7"
-- id: "manage_ph_standard_surgical"
-  modality: "NORMATIVE"
-  priority: 15
-  intent: "route_management_by_pathology"
+- id: "infer_low_risk_parathyroid_hyperplasia"
+  modality: "INFERENCE"
+  priority: 10
+  intent: "stratify_malignancy_risk"
   when:
     all:
     - param: "pathological_diagnosis"
       op: "eq"
       value: "parathyroid_hyperplasia"
     none:
-    - param: "patient_age"
-      op: "lt"
-      value: 18
+    - param: "pathological_diagnosis"
+      op: "eq"
+      value: "parathyroid_carcinoma"
+    - param: "pathological_diagnosis"
+      op: "eq"
+      value: "atypical_parathyroid_tumor"
   then:
     subject: "patient"
-    predicate: "management_pathway"
-    value: "standard_surgical_approach"
+    predicate: "malignancy_risk_category"
+    value: "low_risk"
+    confidence: 0.85
+  evidence:
+    section: "1. Introduction"
+    quote: "Primary hyperparathyroidism (pHPT) is a common endocrine disorder caused\
+      \ by excessive parathyroid hormone (PTH) secreted from hyperplastic parathyroid\
+      \ tissues."
+    line: "7"
+- id: "normative_no_genetic_counseling_default_false"
+  modality: "NORMATIVE"
+  priority: 5
+  intent: "route_clinical_management"
+  when:
+    all:
+    - param: "germline_mutation_status"
+      op: "eq"
+      value: "germline_wild_type"
+    - param: "family_history"
+      op: "eq"
+      value: false
+  then:
+    subject: "patient"
+    predicate: "genetic_counseling_indication"
+    value: false
     confidence: 0.9
   evidence:
-    section: "3.1. Eligible Articles and Patients"
-    quote: "Of the 299 cases, PC, PA, and APT accounted for 54.52%, 39.13%, and 6.35%,\
-      \ respectively."
-    line: "29"
-- id: "manage_pc_aggressive_surgical"
-  modality: "NORMATIVE"
-  priority: 15
-  intent: "route_management_by_pathology"
-  when:
-    all:
-    - param: "pathological_diagnosis"
-      op: "eq"
-      value: "parathyroid_carcinoma"
-    none:
-    - param: "patient_age"
-      op: "lt"
-      value: 18
-  then:
-    subject: "patient"
-    predicate: "management_pathway"
-    value: "aggressive_surgical_intervention"
-    confidence: 0.95
-  evidence:
-    section: "3.1. Eligible Articles and Patients"
-    quote: "Of the 299 cases, PC, PA, and APT accounted for 54.52%, 39.13%, and 6.35%,\
-      \ respectively."
-    line: "29"
-- id: "prognostic_discordance_severe_hypercalcemia"
-  modality: "INFERENCE"
-  priority: 19
-  intent: "monitor_prognostic_markers"
-  when:
-    all:
-    - param: "serum_calcium"
-      op: "gt"
-      value: 2.65
-    - param: "pathological_diagnosis"
-      op: "eq"
-      value: "parathyroid_carcinoma"
-    none:
-    - param: "patient_age"
-      op: "lt"
-      value: 18
-  then:
-    subject: "patient"
-    predicate: "prognostic_finding"
-    value: "discordance_associated_with_severe_hypercalcemia"
-    confidence: 0.82
-  evidence:
-    section: "3.2. CDC73 Mutation and Parafibromin Staining Loss"
-    quote: "A significant difference (p=0.026) in serum calcium levels was showed\
-      \ between the consistency group (3.24 ± 0.54 mmol/L) and the inconsistency group\
-      \ (3.48 ± 0.58 mmol/L)."
-    line: "32"
+    section: "1. Introduction"
+    quote: "Most pHPTs are caused by sporadic neoplasms, whereas up to 10% of patients\
+      \ have a familial history of pHPT or harbor germline mutations"
+    line: "7"

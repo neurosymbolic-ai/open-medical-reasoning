@@ -16,15 +16,15 @@ This repository directory contains the machine-verifiable **neuro-symbolic AI** 
 > [!NOTE]
 > **AI-Generated Content Notice:** All KnowledgeModules, symbolic rules, formulas, ontology triples, summaries, and documentation in this repository are **AI-generated** via automated symbolization of published medical studies and clinical guidelines. Always verify outputs against the authoritative primary publication.
 
-**KnowledgeModuleID:** `36144196-235e-36f7-b41b-31fc071a35a5` · **Slug:** `cdc73-parafibromin-consistency-parathyroid-neoplasm-c5db16214c` · **Domain:** `medical/endocrine/hyperparathyroidism` · **Document Type:** `research_article` · **PMID:** [40881643](https://pubmed.ncbi.nlm.nih.gov/40881643/) · **DOI:** [10.1155/ije/1905585](https://doi.org/10.1155/ije/1905585) · **License:** `CC-BY-4.0` · **Status:** `active` · **Review:** `auto_reviewed` · **Extracted:** `2026-12-23T19:20:37.189855218Z` (v2.0.0)
+**KnowledgeModuleID:** `36144196-235e-36f7-b41b-31fc071a35a5` · **Slug:** `cdc73-parafibromin-consistency-parathyroid-neoplasm-c5db16214c` · **Domain:** `medical/endocrine/hyperparathyroidism` · **Document Type:** `research_article` · **PMID:** [40881643](https://pubmed.ncbi.nlm.nih.gov/40881643/) · **DOI:** [10.1155/ije/1905585](https://doi.org/10.1155/ije/1905585) · **License:** `CC-BY-4.0` · **Status:** `active` · **Review:** `draft` · **Extracted:** `2026-12-24T19:38:37.751901732Z` (v2.0.0)
 
-- **Domains:** `medical/endocrine/hyperparathyroidism` · `medical/pathology/immunohistochemistry` · `medical/genetic/molecular_diagnostics` · `medical/oncologic/parathyroid_carcinoma`
-- **Domain Classifications:** **schemaOrg:** `https://schema.org/Endocrine`, `https://schema.org/Pathology`, `https://schema.org/Genetic`, `https://schema.org/Oncologic`
-- **Keywords:** `CDC73` · `parafibromin` · `parathyroid carcinoma` · `next-generation sequencing` · `immunohistochemistry` · `primary hyperparathyroidism` · `HRPT2` · `mutation consistency` · `atypical parathyroid tumor` · `serum calcium`
+- **Domains:** `medical/endocrine/hyperparathyroidism` · `medical/oncologic/parathyroid_carcinoma` · `medical/pathology/molecular_diagnostics`
+- **Domain Classifications:** **schemaOrg:** `https://schema.org/Endocrine`, `https://schema.org/Oncologic`, `https://schema.org/Pathology`
+- **Keywords:** `CDC73 mutation` · `parafibromin immunohistochemistry` · `parathyroid carcinoma` · `next-generation sequencing` · `primary hyperparathyroidism` · `tumor concordance` · `HRPT2 gene` · `molecular diagnostics`
 
-> Systematic review (n=299) of CDC73 mutation vs parafibromin IHC consistency in parathyroid neoplasms; PC (p<0.001) and non-NGS (p=0.006) independently predict discordance; inconsistency linked to higher serum calcium.
+> Systematic review of 299 patients: CDC73 mutation and parafibromin IHC concordance in parathyroid neoplasms. Discordance rate 19.40%, higher in PC (25.15%) and non-NGS (21.43%). Discordant cases show elevated serum calcium (p=0.026).
 
-Systematic review of 299 patients from 32 studies evaluating the concordance between CDC73 gene mutation status and parafibromin immunohistochemical staining loss in parathyroid neoplasms. Overall consistency was 80.60% and inconsistency 19.40%. Multivariate analysis identified pathological diagnosis (parathyroid carcinoma, p<0.001) and sequencing method (non-NGS, p=0.006) as significant independent predictors of inconsistency. Patients in the inconsistency group had significantly higher serum calcium (3.48±0.58 vs 3.24±0.54 mmol/L, p=0.026). NGS sequencing is recommended to reduce discordance rates.
+Systematic review of 299 patients from 32 studies evaluating the concordance between CDC73 gene mutation status and parafibromin IHC staining loss in parathyroid neoplasms. Inconsistency was found in 19.40% of cases, significantly higher in parathyroid carcinoma (25.15% vs. 12.50%, p<0.001) and in non-NGS sequencing groups (21.43% vs. 8.51%, p=0.006). Discordant results were associated with higher serum calcium levels (3.48±0.58 vs. 3.24±0.54 mmol/L, p=0.026), suggesting clinical relevance of concordance assessment for prognosis.
 
 ## Run & Reproduce Locally
 
@@ -37,11 +37,11 @@ This neuro-symbolic AI study and its underlying knowledge module are indexed on 
 
 ### Verification Summary
 
-- **Verification Gate:** **VERIFIED** (`34/34` simulation tests passed · `863` ontology triples · `34` symbolic rules)
+- **Verification Gate:** **FAILED** (`29/29` simulation tests passed · `730` ontology triples · `32` symbolic rules)
 
 ## Neuro-Symbolic AI Execution in YPipe
 
-This systematic review of 299 patients across 32 studies demonstrates that CDC73 mutation status and parafibromin IHC staining are concordant in 80.60% of parathyroid neoplasm cases, with parathyroid carcinoma and non-NGS sequencing as significant independent predictors of discordance. Inconsistency is associated with significantly elevated serum calcium (3.48 vs 3.24 mmol/L, p=0.026), suggesting clinical relevance for molecular-pathological correlation in parathyroid tumor diagnosis and prognosis.
+This systematic review demonstrates that CDC73 mutation status and parafibromin IHC staining are concordant in 80.60% of parathyroid neoplasm cases, with significant discordance driven by tumor pathology (PC vs. non-PC) and sequencing methodology (NGS vs. non-NGS). Discordant results correlate with higher serum calcium levels, indicating prognostic significance. NGS sequencing substantially reduces discordance rates compared to Sanger sequencing or MLPA.
 
 Unlike prompt-only RAG pipelines that approximate numeric cutoffs and multi-condition exclusions with token probabilities, **[YPipe](https://ypipe.com)** (*The Sovereign AI Platform*) executes this KnowledgeModule neuro-symbolically:
 
@@ -64,204 +64,197 @@ Download **[YPipe Free (macOS, Windows, Linux)](https://ypipe.com/download)** or
 
 Use these example prompts in **[YPipe](https://ypipe.com)** (`YAgent` or `SmartPipes`) with `cdc73-parafibromin-consistency-parathyroid-neoplasm-c5db16214c.knowledgemodule.ypipe` loaded to test deterministic rule firing and verbatim source citations:
 
-### 1. Assess Cdc73 Parafibromin Consistency
+### 1. Assess Molecular Concordance
 
 ```text
-Evaluate patient with cdc73 mutation status mutated, parafibromin ihc result negative, pathological diagnosis parathyroid adenoma, sequencing method sanger, patient age 52 years, serum calcium 3.1 mmol/L, no family history.
+Evaluate patient with cdc73 mutation status mutated, parafibromin ihc result negative, pathological diagnosis parathyroid carcinoma, sequencing method ngs, ihc antibody type sc 33638, serum calcium 3.9 mmol/L, serum pth 1200 pg/mL, no family history, germline mutation status germline mutated, post surgical status post resection.
 ```
 
-### 2. Classify Parathyroid Neoplasm Subtype
+### 2. Stratify Malignancy Risk
 
 ```text
-Evaluate patient with cdc73 mutation status mutated, parafibromin ihc result negative, sequencing method sanger, pathological diagnosis parathyroid adenoma, serum calcium 3.6 mmol/L, patient age 42 years, family history present, mutation type germline.
+A 52-year-old woman presents with primary hyperparathyroidism. Histopathology confirms parathyroid carcinoma per WHO criteria with evidence of local invasion into surrounding soft tissue. CDC73 gene sequencing by NGS identifies an inactivating mutation. Parafibromin IHC staining shows complete nuclear loss (negative). Serum calcium is 3.6 mmol/L and intact PTH is 980 pg/mL. She has no family history of hyperparathyroidism. Germline CDC73 testing has not been performed. She is pre-surgical.
 ```
 
-### 3. Recommend Sequencing Strategy
+### 3. Assess Molecular Concordance — Discordant Cdc73 Neg Ihc Neg
 
 ```text
-Evaluate patient with pathological diagnosis parathyroid carcinoma, patient age 52 years, sequencing method ngs, cdc73 mutation status mutated, parafibromin ihc result negative, serum calcium 3.8 mmol/L, local invasion present, no metastasis, no family history, antibody type sc33638, ihc scoring criteria total loss.
+A 52-year-old female presents for follow-up after surgical resection of a parathyroid carcinoma confirmed per WHO 2017 criteria (local invasion into surrounding tissue). Pre-operative serum calcium was 3.9 mmol/L and intact PTH was 1850 pg/mL. Tumor DNA was analyzed by next-generation sequencing (NGS), which identified no CDC73 mutation (wild type). Parafibromin immunohistochemistry using the sc-33638 antibody showed complete nuclear staining loss (negative). No family history of hyperparathyroidism. Germline CDC73 testing was not performed. She is now post-resection and requires longitudinal surveillance planning.
 ```
 
-### 4. Route Management By Pathology
+### 4. Assess Molecular Concordance — Insufficient Data For Assessment
 
 ```text
-Evaluate patient with patient age 52 years, pathological diagnosis parathyroid carcinoma, local invasion present, no metastasis, cdc73 mutation status mutated, parafibromin ihc result negative, sequencing method ngs, serum calcium 3.6 mmol/L, no family history.
+A 60-year-old man presents with hypercalcemia (serum calcium 3.0 mmol/L) and elevated PTH (450 pg/mL). Parathyroid adenoma is confirmed histologically. However, CDC73 gene sequencing has not yet been performed and parafibromin IHC has not been conducted. The clinical team is awaiting molecular diagnostic results before proceeding with concordance assessment.
 ```
 
 ## Diagnoses & Clinical Classifications
 
 | Condition / Classification | Role | Criteria & Threshold Summary | Key Parameters | Verified Codes |
 | --- | --- | --- | --- | --- |
-| **Primary Hyperparathyroidism** (`primary_hyperparathyroidism`) | `primary` | Clinical diagnosis of pHPT caused by excessive PTH secretion from hyperplastic or neoplastic parathyroid tissue, presenting with hypercalcemia, urinary calculus, renal insufficiency, osteoporosis, bone fracture, or hypercalcemic crisis. | `serum_calcium`, `pathological_diagnosis` | `wd:Q2919083`, `mesh:D049950`, `sctid:36348003` |
-| **Parathyroid Carcinoma** (`parathyroid_carcinoma`) | `subtype` | WHO-diagnosed PC requiring evidence of local invasion into surrounding tissue, angioinvasion, lymphatic invasion, perineural (or intraneural) invasion, or histologically confirmed metastasis. Accounts for approximately 1% of pHPT cases. | `pathological_diagnosis`, `cdc73_mutation_status`, `parafibromin_ihc_result`, `local_invasion`, `metastasis` | `wd:Q40301`, `wd:Q1483951` |
-| **Parathyroid Adenoma** (`parathyroid_adenoma`) | `subtype` | Most common sporadic cause of pHPT; benign parathyroid neoplasm without invasive features per WHO 2017 or WHO 2004 criteria. | `pathological_diagnosis` | `icd10:D35.1`, `sctid:128474007`, `wd:Q4057495` |
+| **Primary Hyperparathyroidism** (`primary_hyperparathyroidism`) | `primary` | Common endocrine disorder caused by excessive PTH secretion from hyperplastic or neoplastic parathyroid tissue; presents with hypercalcemia, urinary calculus, renal insufficiency, osteoporosis, bone fracture, or hypercalcemic crisis. | `serum_calcium`, `serum_pth`, `pathological_diagnosis` | `wd:Q2919083`, `mesh:D049950`, `sctid:36348003` |
+| **Parathyroid Carcinoma** (`parathyroid_carcinoma`) | `subtype` | Diagnosed per WHO criteria by evidence of local invasion into surrounding tissue, angioinvasion, lymphatic invasion, perineural (or intraneural) invasion, or histologically confirmed metastasis. Accounts for ~1% of pHPT cases. Associated with higher CDC73/parafibromin discordance rates (25.15%). | `pathological_diagnosis`, `cdc73_mutation_status`, `parafibromin_ihc_result`, `serum_calcium`, `serum_pth` | `wd:Q40301` |
+| **Parathyroid Adenoma** (`parathyroid_adenoma`) | `subtype` | Most common cause of sporadic primary hyperparathyroidism; benign parathyroid neoplasm. Lower rate of CDC73/parafibromin discordance compared to PC. | `pathological_diagnosis`, `cdc73_mutation_status`, `parafibromin_ihc_result` | `icd10:D35.1`, `sctid:128474007`, `wd:Q4057495` |
 | **Atypical Parathyroid Tumor** (`atypical_parathyroid_tumor`) | `subtype` | Parathyroid neoplasm with atypical histological features and uncertain malignant potential per WHO classification. | `pathological_diagnosis` | `wd:Q207632` |
-| **CDC73/Parafibromin Discordance** (`cdc73_parafibromin_inconsistency`) | `complication` | Discordant results between CDC73 mutation status (mutated or wild-type by sequencing) and parafibromin IHC staining (positive or negative), occurring in 19.40% of patients overall. Associated with PC pathology (25.15%) and non-NGS sequencing (21.43%). Higher serum calcium observed in inconsistency group (3.48±0.58 vs 3.24±0.54 mmol/L, p=0.026). | `cdc73_mutation_status`, `parafibromin_ihc_result`, `pathological_diagnosis`, `sequencing_method`, `serum_calcium` | — |
-| **Parathyroid Hyperplasia** (`parathyroid_hyperplasia`) | `subtype` | Multigland parathyroid enlargement causing excessive PTH secretion; diagnosed histologically per WHO 2017 or WHO 2004 criteria. | `pathological_diagnosis` | — |
-| **Hyperparathyroidism-Jaw Tumor Syndrome (HPT-JT)** (`hpt_jt_syndrome`) | `complication` | Autosomal dominant genetic disease featuring parathyroid tumors with fibro-osseous jaw tumors as well as uterine and renal lesions, caused by inactivating mutations in CDC73. | `cdc73_mutation_status`, `mutation_type`, `family_history` | — |
-| **CDC73/Parafibromin Consistent Result** (`cdc73_parafibromin_consistent`) | `target_state` | Concordance between CDC73 mutation status and parafibromin IHC: either both indicate mutation/loss (CDC73+/parafibromin−) or both indicate no mutation/retained staining (CDC73−/parafibromin+). Observed in 80.60% of patients in this review. | `cdc73_mutation_status`, `parafibromin_ihc_result` | — |
-| **CDC73/Parafibromin Inconsistent Result** (`cdc73_parafibromin_inconsistent`) | `target_state` | Discordance between CDC73 mutation status and parafibromin IHC: CDC73(+)/parafibromin(+) or CDC73(−)/parafibromin(−). Observed in 19.40% of patients; significantly associated with parathyroid carcinoma pathology (p<0.001) and non-NGS sequencing (p=0.006) in multivariate analysis. | `cdc73_mutation_status`, `parafibromin_ihc_result`, `pathological_diagnosis`, `sequencing_method`, `serum_calcium` | — |
+| **Parathyroid Hyperplasia** (`parathyroid_hyperplasia`) | `subtype` | Multiglandular parathyroid enlargement causing primary hyperparathyroidism. | `pathological_diagnosis` | — |
+| **Hyperparathyroidism-Jaw Tumor Syndrome** (`hpt_jt_syndrome`) | `complication` | Autosomal dominant genetic disease featuring parathyroid tumors with fibro-osseous jaw tumors and uterine/renal lesions, caused by inactivating CDC73 mutations. | `germline_mutation_status`, `family_history`, `cdc73_mutation_status`, `pathological_diagnosis` | `wd:Q9390545` |
+| **CDC73/Parafibromin Molecular Discordance** (`molecular_discordance`) | `target_state` | Discordant results between CDC73 gene sequencing and parafibromin IHC staining, classified as CDC73(+)/parafibromin(+) (mutation present but staining retained) or CDC73(-)/parafibromin(-) (no mutation but staining lost). Occurs in 19.40% of patients overall; significantly higher in PC (25.15%) and non-NGS groups (21.43%). | `cdc73_mutation_status`, `parafibromin_ihc_result`, `pathological_diagnosis`, `sequencing_method` | — |
+| **Primary Hyperparathyroidism** (`primary_hpt`) | `target_state` | Common endocrine disorder caused by excessive PTH secreted from hyperplastic parathyroid tissues; clinical presentations include hypercalcemia, urinary calculus, renal insufficiency, osteoporosis, bone fracture, and hypercalcemia crisis. | `serum_calcium`, `serum_pth`, `pathological_diagnosis` | `wd:Q2919083`, `mesh:D049950`, `sctid:36348003` |
+| **Familial Hypocalciuric Hypercalcemia** (`fhh_genetic_mimic`) | `differential_exclusion` | FHH mimics primary HPT but does not involve CDC73 mutations. Genetic testing for CASR, GNA11, or AP2S1 mutations should exclude FHH before applying CDC73/parafibromin concordance analysis. | `serum_calcium`, `serum_pth` | — |
+| **Secondary Hyperparathyroidism** (`secondary_hpt`) | `differential_exclusion` | Secondary HPT due to chronic kidney disease, vitamin D deficiency, or medication effects (e.g., lithium, thiazides) must be excluded before applying CDC73/parafibromin concordance analysis. | `serum_calcium`, `serum_pth` | — |
 
 ## Parameters, Ranges & Deterministic Formulas
 
 | Parameter | Type & Unit | Ranges / Enum / Formula | Description |
 | --- | --- | --- | --- |
-| `cdc73_mutation_status` | string | Enum: `mutated`, `wild_type`, `unknown` | Result of CDC73 gene sequencing from tumor tissue, indicating presence or absence of pathogenic mutation. |
-| `parafibromin_ihc_result` | string | Enum: `positive`, `negative`, `not_performed` | Result of parafibromin immunohistochemical staining of parathyroid tumor tissue, indicating nuclear protein expression status. |
-| `sequencing_method` | string | Enum: `ngs`, `sanger`, `mlpa`, `other` | Molecular sequencing technique used to detect CDC73 gene mutations in tumor tissue. |
-| `pathological_diagnosis` | string | Enum: `parathyroid_adenoma`, `parathyroid_carcinoma`, `atypical_parathyroid_tumor`, `parathyroid_hyperplasia` | Histopathological classification of parathyroid neoplasm according to WHO 2017 or WHO 2004 criteria. |
-| `serum_calcium` | number (mmol/L) | `low`: [0.0, 2.15), `normal`: [2.15, 2.65), `elevated`: [2.65, 10.0); Enum: `low`, `normal`, `elevated` | Serum total calcium concentration measured at first diagnosis, with normal range [2.15, 2.65) mmol/L. |
-| `patient_age` | number (years) | `excluded_minor`: [0.0, 18.0), `eligible`: [18.0, 120.0); Enum: `excluded_minor`, `eligible` | Age of patient at time of diagnosis; must be ≥18 years for inclusion per study eligibility criteria. |
-| `family_history` | boolean | — | Presence of familial history of hyperparathyroidism or related syndromes (HPT-JT, MEN). |
-| `antibody_type` | string | Enum: `sc33638`, `other` | Anti-parafibromin antibody clone used for immunohistochemical staining. |
-| `ihc_scoring_criteria` | string | Enum: `total_loss`, `partial_loss`, `unspecified` | Scoring criterion applied to define negative parafibromin staining by immunohistochemistry. |
-| `mutation_type` | string | Enum: `germline`, `somatic`, `germline_and_somatic`, `unknown` | Classification of CDC73 mutation origin in the patient. |
-| `local_invasion` | boolean | — | Presence of local invasion into surrounding tissue, a WHO diagnostic criterion for parathyroid carcinoma. |
-| `metastasis` | boolean | — | Histologically confirmed metastasis, a definitive WHO criterion for parathyroid carcinoma. |
+| `cdc73_mutation_status` | string | Enum: `mutated`, `wild_type`, `not_tested` | CDC73 gene mutation detection result from tumor DNA sequencing. |
+| `parafibromin_ihc_result` | string | Enum: `positive`, `negative`, `not_performed` | Parafibromin immunohistochemical staining result in tumor cell nuclei. |
+| `pathological_diagnosis` | string | Enum: `parathyroid_adenoma`, `parathyroid_carcinoma`, `atypical_parathyroid_tumor`, `parathyroid_hyperplasia` | Histopathological classification of parathyroid neoplasm per WHO 2017 or WHO 2004 criteria. |
+| `sequencing_method` | string | Enum: `ngs`, `sanger`, `mlpa`, `not_performed` | DNA sequencing technology used for CDC73 mutation detection in this patient's tumor sample. |
+| `prior_sequencing_method` | string | Enum: `ngs`, `sanger`, `mlpa`, `none` | Sequencing method previously employed for this patient's CDC73 testing, relevant when re-testing is considered. |
+| `serum_calcium` | number (mmol/L) | `low`: [0.0, 2.15), `normal`: [2.15, 2.65), `elevated`: [2.65, 10.0); Enum: `low`, `normal`, `elevated` | Serum total calcium concentration at initial diagnosis of parathyroid neoplasm. |
+| `serum_pth` | number (pg/mL) | `low`: [0.0, 15.0), `normal`: [15.0, 65.0), `elevated`: [65.0, 5000.0); Enum: `low`, `normal`, `elevated` | Intact parathyroid hormone concentration at initial diagnosis. |
+| `ihc_antibody_type` | string | Enum: `sc_33638`, `other`, `not_reported` | Anti-parafibromin antibody clone used for immunohistochemical staining of tumor tissue. |
+| `family_history` | boolean | — | Positive family history of hyperparathyroidism or related syndromes such as HPT-JT. |
+| `germline_mutation_status` | string | Enum: `germline_mutated`, `germline_wild_type`, `not_tested` | Germline CDC73 mutation status determined from constitutional DNA testing. |
+| `post_surgical_status` | string | Enum: `pre_surgical`, `post_resection`, `persistent_disease`, `recurrent_disease` | Surgical intervention status for longitudinal surveillance planning. |
 
 ## Extracted Symbolic Rules & Evidence Provenance
 
-- **`exclude_age_under_18`** (`CONSTRAINT`, priority `30`) → `clinical_exclusion_alert = excluded_minor_age` — **✓ Approved (1):** YPipe Auto-Review
+- **`exclude_age_under_18`** (`CONSTRAINT`, priority `30`) → `clinical_exclusion_alert = ineligible_age_under_18`
   - _Section:_ 2.2. Study Selections
-  > "the age of patients < 18 or pregnant"
-- **`exclude_missing_parafibromin_ihc`** (`CONSTRAINT`, priority `30`) → `clinical_exclusion_alert = excluded_no_parafibromin_ihc` — **✓ Approved (1):** YPipe Auto-Review
+  > "Studies were excluded if they were as follows: ... (4) the age of patients < 18 or pregnant"
+- **`exclude_no_parafibromin_ihc`** (`CONSTRAINT`, priority `30`) → `clinical_exclusion_alert = excluded_no_ihc_data`
   - _Section:_ 2.2. Study Selections
-  > "parafibromin IHC staining of tumor tissue was absent"
-- **`pc_diagnosis_local_invasion`** (`AXIOM`, priority `28`) → `malignancy_risk_alert = pc_confirmed_by_who_criteria` — **✓ Approved (1):** YPipe Auto-Review
+  > "Studies were excluded if they were as follows: (1) parafibromin IHC staining of tumor tissue was absent or only WBC (white blood cell) DNA was sequenced without identified mutation"
+- **`exclude_no_cdc73_sequencing`** (`CONSTRAINT`, priority `30`) → `clinical_exclusion_alert = excluded_no_sequencing_data`
+  - _Section:_ 2.2. Study Selections
+  > "Studies were excluded if they were as follows: (1) parafibromin IHC staining of tumor tissue was absent or only WBC (white blood cell) DNA was sequenced without identified mutation"
+- **`axiom_who_pc_criteria`** (`AXIOM`, priority `25`) → `malignancy_risk_category = high_risk`
   - _Section:_ 1. Introduction
   > "According to WHO classification, diagnosis of PC should be based on the following evidence: local invasion into surrounding tissue, angioinvasion, lymphatic invasion, perineural (or intraneural) invasion, or histologically confirmed metastasis"
-- **`apt_classification_uncertain_malignant_potential`** (`AXIOM`, priority `27`) → `malignancy_risk_alert = apt_uncertain_malignant_potential` — **✓ Approved (1):** YPipe Auto-Review
+- **`axiom_apt_uncertain_malignant_potential`** (`AXIOM`, priority `25`) → `malignancy_risk_category = intermediate_risk`
   - _Section:_ 1. Introduction
   > "Atypical parathyroid tumors (APTs) are parathyroid neoplasms with atypical histological features and uncertain malignant potential"
-- **`consistent_both_mutated_negative_ihc`** (`INFERENCE`, priority `20`) → `consistency_verdict = consistent` — **✓ Approved (1):** YPipe Auto-Review
+- **`axiom_sanger_sequencing_definition`** (`AXIOM`, priority `25`) → `sequencing_recommendation = consider_upgrade_to_ngs`
+  - _Section:_ 2.3. Sequencing Methods
+  > "Sanger sequencing, also known as the chain-termination method, is a method that identifies the order of nucleotide bases in DNA based on chain termination by modified nucleotides called dideoxynucleotide triphosphates (ddNTPs)."
+- **`axiom_mlpa_detection_scope`** (`AXIOM`, priority `25`) → `sequencing_recommendation = consider_upgrade_to_ngs`
+  - _Section:_ 2.3. Sequencing Methods
+  > "Multiplex ligation-dependent probe amplification (MLPA) is a technique that detects copy number variations and point mutations in DNA based on polymerase chain reaction (PCR)."
+- **`axiom_ngs_high_throughput`** (`AXIOM`, priority `25`) → `sequencing_recommendation = ngs_optimal_method`
+  - _Section:_ 2.3. Sequencing Methods
+  > "NGS, also known as high-throughput sequencing, is a robust platform that can sequence millions of DNA fragments simultaneously."
+- **`infer_cdc73_mutation_parafibromin_loss`** (`INFERENCE`, priority `20`) → `concordance_verdict = discordant_cdc73_pos_ihc_pos`
   - _Section:_ 1. Introduction
   > "CDC73 mutations may result in defective function or truncation of the parafibromin peptide, leading to loss of parafibromin expression in the nucleus of tumor cells."
-- **`consistent_both_wildtype_positive_ihc`** (`INFERENCE`, priority `20`) → `consistency_verdict = consistent` — **✓ Approved (1):** YPipe Auto-Review
+- **`infer_wild_type_ihc_negative_discordant`** (`INFERENCE`, priority `20`) → `concordance_verdict = discordant_cdc73_neg_ihc_neg`
   - _Section:_ 1. Introduction
   > "CDC73 mutations may result in defective function or truncation of the parafibromin peptide, leading to loss of parafibromin expression in the nucleus of tumor cells."
-- **`inconsistent_mutated_positive_ihc`** (`INFERENCE`, priority `20`) → `consistency_verdict = inconsistent` — **✓ Approved (1):** YPipe Auto-Review
+- **`infer_concordant_mutated_ihc_negative`** (`INFERENCE`, priority `20`) → `concordance_verdict = concordant_mutated_staining_loss`
   - _Section:_ 1. Introduction
-  > "Cetani and Zhu et al. reported discrepant results of CDC73 sequencing and parafibromin IHC staining"
-- **`inconsistent_wildtype_negative_ihc`** (`INFERENCE`, priority `20`) → `consistency_verdict = inconsistent` — **✓ Approved (1):** YPipe Auto-Review
+  > "CDC73 mutations may result in defective function or truncation of the parafibromin peptide, leading to loss of parafibromin expression in the nucleus of tumor cells."
+- **`infer_concordant_wild_type_ihc_positive`** (`INFERENCE`, priority `20`) → `concordance_verdict = concordant_wild_type_staining_retained`
   - _Section:_ 1. Introduction
-  > "Cetani and Zhu et al. reported discrepant results of CDC73 sequencing and parafibromin IHC staining"
-- **`recommend_ngs_for_pc`** (`NORMATIVE`, priority `20`) → `sequencing_recommendation = prioritize_ngs_sequencing`
-  - _Section:_ 1. Introduction
-  > "Based on next-generation sequencing (NGS) and parafibromin staining of 23 PCs, our previous studies found high consistency between CDC73 and parafibromin and suggested that CDC73 status may also play a prognostic role"
-- **`synergistic_molecular_ihc_required`** (`NORMATIVE`, priority `17`) → `sequencing_recommendation = combined_molecular_and_ihc_assessment`
-  - _Section:_ 1. Introduction
-  > "the synergistic application of molecular screening and IHC is essential to achieve optimal diagnostic efficacy"
-- **`cdc73_prognostic_role_pc`** (`INFERENCE`, priority `20`) → `prognostic_finding = cdc73_dysregulation_aggressive_behavior`
-  - _Section:_ 1. Introduction
-  > "Dysregulated expression of CDC73 correlates with aggressive behavior of malignancies and unfavorable prognosis of PC"
-- **`parafibromin_recurrence_metastasis_marker`** (`INFERENCE`, priority `20`) → `prognostic_finding = parafibromin_loss_recurrence_mortality_risk`
-  - _Section:_ 1. Introduction
-  > "Parafibromin is not only regarded as diagnostic biomarker for PC but also reported to be closely related to the recurrence, metastasis, and mortality of PC"
-- **`hpt_jt_germline_mutation_context`** (`INFERENCE`, priority `20`) → `malignancy_risk_alert = hpt_jt_syndrome_suspected`
+  > "CDC73 mutations may result in defective function or truncation of the parafibromin peptide, leading to loss of parafibromin expression in the nucleus of tumor cells."
+- **`germline_mutation_genetic_counseling`** (`NORMATIVE`, priority `15`) → `genetic_counseling_indication = true`
   - _Section:_ 1. Introduction
   > "Inactivating mutations in CDC73 were first discovered in hyperparathyroidism-jaw tumor syndrome (HPT-JT), an autosomal dominant genetic disease featuring parathyroid tumors with fibro-osseous jaw tumors as well as uterine and renal lesions"
-- **`no_consistency_assessment_eligible_adult`** (`INFERENCE`, priority `10`) → `consistency_verdict = assessment_eligible_pending_results` — **✓ Approved (1):** YPipe Auto-Review
-  - _Section:_ 2.2. Study Selections
-  > "patients in the study were diagnosed with pHPT clinically and diagnosed with PA, PC, parathyroid hyperplasia, or APT histologically according to the WHO 2017 criteria or WHO 2004 criteria"
-- **`proc_assess_consistency_workflow`** (`PROCEDURAL`, priority `10`) — **✓ Approved (1):** YPipe Auto-Review
-  - _Section:_ 3.2. CDC73 Mutation and Parafibromin Staining Loss
-  > "Patients who harbored CDC73 mutation but showed positive parafibromin staining were identified as CDC73 (+)/parafibromin (+), and patients who had no CDC73 mutation but showed negative parafibromin staining were identified as CDC73 (−)/parafibromin (−). A total of 25 patients were CDC73 (+)/parafibromin (+), and 33 patients were CDC73 (−)/parafibromin (−)."
-- **`proc_evaluate_inconsistency_risk_factors`** (`PROCEDURAL`, priority `8`) — **✓ Approved (1):** YPipe Auto-Review
-  - _Section:_ 3.4. Multivariate Analysis of the Reason for the Inconsistency
-  > "With logistic regression, the observed inconsistent result was found to be closely related to the pathologic diagnosis (p < 0.001) and sequencing method (p = 0.006). Other factors such as the scoring criteria (p = 0.946) or the IHC antibody type (p = 0.888) were not related to the inconsistent results in multivariate analysis."
-- **`proc_monitor_prognostic_markers`** (`PROCEDURAL`, priority `7`) — **✓ Approved (1):** YPipe Auto-Review
-  - _Section:_ 3.2. CDC73 Mutation and Parafibromin Staining Loss
-  > "A significant difference (p=0.026) in serum calcium levels was showed between the consistency group (3.24 ± 0.54 mmol/L) and the inconsistency group (3.48 ± 0.58 mmol/L)."
-- **`proc_route_management_by_pathology`** (`PROCEDURAL`, priority `9`) — **✓ Approved (1):** YPipe Auto-Review
-  - _Section:_ 3.1. Eligible Articles and Patients
-  > "Of the 299 cases, PC, PA, and APT accounted for 54.52%, 39.13%, and 6.35%, respectively."
-- **`proc_recommend_sequencing_strategy`** (`PROCEDURAL`, priority `8`) — **✓ Approved (1):** YPipe Auto-Review
-  - _Section:_ 3.3.2. Sequencing Methods
-  > "Of the 47 patients for whom NGS was performed, 4 (8.51%) patients had inconsistent results, while 54 (21.43%) inconsistent results were found in 252 patients for whom non-NGS was performed. Compared with NGS, more inconsistent results were found in patients with non-NGS (p = 0.040)."
-- **`ngs_reduces_discordance_vs_sanger`** (`INFERENCE`, priority `20`) → `sequencing_recommendation = ngs_preferred_over_sanger` — **✓ Approved (1):** YPipe Auto-Review
-  - _Section:_ 4. Discussion
-  > "NGS can increase the detection sensitivity of CDC73 mutations, resulting in a significant decrease in the number of patients with CDC73 (−)/parafibromin (−). Previous studies have confirmed that the sensitivity of NGS is higher than that of Sanger sequencing."
-- **`large_fragment_deletion_detection_needed_aggressive_tumor`** (`NORMATIVE`, priority `20`) → `sequencing_recommendation = detect_large_fragment_deletions`
-  - _Section:_ 4. Discussion
-  > "Detection of large fragment deletions is needed in tumors with aggressive behavior and may further improve the rate of consistency."
-- **`epigenetic_methylation_confounder_pc`** (`INFERENCE`, priority `20`) → `inconsistency_risk_level = epigenetic_methylation_possible`
-  - _Section:_ 4. Discussion
-  > "PCs are characterized by global hypermethylation, and methylation of the CDC73 gene promoter has been identified in 2/11 PC patients. Overexpression of Wilms tumor suppressor 1 was found to reduce CDC73 expression by methylation of the CDC73 promoter in PC."
-- **`low_impact_mutation_positive_ihc_explanation`** (`INFERENCE`, priority `20`) → `inconsistency_risk_level = inconsistent_low_impact_mutation`
-  - _Section:_ 4. Discussion
-  > "Li et al. proposed that CDC73 mutations could be divided into two types, high-impact and low-impact mutations, and that low-impact mutations may not affect or have unknown effects on expression of parafibromin."
-- **`intratumor_heterogeneity_pc_focal_loss`** (`INFERENCE`, priority `20`) → `inconsistency_risk_level = intratumor_heterogeneity_high`
-  - _Section:_ 4. Discussion
-  > "Patients with PC are likely to show inconsistent results, and a possible reason is the higher extent of intratumor heterogeneity in PC compared to PA. Intratumor heterogeneity, including clonal heterogeneity and proteome heterogeneity, has been found in PC. Intratumor heterogeneity of parafibromin IHC in PC was verified by a higher proportion of focal loss."
-- **`sc33638_antibody_lower_sensitivity_pc`** (`INFERENCE`, priority `20`) → `inconsistency_risk_level = antibody_sensitivity_limitation`
-  - _Section:_ 4. Discussion
-  > "However, our previous meta-analysis indicated that the use of an antibody (sc-33638) and strict IHC scoring criteria have lower sensitivity for diagnosis of PC, which may increase the rate of CDC73 (−)/parafibromin (−)."
-- **`need_higher_specificity_antibodies`** (`NORMATIVE`, priority `20`) → `sequencing_recommendation = optimize_antibody_selection`
-  - _Section:_ 4. Discussion
-  > "Antibodies with higher specificity and sensitivity are needed to decrease the rate of inconsistent results."
-- **`esmo_ngs_recommendation_clinical_practice`** (`NORMATIVE`, priority `18`) → `inconsistency_risk_level = apply_ngs_clinical_practice` — **✓ Approved (1):** YPipe Auto-Review
-  - _Section:_ 4. Discussion
-  > "In 2020, the European Society for Medical Oncology (ESMO) recommended the use of NGS for a variety of malignancies in clinical practice. Therefore, NGS should also be prioritized for future clinical research in parathyroid neoplasms."
-- **`pc_more_likely_inconsistent_results`** (`INFERENCE`, priority `20`) → `inconsistency_risk_level = pc_higher_inconsistency_probability` — **✓ Approved (1):** YPipe Auto-Review
-  - _Section:_ 4. Discussion
-  > "Compared to other pathology types, PC is more likely to show inconsistent results."
-- **`truncated_parafibromin_defective_function`** (`INFERENCE`, priority `20`) → `consistency_verdict = inconsistent_truncated_parafibromin`
-  - _Section:_ 4. Discussion
-  > "CDC73 mutations that were identified in some specific sites may result in expression of truncated parafibromin. Therefore, some CDC73 mutations might lead to production of defective parafibromin but do not result in negative staining of parafibromin."
-- **`manage_pa_standard_surgical`** (`NORMATIVE`, priority `15`) → `management_pathway = standard_surgical_approach` — **✓ Approved (1):** YPipe Auto-Review
-  - _Section:_ 3.1. Eligible Articles and Patients
-  > "Of the 299 cases, PC, PA, and APT accounted for 54.52%, 39.13%, and 6.35%, respectively."
-- **`manage_apt_close_surveillance`** (`NORMATIVE`, priority `15`) → `management_pathway = standard_with_close_surveillance`
+- **`family_history_genetic_counseling`** (`NORMATIVE`, priority `15`) → `genetic_counseling_indication = true`
   - _Section:_ 1. Introduction
-  > "Atypical parathyroid tumors (APTs) are parathyroid neoplasms with atypical histological features and uncertain malignant potential"
-- **`manage_ph_standard_surgical`** (`NORMATIVE`, priority `15`) → `management_pathway = standard_surgical_approach` — **✓ Approved (1):** YPipe Auto-Review
-  - _Section:_ 3.1. Eligible Articles and Patients
-  > "Of the 299 cases, PC, PA, and APT accounted for 54.52%, 39.13%, and 6.35%, respectively."
-- **`manage_pc_aggressive_surgical`** (`NORMATIVE`, priority `15`) → `management_pathway = aggressive_surgical_intervention` — **✓ Approved (1):** YPipe Auto-Review
-  - _Section:_ 3.1. Eligible Articles and Patients
-  > "Of the 299 cases, PC, PA, and APT accounted for 54.52%, 39.13%, and 6.35%, respectively."
-- **`prognostic_discordance_severe_hypercalcemia`** (`INFERENCE`, priority `19`) → `prognostic_finding = discordance_associated_with_severe_hypercalcemia`
-  - _Section:_ 3.2. CDC73 Mutation and Parafibromin Staining Loss
-  > "A significant difference (p=0.026) in serum calcium levels was showed between the consistency group (3.24 ± 0.54 mmol/L) and the inconsistency group (3.48 ± 0.58 mmol/L)."
+  > "Most pHPTs are caused by sporadic neoplasms, whereas up to 10% of patients have a familial history of pHPT or harbor germline mutations"
+- **`normative_synergistic_testing`** (`NORMATIVE`, priority `15`) → `management_pathway = synergistic_molecular_ihc_required`
+  - _Section:_ 1. Introduction
+  > "However, the synergistic application of molecular screening and IHC is essential to achieve optimal diagnostic efficacy"
+- **`pc_elevated_calcium_risk`** (`INFERENCE`, priority `20`) → `malignancy_risk_category = high_risk`
+  - _Section:_ 1. Introduction
+  > "Dysregulated expression of CDC73 correlates with aggressive behavior of malignancies and unfavorable prognosis of PC"
+- **`no_concordance_assessment_possible`** (`INFERENCE`, priority `10`) → `concordance_verdict = insufficient_data_for_assessment`
+  - _Section:_ 2.2. Study Selections
+  > "A study was included if it met all of the following criteria: ... (2) results of CDC73 sequencing and parafibromin IHC staining of tumor samples could be extracted."
+- **`constraint_intratumor_heterogeneity_pc`** (`CONSTRAINT`, priority `30`) → `clinical_exclusion_alert = intratumor_heterogeneity_confounder_active`
+  - _Section:_ 4. Discussion
+  > "Patients with PC are likely to show inconsistent results, and a possible reason is the higher extent of intratumor heterogeneity in PC compared to PA."
+- **`constraint_sc33638_lower_sensitivity_pc`** (`CONSTRAINT`, priority `30`) → `clinical_exclusion_alert = sc33638_lower_sensitivity_pc`
+  - _Section:_ 4. Discussion
+  > "However, our previous meta-analysis indicated that the use of an antibody (sc-33638) and strict IHC scoring criteria have lower sensitivity for diagnosis of PC [53], which may increase the rate of CDC73 (−)/parafibromin (−)."
+- **`normative_ngs_prioritized_parathyroid_neoplasms`** (`NORMATIVE`, priority `18`) → `sequencing_recommendation = ngs_should_be_prioritized`
+  - _Section:_ 4. Discussion
+  > "Therefore, NGS should also be prioritized for future clinical research in parathyroid neoplasms."
+- **`normative_ngs_applied_pc_clinical_practice`** (`NORMATIVE`, priority `18`) → `sequencing_recommendation = ngs_required_for_pc`
+  - _Section:_ 4. Discussion
+  > "In summary, NGS may reduce the inconsistency of CDC73 sequencing and parafibromin staining. NGS should be applied for clinical practice and research studies in PC."
+- **`normative_large_fragment_deletion_detection_aggressive_tumor`** (`NORMATIVE`, priority `17`) → `sequencing_recommendation = large_fragment_deletion_assay_needed`
+  - _Section:_ 4. Discussion
+  > "Detection of large fragment deletions is needed in tumors with aggressive behavior and may further improve the rate of consistency [48]."
+- **`infer_low_impact_mutation_explains_discordant_pos_pos`** (`INFERENCE`, priority `20`) → `concordance_verdict = discordant_cdc73_pos_ihc_pos`
+  - _Section:_ 4. Discussion
+  > "Li et al. proposed that CDC73 mutations could be divided into two types, high-impact and low-impact mutations, and that low-impact mutations may not affect or have unknown effects on expression of parafibromin [7]."
+- **`infer_truncated_parafibromin_specific_sites`** (`INFERENCE`, priority `20`) → `concordance_verdict = discordant_cdc73_pos_ihc_pos`
+  - _Section:_ 4. Discussion
+  > "CDC73 mutations that were identified in some specific sites may result in expression of truncated parafibromin [51]. Therefore, some CDC73 mutations might lead to production of defective parafibromin but do not result in negative staining of parafibromin."
+- **`route_pc_discordant_enhanced_surveillance`** (`NORMATIVE`, priority `16`) → `surveillance_protocol = enhanced_surveillance_pc_post_resection`
+  - _Section:_ 4. Discussion
+  > "Parafibromin is not only regarded as diagnostic biomarker for PC but also reported to be closely related to the recurrence, metastasis, and mortality of PC [8–10]."
+- **`fallthrough_non_pc_concordance_interpretable`** (`INFERENCE`, priority `10`) → `concordance_verdict = concordance_interpretable_non_pc`
+  - _Section:_ 4. Discussion
+  > "Patients with PC are likely to show inconsistent results, and a possible reason is the higher extent of intratumor heterogeneity in PC compared to PA."
+- **`proc_discordant_ngs_deletion_assay_workflow`** (`PROCEDURAL`, priority `14`)
+  - _Section:_ 4. Discussion
+  > "However, NGS could not resolve all problems such as cases with CDC73 (−)/parafibromin (−). Of all patients for whom NGS was performed, 3 patients still showed CDC73 (−)/parafibromin (−). The reason may be that some large fragment deletions cannot be detected by NGS. Detection of large fragment deletions is needed in tumors with aggressive behavior and may further improve the rate of consistency [48]. Other possible reasons may include epigenetic abnormalities beyond genetic mutations."
+- **`proc_pc_sequencing_and_management_workflow`** (`PROCEDURAL`, priority `15`)
+  - _Section:_ 4. Discussion
+  > "In summary, NGS may reduce the inconsistency of CDC73 sequencing and parafibromin staining. NGS should be applied for clinical practice and research studies in PC. Compared to other pathology types, PC is more likely to show inconsistent results."
+- **`proc_discordant_pos_pos_mutation_impact_workflow`** (`PROCEDURAL`, priority `13`)
+  - _Section:_ 4. Discussion
+  > "The reason for the positive staining in the patient with the CDC73 inactivating mutation may be that some gene mutations may not have a significant impact on the structure or function of parafibromin. Some mutations do not affect the antigenic determinant identified and bound by a specified IHC antibody. Li et al. proposed that CDC73 mutations could be divided into two types, high-impact and low-impact mutations, and that low-impact mutations may not affect or have unknown effects on expression of parafibromin [7]."
+- **`infer_low_risk_non_pc_non_apt`** (`INFERENCE`, priority `10`) → `malignancy_risk_category = low_risk`
+  - _Section:_ 1. Introduction
+  > "Most sporadic neoplasms are parathyroid adenoma (PA), with parathyroid carcinoma (PC) accounting for approximately 1% of pHPT cases"
+- **`infer_low_risk_parathyroid_hyperplasia`** (`INFERENCE`, priority `10`) → `malignancy_risk_category = low_risk`
+  - _Section:_ 1. Introduction
+  > "Primary hyperparathyroidism (pHPT) is a common endocrine disorder caused by excessive parathyroid hormone (PTH) secreted from hyperplastic parathyroid tissues."
+- **`normative_no_genetic_counseling_default_false`** (`NORMATIVE`, priority `5`) → `genetic_counseling_indication = false`
+  - _Section:_ 1. Introduction
+  > "Most pHPTs are caused by sporadic neoplasms, whereas up to 10% of patients have a familial history of pHPT or harbor germline mutations"
 
 ## Ontology, Taxonomies & Grounded Concepts
 
 ### Domain Taxonomies (`yp:DomainTaxonomy`)
 
-- **`medical/endocrine/hyperparathyroidism`** (parent: `medical`) · `schema:MedicalEntity` — Disorders of excessive parathyroid hormone secretion, including primary hyperparathyroidism caused by parathyroid adenoma, carcinoma, hyperplasia, or atypical tumors.
-- **`medical/pathology/immunohistochemistry`** (parent: `medical`) · `schema:MedicalEntity` — Use of antibody-based staining techniques to detect protein expression (e.g., parafibromin) in tissue specimens for diagnostic classification.
-- **`medical/genetic/molecular_diagnostics`** (parent: `medical`) · `schema:MedicalEntity` — Application of DNA sequencing technologies (Sanger, MLPA, NGS) to identify gene mutations for clinical diagnosis and prognosis.
-- **`medical/oncologic/parathyroid_carcinoma`** (parent: `medical`) · `schema:MedicalEntity` — Malignant parathyroid neoplasm diagnosed by WHO criteria including local invasion, angioinvasion, lymphatic invasion, perineural invasion, or metastasis.
+- **`medical/endocrine/hyperparathyroidism`** (parent: `medical`) · `schema:MedicalEntity` — Disorders of excessive parathyroid hormone secretion, including primary, secondary, and tertiary hyperparathyroidism, encompassing parathyroid adenoma, carcinoma, hyperplasia, and genetic syndromes such as HPT-JT.
+- **`medical/oncologic/parathyroid_carcinoma`** (parent: `medical/endocrine/hyperparathyroidism`) · `schema:MedicalEntity` — Malignant parathyroid neoplasm accounting for approximately 1% of pHPT cases, diagnosed by WHO criteria including local invasion, angioinvasion, lymphatic invasion, perineural invasion, or metastasis. Characterized by higher intratumor heterogeneity and frequent CDC73 mutations.
+- **`medical/pathology/molecular_diagnostics`** (parent: `medical`) · `schema:MedicalEntity` — Application of molecular techniques including gene sequencing (NGS, Sanger, MLPA) and immunohistochemistry for diagnosis and classification of neoplasms, including CDC73 mutation analysis and parafibromin IHC in parathyroid tumors.
 
-### Grounded Entities (Top 25 of 63)
+### Grounded Entities (Top 25 of 53)
 
 | Entity ID | Label | Broader (`skos:broader`) | Verified External Codes / Links |
 | --- | --- | --- | --- |
-| `cdc73_gene` | CDC73 Gene | — | `wd:Q18046180` |
-| `parafibromin_protein` | Parafibromin Protein | `cdc73_gene` | `wd:Q21113887` |
-| `primary_hyperparathyroidism_entity` | Primary Hyperparathyroidism | — | `mesh:D049950`, `sctid:36348003`, `wd:Q2919083` |
-| `parathyroid_carcinoma_entity` | Parathyroid Carcinoma | — | `wd:Q40301` |
-| `next_generation_sequencing` | Next-Generation Sequencing | — | `wd:Q6784807` |
-| `immunohistochemistry` | Immunohistochemistry | — | `wd:Q899285` |
-| `serum_calcium_concept` | Serum Total Calcium Concentration | — | `loinc:17861-6`, `wd:Q21028902` |
-| `hyperparathyroidism_jaw_tumor_syndrome` | Hyperparathyroidism-Jaw Tumor Syndrome | — | `wd:Q9390545` |
-| `parafibromin_ntd` | Parafibromin N-Terminal Domain | `parafibromin_protein` | `wd:Q929451` |
-| `parafibromin_ctd` | Parafibromin C-Terminal Domain | `parafibromin_protein` | `wd:Q113991869` |
-| `paf1_complex` | Polymerase-Associated Factor 1 Complex | — | `wd:Q107603598` |
-| `rna_polymerase_ii` | RNA Polymerase II | — | `wd:Q29720601` |
-| `parathyroid_adenoma_entity` | Parathyroid Adenoma | — | `icd10:D35.1`, `sctid:128474007`, `wd:Q4057495` |
-| `atypical_parathyroid_tumor_entity` | Atypical Parathyroid Tumor | — | `wd:Q207632` |
+| `cdc73_gene` | CDC73 Gene | — | — |
+| `parafibromin_protein` | Parafibromin Protein | `cdc73_gene` | — |
+| `paf1_complex` | Polymerase-Associated Factor 1 Complex | `protein_complex` | `wd:Q107603598` |
+| `parafibromin_ntd` | Parafibromin N-Terminal Domain | `protein_domain` | — |
+| `parafibromin_ctd` | Parafibromin C-Terminal Domain | `protein_domain` | — |
+| `primary_hpt` | Primary Hyperparathyroidism | `endocrine_disorder` | `mesh:D049950`, `sctid:36348003`, `wd:Q2919083` |
+| `parathyroid_carcinoma_entity` | Parathyroid Carcinoma | `primary_hpt_entity` | `wd:Q40301` |
+| `parathyroid_adenoma_entity` | Parathyroid Adenoma | `primary_hpt_entity` | `icd10:D35.1`, `sctid:128474007`, `wd:Q4057495` |
+| `atypical_parathyroid_tumor_entity` | Atypical Parathyroid Tumor | `primary_hpt_entity` | `wd:Q207632` |
 | `hpt_jt_syndrome_entity` | Hyperparathyroidism-Jaw Tumor Syndrome | — | `wd:Q9390545` |
+| `serum_calcium_concept` | Serum Total Calcium Concentration | — | `loinc:17861-6`, `wd:Q21028902` |
+| `serum_pth_concept` | Intact Parathyroid Hormone Concentration | — | `mesh:D010281` |
+| `next_generation_sequencing` | Next-Generation Sequencing | — | `wd:Q6784807` |
 | `sanger_sequencing` | Sanger Sequencing | — | `wd:Q181940` |
 | `mlpa_technique` | Multiplex Ligation-Dependent Probe Amplification | — | `wd:Q602889` |
-| `serum_pth_concept` | Serum Intact Parathyroid Hormone Concentration | — | — |
-| `chromosome_1q31_2` | Chromosome Region 1q31.2 | — | — |
-| `ddntp` | Dideoxynucleotide Triphosphate | — | `wd:Q421201` |
-| `polymerase_chain_reaction` | Polymerase Chain Reaction | — | `wd:Q176996` |
-| `parathyroid_hormone` | Parathyroid Hormone | — | `mesh:D010281`, `wd:Q202476` |
-| `rna_pol_ii` | RNA Polymerase II | — | `wd:Q29814687` |
-| `phpt_disease` | Primary Hyperparathyroidism | — | `mesh:D049950`, `sctid:36348003`, `wd:Q2919083` |
-| `pc_disease` | Parathyroid Carcinoma | `phpt_disease` | `wd:Q40301` |
+| `immunohistochemistry` | Immunohistochemistry | — | `wd:Q899285` |
+| `intratumor_heterogeneity` | Intratumor Heterogeneity | `tumor_biology_concept` | — |
+| `cdc73_promoter_methylation` | CDC73 Promoter Methylation | `epigenetic_mechanism` | — |
+| `primary_hpt_entity` | Primary Hyperparathyroidism | — | `mesh:D049950`, `sctid:36348003`, `wd:Q2919083` |
+| `serum_calcium_entity` | Serum Total Calcium | `biomarker` | — |
+| `serum_pth_entity` | Intact Parathyroid Hormone | `biomarker` | `mesh:D010281`, `wd:Q202476` |
+| `ngs_technique` | Next-Generation Sequencing | — | `wd:Q6784807` |
+| `sanger_sequencing_entity` | Sanger Sequencing | `sequencing_technique` | `wd:Q181940` |
+| `ihc_technique` | Immunohistochemistry | — | `wd:Q899285` |
+| `intratumor_heterogeneity_entity` | Intratumor Heterogeneity | — | — |
 
 ## Module Files
 
@@ -285,7 +278,7 @@ Evaluate patient with patient age 52 years, pathological diagnosis parathyroid c
 - **Legal & Provenance Files:** [Module `./LICENSE`](./LICENSE) · [Module `./NOTICE`](./NOTICE) · [Module `./cdc73-parafibromin-consistency-parathyroid-neoplasm-c5db16214c.provenance.ypipe`](./cdc73-parafibromin-consistency-parathyroid-neoplasm-c5db16214c.provenance.ypipe)
 - **No Endorsement:** Attribution is provided solely to credit the original source(s). No endorsement of [YPipe](https://ypipe.com) or this derived KnowledgeModule by the original authors, medical societies, standards bodies, or publishers is implied.
 - **Domain Disclaimer:** USE AT YOUR OWN RISK — NOT MEDICAL ADVICE: Automated neuro-symbolic clinical symbolization provided "AS IS" without warranty of any kind; may contain extraction, formula, or threshold errors. Never use for patient diagnosis or treatment without independent verification against the primary clinical guideline by a qualified, licensed clinician.
-- **Governance & Review Status:** `auto_reviewed`
+- **Governance & Review Status:** `draft`
 - **Automated Extraction Provenance:** YPipe KnowledgeModule Extractor `v2.0.0` — model `qwen4-35b-a3b` (provider: `alibaba-cloud`)
 
 ### Acquisition Sources
@@ -296,22 +289,18 @@ Evaluate patient with patient age 52 years, pathological diagnosis parathyroid c
 
 ## Frequently Asked Questions
 
-### What is the inconsistency rate between CDC73 mutation and parafibromin staining in parathyroid carcinoma versus non-carcinoma?
+### What is the rate of CDC73/parafibromin discordance in parathyroid carcinoma versus other parathyroid neoplasms?
 
-Parathyroid carcinoma shows a significantly higher inconsistency rate (25.15%) compared to non-PC tumors (12.50%), with multivariate analysis confirming pathology as an independent predictor (p<0.001). This is attributed to greater intratumor heterogeneity in PC.
+Inconsistency was found in 25.15% of PC cases versus 12.50% of non-PC cases (p=0.006 univariate, p<0.001 multivariate). Among 58 inconsistent cases, PC accounted for 70.69% (41/58).
 
-### Does next-generation sequencing reduce the inconsistency rate between CDC73 mutation and parafibromin staining?
+### Does CDC73/parafibromin discordance affect serum calcium levels?
 
-NGS yields an inconsistency rate of 8.51% versus 21.43% for non-NGS methods (p=0.006 in multivariate analysis). NGS provides higher detection sensitivity for CDC73 mutations, reducing false-negative sequencing results.
+Patients with discordant results had significantly higher mean serum calcium (3.48±0.58 mmol/L) compared to the consistent group (3.24±0.54 mmol/L, p=0.026).
 
-### Is there a difference in serum calcium levels between patients with consistent versus inconsistent CDC73/parafibromin results?
+### How does next-generation sequencing compare to Sanger sequencing or MLPA for detecting CDC73 mutations?
 
-Patients in the inconsistency group had mean serum calcium of 3.48±0.58 mmol/L versus 3.24±0.54 mmol/L in the consistency group (p=0.026), indicating that molecular-pathological discordance may correlate with more severe hypercalcemia.
-
-### Do parafibromin antibody type or IHC scoring criteria affect the consistency rate?
-
-Neither antibody type (sc-33638 vs others, p=0.888) nor scoring criteria (total loss vs partial loss, p=0.946) were significantly associated with inconsistency in multivariate analysis, though the study notes limited power for these factors.
+NGS showed an 8.51% discordance rate (4/47 patients) versus 21.43% (54/252) for non-NGS methods (p=0.040 univariate, p=0.006 multivariate). NGS should be prioritized for clinical practice.
 
 ## Index Terms & Topics
 
-`neuro-symbolic AI` · `neurosymbolic AI` · `YPipe` · `ypipe.com` · `Sovereign AI Platform` · `YPipe Manifold Engine` · `local-first AI` · `on-premise AI` · `deterministic AI rules` · `verifiable AI` · `knowledge graph reasoning` · `The Consistency of CDC73 Mutation and Parafibromin Staining Loss in Parathyroid Neoplasm: A Systematic Review` · `medical/endocrine/hyperparathyroidism` · `research article` · `PMID 40881643` · `10.1155/ije/1905585` · `CDC73` · `parafibromin` · `parathyroid carcinoma` · `next-generation sequencing` · `immunohistochemistry` · `primary hyperparathyroidism` · `HRPT2` · `mutation consistency` · `atypical parathyroid tumor` · `serum calcium` · `cdc73 mutation status` · `parafibromin ihc result` · `sequencing method` · `pathological diagnosis` · `patient age` · `consistency verdict` · `inconsistency risk level` · `sequencing recommendation` · `management pathway`
+`neuro-symbolic AI` · `neurosymbolic AI` · `YPipe` · `ypipe.com` · `Sovereign AI Platform` · `YPipe Manifold Engine` · `local-first AI` · `on-premise AI` · `deterministic AI rules` · `verifiable AI` · `knowledge graph reasoning` · `The Consistency of CDC73 Mutation and Parafibromin Staining Loss in Parathyroid Neoplasm: A Systematic Review` · `medical/endocrine/hyperparathyroidism` · `research article` · `PMID 40881643` · `10.1155/ije/1905585` · `CDC73 mutation` · `parafibromin immunohistochemistry` · `parathyroid carcinoma` · `next-generation sequencing` · `primary hyperparathyroidism` · `tumor concordance` · `HRPT2 gene` · `molecular diagnostics` · `cdc73 mutation status` · `parafibromin ihc result` · `pathological diagnosis` · `sequencing method` · `prior sequencing method` · `serum calcium` · `concordance verdict` · `malignancy risk category` · `sequencing recommendation` · `clinical exclusion alert`
