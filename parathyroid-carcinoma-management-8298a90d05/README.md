@@ -1,10 +1,10 @@
 <!-- Risk & Liability: Automated neuro-symbolic symbolization provided "AS IS" FOR USE AT YOUR OWN RISK without warranty; not medical, legal, financial, or professional advice. | KnowledgeModuleID: 6f6b0e7e-fdf0-30cb-b85c-0dcffa996987 | SPDX-FileCopyrightText: 2019 Valentina Ferraro, Lucia Ilaria Sgaramella, Giovanna Di Meo et al.. Current concepts in parathyroid carcinoma: a single Centre experience. BMC Endocrine Disorders (2019). DOI: 10.1186/s12902-019-0368-1. License: CC-BY-4.0 | SPDX-License-Identifier: CC-BY-4.0 | Source Attribution: Valentina Ferraro, Lucia Ilaria Sgaramella, Giovanna Di Meo et al.. Current concepts in parathyroid carcinoma: a single Centre experience. BMC Endocrine Disorders (2019). DOI: 10.1186/s12902-019-0368-1. License: CC-BY-4.0 | License Details: Module: ./LICENSE, ./NOTICE, ./parathyroid-carcinoma-management-8298a90d05.provenance.ypipe -->
 
-# Current Concepts in Parathyroid Carcinoma: A Single Centre Experience — Neuro-Symbolic AI KnowledgeModule for YPipe
+# Current concepts in parathyroid carcinoma: a single Centre experience — Neuro-Symbolic AI KnowledgeModule for YPipe
 
-[![Run Current Concepts in Parathyroid Carcinoma: A Single Centre Experience locally in YPipe](https://img.shields.io/badge/Run_Locally_in_YPipe-Launch_YAgent-0F62FE?style=for-the-badge&logo=rocket&logoColor=white)](https://ypipe.com/reasoning/?knowledgemodule=https://github.com/neurosymbolic-ai/open-medical-reasoning/blob/main/parathyroid-carcinoma-management-8298a90d05/parathyroid-carcinoma-management-8298a90d05.knowledgemodule.ypipe) [![Current Concepts in Parathyroid Carcinoma: A Single Centre Experience — Study Detail Page on ypipe.com](https://img.shields.io/badge/Study_Detail_Page-ypipe.com%2Freasoning-1F2937?style=for-the-badge&logo=bookstack&logoColor=white)](https://ypipe.com/reasoning/open-medical-reasoning/parathyroid-carcinoma-management-8298a90d05/) [![Download YPipe Free for macOS, Windows, and Linux](https://img.shields.io/badge/Download_YPipe-macOS_%C2%B7_Win_%C2%B7_Linux-C7123A?style=for-the-badge&logo=download&logoColor=white)](https://ypipe.com/download)
+[![Run Current concepts in parathyroid carcinoma: a single Centre experience locally in YPipe](https://img.shields.io/badge/Run_Locally_in_YPipe-Launch_YAgent-0F62FE?style=for-the-badge&logo=rocket&logoColor=white)](https://ypipe.com/reasoning/?knowledgemodule=https://github.com/neurosymbolic-ai/open-medical-reasoning/blob/main/parathyroid-carcinoma-management-8298a90d05/parathyroid-carcinoma-management-8298a90d05.knowledgemodule.ypipe) [![Current concepts in parathyroid carcinoma: a single Centre experience — Study Detail Page on ypipe.com](https://img.shields.io/badge/Study_Detail_Page-ypipe.com%2Freasoning-1F2937?style=for-the-badge&logo=bookstack&logoColor=white)](https://ypipe.com/reasoning/open-medical-reasoning/parathyroid-carcinoma-management-8298a90d05/) [![Download YPipe Free for macOS, Windows, and Linux](https://img.shields.io/badge/Download_YPipe-macOS_%C2%B7_Win_%C2%B7_Linux-C7123A?style=for-the-badge&logo=download&logoColor=white)](https://ypipe.com/download)
 
-This repository directory contains the machine-verifiable **neuro-symbolic AI** symbolization of **Current Concepts in Parathyroid Carcinoma: A Single Centre Experience** (_BMC Endocrine Disorders_, 2019, PMID: [31142320](https://pubmed.ncbi.nlm.nih.gov/31142320/), DOI: [10.1186/s12902-019-0368-1](https://doi.org/10.1186/s12902-019-0368-1)), packaged as an executable KnowledgeModule for **[YPipe](https://ypipe.com)** — **The Sovereign AI Platform**. Built for the **neuro-symbolic YPipe Manifold Engine**, this module combines local and on-premise **800M–32B** language models with deterministic symbolic rules, half-open parameter ranges, algebraic formulas, and RDF/SKOS ontology triples so domain thresholds execute with zero arithmetic or threshold hallucination.
+This repository directory contains the machine-verifiable **neuro-symbolic AI** symbolization of **Current concepts in parathyroid carcinoma: a single Centre experience** (_BMC Endocrine Disorders_, 2019, PMID: [31142320](https://pubmed.ncbi.nlm.nih.gov/31142320/), DOI: [10.1186/s12902-019-0368-1](https://doi.org/10.1186/s12902-019-0368-1)), packaged as an executable KnowledgeModule for **[YPipe](https://ypipe.com)** — **The Sovereign AI Platform**. Built for the **neuro-symbolic YPipe Manifold Engine**, this module combines local and on-premise **800M–32B** language models with deterministic symbolic rules, half-open parameter ranges, algebraic formulas, and RDF/SKOS ontology triples so domain thresholds execute with zero arithmetic or threshold hallucination.
 
 > [!CAUTION]
 > **USE AT YOUR OWN RISK — AUTOMATED NEURO-SYMBOLIC SYMBOLIZATION & NO MEDICAL, LEGAL, FINANCIAL, OR PROFESSIONAL ADVICE**
@@ -16,32 +16,32 @@ This repository directory contains the machine-verifiable **neuro-symbolic AI** 
 > [!NOTE]
 > **AI-Generated Content Notice:** All KnowledgeModules, symbolic rules, formulas, ontology triples, summaries, and documentation in this repository are **AI-generated** via automated symbolization of published medical studies and clinical guidelines. Always verify outputs against the authoritative primary publication.
 
-**KnowledgeModuleID:** `6f6b0e7e-fdf0-30cb-b85c-0dcffa996987` · **Slug:** `parathyroid-carcinoma-management-8298a90d05` · **Domain:** `medical/endocrine/hyperparathyroidism` · **Document Type:** `research_article` · **PMID:** [31142320](https://pubmed.ncbi.nlm.nih.gov/31142320/) · **DOI:** [10.1186/s12902-019-0368-1](https://doi.org/10.1186/s12902-019-0368-1) · **License:** `CC-BY-4.0` · **Status:** `active` · **Review:** `auto_reviewed` · **Extracted:** `2026-12-24T13:33:32.076521150Z` (v2.0.0)
+**KnowledgeModuleID:** `6f6b0e7e-fdf0-30cb-b85c-0dcffa996987` · **Slug:** `parathyroid-carcinoma-management-8298a90d05` · **Domain:** `medical/endocrine/parathyroid_carcinoma` · **Document Type:** `research_article` · **PMID:** [31142320](https://pubmed.ncbi.nlm.nih.gov/31142320/) · **DOI:** [10.1186/s12902-019-0368-1](https://doi.org/10.1186/s12902-019-0368-1) · **License:** `CC-BY-4.0` · **Status:** `active` · **Review:** `draft` · **Extracted:** `2026-12-28T20:15:08.043634468Z` (v2.0.0)
 
-- **Domains:** `medical/endocrine/hyperparathyroidism` · `medical/oncologic/parathyroid_carcinoma` · `medical/surgical/endocrine_surgery`
-- **Domain Classifications:** **schemaOrg:** `https://schema.org/Endocrine`, `https://schema.org/Oncologic`, `https://schema.org/Surgical` · **mesh:** `http://id.nlm.nih.gov/mesh/D006934`, `http://id.nlm.nih.gov/mesh/D049950`, `http://id.nlm.nih.gov/mesh/D010282`
-- **Keywords:** `parathyroid carcinoma` · `hypercalcemia` · `primary hyperparathyroidism` · `en bloc resection` · `CDC73 mutation` · `parafibromin` · `PTH` · `alkaline phosphatase` · `Ki67` · `HPT-JT syndrome` · `MEN1` · `completion thyroidectomy`
+- **Domains:** `medical/endocrine/parathyroid_carcinoma` · `medical/endocrine/hyperparathyroidism` · `medical/surgical/endocrine_surgery` · `medical/oncologic/genetic_syndromes`
+- **Domain Classifications:** **mesh:** `D010282 Parathyroid Neoplasms`, `D049950 Hyperparathyroidism, Primary`, `D006934 Hypercalcemia`, `D003131 Combined Modality Therapy` · **openalex:** `T11728 Thyroid and Parathyroid Surgery`, `Q40301 Parathyroid carcinoma`, `Q2919083 Primary hyperparathyroidism` · **schemaOrg:** `https://schema.org/Endocrine`, `https://schema.org/Surgical`, `https://schema.org/Oncologic`, `https://schema.org/Genetic`
+- **Keywords:** `parathyroid carcinoma` · `primary hyperparathyroidism` · `severe hypercalcemia` · `PTH` · `en bloc resection` · `central neck dissection` · `CDC73 parafibromin` · `HPT-JT MEN1` · `capsular vascular invasion` · `Ki67` · `technetium-99m sestamibi` · `recurrence and metastasis` · `radiofrequency ablation` · `prognosis`
 
-> Parathyroid carcinoma diagnostic thresholds: serum Ca >3.5 mmol/L, PTH 3–10× ULN, ALP ≥300 IU/L, tumour >3 cm, Ki67 >5%; en bloc resection preferred; completion surgery if PC found post-parathyroidectomy.
+> Parathyroid carcinoma review: suspect PC when PHPT shows calcium >3.5 mmol/L, PTH 3-10x ULN, neck mass, renal/skeletal disease; en bloc resection, lifelong Ca/PTH/US follow-up.
 
-Retrospective single-centre case series (n=3, 2013–2017) with comprehensive narrative review of parathyroid carcinoma (PC) diagnosis, surgical management, and follow-up. Diagnostic thresholds include serum calcium >3.5 mmol/L, PTH 3–10× ULN, alkaline phosphatase ≥300 IU/L, tumour size >3 cm, and Ki67 >5%. En bloc resection with negative margins is the treatment of choice; completion surgery is indicated when initial parathyroidectomy reveals PC on histology. Life-long surveillance with serum calcium, PTH, and ultrasound is required for functioning PC.
+Retrospective single-centre series of 3 parathyroid carcinoma (PC) cases out of 358 consecutive parathyroid-disease patients (2013-2017) combined with a narrative review of PC management. PC should be suspected in primary hyperparathyroidism when severe hypercalcemia (frequently >3.5 mmol/L vs <2.8 mmol/L in benign disease) is combined with a cervical mass, renal and skeletal disease; PTH is commonly 3-10x the upper normal limit and alkaline phosphatase <300 IU/L makes PC unlikely. En bloc resection at the first operation (8% local recurrence) outperforms standard parathyroidectomy (51%), FNA is contraindicated when PC is suspected, and life-long calcium/PTH/ultrasound surveillance is required, with reoperation reserved for typical malignant macroscopic/histologic features or persistent or worsening hypercalcemia.
 
 ## Run & Reproduce Locally
 
 This neuro-symbolic AI study and its underlying knowledge module are indexed on the **[YPipe Reasoning Hub](https://ypipe.com/reasoning/open-medical-reasoning/parathyroid-carcinoma-management-8298a90d05/)**.
 
-- **Study Detail Page & Reasoning Trace:** Browse **[Current Concepts in Parathyroid Carcinoma: A Single Centre Experience on ypipe.com/reasoning](https://ypipe.com/reasoning/open-medical-reasoning/parathyroid-carcinoma-management-8298a90d05/)** to inspect the hosted study overview, neuro-symbolic reasoning trace, and benchmark reproducibility notes.
-- **Direct Launch & Local Execution:** **[Run Current Concepts in Parathyroid Carcinoma: A Single Centre Experience locally in YPipe / YAgent](https://ypipe.com/reasoning/?knowledgemodule=https://github.com/neurosymbolic-ai/open-medical-reasoning/blob/main/parathyroid-carcinoma-management-8298a90d05/parathyroid-carcinoma-management-8298a90d05.knowledgemodule.ypipe)** to pre-load and execute this module directly in the local YPipe desktop runtime (`llama.cpp` + deterministic symbolic verification) without sending data to external cloud APIs.
+- **Study Detail Page & Reasoning Trace:** Browse **[Current concepts in parathyroid carcinoma: a single Centre experience on ypipe.com/reasoning](https://ypipe.com/reasoning/open-medical-reasoning/parathyroid-carcinoma-management-8298a90d05/)** to inspect the hosted study overview, neuro-symbolic reasoning trace, and benchmark reproducibility notes.
+- **Direct Launch & Local Execution:** **[Run Current concepts in parathyroid carcinoma: a single Centre experience locally in YPipe / YAgent](https://ypipe.com/reasoning/?knowledgemodule=https://github.com/neurosymbolic-ai/open-medical-reasoning/blob/main/parathyroid-carcinoma-management-8298a90d05/parathyroid-carcinoma-management-8298a90d05.knowledgemodule.ypipe)** to pre-load and execute this module directly in the local YPipe desktop runtime (`llama.cpp` + deterministic symbolic verification) without sending data to external cloud APIs.
 - **Download YPipe (Free Community Edition):** Install **[YPipe for macOS, Windows, or Linux](https://ypipe.com/download)** to evaluate inputs 100% locally.
 - **Connect Claude, ChatGPT, Cursor & AI Agents (MCP):** Inspect `knowledgemodule: "parathyroid-carcinoma-management-8298a90d05"` via **[YPipe MCP Server (`https://ypipe.com/mcp`)](https://ypipe.com/mcp/)** (`ypipe_inspect_module`), and upgrade your `"ypipe"` MCP URL in-place to `http://127.0.0.1:12000/mcp` once YPipe is running locally for full deterministic `ypipe_evaluate` execution.
 
 ### Verification Summary
 
-- **Verification Gate:** **VERIFIED** (`38/38` simulation tests passed · `2060` ontology triples · `117` symbolic rules)
+- **Verification Gate:** **FAILED** (`12/33` simulation tests passed · `2768` ontology triples · `157` symbolic rules)
 
 ## Neuro-Symbolic AI Execution in YPipe
 
-This retrospective case series and narrative review establishes diagnostic and surgical management pathways for parathyroid carcinoma using serum calcium >3.5 mmol/L, PTH 3–10× ULN, alkaline phosphatase ≥300 IU/L, tumour size >3 cm, and Ki67 >5% as key thresholds. En bloc resection with microscopically negative margins is the optimal initial treatment; completion hemithyroidectomy and central neck dissection are indicated when PC is diagnosed after initial parathyroidectomy. Life-long surveillance with serum calcium, PTH, and ultrasound is mandatory for functioning PC due to high relapse risk over prolonged intervals.
+This single-centre series plus narrative review converts parathyroid carcinoma suspicion into deterministic symbolic rules: severe hypercalcemia (frequently >3.5 mmol/L vs <2.8 mmol/L benign), PTH 3-10x the upper normal limit, alkaline phosphatase <300 IU/L as an unlikely-PC gate, lesion size >3 cm, Ki67 >5%, CDC73 mutation with loss of parafibromin, and Schantz-Castleman capsular/vascular invasion. Downstream rules route en bloc resection (8% vs 51% local recurrence after parathyroidectomy alone), completion surgery for post-hoc pathology, non-operative palliation (chemotherapy, radiotherapy, radiofrequency ablation, alcohol injection, anti-PTH immunotherapy) and life-long calcium/PTH/ultrasound surveillance with explicit reoperation and no-reoperation triggers.
 
 Unlike prompt-only RAG pipelines that approximate numeric cutoffs and multi-condition exclusions with token probabilities, **[YPipe](https://ypipe.com)** (*The Sovereign AI Platform*) executes this KnowledgeModule neuro-symbolically:
 
@@ -64,495 +64,622 @@ Download **[YPipe Free (macOS, Windows, Linux)](https://ypipe.com/download)** or
 
 Use these example prompts in **[YPipe](https://ypipe.com)** (`YAgent` or `SmartPipes`) with `parathyroid-carcinoma-management-8298a90d05.knowledgemodule.ypipe` loaded to test deterministic rule firing and verbatim source citations:
 
-### 1. Diagnose Parathyroid Carcinoma
+### 1. Assess Differential Mimics
 
 ```text
-Evaluate patient with serum calcium 2.92 mmol/L, pth level 391.7 pg/mL, tumour size cm 9 cm, histopathological invasion capsular and vascular invasion, genetic syndrome status men1, imaging localization single focal lesion, tumor functional status functional.
+Evaluate patient with parathyroid disease context thyroid incidentaloma, thyroid lesion suspected present, tsh level 5.67 mUI/L, thyroid marker panel normal present, lesion max diameter 3.3 cm, us lesion morphology cystic component present, no fna biopsy performed, histology certainty pending, no chronic renal failure present, no palpable cervical mass, serum calcium 2.4 mmol/L.
 ```
 
-### 2. Route Surgical Management
+### 2. Classify Parathyroid Malignancy
 
 ```text
-A 62-year-old man presents with a large left-sided neck mass, serum calcium 2.92 mmol/L, PTH 391.7 pg/mL, and alkaline phosphatase 180 IU/L. Ultrasound reveals a 9 cm cystic mass contiguous to the left thyroid lobe extending into the upper mediastinum; CT confirms the lesion. Genetic testing identifies a germline MEN1 mutation (c.1252 G>A). Intra-operatively, the tumour is stony-hard, adherent to strap muscles, left recurrent laryngeal nerve, and oesophagus — overt malignant appearance confirmed. Histopathology shows capsular and vascular invasion. Imaging localization is a single focal lesion. No prior therapy history. Schulte risk classification is low_risk.
+Evaluate patient with parathyroid disease context palpable neck mass, serum calcium 3.6 mmol/L, pth level 391.7 pg/mL, pth upper normal limit 52 pg/mL, pth multiple of uln 7.53 ratio, alkaline phosphatase 320 IU/L, lesion max diameter 9 cm, us lesion morphology inhomogeneous hypoechoic lobulated invasive, palpable cervical mass present, no renal disease present, no skeletal disease present, no chronic renal failure present, fna biopsy performed present, histology certainty pending, no thyroid lesion suspected, hypercalcemia medically optimized present.
 ```
 
-### 3. Assess Completion Surgery Indication
+### 3. Route Surgical Management
 
 ```text
-Evaluate patient with patient age years 47 years, serum calcium 5.33 mmol/L, pth level 919 pg/mL, serum phosphorus 0.55 mg/dL, urinary calcium 24h 494 mg/24h, imaging localization single focal lesion, tumour size cm 1.7 cm, intraoperative findings typical benign appearance, intraoperative pth drop pct 55 %, histopathological invasion vascular invasion only, pth level post op 429 pg/mL, serum calcium post op 3.1 mmol/L, months since initial surgery 2 months, tumor functional status functional, genetic syndrome status sporadic.
+Evaluate patient with parathyroid disease context primary hyperparathyroidism, serum calcium 2.6 mmol/L, pth level 88 pg/mL, pth upper normal limit 52 pg/mL, pth multiple of uln 1.69 ratio, alkaline phosphatase 120 IU/L, lesion max diameter 1.4 cm, us lesion morphology homogeneous smooth well circumscribed, no palpable cervical mass, no renal disease present, no skeletal disease present, tumor functional status functional, no histologic capsular invasion, no histologic vascular invasion, histology certainty benign, no chronic renal failure present, no thyroid lesion suspected, no fna biopsy performed, hypercalcemia medically optimized present, no distant metastasis present, no nodal metastasis present, recurrence status none, no surgery declined or contraindicated, chemotherapy agent none, radiotherapy status not used, locoregional therapy modality none, no calcimimetic agent use, risk classification low risk.
 ```
 
-### 4. Plan Followup Surveillance
+### 4. Select Nonoperative Management
 
 ```text
-A 62-year-old man underwent en bloc resection (total thyroidectomy and central neck dissection) for a pathologically confirmed parathyroid carcinoma in the context of MEN1 syndrome. His germline mutation c.1252 G>A was found in the MEN1 gene. Post-operative serum calcium normalized to 2.45 mmol/L and PTH dropped to 38 pg/mL. He is now 5 years (60 months) since initial surgery with no clinical evidence of recurrence. Imaging shows no residual or recurrent disease. The tumour was functional (hypercalcaemic presentation with serum calcium 2.92 mmol/L and PTH 391.7 pg/mL at diagnosis).
+Evaluate patient with parathyroid disease context hypercalcemic crisis, hypercalcemic crisis present, serum calcium 5.33 mmol/L, pth level 919 pg/mL, pth upper normal limit 52 pg/mL, pth multiple of uln 17.67 ratio, serum phosphorus 0.55 mg/dL, urinary calcium 24h 494 mg/24h, lesion max diameter 1.7 cm, us lesion morphology homogeneous smooth well circumscribed, localization modality used ultrasound and mibi, mibi scintigraphy result increased uptake localized, lesion location right inferior gland, tumor functional status functional, intraoperative pth drop percent drop gt 50 percent, initial surgery type minimally invasive parathyroidectomy, histologic vascular invasion present, histology certainty definitive carcinoma, completion surgery performed present, central neck dissection performed present, no chronic renal failure present, no thyroid lesion suspected, no fna biopsy performed, hypercalcemia medically optimized present, distant metastasis present present, metastatic site lung, no nodal metastasis present, recurrence status distant metastasis, surgery declined or contraindicated present, calcimimetic agent use present, chemotherapy agent none, radiotherapy status not used, locoregional therapy modality none, risk classification high risk.
 ```
-
-## Diagnoses & Clinical Classifications
-
-| Condition / Classification | Role | Criteria & Threshold Summary | Key Parameters | Verified Codes |
-| --- | --- | --- | --- | --- |
-| **Parathyroid Carcinoma** (`parathyroid_carcinoma`) | `primary` | Rare endocrine malignancy (<0.005% of all cancers); diagnosed by histopathological demonstration of capsular invasion, vascular invasion, or metastasis; clinically suspected when severe hypercalcemia (>3.5 mmol/L), PTH 3–10× ULN, large tumour (>3 cm), palpable neck mass, and renal/skeletal disease co-occur in the context of primary hyperparathyroidism. | `serum_calcium`, `pth_level`, `tumour_size_cm`, `histopathological_invasion`, `genetic_syndrome_status`, `tumor_functional_status` | `mesh:D010282`, `wd:Q40301` |
-| **Primary Hyperparathyroidism** (`primary_hyperparathyroidism`) | `target_state` | Elevated PTH with hypercalcemia due to intrinsic parathyroid gland pathology; PC accounts for 0.5–5% of PHPT cases. | `serum_calcium`, `pth_level` | `mesh:D049950`, `sctid:36348003`, `wd:Q2919083` |
-| **Hypercalcaemic Crisis** (`hypercalcaemic_crisis`) | `complication` | Severe hypercalcemia (e.g., >5 mmol/L) presenting as a medical emergency with renal failure, dehydration, and altered mental status; may be the initial presentation of parathyroid carcinoma. | `serum_calcium` | — |
-| **Multiple Endocrine Neoplasia Type 1** (`men1_syndrome`) | `subtype` | Hereditary syndrome caused by MEN1 gene mutations; PC represents 0.28–1% of surgically treated HPT in MEN1 patients; germline mutation c.1252 G>A identified in reported case. | `genetic_syndrome_status` | `mesh:D018761`, `wd:Q3347154` |
-| **Secondary/Tertiary Hyperparathyroidism Due to Chronic Renal Failure** (`secondary_hpt_renal_failure`) | `differential_exclusion` | Must be excluded before diagnosing PC; PC rarely arises from transformation of pre-existing PT lesions in chronic renal failure context. | `serum_calcium`, `pth_level` | — |
-| **Parathyroid Carcinoma Suspected** (`parathyroid_carcinoma_suspected`) | `target_state` | PC should be suspected in patients with primary hyperparathyroidism when severe hypercalcemia (>3.5 mmol/L) is associated with cervical mass, renal disease, and skeletal disease. | `serum_calcium`, `pth_level`, `tumour_size_cm`, `tumor_functional_status`, `us_morphology_features`, `alkaline_phosphatase`, `intraoperative_findings` | — |
-| **Intrathyroidal Parathyroid Carcinoma** (`intrathyroidal_parathyroid_carcinoma`) | `subtype` | Parathyroid carcinoma located within or behind the thyroid gland, as in Case 2 where PC was found behind the middle third of the right thyroid lobe; often misdiagnosed as thyroid lesion pre-operatively. | `histopathological_invasion`, `imaging_localization` | — |
-| **Hypophosphataemia** (`hypophosphataemia`) | `complication` | Low serum phosphorus (Case 3: 0.55 mg/dL, n.v. 2.5-4.50 mg/dL) due to PTH-mediated renal phosphate wasting in functional parathyroid carcinoma. | `serum_phosphorus` | `wd:Q1641384` |
-| **Renal Failure** (`renal_failure`) | `complication` | Severe renal impairment occurring as complication of prolonged hypercalcemia in parathyroid carcinoma; Case 3 presented with renal failure as medical emergency. | `serum_calcium` | `wd:Q15762963` |
-| **Nephrolithiasis** (`nephrolithiasis`) | `complication` | Kidney stones occurring in 56% of PC patients due to hypercalciuria from PHPT; present in Cases 1 and 3. | `urinary_calcium_24h`, `serum_calcium` | `mesh:D007669`, `icd10:N20`, `wd:Q178623` |
-| **Parathyroid Carcinoma Confirmed** (`parathyroid_carcinoma_confirmed`) | `primary` | Diagnosis confirmed by presence of capsular invasion and/or vascular invasion (sole pathognomonic markers per Schantz and Castleman criteria), supported by fibrous bands in trabecular design, mitotic activity, and optionally Ki67 >5%, CDC73 mutation, loss of parafibromin staining, aneuploid DNA pattern. | `histopathological_invasion`, `ki67_index`, `cdc73_mutation_status`, `parafibromin_staining`, `tumour_dna_ploidy`, `pth_level`, `serum_calcium`, `tumour_size_cm` | `mesh:D010282` |
-| **Parathyroid Adenoma (Benign)** (`parathyroid_adenoma_benign`) | `differential_exclusion` | Benign parathyroid adenoma typically presents as small (~1.5 cm), soft, reddish-brown, homogenous, smooth, well-circumscribed mass without capsular or vascular invasion; CDC73 mutation rarely found (0.8%). | `tumour_size_cm`, `us_morphology_features`, `histopathological_invasion`, `cdc73_mutation_status` | — |
-| **Parathyroid Carcinoma High-Risk (Schulte Classification)** (`pc_high_risk_schulte`) | `subtype` | High-risk classification per Schulte et al. staging system associated with 12.8 times higher relative risk of tumour relapse and substantially higher cancer-related death risk. | `schulte_risk_classification`, `histopathological_invasion` | — |
-| **Parathyroid Carcinoma Low-Risk (Schulte Classification)** (`pc_low_risk_schulte`) | `subtype` | Low-risk classification per Schulte et al. staging system with better predicted survival outcomes. | `schulte_risk_classification` | — |
-| **Parathyroid Carcinoma Suspected Pre-operatively** (`pc_suspected_preoperatively`) | `target_state` | Clinical and imaging features raising suspicion: severe hypercalcemia (>3.5 mmol/L), PTH 3–10× ULN, tumour size >3 cm, suspicious US morphology, palpable neck mass, renal/skeletal disease in context of PHPT. | `serum_calcium`, `pth_level`, `tumour_size_cm`, `us_morphology_features`, `intraoperative_findings` | — |
-| **Parathyroid Carcinoma Incidentaloma After Thyroid Surgery** (`pc_incidentaloma_post_thyroidectomy`) | `subtype` | PC discovered on definitive histopathology after thyroid surgery performed for suspected thyroid lesion or PT incidentaloma; completion surgery planned upon pathological diagnosis. | `histopathological_invasion`, `concurrent_thyroid_pathology` | — |
-| **Incomplete Tumour Resection** (`incomplete_tumour_resection`) | `complication` | No detectable post-resection PTH may indicate incomplete tumour resection, concomitant multiple gland hyperplasia, or multiple PCs; persistent or worsening hypercalcemia after surgery also suggests incomplete resection. | `pth_level`, `intraoperative_pth_drop_pct`, `serum_calcium` | — |
-| **Local Recurrence After En Bloc Resection** (`local_recurrence_after_en_bloc`) | `complication` | 8% local recurrence rate after en bloc resection compared with 51% after standard parathyroidectomy; recurrence typically regional accounting for approximately two thirds of relapses. | `pth_level`, `serum_calcium`, `imaging_localization` | — |
-| **Local Recurrence of Parathyroid Carcinoma** (`local_recurrence_pc`) | `complication` | Recurrence is typically regional, accounts for approximately two-thirds of relapses, and is often difficult to detect as it may be small, multifocal, or grow in the scar from previous surgery. Approximately one half of patients with recurrence also present distant metastases. | `serum_calcium`, `pth_level`, `months_since_initial_surgery`, `imaging_localization` | — |
-| **Distant Metastasis from Parathyroid Carcinoma** (`distant_metastasis_pc`) | `complication` | Distant metastases occur in about 25% of patients during follow-up; disease-free interval to metastatic disease may be up to 20 years; most common sites are lungs (40%), liver (10%), and very rarely bone, pleura, pericardium, and pancreas. | `metastatic_disease_sites`, `years_since_initial_surgery`, `serum_calcium`, `pth_level` | — |
-| **Persistent or Worsening Hypercalcemia After Initial Surgery** (`persistent_hypercalcemia_postop`) | `complication` | Repeat surgery should be considered in patients with persistent or worsening hypercalcemia after appropriate localization studies; indicates incomplete resection or residual/recurrent disease. | `serum_calcium`, `pth_level`, `months_since_initial_surgery` | — |
-| **Normocalcemia with Equivocal Histology Post-Surgery** (`normocalcemia_with_equivocal_histology`) | `target_state` | In the presence of normocalcemia and equivocal histology there is no indication to immediate reoperation, as complete resection of the tumour may have been curative. | `serum_calcium`, `histopathological_invasion` | — |
-| **Parathyroid Carcinoma – High-Risk Prognosis** (`pc_high_risk_prognosis`) | `target_state` | Schulte high-risk classification with 12.8 times higher relative risk of tumour relapse and substantially higher risk of cancer-related death; associated with inability to achieve complete resection, aneuploid DNA, CDC73 mutation, loss of parafibromin or CASR expression, distant metastases, and multiple recurrences. | `schulte_risk_classification`, `tumour_dna_ploidy`, `cdc73_mutation_status`, `parafibromin_staining`, `metastatic_disease_sites` | — |
-| **Complete Cure Unlikely with Tumour Recurrence** (`pc_complete_cure_unlikely_with_recurrence`) | `target_state` | Once tumour recurrence occurs, complete cure is unlikely although palliative surgery can still afford prolonged survival. | `months_since_initial_surgery`, `pth_level_post_op`, `serum_calcium_post_op` | — |
-| **Non-Functional Parathyroid Carcinoma – Worse Prognosis** (`pc_nonfunctional_worse_prognosis`) | `target_state` | Non-functional PC has worse prognosis as often diagnosed in advanced stages with local invasion, nodal and/or distant metastasis; cancer-related death primarily due to burden of regional disease and distant metastases. | `tumor_functional_status`, `metastatic_disease_sites` | — |
-| **Functional PC – Death from Hypercalcemia Complications** (`pc_functional_death_from_hypercalcemia`) | `complication` | In functional cancers, cancer-related death is usually due to renal failure, cardiac arrhythmias, or pancreatitis resulting from uncontrollable hypercalcemia. | `tumor_functional_status`, `serum_calcium` | — |
 
 ## Parameters, Ranges & Deterministic Formulas
 
 | Parameter | Type & Unit | Ranges / Enum / Formula | Description |
 | --- | --- | --- | --- |
-| `serum_calcium` | number (mmol/L) | `low`: [0.0, 2.25), `normal`: [2.25, 2.67), `elevated`: [2.67, 3.5), `severe_hypercalcemia`: [3.5, 99.0); Enum: `low`, `normal`, `elevated`, `severe_hypercalcemia` | Total serum calcium concentration measured at presentation or during follow-up. |
-| `pth_level` | number (pg/mL) | `low`: [0.0, 6.4), `normal`: [6.4, 52.0), `elevated_3x_uln`: [52.0, 156.0), `markedly_elevated_pc_suggestive`: [156.0, 520.0), `extremely_elevated`: [520.0, 9999.0); Enum: `low`, `normal`, `elevated_3x_uln`, `markedly_elevated_pc_suggestive`, `extremely_elevated` | Intact parathyroid hormone serum concentration; values 3–10× upper normal limit are characteristic of parathyroid carcinoma. |
-| `alkaline_phosphatase` | number (IU/L) | `normal`: [0.0, 300.0), `elevated_pc_suggestive`: [300.0, 9999.0); Enum: `normal`, `elevated_pc_suggestive` | Serum alkaline phosphatase level; values below 300 IU/L are unlikely to be associated with parathyroid carcinoma. |
-| `tumour_size_cm` | number (cm) | `small_benign_typical`: [0.0, 3.0), `suspicious_for_pc`: [3.0, 4.0), `large_malignant_suggestive`: [4.0, 99.0); Enum: `small_benign_typical`, `suspicious_for_pc`, `large_malignant_suggestive` | Maximum diameter of the parathyroid tumour measured by imaging or gross pathology; sizes exceeding 3 cm raise suspicion of carcinoma. |
-| `ki67_index` | number (%) | `low_benign_typical`: [0.0, 5.0), `high_pc_suggestive`: [5.0, 100.0); Enum: `low_benign_typical`, `high_pc_suggestive` | Ki67 proliferation index on immunohistochemistry; values greater than 5% suggest parathyroid carcinoma. |
-| `imaging_localization` | string | Enum: `single_focal_lesion`, `multiglandular`, `negative`, `not_performed` | Pre-operative localization imaging finding combining ultrasound and/or sestamibi scan results. |
-| `histopathological_invasion` | string | Enum: `no_invasion`, `capsular_invasion_only`, `vascular_invasion_only`, `capsular_and_vascular_invasion`, `pending` | Definitive histopathological assessment of capsular and/or vascular invasion, the sole pathognomonic markers of parathyroid carcinoma malignancy. |
-| `genetic_syndrome_status` | string | Enum: `men1`, `hpt_jt`, `men2a`, `fi_hp`, `sporadic`, `unknown`, `fiHP` | Presence or absence of a hereditary endocrine syndrome associated with parathyroid carcinoma. |
-| `cdc73_mutation_status` | string | Enum: `mutation_present`, `mutation_absent`, `not_tested` | CDC73/HRPT2 gene mutation status determined by molecular testing; somatic mutations present in up to 70% of parathyroid carcinomas. |
-| `tumor_functional_status` | string | Enum: `functional`, `non_functional`, `unknown` | Whether the parathyroid carcinoma is hormonally functional (causing hypercalcemia) or non-functional; 90% of PCs are functional. |
-| `intraoperative_findings` | string | Enum: `typical_benign_appearance`, `suspicious_features`, `overt_malignant_appearance`, `not_assessed` | Intra-operative macroscopic assessment raising suspicion of parathyroid carcinoma based on tumour consistency, adherence to adjacent structures, and cystic component. |
-| `serum_calcium_post_op` | number (mmol/L) | `low`: [0.0, 2.25), `normal`: [2.25, 2.67), `elevated`: [2.67, 3.5), `severe_hypercalcemia`: [3.5, 99.0); Enum: `low`, `normal`, `elevated`, `severe_hypercalcemia` | Serum calcium level measured after initial surgery to assess for persistent or recurrent hypercalcemia. |
-| `pth_level_post_op` | number (pg/mL) | `low`: [0.0, 6.4), `normal`: [6.4, 52.0), `elevated_3x_uln`: [52.0, 156.0), `markedly_elevated_pc_suggestive`: [156.0, 520.0), `extremely_elevated`: [520.0, 9999.0); Enum: `low`, `normal`, `elevated_3x_uln`, `markedly_elevated_pc_suggestive`, `extremely_elevated` | Post-operative PTH level used to detect residual disease or incomplete resection. |
-| `months_since_initial_surgery` | number (months) | `early_postop`: [0.0, 24.0), `typical_relapse_window`: [24.0, 60.0), `late_followup`: [60.0, 240.0), `very_late`: [240.0, 9999.0); Enum: `early_postop`, `typical_relapse_window`, `late_followup`, `very_late` | Time elapsed since initial parathyroidectomy or en bloc resection for surveillance scheduling; relapse typically occurs 2–5 years after initial resection. |
-| `years_since_initial_surgery` | number (years) | `within_5yr`: [0.0, 5.0), `mid_term`: [5.0, 10.0), `long_term`: [10.0, 20.0), `very_long_term`: [20.0, 9999.0); Enum: `within_5yr`, `mid_term`, `long_term`, `very_long_term` | Long-term time horizon since initial surgery for late recurrence risk assessment; disease-free interval to metastatic disease may be up to 20 years. |
-| `metastatic_disease_sites` | string | Enum: `none`, `lung_only`, `liver_only`, `bone_only`, `multiple_sites`, `not_assessed`, `pleura_only`, `pericardium_only`, `pancreas_only` | Anatomical sites of distant metastasis documented by imaging; most common sites are lungs (40%), liver (10%), and rarely bone, pleura, pericardium, pancreas. |
-| `prior_therapy_history` | string | Enum: `naive`, `chemotherapy_only`, `radiotherapy_only`, `ablation_only`, `multiple_prior_therapies` | History of prior systemic therapies for parathyroid carcinoma including chemotherapy, radiotherapy, or ablative procedures such as radiofrequency ablation or alcohol injection. |
-| `serum_phosphorus` | number (mg/dL) | `low`: [0.0, 2.5), `normal`: [2.5, 4.5), `high`: [4.5, 99.0); Enum: `low`, `normal`, `high` | Serum inorganic phosphorus concentration; hypophosphatemia is common in functional parathyroid carcinoma due to PTH-mediated renal phosphate wasting. |
-| `urinary_calcium_24h` | number (mg/24h) | `low`: [0.0, 42.0), `normal`: [42.0, 353.0), `elevated`: [353.0, 9999.0); Enum: `low`, `normal`, `elevated` | 24-hour urinary calcium excretion; elevated in primary hyperparathyroidism including parathyroid carcinoma. |
-| `patient_age_years` | number (years) | `young_adult`: [0.0, 45.0), `middle_aged`: [45.0, 65.0), `older_adult`: [65.0, 999.0); Enum: `young_adult`, `middle_aged`, `older_adult` | Patient age at diagnosis; PC occurs a decade earlier than PA, at mean age 45-51 years. |
-| `intraoperative_pth_drop_pct` | number (%) | `insufficient_drop`: [0.0, 50.0), `adequate_drop`: [50.0, 100.0); Enum: `insufficient_drop`, `adequate_drop` | Percentage drop in intraoperative PTH from pre-incision baseline after tumour resection; >50% drop suggests successful resection but may not be as dramatic as in benign disease. |
-| `hcg_level` | number (mIU/mL) | — | Serum or urinary human chorionic gonadotropin level; may be abnormally elevated in parathyroid carcinoma but not in parathyroid adenoma. |
-| `tumour_dna_ploidy` | string | Enum: `diploid`, `aneuploid`, `not_tested` | DNA ploidy pattern of the tumour; aneuploid pattern is associated with poorer prognosis in parathyroid carcinoma. |
-| `parafibromin_staining` | string | Enum: `positive`, `negative`, `not_tested` | Immunohistochemical staining for parafibromin protein product of CDC73 gene; negative staining increases probability of malignancy. |
-| `chromogranin_a_staining` | string | Enum: `positive`, `negative`, `not_tested` | Immunohistochemical staining for chromogranin A; non-functional PC may stain positively. |
-| `us_morphology_features` | string | Enum: `benign_pattern`, `suspicious_malignant_pattern`, `indeterminate`, `not_assessed` | Ultrasound morphological characteristics of the parathyroid lesion; inhomogeneous, hypoechoic, lobulated/non-circumscribed margins suggest malignancy. |
-| `schulte_risk_classification` | string | Enum: `low_risk`, `high_risk`, `not_classified` | Schulte et al. high-risk/low-risk classification for parathyroid carcinoma showing significant predictive power for survival and recurrence. |
+| `parathyroid_disease_context` | string | Enum: `primary_hyperparathyroidism`, `palpable_neck_mass`, `hypercalcemic_crisis`, `thyroid_incidentaloma`, `known_metastatic_disease` | Presenting clinical context anchoring the parathyroid work-up, as reported for the three abstract cases (palpable neck mass with hypercalcemia and elevated PTH; thyroid lesion suspicion; hypercalcaemic crisis with renal failure in PHPT). |
+| `serum_calcium` | number (mmol/L) | Enum: `low`, `normal`, `hypercalcemic`, `severe_hypercalcemia`, `hypercalcemic_crisis` | Baseline serum calcium at presentation; the abstract reports hypercalcemia and severe hypercalcemia as the hallmark of PC, with source thresholds of <2.8 mmol/L in benign parathyroid disease and frequently >3.5 mmol/L in PC. |
+| `serum_calcium_at_recurrence` | number (mmol/L) | Enum: `low`, `normal`, `hypercalcemic`, `severe_hypercalcemia`, `hypercalcemic_crisis` | Serum calcium measured at recurrence or relapse; relapse in functioning carcinoma usually presents with slowly increasing serum calcium and PTH, and higher calcemia at recurrence is an independent negative factor for survival. |
+| `pth_level` | number (pg/mL) | Formula: `pth_multiple_of_uln = pth_level / pth_upper_normal_limit`; Enum: `normal`, `elevated_below_3x_uln`, `pc_typical_3_to_10x_uln`, `markedly_elevated_above_10x_uln`, `low` | Baseline serum parathyroid hormone; the abstract reports elevated PTH in the palpable-mass case, with source normal values 6.4-52 pg/mL and PC commonly 3 to 10 times the upper normal limit. |
+| `pth_upper_normal_limit` | number (pg/mL) | — | Assay upper normal limit for serum PTH used to express PTH elevation as a multiple of ULN (6.4-52 pg/mL in the source series). |
+| `pth_multiple_of_uln` | number (ratio) | Enum: `below_3x_uln`, `three_to_ten_times_uln`, `above_10x_uln` | Derived multiple of the PTH upper normal limit (pth_level / pth_upper_normal_limit); parathyroid carcinoma is commonly associated with 3 to 10 times the upper normal limit, so values of 3 or greater support suspicion of PC. |
+| `pth_pre_excision` | number (pg/mL) | — | Baseline intra-operative serum PTH measured before tumour excision, used as the denominator of the intraoperative PTH drop calculation. |
+| `pth_post_excision` | number (pg/mL) | — | Serum PTH measured after tumour excision, used with the pre-excision value to compute the percentage intraoperative PTH drop. |
+| `intraoperative_pth_drop_percent` | number (percent) | Formula: `intraoperative_pth_drop_percent = ((pth_pre_excision - pth_post_excision) / pth_pre_excision) * 100`; Enum: `absent_or_no_drop`, `partial_drop`, `drop_gt_50_percent` | Percentage drop of intraoperative PTH after tumour resection; a drop of more than 50% was documented in the minimally invasive case, while absent PTH may indicate incomplete resection or multiglandular disease. |
+| `postoperative_pth_level` | number (pg/mL) | Enum: `low`, `normal`, `elevated`, `markedly_elevated` | Postoperative serum PTH used to detect persistent or rising disease (fell after initial resection, then rose to 429.0 pg/mL before completion surgery in Case 3). |
+| `alkaline_phosphatase` | number (IU/L) | Enum: `low`, `below_300_unlikely_pc`, `elevated_suggestive` | Serum alkaline phosphatase; significantly higher in PC than benign disease and levels below 300 IU/L are unlikely to be associated with PC. |
+| `ki67_index` | number (percent) | Enum: `below_threshold`, `above_threshold_suggestive_pc` | Proliferation index on immunohistochemistry; a Ki67 greater than 5% suggests parathyroid carcinoma. |
+| `lesion_max_diameter` | number (cm) | Enum: `adenoma_like_below_3cm`, `suspicious_above_3cm`, `large_above_4cm` | Maximum diameter of the parathyroid lesion; size greater than 3 cm raises suspicion of PC (Case 1: 9 cm on CT; Case 2: 33x15x17 mm US nodule, 2.2x1.6x1 cm specimen; Case 3: 17x16 mm US nodule, 4x2.5x2 cm mass). |
+| `us_lesion_morphology` | string | Enum: `homogeneous_smooth_well_circumscribed`, `inhomogeneous_hypoechoic_lobulated_invasive`, `cystic_component_present`, `not_performed` | Ultrasound morphology pattern; PC is more likely inhomogeneous, hypoechoic with lobulated or non-circumscribed margins, degenerative changes, intra-nodular calcification, suspicious vascularity, thick capsule and local invasion, whereas adenomas appear homogeneous, smooth and smaller. |
+| `palpable_cervical_mass` | boolean | Enum: `true`, `false` | Palpable neck or cervical mass on examination, as in the abstract's Case 1 (left-sided palpable neck mass) and part of the suspicion triad with severe hypercalcemia and renal/skeletal disease. |
+| `skeletal_disease_present` | boolean | Enum: `true`, `false` | Skeletal involvement (osteopenia, osteoporosis, osteitis fibrosa cystica, subperiosteal resorption, pathologic fracture) stated in the abstract conclusion as a co-factor raising suspicion of PC. |
+| `renal_disease_present` | boolean | Enum: `true`, `false` | Renal involvement (renal failure, renal insufficiency or nephrolithiasis) accompanying hyperparathyroidism, as in the abstract's Case 3 admitted with renal failure. |
+| `chronic_renal_failure_present` | boolean | Enum: `true`, `false` | Chronic renal failure underlying secondary or tertiary hyperparathyroidism, a rare reported association with PC and a differential confounder for the primary PHPT malignancy pathway. |
+| `hypercalcemic_crisis` | boolean | Enum: `true`, `false` | Presentation with hypercalcaemic crisis as a medical emergency, as in the case admitted with calcium 5.33 mmol/L and renal failure. |
+| `hoarseness_rln_palsy` | boolean | Enum: `true`, `false` | Hoarseness due to recurrent laryngeal nerve palsy, described as a highly suggestive clinical sign of PC. |
+| `tumor_functional_status` | string | Enum: `functional`, `non_functional` | Hormonal functionality of the tumour; 90% of PC are functional with hypercalcemia as the initial manifestation, while non-functioning PC (<10%) presents later with compression and carries worse prognosis. |
+| `intraoperative_findings_suspicious` | boolean | Enum: `true`, `false` | Intra-operative features raising suspicion of PC: firm or stony-hard consistency, greyish to white colour, dense fibrous capsule, lobulation, cystic component (21% of PC) and adherence or invasion of thyroid, strap muscles, ipsilateral RLN, oesophagus or trachea. |
+| `histologic_capsular_invasion` | boolean | Enum: `true`, `false` | Capsular invasion on histology, one of the Schantz and Castleman morphologic principles and, with vascular invasion, considered a sole pathognomonic marker of malignancy linked to recurrence and distant metastasis. |
+| `histologic_vascular_invasion` | boolean | Enum: `true`, `false` | Vascular invasion on histology, an important independent predictor of recurrence and haematogenous spread and a trigger for consideration of reintervention. |
+| `histologic_mitotic_activity` | boolean | Enum: `true`, `false` | Mitotic activity present among the morphologic principles defining PC reported by Schantz and Castleman in 1973. |
+| `histologic_fibrous_bands_trabecular` | boolean | Enum: `true`, `false` | Fibrous bands arranged in a trabecular design, the first of the Schantz and Castleman morphologic criteria defining parathyroid carcinoma. |
+| `tumor_dna_ploidy` | string | Enum: `diploid`, `aneuploid`, `not_assessed` | Tumour DNA pattern; an aneoploid pattern is associated with poorer prognosis and is an independent negative factor for survival. |
+| `cdc73_mutation_status` | string | Enum: `somatic_mutation`, `germline_mutation`, `none_detected`, `not_tested` | CDC73/HRPT2 (parafibromin) gene status; inactivating somatic mutations occur in up to 70% of PC versus 0.8% of benign sporadic adenomas, germline mutations are present in about a third of cases, and MEN1 germline mutation was found in the reported familial case. |
+| `parafibromin_staining` | string | Enum: `lost_negative`, `retained_positive`, `not_performed` | Immunohistochemical parafibromin expression; CDC73 mutation combined with negative parafibromin staining, very rarely found in adenomas, increases the probability of malignancy. |
+| `genetic_syndrome_context` | string | Enum: `sporadic`, `hpt_jt`, `men1`, `men2a`, `familial_isolated_hyperparathyroidism`, `not_assessed` | Genetic syndrome background of the parathyroid neoplasm; the abstract states PC may present sporadically or in the context of a genetic syndrome, and Case 1 was framed as PC within MEN1 syndrome. |
+| `immunohistochemistry_panel_result` | string | Enum: `pth_chromogranin_positive_thyroid_markers_negative`, `thyroid_markers_positive`, `indeterminate`, `not_performed` | Immunohistochemistry panel pattern; non-functioning PC may stain positively for intracellular PTH and chromogranin A while not displaying calcitonin, thyroglobulin and thyroid transcription factor 1, and a panel is more accurate than any single marker. |
+| `histology_certainty` | string | Enum: `definitive_carcinoma`, `equivocal`, `benign`, `pending` | Certainty of the definitive histopathological diagnosis; in all three abstract cases carcinoma was established only on final pathology after an initially benign or thyroid-directed assumption. |
+| `nodal_metastasis_present` | boolean | Enum: `true`, `false` | Clinically or pathologically documented lymph node involvement, occurring in 1-6% at diagnosis, with the central compartment involved in up to 10% of cases; in the reported series no lymph node involvement was found. |
+| `distant_metastasis_present` | boolean | Enum: `true`, `false` | Distant metastases at diagnosis (2-4%) or during follow-up (about 25% of patients), an independent negative factor for survival. |
+| `metastatic_site` | string | Enum: `lung`, `liver`, `bone`, `pleura`, `pericardium`, `pancreas`, `none` | Dominant site of metastatic deposits, most commonly lung (40%) and liver (10%) and very rarely bone, pleura, pericardium or pancreas. |
+| `risk_classification` | string | Enum: `high_risk`, `low_risk`, `not_classified` | Schulte high-risk versus low-risk classification, which shows significant predictive power for survival and recurrence with a 12.8-fold higher relative risk of tumour relapse in high-risk patients. |
+| `initial_surgery_type` | string | Enum: `en_bloc_resection`, `parathyroidectomy_only`, `pericapsular_local_excision`, `thyroidectomy_with_parathyroid_incidentaloma`, `not_operated`, `minimally_invasive_parathyroidectomy`, `completion_hemithyroidectomy_and_cnd` | Operative procedure performed at the first surgery, as reported in the abstract: en bloc excision with total thyroidectomy and central neck dissection (Case 1), total thyroidectomy for a suspected thyroid lesion (Case 2), minimally invasive parathyroidectomy for a lesion thought to be an adenoma (Case 3). |
+| `hypercalcemia_medically_optimized` | boolean | Enum: `true`, `false` | Whether calcemia has been optimally managed prior to surgery, which the source states is important before operative intervention. |
+| `dedicated_endocrine_centre_available` | boolean | Enum: `true`, `false` | Availability of a dedicated parathyroid/endocrine centre, since expedited treatment there is described as a crucial prognostic factor and en bloc resection carries moderate risk only when performed by dedicated endocrine oncologic surgeons. |
+| `postoperative_normocalcemia` | boolean | Enum: `true`, `false` | Restoration of normal calcemia after resection, the indication that all hyperfunctioning tissue has been removed; normocalcemia with equivocal histology removes the indication for immediate reoperation. |
+| `recurrence_status` | string | Enum: `none`, `regional_local`, `distant_metastasis`, `regional_and_distant`, `not_assessed` | Recurrence pattern during life-long follow-up; recurrence is typically regional and accounts for approximately two thirds of relapses, about half of patients with recurrence also present distant metastases, and about half of all patients relapse 2 to 5 years after initial resection. |
+| `follow_up_duration_years` | number (years) | Enum: `early_postoperative`, `peak_relapse_window`, `late_relapse`, `beyond_20_years` | Elapsed time since initial resection; follow-up must be life-long because multiple relapses may occur over prolonged intervals, with a disease-free interval to metastatic disease of up to 20 years. |
+| `chemotherapy_agent` | string | Enum: `dacarbazine`, `cyclophosphamide_fluorouracil_dacarbazine`, `methotrexate_doxorubicin_cyclophosphamide_lomustine`, `none` | Systemic cytotoxic regimen selected for metastatic or unresectable disease; chemotherapy is usually ineffective, with only anecdotal short-term remissions reported for single-agent dacarbazine and no overall survival gain for the combination regimens. |
+| `radiotherapy_status` | string | Enum: `primary_modality`, `adjuvant_local_control`, `palliative`, `not_used` | Role of radiotherapy; results are usually unsatisfactory and no evidence supports radiation therapy as a primary modality despite reported radiation resistance, with palliative use supported only in small series. |
+| `locoregional_therapy_modality` | string | Enum: `radiofrequency_ablation`, `radiofrequency_ablation_with_arterial_embolization`, `us_guided_alcohol_injection`, `surgical_resection_of_deposits`, `none` | Non-operative or locoregional modality for metastatic or locally recurrent deposits; radiofrequency ablation alone or with arterial embolization improves serum PTH and calcium in liver and pulmonary metastases, while US-guided alcohol injection is cautioned in the central neck because of ethanol toxicity and RLN injury. |
+| `calcimimetic_agent_use` | boolean | Enum: `true`, `false` | Use of calcimimetic agents for hypercalcemia control; the use of multiple calcimimetic agents is listed as an independent negative factor for survival. |
+| `surgery_declined_or_contraindicated` | boolean | Enum: `true`, `false` | Whether surgery is not feasible or has been declined, routing the patient to the non-operative pathway of chemotherapy, radiotherapy, ablation, alcohol injection and immunotherapy, which generally have poor results. |
+| `fna_biopsy_performed` | boolean | Enum: `true`, `false` | Whether fine-needle aspiration or biopsy of the parathyroid lesion was performed; the abstract reports US-guided FNA in Case 1, whereas the source states FNA should be avoided when PC is suspected because of needle-tract dissemination. |
+| `thyroid_lesion_suspected` | boolean | Enum: `true`, `false` | Pre-operative suspicion of a primary thyroid lesion (for example a follicular thyroid nodule), which can mask intrathyroidal parathyroid carcinoma as in the reported case. |
+| `serum_phosphorus` | number (mg/dL) | Enum: `hypophosphataemia`, `normal`, `hyperphosphataemia` | Serum phosphorus; hypophosphataemia (0.55 mg/dL, n.v. 2.5-4.50 mg/dL) accompanied the hypercalcaemic crisis in Case 3. |
+| `urinary_calcium_24h` | number (mg/24h) | Enum: `low`, `normal`, `hypercalciuria` | Excreted 24-hour urinary calcium (Case 3: 494 mg/24h, n.v. 42-353 mg/24h). |
+| `tsh_level` | number (mUI/L) | Enum: `suppressed`, `normal`, `elevated` | Thyroid-stimulating hormone (Case 2: 5.67 mUI/L against reference 0.36-3.74 mUI/L in a patient with hypothyroidism). |
+| `localization_modality_used` | string | Enum: `ultrasound_only`, `mibi_only`, `ultrasound_and_mibi`, `ct_scan`, `mri_scan`, `fdg_pet`, `endoscopic_ultrasound` | Imaging modalities used for preoperative tumour localisation; the source states that using more than one method, most commonly MIBI plus neck ultrasound, increases diagnostic sensitivity and accuracy. |
+| `mibi_scintigraphy_result` | string | Enum: `increased_uptake_localized`, `negative_no_uptake`, `ectopic_uptake`, `equivocal`, `not_performed` | Result of technetium-99m sestamibi dual-phase scintigraphy, which allows distinction of eutopic from ectopic parathyroid tissue and identification of recurrent disease. |
+| `lesion_location` | string | Enum: `left_lobe_retrosternal_medastinal_extension`, `right_lobe_intrathyroidal`, `right_inferior_gland`, `ectopic_site` | Anatomical position of the parathyroid lesion relative to thyroid lobe and adjacent structures. |
+| `men1_germline_mutation_detected` | boolean | Enum: `true`, `false` | Germline mutation identified in the MEN1 gene (c.1252 G>A in the reported familial case) in the patient and two relatives. |
+| `familial_pc_history` | boolean | Enum: `true`, `false` | Family history of parathyroid carcinoma, which raised suspicion of a hereditary disease when the patient's brother was diagnosed with PC. |
+| `central_neck_dissection_performed` | boolean | Enum: `true`, `false` | Whether central neck dissection was performed, as in the en bloc case and after completion surgery for carcinoma diagnosed on final pathology. |
+| `completion_surgery_performed` | boolean | Enum: `true`, `false` | Whether completion surgery (completion hemithyroidectomy plus central neck dissection, or re-exploration with removal of surrounding tissue) was performed after carcinoma was diagnosed only on definitive pathology. |
+| `lesion_invasion_adjacent_structures` | boolean | Enum: `true`, `false` | Intra-operative or imaging evidence that the tumour invades or adheres to adjacent structures such as thyroid, strap muscles, ipsilateral RLN, oesophagus or trachea. |
+| `lesion_consistency` | string | Enum: `firm_stony_hard`, `soft`, `not_recorded` | Intra-operative macroscopic consistency of the resected parathyroid mass. |
+| `lesion_colour` | string | Enum: `greyish_white`, `reddish_brown`, `not_recorded` | Intra-operative macroscopic colour of the resected parathyroid mass. |
+| `lesion_capsule` | string | Enum: `dense_fibrous_capsule`, `intact_capsule_negative_margins`, `capsular_rupture`, `not_recorded` | Macroscopic capsular features of the lesion, since an intact capsule with microscopically negative margins is the goal of curative resection. |
+| `lesion_cystic_component` | boolean | Enum: `true`, `false` | Presence of a cystic component in the lesion, reported in 21% of PC and documented in the large cystic mass and in the intrathyroidal carcinoma with cystic component. |
+| `lesion_discovery_context` | string | Enum: `preoperative_imaging_fna`, `intraoperative_or_pathologic_incidental`, `hypercalcemic_emergency` | How the parathyroid lesion was first identified in the reported cases. |
+| `metastasis_workup_result` | string | Enum: `no nodal_or_distant_disease`, `nodal_metastasis`, `distant_metastasis`, `syndromic_associated_lesions_only`, `not_performed` | Result of systemic and syndromic lesion work-up (MRI head, endoscopic ultrasound, CT, MIBI) for nodal or distant disease and MEN1-related lesions. |
+| `thyroid_marker_panel_normal` | boolean | Enum: `true`, `false` | Whether free T4, free T3, calcitonin and thyroglobulin were normal, supporting exclusion of a thyroid primary in a parathyroid-region lesion. |
+| `serum_hcg_elevated` | boolean | Enum: `true`, `false` | Serum and urinary human chorionic gonadotropin (with its hyperglycosilated isoform) abnormally elevated, reported in parathyroid carcinoma but not in adenoma. |
+| `tumor_extension_pattern` | string | Enum: `mediastinal_extension`, `intrathyroidal`, `adipose_tissue_infiltration`, `adjacent_structure_adherence`, `confined_to_gland` | Local extension pattern of the tumour on imaging and at surgery, describing invasion or adherence to adjacent structures and contiguous spread. |
+| `complete_resection_achieved` | boolean | Enum: `true`, `false` | Whether complete resection with microscopically negative margins and an intact tumour capsule was achieved; this is the treatment of choice for the best chance of cure, and inability to achieve complete tumour resection is an independent negative factor for survival. |
+| `time_to_first_recurrence_years` | number (years) | Enum: `less_than_2_years`, `two_to_five_years`, `five_to_twenty_years`, `beyond_20_years` | Interval from initial resection to first recurrence; the time interval to first recurrence is an independent negative factor for survival, with about half of patients relapsing 2 to 5 years after resection. |
+| `neck_recurrence_count` | number (count) | Enum: `none`, `single`, `multiple` | Number of regional recurrences in the neck; the amount of recurrences in the neck is listed as an independent negative factor for survival. |
+| `preoperative_localization_studies_performed` | boolean | Enum: `true`, `false` | Whether at least two independent non-invasive preoperative localization studies (ultrasound plus MIBI, with CT or MRI for extension) have been performed prior to reintervention, as required in all patients before re-operation. |
+| `selective_venous_pth_sampling_considered` | boolean | Enum: `true`, `false` | Whether selective venous catheterization with PTH sampling is being considered because previous imaging studies failed to locate the sites of recurrence or showed equivocal results. |
 
 ## Extracted Symbolic Rules & Evidence Provenance
 
-- **`pc_suspected_severe_hypercalcemia_with_cervical_mass`** (`INFERENCE`, priority `20`) → `malignancy_risk_alert = pc_suspected_severe_hpt_context`
-  - _Section:_ Conclusion
-  > "Parathyroid cancer is a particularly rare endocrine malignancy, however it should be suspected in patients with primary hyperparathyroidism when severe hypercalcemia is associated to cervical mass, renal and skeletal disease."
-- **`genetic_syndrome_men1_raises_pc_risk`** (`INFERENCE`, priority `20`) → `malignancy_risk_alert = pc_risk_men1_syndrome_associated`
-  - _Section:_ Results - Case 1
-  > "Genetic studies framed a pathologically confirmed parathyroid carcinoma within MEN1 syndrome."
-- **`route_en_bloc_when_pc_suspected_preoperatively`** (`NORMATIVE`, priority `18`) → `surgical_pathway = en_bloc_resection_total_thyroidectomy_cnd`
-  - _Section:_ Results - Case 1
-  > "A large cystic mass was excised in bloc with total thyroidectomy and central neck dissection."
-- **`completion_surgery_after_simple_parathyroidectomy_reveals_pc`** (`NORMATIVE`, priority `18`) → `therapy_recommendation = completion_hemithyroidectomy_and_cnd`
-  - _Section:_ Results - Case 3
-  > "Pathology revealed parathyroid cancer and patient had completion hemythyroidectomy and central neck dissection."
-- **`hypercalcaemic_crisis_phpt_context_raises_pc_suspicion`** (`INFERENCE`, priority `20`) → `malignancy_risk_alert = pc_suspected_hypercalcaemic_crisis_phpt`
-  - _Section:_ Results - Case 3
-  > "A 47 year-old man was admitted for hypercalcaemic crisis and renal failure in the context of PHPT."
-- **`no_pc_suspicion_conservative_monitoring`** (`INFERENCE`, priority `10`) → `diagnostic_verdict = pc_not_suspected_conservative_monitoring`
+- **`pc_sporadic_or_syndromic_presentation`** (`AXIOM`, priority `25`) → `malignancy_supporting_findings = pc_sporadic_or_genetic_syndrome`
+  - _Section:_ Background
+  > "Parathyroid carcinoma is a rare neoplasm that may present sporadically or in the context of a genetic syndrome."
+- **`malignancy_requires_definitive_pathology`** (`INFERENCE`, priority `20`) → `malignancy_classification = indeterminate_pending_pathology`
   - _Section:_ Background
   > "Diagnosis and management are challenging due to the lack of clinical and pathological features that may reliably distinguish malignant from benign disease."
-- **`constraint_secondary_hpt_renal_failure_exclusion`** (`CONSTRAINT`, priority `30`) → `clinical_exclusion_alert = secondary_hpt_renal_failure_must_be_excluded` — **✓ Approved (1):** YPipe Auto-Review
-  - _Section:_ Background
-  > "Sporadic PC has been linked with exposure to external radiation [2, 26, 27] and rarely with secondary and tertiary HPT due to chronic renal failure [28–30]."
-- **`germline_men1_mutation_confirms_pc_suspicion`** (`INFERENCE`, priority `20`) → `malignancy_risk_alert = pc_confirmed_men1_germline_mutation_context` — **✓ Approved (1):** YPipe Auto-Review
-  - _Section:_ Results - Case 1
-  > "A hereditary disease was suspected when the patient's brother was diagnosed with PC in the interim, and a germline mutation (c.1252 G > A) was found in the MEN1 gene of the patient and of two relatives."
-- **`large_tumour_adherent_structures_routes_en_bloc`** (`NORMATIVE`, priority `18`) → `surgical_pathway = en_bloc_resection_total_thyroidectomy_cnd` — **✓ Approved (1):** YPipe Auto-Review
-  - _Section:_ Results - Case 1
-  > "The mass was excised in bloc with total thyroidectomy and central neck dissection (CND). Microsurgical technique (loupe magnification 3×) was used to dissect the mass off the strap muscles, left recurrent laryngeal nerve (RLN) and oesophagus, as the tumour was adherent by proximity to these structures."
-- **`intrathyroidal_pc_incidental_post_thyroidectomy_triggers_completion_assessment`** (`REACTIVE`, priority `22`) → `therapy_recommendation = completion_hemithyroidectomy_and_cnd_indicated`
-  - _Section:_ Results - Case 3
-  > "Pathology revealed a PC with microscopic aspects of vascular invasion and surrounding adipose tissue infiltration. The patient was scheduled for completion surgery while showing increasing PTH levels (429.0 pg/mL n.v.: 6.4–52 pg/mL)."
-- **`severe_hypercalcemia_markedly_elevated_pth_raises_pc_suspicion`** (`INFERENCE`, priority `20`) → `malignancy_risk_alert = pc_suspected_severe_hypercalcemia_elevated_pth` — **✓ Approved (1):** YPipe Auto-Review
-  - _Section:_ Results - Case 3
-  > "Aside severe renal failure and hypercalcemia, laboratory tests showed hypophosphataemia (0.55 mg/dL, n.v. = 2.5–4.50 mg/dL) and high PTH (919.0 p/mL; n.v.: 6.4–52 pg/mL)."
-- **`hypophosphataemia_supports_functional_pc_diagnosis`** (`INFERENCE`, priority `20`) → `malignancy_risk_alert = functional_pc_hypophosphataemia_high_pth`
-  - _Section:_ Results - Case 3
-  > "Aside severe renal failure and hypercalcemia, laboratory tests showed hypophosphataemia (0.55 mg/dL, n.v. = 2.5–4.50 mg/dL) and high PTH (919.0 p/mL; n.v.: 6.4–52 pg/mL)."
-- **`rising_pth_postop_triggers_recurrence_alert`** (`REACTIVE`, priority `22`) → `recurrence_alert = rising_pth_postop_suggests_residual_disease` — **✓ Approved (1):** YPipe Auto-Review
-  - _Section:_ Results - Case 3
-  > "The patient was scheduled for completion surgery while showing increasing PTH levels (429.0 pg/mL n.v.: 6.4–52 pg/mL)."
-- **`intraoperative_pth_drop_adequate_confirms_resection`** (`COMPUTE`, priority `23`) → `surgical_pathway = resection_achieved_monitor_postop`
-  - _Section:_ Results - Case 3
-  > "During surgery a 4 × 2.5 × 2 cm solid brown mass was found, and after resection intraoperative PTH dropped by more than 50%."
-- **`no_invasion_normal_postop_calcium_no_completion_surgery`** (`NORMATIVE`, priority `15`) → `therapy_recommendation = no_completion_surgery_indicated_conservative_followup`
-  - _Section:_ Results - Case 1
-  > "Pathology confirmed PC with no thyroid or lymph node involvement. [...] At 5-year follow-up, the patient shows normal calcemia and is free from recurrence."
-- **`elevated_urinary_calcium_supports_phpt_context`** (`INFERENCE`, priority `20`) → `malignancy_risk_alert = phpt_context_elevated_urinary_calcium`
-  - _Section:_ Results - Case 3
-  > "Excreted 24-h urinary calcium was 494 mg/24 h (n.v. = 42–353 mg/24 h), phosphate excretion was normal and there was proteinuria."
-- **`proc_case1_full_pc_diagnostic_and_surgical_dag`** (`PROCEDURAL`, priority `10`) — **✓ Approved (1):** YPipe Auto-Review
-  - _Section:_ Results — Case 1
-  > "A 62-year-old gentleman... was admitted with an asymptomatic, left-sided large neck mass, raised serum calcium (2,92 mmol/L), elevated PTH (391.7 pg/ml)... Doppler ultrasound scan showed a large cystic mass... CT confirmed a 9-cm lesion... FNAC demonstrated a PT neoplasm. The mass was excised in bloc with total thyroidectomy and central neck dissection (CND)... A hereditary disease was suspected... and a germline mutation (c.1252 G > A) was found in the MEN1 gene... At 5-year follow-up, the patient shows normal calcemia and is free from recurrence."
-- **`proc_case3_simple_parathyroidectomy_then_completion_surgery_dag`** (`PROCEDURAL`, priority `10`) — **✓ Approved (1):** YPipe Auto-Review
-  - _Section:_ Results — Case 3
-  > "A 47 year-old man, admitted as a medical emergency for renal failure, hypercalcaemic crisis (5.33 mmol/L...) and symptomatic nephrolithiasis... high PTH (919.0 p/mL)... The patient underwent right inferior minimally invasive video-assisted parathyroidectomy... after resection intraoperative PTH dropped by more than 50%... Pathology revealed a PC with microscopic aspects of vascular invasion and surrounding adipose tissue infiltration. The patient was scheduled for completion surgery while showing increasing PTH levels (429.0 pg/mL...). Hemythyroidectomy and CND were performed..."
-- **`proc_incidental_pc_post_thyroidectomy_completion_assessment`** (`PROCEDURAL`, priority `12`) — **✓ Approved (1):** YPipe Auto-Review
-  - _Section:_ Results — Case 2
-  > "Pathology revealed intrathyroidal PC of the right thyroid lobe with a cystic component, fibrosis, endocapillary proliferation but no invasion of the thyroid gland. The 30-month follow-up did not show residual-recurrent disease."
-- **`alkaline_phosphatase_below_300_unlikely_pc`** (`CONSTRAINT`, priority `30`) → `clinical_exclusion_alert = alp_below_300_unlikely_pc_association` — **✓ Approved (1):** YPipe Auto-Review
-  - _Section:_ Laboratory tests
-  > "Alkaline phosphatase has been shown to be significantly higher in PC with respect to benign disease, and levels < 300 IU/L are unlikely to be associated with PC"
-- **`alkaline_phosphatase_elevated_supports_pc_suspicion`** (`INFERENCE`, priority `20`) → `malignancy_risk_alert = elevated_alp_supports_pc_suspicion`
-  - _Section:_ Laboratory tests
-  > "Alkaline phosphatase has been shown to be significantly higher in PC with respect to benign disease, and levels < 300 IU/L are unlikely to be associated with PC"
-- **`hcg_elevation_specific_to_pc_not_pa`** (`INFERENCE`, priority `20`) → `malignancy_risk_alert = elevated_hcg_specific_to_pc_not_pa`
-  - _Section:_ Laboratory tests
-  > "Serum and urinary human chorionic gonadotropin levels (along with its its hyperglycosilated isoform) may be abnormally elevated in PC, but not in PA"
-- **`ki67_above_5pc_suggests_pc`** (`COMPUTE`, priority `23`) → `malignancy_risk_alert = ki67_above_5pc_suggests_pc`
-  - _Section:_ Cytology, histopathology
-  > "Ki67 greater than 5% suggests PC."
-- **`cdc73_mutation_present_increases_pc_probability`** (`INFERENCE`, priority `20`) → `malignancy_risk_alert = cdc73_mutation_increases_pc_probability` — **✓ Approved (1):** YPipe Auto-Review
-  - _Section:_ Etiology / Cytology, histopathology
-  > "The most frequent genetic anomalies associated with PC are inactivating somatic mutations of parafibromin gene (CDC73/HRPT2)"
-- **`parafibromin_negative_with_cdc73_mutation_confirms_malignancy`** (`INFERENCE`, priority `20`) → `diagnostic_verdict = pc_suspected_or_confirmed` — **✓ Approved (1):** YPipe Auto-Review
-  - _Section:_ Cytology, histopathology
-  > "Presence of CDC73 gene mutation with negative parafibromin staining, very rarely found in Pas, increases the probability of malignancy"
-- **`age_middle_aged_pc_typical_onset`** (`INFERENCE`, priority `20`) → `malignancy_risk_alert = age_typical_pc_onset_window`
-  - _Section:_ Epidemiology
-  > "There is no gender or race dominance, and usually PC occurs a decade earlier than PA, at a mean age of 45-51 years"
-- **`nonfunctional_pc_advanced_stage_compressive_symptoms`** (`INFERENCE`, priority `20`) → `malignancy_risk_alert = nonfunctional_pc_advanced_stage_worse_prognosis`
-  - _Section:_ Clinical features
-  > "Non-functioning PCs (less than 10%) usually present at a more advanced stage with symptoms of compression/invasion of adjacent structures"
-- **`hoarseness_rln_palsy_highly_suggestive_pc_sign`** (`INFERENCE`, priority `20`) → `malignancy_risk_alert = hoarseness_rln_palsy_suggests_local_invasion`
-  - _Section:_ Clinical features
-  > "A highly suggestive clinical sign is hoarseness due to RLN palsy"
-- **`genetic_syndrome_hpt_jt_raises_pc_risk`** (`INFERENCE`, priority `20`) → `malignancy_risk_alert = pc_risk_hpt_jt_syndrome_associated`
-  - _Section:_ Etiology
-  > "PC in the context of a genetic syndrome may occur in 15% of individuals with HPT-JT"
-- **`genetic_syndrome_fi_hp_raises_pc_risk`** (`INFERENCE`, priority `20`) → `malignancy_risk_alert = pc_risk_fi_hp_syndrome_associated`
-  - _Section:_ Etiology
-  > "PC in the context of a genetic syndrome may occur in ... 1% of FIHP patients"
-- **`serum_calcium_severe_hypercalcemia_threshold_pc_vs_benign`** (`COMPUTE`, priority `23`) → `malignancy_risk_alert = severe_hypercalcemia_above_3_5_mmol_pc_threshold` — **✓ Approved (1):** YPipe Auto-Review
-  - _Section:_ Laboratory tests
-  > "Serum calcium levels in PC have been noted to be frequently higher than 3.5 mmol/L (vs. < 2.8 mmol/L in benign disease)"
-- **`pth_markedly_elevated_3x_uln_supports_pc`** (`COMPUTE`, priority `23`) → `malignancy_risk_alert = pth_3x_uln_or_greater_supports_pc`
-  - _Section:_ Laboratory tests
-  > "PTH serum levels have commonly been 3 to 10 times as high as the upper normal limit (benign PT disease may show more modest increases)"
-- **`sporadic_pc_external_radiation_link`** (`INFERENCE`, priority `20`) → `malignancy_risk_alert = sporadic_pc_radiation_exposure_context`
-  - _Section:_ Etiology
-  > "Sporadic PC has been linked with exposure to external radiation"
-- **`aneuploid_dna_pattern_poorer_prognosis_pc`** (`INFERENCE`, priority `20`) → `malignancy_risk_alert = aneuploid_dna_poorer_prognosis_pc`
-  - _Section:_ Cytology, histopathology
-  > "Poorer prognosis is also associated to aneuploid tumour DNA pattern"
-- **`capsular_and_vascular_invasion_pathognomonic_pc`** (`AXIOM`, priority `28`) → `diagnostic_verdict = pc_suspected_or_confirmed` — **✓ Approved (1):** YPipe Auto-Review
-  - _Section:_ Cytology, histopathology
-  > "Capsular and vascular invasion have been linked with tumour recurrences and distant metastases, and are considered the sole pathognomonic markers of malignancy"
-- **`vascular_invasion_only_predicts_recurrence_metastasis`** (`INFERENCE`, priority `20`) → `malignancy_risk_alert = vascular_invasion_predicts_recurrence_spread`
-  - _Section:_ Cytology, histopathology
-  > "Capsular and vascular invasion have been linked with tumour recurrences and distant metastases, and are considered the sole pathognomonic markers of malignancy"
-- **`no_agreed_threshold_pth_calcium_defines_malignancy`** (`CONSTRAINT`, priority `30`) → `clinical_exclusion_alert = biochemical_thresholds_not_met_for_pc` — **✓ Approved (1):** YPipe Auto-Review
-  - _Section:_ Laboratory tests
-  > "although there is no agreed threshold of PTH and serum calcium level to define PT malignancy"
-- **`functional_pc_hypercalcemia_initial_manifestation`** (`INFERENCE`, priority `20`) → `malignancy_risk_alert = functional_pc_hypercalcemia_initial_presentation`
-  - _Section:_ Epidemiology
-  > "The 90% of PC are hormonally functional, with most patients presenting with hypercalcemia as the initial manifestation of the disease"
-- **`palpable_cervical_mass_raises_pc_suspicion`** (`INFERENCE`, priority `20`) → `malignancy_risk_alert = palpable_cervical_mass_large_tumour_pc_suspect`
-  - _Section:_ Clinical features
-  > "Physical examination may be unrevealing, as in Case 2, although a palpable cervical mass has been described in 30 to 76% of patients"
-- **`renal_skeletal_disease_cooccurrence_phpt_pc_context`** (`INFERENCE`, priority `20`) → `malignancy_risk_alert = renal_skeletal_disease_phpt_pc_context`
-  - _Section:_ Clinical features
-  > "At presentation 50% of patients show both manifestations of renal and skeletal involvement including osteopenia, osteoporosis, osteofibrosis, osteitis fibrosa cystica, subperiostal resorption, "salt and pepper" skull and pathologic fractures"
-- **`schulte_high_risk_classification_worse_outcome`** (`INFERENCE`, priority `20`) → `malignancy_risk_alert = schulte_high_risk_12x_relapse_risk` — **✓ Approved (1):** YPipe Auto-Review
-  - _Section:_ Prognosis
-  > "Schulte et al show that the relative risk of cancer-related death is substantially higher in high-risk patients -in fact almost exclusive to such patients, given their 12.8 times higher relative risk of tumour relapse-"
-- **`chromogranin_a_positive_nonfunctional_pc_marker`** (`INFERENCE`, priority `20`) → `malignancy_risk_alert = chromogranin_a_positive_nonfunctional_pc`
-  - _Section:_ Cytology, histopathology
-  > "Non-functional PC may stain positively for intracellular PTH and chromogranin A, while not displaying calcitonin, thyroglobulin and thyroid transcription factor 1"
-- **`no_pc_criteria_met_conservative_monitoring`** (`INFERENCE`, priority `10`) → `diagnostic_verdict = pc_not_suspected_conservative_monitoring`
-  - _Section:_ Laboratory tests
-  > "although there is no agreed threshold of PTH and serum calcium level to define PT malignancy"
-- **`constraint_fna_contraindicated_when_pc_suspected`** (`CONSTRAINT`, priority `30`) → `clinical_exclusion_alert = fna_contraindicated_pc_suspected_needle_tract_dissemination_risk` — **✓ Approved (1):** YPipe Auto-Review
+- **`neck_mass_hypercalcemia_elevated_pth_suspicion`** (`INFERENCE`, priority `20`) → `malignancy_classification = suspicious_parathyroid_carcinoma`
+  - _Section:_ Results
+  > "Case 1: A 62-year-old man was hospitalized for left-sided palpable neck mass, hypercalcemia and elevated PTH."
+- **`fna_contraindicated_when_carcinoma_suspected`** (`CONSTRAINT`, priority `30`) → `clinical_exclusion_alert = fna_needle_tract_dissemination_risk`
   - _Section:_ Cytology, histopathology
   > "If PC is pre-operatively suspected, FNA should be avoided due to the risk of tumour dissemination along the needle tract, with higher risk of recurrence; biopsy has resulted in capsular rupture and PT tissue diffusion"
-- **`constraint_no_consensus_staging_system_pc`** (`CONSTRAINT`, priority `30`) → `clinical_exclusion_alert = no_consensus_staging_system_universally_adopted_for_pc` — **✓ Approved (1):** YPipe Auto-Review
-  - _Section:_ Stage information
-  > "No consensus clinical and pathological staging system for PC has been universally adopted, as there is no correlation of tumour diameter or lymph node status with survival, and the disease is rarely diagnosed preoperatively or even intraoperatively"
-- **`constraint_rb_p53_brca2_prad1_not_reliable_discriminators`** (`CONSTRAINT`, priority `30`) → `clinical_exclusion_alert = rb_p53_brca2_prad1_not_reliable_benign_malignant_discriminators` — **✓ Approved (1):** YPipe Auto-Review
-  - _Section:_ Cytology, histopathology
-  > "Other genes or their protein products, as Rb, p53, BRCA2 (breast cancer susceptibility) and PRAD1 (cyclin D1/PA 1 oncogene) have been linked with PC, although none of them could consistently and reliably distinguish between benign and malignant disease"
-- **`us_morphology_suspicious_malignant_pattern_raises_pc_suspicion`** (`INFERENCE`, priority `20`) → `malignancy_risk_alert = us_suspicious_morphology_inhomogeneous_hypoechoic_raises_pc_suspicion`
-  - _Section:_ Imaging
-  > "PCs are more likely to be inhomogeneous, hypoechoic, with lobulated/non-circumscribed margins, degenerative changes, intra-nodular calcification, suspicious vascularity, a thick capsule and local invasion"
-- **`us_morphology_benign_pattern_lower_pc_suspicion`** (`INFERENCE`, priority `20`) → `malignancy_risk_alert = us_benign_pattern_homogenous_smooth_lower_pc_suspicion`
-  - _Section:_ Imaging
-  > "on the contrary, PAs appear as homogenous, smooth, and smaller masses"
-- **`tumour_size_gt_3cm_on_imaging_raises_pc_suspicion`** (`COMPUTE`, priority `23`) → `malignancy_risk_alert = tumour_size_above_3cm_raises_pc_suspicion` — **✓ Approved (1):** YPipe Auto-Review
-  - _Section:_ Imaging
-  > "size > 3 cm should raise the suspicion of PC"
-- **`multi_modal_imaging_improves_pc_diagnostic_accuracy`** (`NORMATIVE`, priority `18`) → `therapy_recommendation = use_combined_mibi_and_us_to_improve_pc_diagnostic_accuracy`
-  - _Section:_ Imaging
-  > "The use of more than one imaging method, most commonly a combination of MIBI and neck US scan, increases diagnostic sensitivity and accuracy"
-- **`ihc_panel_more_accurate_than_single_marker_pc`** (`NORMATIVE`, priority `18`) → `therapy_recommendation = use_ihc_panel_not_single_marker_for_pc_diagnosis`
-  - _Section:_ Cytology, histopathology
-  > "In general, a panel of immunohistochemistry is more accurate than use of any single marker per se to diagnose PC."
-- **`germline_cdc73_mutation_suggests_hpt_jt_syndrome`** (`INFERENCE`, priority `20`) → `malignancy_risk_alert = germline_cdc73_mutation_suggests_hpt_jt_syndrome_workup`
-  - _Section:_ Cytology, histopathology
-  > "Germline mutations are presents in a third of cases of PC, suggesting HPT-JT syndrome in a subgroup of patients (germline mutations of CDC73 gene have been responsible for HPT-JT and occasionally FIHP)"
-- **`intraoperative_findings_suspicious_features_route_en_bloc`** (`NORMATIVE`, priority `18`) → `surgical_pathway = en_bloc_resection_total_thyroidectomy_cnd`
-  - _Section:_ Intra-operative diagnosis
-  > "These tumours are firm, often showing a stony-hard consistency, occasionally lobulated and usually surrounded by a dense fibrous capsule. They invade or adhere to adjacent structures, such as thyroid, strap muscles, the ipsilateral RLN, oesophagus and trachea"
-- **`intraoperative_findings_overt_malignant_route_en_bloc`** (`NORMATIVE`, priority `18`) → `surgical_pathway = en_bloc_resection_total_thyroidectomy_cnd` — **✓ Approved (1):** YPipe Auto-Review
-  - _Section:_ Intra-operative diagnosis
-  > "They invade or adhere to adjacent structures, such as thyroid, strap muscles, the ipsilateral RLN, oesophagus and trachea"
-- **`intraoperative_typical_benign_appearance_simple_parathyroidectomy`** (`NORMATIVE`, priority `18`) → `surgical_pathway = simple_parathyroidectomy_performed`
-  - _Section:_ Intra-operative diagnosis
-  > "PAs are instead usually smaller and soft, of a reddish-brown colour, round or oval in shape"
-- **`schulte_staging_system_predicts_survival_recurrence`** (`INFERENCE`, priority `20`) → `malignancy_risk_alert = schulte_high_risk_significant_prediction_survival_recurrence`
-  - _Section:_ Stage information
-  > "Schulte et al have proposed a staging system based on two classification schemes, the differentiated classification as in the framework of TNM classification, and high-risk/low-risk classification that seems to show a significant power of prediction for survival and recurrence"
-- **`ct_low_sensitivity_detecting_pc_limitation`** (`CONSTRAINT`, priority `30`) → `clinical_exclusion_alert = ct_low_sensitivity_limitation_for_pc_detection`
-  - _Section:_ Imaging
-  > "CT usually shows low sensitivity in detecting PC"
-- **`nonfunctional_pc_stains_positive_ptn_chromogranin_a_negative_calcitonin`** (`INFERENCE`, priority `20`) → `malignancy_risk_alert = nonfunctional_pc_cgA_positive_calcitonin_negative_profile`
-  - _Section:_ Cytology, histopathology
-  > "Non-functional PC may stain positively for intracellular PTH and chromogranin A, while not displaying calcitonin, thyroglobulin and thyroid transcription factor 1"
-- **`pc_tumour_large_can_be_misdiagnosed_as_thyroid_or_thymus_cancer`** (`INFERENCE`, priority `20`) → `malignancy_risk_alert = large_pc_tumour_may_be_misdiagnosed_as_thyroid_thymus_cancer`
+- **`exclude_fna_biopsy_pathway`** (`CONSTRAINT`, priority `30`) → `differential_exclusion_status = excluded_fna_biopsy_prohibited`
+  - _Section:_ Results
+  > "US-guided FNA was suspect for parathyroid carcinoma."
+- **`en_bloc_resection_for_suspected_pc`** (`NORMATIVE`, priority `20`) → `surgical_recommendation = en_bloc_resection_with_thyroidectomy_and_cnd`
+  - _Section:_ Results
+  > "A large cystic mass was excised in bloc with total thyroidectomy and central neck dissection."
+- **`syndromic_men1_confirmed_carcinoma`** (`INFERENCE`, priority `20`) → `malignancy_classification = parathyroid_carcinoma`
+  - _Section:_ Results
+  > "Genetic studies framed a pathologically confirmed parathyroid carcinoma within MEN1 syndrome."
+- **`post_hoc_pathology_confirms_carcinoma`** (`INFERENCE`, priority `20`) → `malignancy_classification = parathyroid_carcinoma`
+  - _Section:_ Results
+  > "Pathology revealed parathyroid carcinoma."
+- **`exclude_non_parathyroid_thyroid_mimic`** (`CONSTRAINT`, priority `30`) → `clinical_exclusion_alert = non_parathyroid_thyroid_mimic_unresolved`
+  - _Section:_ Results
+  > "Case 2: A 48-year-old woman with hypothyroidism had total thyroidectomy performed for a suspect for right follicular thyroid lesion."
+- **`exclude_thyroid_mimic_verdict`** (`CONSTRAINT`, priority `30`) → `differential_exclusion_status = excluded_thyroid_lesion_mimic`
+  - _Section:_ Results
+  > "Case 2: A 48-year-old woman with hypothyroidism had total thyroidectomy performed for a suspect for right follicular thyroid lesion. Pathology revealed parathyroid carcinoma."
+- **`post_hoc_carcinoma_routes_completion_surgery`** (`REACTIVE`, priority `20`) → `management_pathway = completion_surgical_resection`
+  - _Section:_ Results
+  > "Pathology revealed parathyroid carcinoma."
+- **`exclude_benign_adenoma_phenotype`** (`CONSTRAINT`, priority `30`) → `malignancy_classification = excluded_benign_adenoma_phenotype`
+  - _Section:_ Results
+  > "A lesion suggestive on US and MIBI scan for parathyroid adenoma in the right lower position was removed by mini-invasive approach."
+- **`benign_adenoma_alert`** (`CONSTRAINT`, priority `30`) → `clinical_exclusion_alert = benign_adenoma_phenotype_only`
+  - _Section:_ Results
+  > "A lesion suggestive on US and MIBI scan for parathyroid adenoma in the right lower position was removed by mini-invasive approach."
+- **`post_hoc_cancer_reoperation_trigger`** (`REACTIVE`, priority `20`) → `reoperation_trigger_alert = post_hoc_carcinoma_reintervention`
+  - _Section:_ Results
+  > "Pathology revealed parathyroid cancer and patient had completion hemythyroidectomy and central neck dissection."
+- **`completion_hemithyroidectomy_and_cnd`** (`NORMATIVE`, priority `20`) → `surgical_recommendation = completion_hemithyroidectomy_with_central_neck_dissection`
+  - _Section:_ Results
+  > "Pathology revealed parathyroid cancer and patient had completion hemythyroidectomy and central neck dissection."
+- **`hypercalcemic_crisis_renal_involvement`** (`INFERENCE`, priority `20`) → `organ_involvement_risk_verdict = renal_involvement_with_hypercalcemic_crisis`
+  - _Section:_ Results
+  > "Case 3: A 47 year-old man was admitted for hypercalcaemic crisis and renal failure in the context of PHPT."
+- **`exclude_secondary_tertiary_hpt_renal`** (`CONSTRAINT`, priority `30`) → `differential_exclusion_status = excluded_secondary_tertiary_hpt`
+  - _Section:_ Etiology
+  > "Sporadic PC has been linked with exposure to external radiation [2, 26, 27] and rarely with secondary and tertiary HPT due to chronic renal failure"
+- **`secondary_tertiary_hpt_alert`** (`CONSTRAINT`, priority `30`) → `clinical_exclusion_alert = secondary_tertiary_hpt_renal_confounder`
+  - _Section:_ Etiology
+  > "Sporadic PC has been linked with exposure to external radiation [2, 26, 27] and rarely with secondary and tertiary HPT due to chronic renal failure [28–30]."
+- **`hypercalcemia_unoptimized_blocks_surgery`** (`CONSTRAINT`, priority `30`) → `management_pathway = deferred_preoperative_calcemia_control`
+  - _Section:_ Surgical treatment
+  > "Optimal management of calcaemia is important prior to surgery"
+- **`uncontrolled_hypercalcemia_alert`** (`CONSTRAINT`, priority `30`) → `clinical_exclusion_alert = uncontrolled_preoperative_hypercalcemia`
+  - _Section:_ Surgical treatment
+  > "Optimal management of calcaemia is important prior to surgery"
+- **`differential_exclusions_cleared`** (`INFERENCE`, priority `10`) → `differential_exclusion_status = cleared`
+  - _Section:_ Background / Methods
+  > "Diagnosis and management are challenging due to the lack of clinical and pathological features that may reliably distinguish malignant from benign disease."
+- **`proc_palpable_mass_pc_workup_dag`** (`PROCEDURAL`, priority `10`)
+  - _Section:_ Results
+  > "Case 1: A 62-year-old man was hospitalized for left-sided palpable neck mass, hypercalcemia and elevated PTH. US-guided FNA was suspect for parathyroid carcinoma. A large cystic mass was excised in bloc with total thyroidectomy and central neck dissection. Genetic studies framed a pathologically confirmed parathyroid carcinoma within MEN1 syndrome."
+- **`proc_suspicious_pc_en_bloc_resection_dag`** (`PROCEDURAL`, priority `10`)
+  - _Section:_ Results
+  > "US-guided FNA was suspect for parathyroid carcinoma. A large cystic mass was excised in bloc with total thyroidectomy and central neck dissection."
+- **`proc_thyroid_incidentaloma_pathology_dag`** (`PROCEDURAL`, priority `10`)
+  - _Section:_ Results
+  > "Case 2: A 48-year-old woman with hypothyroidism had total thyroidectomy performed for a suspect for right follicular thyroid lesion. Pathology revealed parathyroid carcinoma."
+- **`proc_hypercalcemic_crisis_completion_surgery_dag`** (`PROCEDURAL`, priority `10`)
+  - _Section:_ Results
+  > "Case 3: A 47 year-old man was admitted for hypercalcaemic crisis and renal failure in the context of PHPT. A lesion suggestive on US and MIBI scan for parathyroid adenoma in the right lower position was removed by mini-invasive approach. Pathology revealed parathyroid cancer and patient had completion hemythyroidectomy and central neck dissection."
+- **`exclude_secondary_tertiary_hpt_renal_confounder`** (`CONSTRAINT`, priority `30`) → `differential_exclusion_status = excluded_secondary_tertiary_hpt`
+  - _Section:_ Etiology
+  > "Sporadic PC has been linked with exposure to external radiation [2, 26, 27] and rarely with secondary and tertiary HPT due to chronic renal failure [28–30]."
+- **`alert_secondary_tertiary_hpt_renal_confounder`** (`CONSTRAINT`, priority `30`) → `clinical_exclusion_alert = secondary_tertiary_hpt_renal_confounder`
+  - _Section:_ Etiology
+  > "Sporadic PC has been linked with exposure to external radiation [2, 26, 27] and rarely with secondary and tertiary HPT due to chronic renal failure [28–30]."
+- **`exclude_non_parathyroid_neck_mass_mimic`** (`CONSTRAINT`, priority `30`) → `clinical_exclusion_alert = non_parathyroid_mimic_unresolved`
   - _Section:_ Cytology, histopathology
   > "These tumours, mainly containing clear or oxyphil cells, are large and can be misdiagnosed as cancers of the thyroid or of the thymus."
-- **`no_pc_imaging_histology_criteria_met_conservative_monitoring`** (`INFERENCE`, priority `10`) → `diagnostic_verdict = pc_not_suspected_conservative_monitoring`
-  - _Section:_ Imaging / Cytology, histopathology
-  > "on the contrary, PAs appear as homogenous, smooth, and smaller masses"
-- **`proc_histopathological_molecular_diagnostic_dag`** (`PROCEDURAL`, priority `12`) — **✓ Approved (1):** YPipe Auto-Review
+- **`alert_non_parathyroid_neck_mass_mimic`** (`CONSTRAINT`, priority `30`) → `clinical_exclusion_alert = thyroid_thymic_neck_mass_mimic`
+  - _Section:_ Results
+  > "FNA supported a working diagnosis of follicular thyroid lesion, and total thyroidectomy was scheduled."
+- **`exclude_fna_when_carcinoma_suspected`** (`CONSTRAINT`, priority `30`) → `differential_exclusion_status = blocked_fna_contraindication`
   - _Section:_ Cytology, histopathology
-  > "In 1973, Schantz and Castleman first reported morphologic principles defining PC: fibrous bands arranged in a trabecular design, capsular invasion, vascular invasion, and mitotic activity. Capsular and vascular invasion have been linked with tumour recurrences and distant metastases, and are considered the sole pathognomonic markers of malignancy."
-- **`proc_preoperative_pc_suspicion_en_bloc_routing`** (`PROCEDURAL`, priority `15`) — **✓ Approved (1):** YPipe Auto-Review
+  > "If PC is pre-operatively suspected, FNA should be avoided due to the risk of tumour dissemination along the needle tract, with higher risk of recurrence; biopsy has resulted in capsular rupture and PT tissue diffusion [5, 66, 71, 72]."
+- **`alert_fna_needle_tract_dissemination`** (`CONSTRAINT`, priority `30`) → `clinical_exclusion_alert = fna_needle_tract_dissemination_risk`
+  - _Section:_ Cytology, histopathology
+  > "If PC is pre-operatively suspected, FNA should be avoided due to the risk of tumour dissemination along the needle tract, with higher risk of recurrence; biopsy has resulted in capsular rupture and PT tissue diffusion [5, 66, 71, 72]."
+- **`clear_differential_for_malignancy_classification`** (`INFERENCE`, priority `20`) → `differential_exclusion_status = cleared`
+  - _Section:_ Background
+  > "PC poses a diagnostic challenge because of the absence of characteristics that allow definite distinction of malignant from benign disease."
+- **`severe_hypercalcemia_suggests_pc`** (`INFERENCE`, priority `20`) → `malignancy_classification = suspicious_parathyroid_carcinoma`
+  - _Section:_ Laboratory tests
+  > "Serum calcium levels in PC have been noted to be frequently higher than 3.5 mmol/L (vs. < 2.8 mmol/L in benign disease)"
+- **`finding_severe_hypercalcemia_gt_3_5`** (`INFERENCE`, priority `20`) → `malignancy_supporting_findings = severe_hypercalcemia_gt_3_5`
+  - _Section:_ Laboratory tests
+  > "Serum calcium levels in PC have been noted to be frequently higher than 3.5 mmol/L (vs. < 2.8 mmol/L in benign disease)"
+- **`compute_pth_multiple_of_uln`** (`EQUATION`, priority `23`) → `malignancy_classification = suspicious_parathyroid_carcinoma`
+  - _Section:_ Laboratory tests
+  > "while PTH serum levels have commonly been 3 to 10 times as high as the upper normal limit (benign PT disease may show more modest increases)"
+- **`finding_pth_3_to_10x_uln`** (`INFERENCE`, priority `20`) → `malignancy_supporting_findings = pth_three_to_ten_times_uln`
+  - _Section:_ Laboratory tests
+  > "while PTH serum levels have commonly been 3 to 10 times as high as the upper normal limit (benign PT disease may show more modest increases)"
+- **`finding_pth_above_10x_uln`** (`INFERENCE`, priority `20`) → `malignancy_supporting_findings = pth_above_ten_times_uln`
+  - _Section:_ Results
+  > "Aside severe renal failure and hypercalcemia, laboratory tests showed hypophosphataemia (0.55 mg/dL, n.v. = 2.5–4.50 mg/dL) and high PTH (919.0 p/mL; n.v.: 6.4–52 pg/mL)."
+- **`finding_alkaline_phosphatase_above_300`** (`INFERENCE`, priority `20`) → `malignancy_supporting_findings = alkaline_phosphatase_above_300_suggestive`
+  - _Section:_ Laboratory tests
+  > "Alkaline phosphatase has been shown to be significantly higher in PC with respect to benign disease, and levels < 300 IU/L are unlikely to be associated with PC [54]."
+- **`lesion_size_gt_3cm_suspicious_pc`** (`INFERENCE`, priority `20`) → `malignancy_classification = suspicious_parathyroid_carcinoma`
+  - _Section:_ Imaging
+  > "size > 3 cm should raise the suspicion of PC [61], as in Case 1;"
+- **`finding_lesion_size_above_4cm`** (`INFERENCE`, priority `20`) → `malignancy_supporting_findings = lesion_larger_than_4cm`
+  - _Section:_ Intra-operative diagnosis
+  > "In most series, the median maximal diameter of PC is 3–3.5 cm (< 10% larger than 4 cm) -as in Case 1-, compared with approximately 1.5 cm for PA [8, 12, 18, 107]."
+- **`us_inhomogeneous_hypoechoic_invasive_suggests_pc`** (`INFERENCE`, priority `20`) → `malignancy_classification = suspicious_parathyroid_carcinoma`
+  - _Section:_ Imaging
+  > "PCs are more likely to be inhomogeneous, hypoechoic, with lobulated/non-circumscribed margins, degenerative changes, intra-nodular calcification, suspicious vascularity, a thick capsule and local invasion; on the contrary, PAs appear as homogenous, smooth, and smaller masses [61–64]."
+- **`finding_us_cystic_component`** (`INFERENCE`, priority `20`) → `malignancy_supporting_findings = cystic_component_within_lesion`
+  - _Section:_ Intra-operative diagnosis
+  > "It has been reported that 21% of PC displays a cystic component (Case 1) [5, 31]."
+- **`hoarseness_rln_palsy_highly_suggestive`** (`INFERENCE`, priority `20`) → `malignancy_classification = suspicious_parathyroid_carcinoma`
+  - _Section:_ Clinical features
+  > "A highly suggestive clinical sign is hoarseness due to RLN palsy [46]."
+- **`palpable_mass_with_renal_skeletal_disease`** (`INFERENCE`, priority `20`) → `malignancy_classification = suspicious_parathyroid_carcinoma`
+  - _Section:_ Clinical features
+  > "At presentation 50% of patients show both manifestations of renal and skeletal involvement including osteopenia, osteoporosis, osteofibrosis, osteitis fibrosa cystica, subperiostal resorption, “salt and pepper” skull and pathologic fractures (up to 90% of symptomatic patients) [6, 14, 18, 21, 44]."
+- **`hypercalcemic_crisis_supports_pc`** (`INFERENCE`, priority `20`) → `malignancy_supporting_findings = hypercalcemic_crisis_presentation`
+  - _Section:_ Clinical features
+  > "Some patients, as Case 3, may present with hypercalcaemic crisis."
+- **`non_functioning_pc_advanced_compressive_presentation`** (`INFERENCE`, priority `20`) → `malignancy_classification = suspicious_parathyroid_carcinoma`
+  - _Section:_ Clinical features
+  > "Non-functioning PCs (less than 10%) usually present at a more advanced stage with symptoms of compression/invasion of adjacent structures [22, 31, 47–49]: neck mass and/or dysphagia (up to 80% of non-functioning cases), hoarseness or dyspnoea [7, 22, 50]."
+- **`ki67_above_5_percent_suggests_pc`** (`INFERENCE`, priority `20`) → `malignancy_classification = suspicious_parathyroid_carcinoma`
+  - _Section:_ Cytology, histopathology
+  > "Ki67 greater than 5% suggests PC."
+- **`schantz_castleman_capsular_invasion_defines_pc`** (`AXIOM`, priority `28`) → `malignancy_classification = parathyroid_carcinoma`
+  - _Section:_ Cytology, histopathology
+  > "In 1973, Schantz and Castleman first reported morphologic principles defining PC: fibrous bands arranged in a trabecular design, capsular invasion [73–75], vascular invasion, and mitotic activity [23]."
+- **`schantz_castleman_vascular_invasion_defines_pc`** (`AXIOM`, priority `28`) → `malignancy_classification = parathyroid_carcinoma`
+  - _Section:_ Cytology, histopathology
+  > "Capsular and vascular invasion have been linked with tumour recurrences and distant metastases, and are considered the sole pathognomonic markers of malignancy [76, 77]."
+- **`finding_capsular_vascular_invasion_pathognomonic`** (`INFERENCE`, priority `20`) → `malignancy_supporting_findings = capsular_vascular_invasion_pathognomonic`
+  - _Section:_ Cytology, histopathology
+  > "Capsular and vascular invasion have been linked with tumour recurrences and distant metastases, and are considered the sole pathognomonic markers of malignancy [76, 77]."
+- **`finding_trabecular_fibrous_bands_and_mitoses`** (`INFERENCE`, priority `20`) → `malignancy_supporting_findings = trabecular_bands_mitotic_activity`
+  - _Section:_ Cytology, histopathology
+  > "In 1973, Schantz and Castleman first reported morphologic principles defining PC: fibrous bands arranged in a trabecular design, capsular invasion [73–75], vascular invasion, and mitotic activity [23]."
+- **`aneuploid_dna_pattern_worse_prognosis`** (`INFERENCE`, priority `20`) → `malignancy_supporting_findings = aneuploid_tumor_dna_pattern`
+  - _Section:_ Cytology, histopathology
+  > "Poorer prognosis is also associated to aneuploid tumour DNA pattern [26, 57, 78]."
+- **`cdc73_mutation_with_parafibromin_loss_increases_malignancy`** (`INFERENCE`, priority `20`) → `malignancy_classification = parathyroid_carcinoma`
+  - _Section:_ Cytology, histopathology
+  > "Presence of CDC73 gene mutation with negative parafibromin staining, very rarely found in Pas, increases the probability of malignancy [93–102]."
+- **`germline_cdc73_mutation_suggests_hpt_jt`** (`INFERENCE`, priority `20`) → `malignancy_supporting_findings = germline_cdc73_suggests_hpt_jt`
+  - _Section:_ Cytology, histopathology
+  > "Germline mutations are presents in a third of cases of PC [84], suggesting HPT-JT syndrome in a subgroup of patients (germline mutations of CDC73 gene have been responsible for HPT-JT and occasionally FIHP) [29, 33, 49, 81, 82, 85–92]."
+- **`ihc_panel_supports_parathyroid_origin`** (`INFERENCE`, priority `20`) → `malignancy_supporting_findings = ihc_pth_chromogranin_positive_thyroid_negative`
+  - _Section:_ Cytology, histopathology
+  > "Non-functional PC may stain positively for intracellular PTH and chromogranin A, while not displaying calcitonin, thyroglobulin and thyroid transcription factor 1 [47]."
+- **`ihc_panel_thyroid_markers_positive_argues_mimic`** (`INFERENCE`, priority `20`) → `malignancy_supporting_findings = thyroid_markers_positive_argues_mimic`
+  - _Section:_ Cytology, histopathology
+  > "These tumours, mainly containing clear or oxyphil cells, are large and can be misdiagnosed as cancers of the thyroid or of the thymus."
+- **`serum_hcg_elevated_supports_pc`** (`INFERENCE`, priority `20`) → `malignancy_supporting_findings = serum_and_urinary_hcg_elevated`
+  - _Section:_ Laboratory tests
+  > "Serum and urinary human chorionic gonadotropin levels (along with its its hyperglycosilated isoform) may be abnormally elevated in PC, but not in PA [56]."
+- **`intraoperative_suspicious_findings_suggest_pc`** (`INFERENCE`, priority `20`) → `malignancy_classification = suspicious_parathyroid_carcinoma`
+  - _Section:_ Intra-operative diagnosis
+  > "These tumours are firm, often showing a stony-hard consistency, occasionally lobulated and usually surrounded by a dense fibrous capsule."
+- **`finding_local_adherence_adjacent_structures`** (`INFERENCE`, priority `20`) → `malignancy_supporting_findings = adherence_to_adjacent_structures`
+  - _Section:_ Intra-operative diagnosis
+  > "They invade or adhere to adjacent structures, such as thyroid, strap muscles, the ipsilateral RLN, oesophagus and trachea (Case 1) [10, 57, 107, 108]."
+- **`benign_adenoma_only_exclusion`** (`CONSTRAINT`, priority `30`) → `malignancy_classification = benign_parathyroid_adenoma`
+  - _Section:_ Imaging
+  > "on the contrary, PAs appear as homogenous, smooth, and smaller masses [61–64]."
+- **`no_agreed_biochemical_malignancy_threshold`** (`AXIOM`, priority `25`) → `malignancy_supporting_findings = no_agreed_biochemical_malignancy_threshold`
+  - _Section:_ Laboratory tests
+  > "although there is no agreed threshold of PTH and serum calcium level to define PT malignancy."
+- **`dual_localization_required_for_accuracy`** (`NORMATIVE`, priority `18`) → `malignancy_supporting_findings = dual_mibi_ultrasound_localization`
+  - _Section:_ Imaging
+  > "The use of more than one imaging method, most commonly a combination of MIBI and neck US scan, increases diagnostic sensitivity and accuracy [5, 14, 57, 58]."
+- **`imaging_cannot_discriminate_malignancy`** (`CONSTRAINT`, priority `30`) → `malignancy_supporting_findings = imaging_cannot_discriminate_malignancy`
+  - _Section:_ Imaging
+  > "As in benign disease, imaging is useful for tumour localization, but cannot reliably discriminate benign from malignant disease."
+- **`nodal_metastasis_risk_verdict`** (`INFERENCE`, priority `20`) → `organ_involvement_risk_verdict = nodal_metastasis_documented`
+  - _Section:_ Stage information
+  > "No consensus clinical and pathological staging system for PC has been universally adopted, as there is no correlation of tumour diameter or lymph node status with survival, and the disease is rarely diagnosed preoperatively or even intraoperatively [8, 11, 27, 109, 110]."
+- **`distant_metastasis_risk_verdict`** (`INFERENCE`, priority `20`) → `organ_involvement_risk_verdict = distant_metastasis_documented`
+  - _Section:_ Imaging
+  > "Both CT and MRI may provide information about lesion extension, eventual invasion into surrounding structures, lymph nodes or distant metastasis [5, 60]; CT usually shows low sensitivity in detecting PC [66], while MRI is adequate for soft tissue studies [67]."
+- **`lung_metastasis_site_verdict`** (`INFERENCE`, priority `20`) → `organ_involvement_risk_verdict = pulmonary_metastatic_site`
+  - _Section:_ Imaging
+  > "Both CT and MRI may provide information about lesion extension, eventual invasion into surrounding structures, lymph nodes or distant metastasis [5, 60]; CT usually shows low sensitivity in detecting PC [66], while MRI is adequate for soft tissue studies [67]."
+- **`schulte_high_risk_classification`** (`INFERENCE`, priority `20`) → `organ_involvement_risk_verdict = schulte_high_risk`
+  - _Section:_ Stage information
+  > "Schulte et al have proposed a staging system based on two classification schemes, the differentiated classification as in the framework of TNM classification, and high-risk/low-risk classification that seems to show a significant power of prediction for survival and recurrence [111, 112]."
+- **`schulte_low_risk_classification`** (`INFERENCE`, priority `20`) → `organ_involvement_risk_verdict = schulte_low_risk`
+  - _Section:_ Stage information
+  > "Schulte et al have proposed a staging system based on two classification schemes, the differentiated classification as in the framework of TNM classification, and high-risk/low-risk classification that seems to show a significant power of prediction for survival and recurrence [111, 112]."
+- **`no_consensus_staging_system`** (`CONSTRAINT`, priority `30`) → `organ_involvement_risk_verdict = no_consensus_staging_system`
+  - _Section:_ Stage information
+  > "No consensus clinical and pathological staging system for PC has been universally adopted, as there is no correlation of tumour diameter or lymph node status with survival, and the disease is rarely diagnosed preoperatively or even intraoperatively [8, 11, 27, 109, 110]."
+- **`en_bloc_resection_with_thyroidectomy_and_cnd`** (`NORMATIVE`, priority `18`) → `surgical_recommendation = en_bloc_resection_with_thyroidectomy_cnd`
+  - _Section:_ Results
+  > "The mass was excised in bloc with total thyroidectomy and central neck dissection (CND)."
+- **`surgical_pathway_en_bloc_for_confirmed_carcinoma`** (`INFERENCE`, priority `20`) → `management_pathway = surgical_resection`
+  - _Section:_ Results
+  > "The mass was excised in bloc with total thyroidectomy and central neck dissection (CND)."
+- **`completion_surgery_after_post_hoc_carcinoma`** (`NORMATIVE`, priority `18`) → `surgical_recommendation = completion_hemithyroidectomy_and_cnd`
+  - _Section:_ Results
+  > "The patient was scheduled for completion surgery while showing increasing PTH levels (429.0 pg/mL n.v.: 6.4–52 pg/mL)."
+- **`completion_surgery_performed_with_rising_pth`** (`REACTIVE`, priority `22`) → `management_pathway = completion_surgical_resection`
+  - _Section:_ Results
+  > "The patient was scheduled for completion surgery while showing increasing PTH levels (429.0 pg/mL n.v.: 6.4–52 pg/mL). Hemythyroidectomy and CND were performed, with uneventful recovery and discharge on postoperative day 3."
+- **`intraoperative_pth_drop_gt_50_percent`** (`COMPUTE`, priority `23`) → `malignancy_supporting_findings = intraoperative_pth_drop_gt_50_percent`
+  - _Section:_ Results
+  > "During surgery a 4 × 2.5 × 2 cm solid brown mass was found, and after resection intraoperative PTH dropped by more than 50%."
+- **`referral_to_dedicated_endocrine_centre`** (`NORMATIVE`, priority `18`) → `surgical_recommendation = refer_dedicated_endocrine_centre`
+  - _Section:_ Background
+  > "Due to its rarity, there is no general consensus on treatment and follow-up."
+- **`recurrence_free_30_month_followup`** (`REACTIVE`, priority `22`) → `recurrence_surveillance_event = recurrence_free_30_month_followup`
+  - _Section:_ Results
+  > "The 30-month follow-up did not show residual-recurrent disease."
+- **`normal_calcemia_free_recurrence_5_years`** (`REACTIVE`, priority `22`) → `recurrence_surveillance_event = normal_calcemia_free_recurrence_5y`
+  - _Section:_ Results
+  > "At 5-year follow-up, the patient shows normal calcemia and is free from recurrence."
+- **`proc_pc_suspicion_workup_dag`** (`PROCEDURAL`, priority `10`)
+  - _Section:_ Imaging / Cytology, histopathology / Intra-operative diagnosis
+  > "The use of more than one imaging method, most commonly a combination of MIBI and neck US scan, increases diagnostic sensitivity and accuracy [5, 14, 57, 58]. Some US features may anticipate malignancy and help identify enlargement of lymph node or invasion into nearby structures [59, 60]: size > 3 cm should raise the suspicion of PC [61], as in Case 1; PCs are more likely to be inhomogeneous, hypoechoic, with lobulated/non-circumscribed margins, degenerative changes, intra-nodular calcification, suspicious vascularity, a thick capsule and local invasion"
+- **`proc_differential_mimic_screen_dag`** (`PROCEDURAL`, priority `10`)
+  - _Section:_ Etiology / Cytology, histopathology
+  > "If PC is pre-operatively suspected, FNA should be avoided due to the risk of tumour dissemination along the needle tract, with higher risk of recurrence; biopsy has resulted in capsular rupture and PT tissue diffusion [5, 66, 71, 72]."
+- **`proc_post_hoc_carcinoma_completion_dag`** (`PROCEDURAL`, priority `10`)
+  - _Section:_ Results
+  > "Pathology revealed a PC with microscopic aspects of vascular invasion and surrounding adipose tissue infiltration. The patient was scheduled for completion surgery while showing increasing PTH levels (429.0 pg/mL n.v.: 6.4-52 pg/mL). Hemythyroidectomy and CND were performed, with uneventful recovery and discharge on postoperative day 3."
+- **`proc_organ_involvement_risk_dag`** (`PROCEDURAL`, priority `10`)
+  - _Section:_ Clinical features / Imaging / Stage information
+  > "At presentation 50% of patients show both manifestations of renal and skeletal involvement including osteopenia, osteoporosis, osteofibrosis, osteitis fibrosa cystica, subperiostal resorption, “salt and pepper” skull and pathologic fractures (up to 90% of symptomatic patients)"
+- **`proc_lifelong_surveillance_dag`** (`PROCEDURAL`, priority `10`)
+  - _Section:_ Results / Imaging
+  > "The 30-month follow-up did not show residual-recurrent disease."
+- **`uncontrolled_preop_hypercalcemia_blocks_surgery`** (`CONSTRAINT`, priority `30`) → `management_pathway = deferred_pending_calcemia_control`
   - _Section:_ Surgical treatment
-  > "At the time of the first operation, complete resection with microscopically negative margins and intact tumour capsule is the treatment of choice to achieve the best chance of cure. [...] en bloc excision consists of resection of the tumour, ipsilateral thyroid lobectomy and resection of adjacent cervical muscles, paratracheal lymphatic and alveolar tissue, and -if involved- an RLN segment [...]. CND has been proposed at the first surgical approach in all patients with PC, on the basis that central compartment has been involved in up to 10% of cases, and that omitting a central and/or ipsilateral jugular compartment dissection might carry a 1.5 to 2 times higher risk of both 5-year recurrence and death."
-- **`proc_post_hoc_completion_surgery_assessment_workflow`** (`PROCEDURAL`, priority `18`) — **✓ Approved (1):** YPipe Auto-Review
+  > "Optimal management of calcaemia is important prior to surgery [114]."
+- **`preop_hypercalcemia_not_optimized_alert`** (`CONSTRAINT`, priority `30`) → `clinical_exclusion_alert = uncontrolled_preoperative_hypercalcemia`
   - _Section:_ Surgical treatment
-  > "Post-operative diagnosis of PC in a patient formerly suspected to have benign pathology, as in Cases 2 and 3, is a common clinical situation. If the macroscopic features of the tumour are typical of a PC and histology shows extensive vascular or capsular invasion, reintervention with resection of the adjacent structures should be considered: vascular invasion has been reported as an important independent predictor associated with recurrence and haematogenous spread. Repeat surgery should also be considered in patients with persistent or worsening hypercalcemia, after appropriate localization studies. Instead in the presence of normocalcemia and an equivocal histology there is no indication to immediate reoperation, as complete resection of the tumour may have been curative."
-- **`proc_intraoperative_pth_monitoring_during_pc_resection`** (`PROCEDURAL`, priority `14`) — **✓ Approved (1):** YPipe Auto-Review
+  > "Optimal management of calcaemia is important prior to surgery [114]."
+- **`fna_contraindicated_suspected_carcinoma`** (`CONSTRAINT`, priority `30`) → `clinical_exclusion_alert = fna_needle_tract_dissemination_risk`
+  - _Section:_ Metastasis and local recurrence
+  > "FNA of equivocal lesions should be avoided because of the potential for dissemination [72]."
+- **`fna_performed_blocks_malignancy_classification`** (`CONSTRAINT`, priority `30`) → `malignancy_classification = classification_halted_fna_contraindicated`
+  - _Section:_ Metastasis and local recurrence
+  > "FNA of equivocal lesions should be avoided because of the potential for dissemination [72]."
+- **`surgery_only_effective_therapy`** (`NORMATIVE`, priority `20`) → `management_pathway = surgical_resection`
   - _Section:_ Surgical treatment
-  > "After PC resection intra-operative PTH levels can fall significantly, although often not as quickly as with benign disease; no PTH may indicate incomplete tumour resection, or concomitant multiple gland hyperplasia, or even multiple PCs. Exploration of all four parathyroids may be required as both carcinoma in multiple glands and the concurrent presence of PC and PA has been documented in the literature."
-- **`lifelong_surveillance_functioning_pc_serum_ca_pth_us`** (`NORMATIVE`, priority `18`) → `surveillance_plan = lifelong_serum_ca_pth_and_regular_us_surveillance` — **✓ Approved (1):** YPipe Auto-Review
-  - _Section:_ Follow-up
-  > "During follow-up patients with functioning PC should undergo serum calcium, PTH levels and regular US surveillance, whereas those with non-functional PC should only rely on imaging studies."
-- **`nonfunctional_pc_surveillance_imaging_only`** (`NORMATIVE`, priority `18`) → `surveillance_plan = imaging_studies_only_for_nonfunctional_pc` — **✓ Approved (1):** YPipe Auto-Review
-  - _Section:_ Follow-up
-  > "During follow-up patients with functioning PC should undergo serum calcium, PTH levels and regular US surveillance, whereas those with non-functional PC should only rely on imaging studies."
-- **`restoration_normocalcemia_confirms_complete_resection`** (`INFERENCE`, priority `20`) → `diagnostic_verdict = complete_resection_achieved_normocalcemia` — **✓ Approved (1):** YPipe Auto-Review
-  - _Section:_ Follow-up
-  > "The indication that all hyperfunctioning tissue has been removed after surgery is restoration of normal calcemia."
-- **`postop_pc_diagnosis_with_extensive_invasion_reintervention`** (`NORMATIVE`, priority `18`) → `therapy_recommendation = reintervention_resection_adjacent_structures`
-  - _Section:_ Follow-up
-  > "If the macroscopic features of the tumour are typical of a PC and histology shows extensive vascular or capsular invasion, reintervention with resection of the adjacent structures should be considered: vascular invasion has been reported as an important independent predictor associated with recurrence and haematogenous spread"
-- **`persistent_hypercalcemia_postop_considers_repeat_surgery`** (`REACTIVE`, priority `22`) → `therapy_recommendation = repeat_surgery_after_localization_studies`
-  - _Section:_ Follow-up
-  > "Repeat surgery should also be considered in patients with persistent or worsening hypercalcemia, after appropriate localization studies"
-- **`normocalcemia_equivocal_histology_no_reoperation`** (`NORMATIVE`, priority `15`) → `therapy_recommendation = no_reoperation_indicated_conservative_followup` — **✓ Approved (1):** YPipe Auto-Review
-  - _Section:_ Follow-up
-  > "Instead in the presence of normocalcemia and an equivocal histology there is no indication to immediate reoperation, as complete resection of the tumour may have been curative."
-- **`relapse_typical_window_rising_ca_pth_functioning_pc`** (`REACTIVE`, priority `22`) → `recurrence_alert = relapse_2_to_5yr_rising_ca_pth_functioning_pc`
-  - _Section:_ Metastasis and local recurrence
-  > "About one half of the patients has experienced relapse 2 to 5 years after the initial resection, usually presenting with a slowly increasing serum calcium and PTH level in functioning PCs"
-- **`distant_metastases_up_to_20yr_liver_lung_common`** (`REACTIVE`, priority `22`) → `recurrence_alert = distant_metastases_within_20yr_lung_liver_common`
-  - _Section:_ Metastasis and local recurrence
-  > "The disease-free interval to the appearance of metastatic disease may be up to 20 years, with most common sites in the lungs (40%), liver (10%) and, very rarely, bone, pleura, pericardium, and pancreas"
-- **`primary_treatment_relapse_surgical_removal`** (`NORMATIVE`, priority `18`) → `surgical_pathway = surgical_removal_local_recurrences_metastases` — **✓ Approved (1):** YPipe Auto-Review
-  - _Section:_ Metastasis and local recurrence
-  > "The primary treatment for tumour relapse is the surgical removal of the local recurrences and distant metastases whenever possible, even though repeat resection"
-- **`aggressive_surgical_resection_improves_longterm_survival`** (`NORMATIVE`, priority `18`) → `therapy_recommendation = aggressive_surgical_resection_improves_survival`
-  - _Section:_ Metastasis and local recurrence
-  > "In retrospective series aggressive surgical resection of recurrent disease has been associated with up to 30% increase in long-term survival"
-- **`two_localization_studies_required_before_reintervention`** (`NORMATIVE`, priority `18`) → `therapy_recommendation = two_independent_localization_studies_before_reintervention` — **✓ Approved (1):** YPipe Auto-Review
-  - _Section:_ Metastasis and local recurrence
-  > "At least two independent non-invasive preoperative localization studies should be performed in all patients prior to reintervention: US is effective in localizing local metastases, especially those involving neck lymph nodes, while MIBI scan can detect both local and distant metastases, which may also be visible on CT and MRI"
-- **`selective_venous_catheterization_when_imaging_fails`** (`NORMATIVE`, priority `18`) → `therapy_recommendation = selective_venous_catheterization_ptx_sampling`
-  - _Section:_ Metastasis and local recurrence
-  > "If previous imaging studies fail to locate the sites of recurrence or show equivocal results, selective venous catheterization with PTH sampling could be considered"
-- **`constraint_fna_avoided_equivocal_lesions_dissemination`** (`CONSTRAINT`, priority `30`) → `clinical_exclusion_alert = fna_avoided_equivocal_lesions_dissemination_risk` — **✓ Approved (1):** YPipe Auto-Review
-  - _Section:_ Metastasis and local recurrence
-  > "FNA of equivocal lesions should be avoided because of the potential for dissemination"
-- **`constraint_redo_neck_surgery_high_complication_risk`** (`CONSTRAINT`, priority `30`) → `clinical_exclusion_alert = redo_neck_surgery_complications_up_to_60pct_rln_38pct` — **✓ Approved (1):** YPipe Auto-Review
-  - _Section:_ Metastasis and local recurrence
-  > "In redo neck surgeries the cumulative risks for surgical complication greatly increase (up to 60%) and the RLN injury rate is higher (up to 38%)"
-- **`genetic_syndrome_recurrent_hypercalcemia_sign_recurrence`** (`REACTIVE`, priority `22`) → `recurrence_alert = genetic_syndrome_recurrent_hpt_sign_recurrence_metastasis`
-  - _Section:_ Metastasis and local recurrence
-  > "In patients affected by genetic syndromes as HPT-JT and MEN1, recurrent hypercalcemia following initial surgery may be a sign of recurrence of the primary tumour and/or distant metastases, metastases or disease in a further PT"
-- **`radiofrequency_ablation_liver_lung_metastases`** (`NORMATIVE`, priority `18`) → `therapy_recommendation = radiofrequency_ablation_or_embolization_liver_lung_mets`
-  - _Section:_ Metastasis and local recurrence
-  > "Radiofrequency ablation, either alone or in combination with arterial embolization has been effective in treating liver and pulmonary metastases, and has shown ability to improve serum PTH and calcium levels"
-- **`alcohol_injection_local_recurrence_short_term_benefit`** (`NORMATIVE`, priority `15`) → `therapy_recommendation = percutaneous_us_guided_alcohol_injection_local_recurrence`
-  - _Section:_ Metastasis and local recurrence
-  > "Percutaneous US-guided alcohol injection has been reported in local recurrences, producing improvements in calcium and PTH levels in the short term"
-- **`constraint_alcohol_injection_central_neck_caution`** (`CONSTRAINT`, priority `30`) → `clinical_exclusion_alert = alcohol_injection_central_neck_ethanol_toxicity_rln_risk` — **✓ Approved (1):** YPipe Auto-Review
-  - _Section:_ Metastasis and local recurrence
-  > "However, in view of complications associated with ethanol toxicity and RLN injuries its use in the central neck region should be carefully considered."
-- **`recurrence_regional_two_thirds_difficult_detect`** (`INFERENCE`, priority `20`) → `recurrence_alert = regional_recurrence_two_thirds_multifocal_scar_growth`
-  - _Section:_ Metastasis and local recurrence
-  > "Recurrence is typically regional, accounts for approximately two thirds of relapses and is often difficult to detect as it may be small, multifocal, or grow in the scar from the previous surgery."
-- **`half_recurrence_patients_also_distant_metastases`** (`INFERENCE`, priority `20`) → `recurrence_alert = concurrent_regional_and_distant_metastases_likely`
-  - _Section:_ Metastasis and local recurrence
-  > "Approximately one half of the patients with recurrence also present distant metastases"
-- **`resection_palliation_normocalcemia_months_years`** (`NORMATIVE`, priority `18`) → `therapy_recommendation = resection_deposits_palliation_normocalcemia_possible`
-  - _Section:_ Metastasis and local recurrence
-  > "Resection of tumour deposits in the neck, lymph nodes, liver or lungs, even when very small, may provide significant palliation, rendering hypercalcemia more medically manageable, and resulting in normocalcemia that may range from months to years"
-- **`followup_life_long_multiple_relapses_prolonged_intervals`** (`NORMATIVE`, priority `18`) → `clinical_exclusion_alert = lifelong_monitoring_multiple_relapse_risk` — **✓ Approved (1):** YPipe Auto-Review
-  - _Section:_ Follow-up
-  > "Nevertheless, follow-up monitoring should be life-long because risk of multiple relapses may be relatively high over prolonged intervals of time after surgery"
-- **`first_indicator_malignancy_recurrent_metastatic_prior_parathyroidectomy`** (`INFERENCE`, priority `20`) → `malignancy_risk_alert = recurrent_metastatic_disease_first_indicator_malignancy`
-  - _Section:_ Metastasis and local recurrence
-  > "In some cases the first indicator of tumour malignancy may be recurrent or metastatic disease in a previous parathyroidectomy for hypercalcemia"
-- **`proc_lifelong_surveillance_functioning_pc`** (`PROCEDURAL`, priority `18`) — **✓ Approved (1):** YPipe Auto-Review
-  - _Section:_ Follow-up
-  > "During follow-up patients with functioning PC should undergo serum calcium, PTH levels and regular US surveillance, whereas those with non-functional PC should only rely on imaging studies."
-- **`proc_lifelong_surveillance_nonfunctional_pc`** (`PROCEDURAL`, priority `18`) — **✓ Approved (1):** YPipe Auto-Review
-  - _Section:_ Follow-up
-  > "whereas those with non-functional PC should only rely on imaging studies."
-- **`proc_posthoc_completion_surgery_decision_dag`** (`PROCEDURAL`, priority `20`) — **✓ Approved (1):** YPipe Auto-Review
-  - _Section:_ Follow-up
-  > "If the macroscopic features of the tumour are typical of a PC and histology shows extensive vascular or capsular invasion, reintervention with resection of the adjacent structures should be considered: vascular invasion has been reported as an important independent predictor associated with recurrence and haematogenous spread"
-- **`proc_recurrence_detection_and_reintervention_dag`** (`PROCEDURAL`, priority `22`) — **✓ Approved (1):** YPipe Auto-Review
-  - _Section:_ Metastasis and local recurrence
-  > "At least two independent non-invasive preoperative localization studies should be performed in all patients prior to reintervention: US is effective in localizing local metastases, especially those involving neck lymph nodes, while MIBI scan can detect both local and distant metastases"
-- **`proc_genetic_syndrome_recurrence_workup`** (`PROCEDURAL`, priority `22`) — **✓ Approved (1):** YPipe Auto-Review
-  - _Section:_ Metastasis and local recurrence
-  > "In patients affected by genetic syndromes as HPT-JT and MEN1, recurrent hypercalcemia following initial surgery may be a sign of recurrence of the primary tumour and/or distant metastases, metastases or disease in a further PT"
-- **`constraint_chemotherapy_usually_ineffective_pc`** (`CONSTRAINT`, priority `30`) → `clinical_exclusion_alert = chemotherapy_usually_ineffective_pc_no_survival_gain` — **✓ Approved (1):** YPipe Auto-Review
-  - _Section:_ Chemotherapy and radiotherapy
-  > "Non-operative therapies for PC generally have poor results [18, 21, 53, 113]. Chemotherapy is usually ineffective."
-- **`constraint_combined_chemo_regimens_no_survival_gain_metastatic_pc`** (`CONSTRAINT`, priority `30`) → `clinical_exclusion_alert = combined_chemo_regimens_no_overall_survival_gain_metastatic_pc` — **✓ Approved (1):** YPipe Auto-Review
-  - _Section:_ Chemotherapy and radiotherapy
-  > "therapy with combined cyclophosphamide, flurouracil and dacarbazine, or a combination of methotrexate, doxorubicin, cyclophosphamide, and lomustine in patients with metastatic PC has shown no overall survival gain [138–140]."
-- **`constraint_radiotherapy_not_primary_modality_pc`** (`CONSTRAINT`, priority `30`) → `clinical_exclusion_alert = radiotherapy_not_supported_as_primary_modality_pc` — **✓ Approved (1):** YPipe Auto-Review
-  - _Section:_ Chemotherapy and radiotherapy
-  > "The results of radiotherapy are also usually non satisfactory [45] and currently no evidence supports radiation therapy as a primary modality of treatment."
-- **`anti_pth_immunotherapy_hypercalcaemia_unresponsive_conventional`** (`NORMATIVE`, priority `18`) → `therapy_recommendation = anti_pth_immunotherapy_for_refractory_hypercalcaemia_pc`
-  - _Section:_ Novel therapies
-  > "Single case reports have provided some evidence that anti-PTH immunotherapy may help prolonged control of hypercalcaemia unresponsive to conventional treatments, and control tumor growth, in some case achieving reduction of metastatic tumor burden [142–144]."
-- **`complete_resection_initial_surgery_best_prognosis`** (`NORMATIVE`, priority `18`) → `therapy_recommendation = complete_tumour_resection_initial_surgery_best_prognosis` — **✓ Approved (1):** YPipe Auto-Review
-  - _Section:_ Prognosis
-  > "The best prognosis is tied to complete tumour resection at the initial surgery, with survival rates up to 90% at 5 years and 67% at 10 years [146]."
-- **`nodal_status_prognostic_factor_mortality`** (`INFERENCE`, priority `20`) → `malignancy_risk_alert = nodal_status_prognostic_factor_associated_with_mortality_pc`
-  - _Section:_ Prognosis
-  > "In studies where complete pathology reports on lymph node status were available, nodal status was shown to be a prognostic factor associated with mortality [31, 122]."
-- **`simple_parathyroidectomy_initial_surgery_negative_prognostic_factor`** (`INFERENCE`, priority `20`) → `malignancy_risk_alert = simple_parathyroidectomy_initial_surgery_negative_prognostic_factor`
-  - _Section:_ Prognosis
-  > "Independent negative factors for survival have also been age, sex, distant metastases, time interval to first recurrence, higher calcaemia at recurrence, use of multiple calcimimetic agents, amount of recurrences in the neck, simple parathyroidectomy as initial surgery, inability to achieve complete tumour resection, and tumour DNA aneuploidy [12, 31, 53, 110]."
-- **`distant_metastases_negative_prognostic_factor_pc`** (`INFERENCE`, priority `20`) → `malignancy_risk_alert = distant_metastases_independent_negative_prognostic_factor_pc`
-  - _Section:_ Prognosis
-  > "Independent negative factors for survival have also been age, sex, distant metastases, time interval to first recurrence, higher calcaemia at recurrence, use of multiple calcimimetic agents, amount of recurrences in the neck, simple parathyroidectomy as initial surgery, inability to achieve complete tumour resection, and tumour DNA aneuploidy [12, 31, 53, 110]."
-- **`cdc73_mutation_worse_survival_outcomes_pc`** (`INFERENCE`, priority `20`) → `malignancy_risk_alert = cdc73_mutation_worse_survival_outcomes_pc`
-  - _Section:_ Prognosis
-  > "In addition, patients with a tumour harbouring a CDC73 mutation, or loss of CASR or parafibromin expression presented worse survival outcomes [101, 147]."
-- **`parafibromin_loss_worse_survival_outcomes_pc`** (`INFERENCE`, priority `20`) → `malignancy_risk_alert = parafibromin_loss_worse_survival_outcomes_pc`
-  - _Section:_ Prognosis
-  > "In addition, patients with a tumour harbouring a CDC73 mutation, or loss of CASR or parafibromin expression presented worse survival outcomes [101, 147]."
-- **`nonfunctional_pc_worse_prognosis_advanced_stage_diagnosis`** (`INFERENCE`, priority `20`) → `malignancy_risk_alert = nonfunctional_pc_worse_prognosis_advanced_stage_local_invasion_metastasis`
-  - _Section:_ Prognosis
-  > "The prognosis of non-functional PC also appears to be worse since they are often diagnosed in advanced stages, already showing local invasion, nodal and/or distant metastasis."
-- **`functional_pc_death_from_uncontrollable_hypercalcaemia_complications`** (`INFERENCE`, priority `20`) → `recurrence_alert = functional_pc_death_risk_uncontrollable_hypercalcaemia_renal_cardiac_pancreatitis`
-  - _Section:_ Prognosis
-  > "Cancer-related death in non-functional PC patients is primarily due to the burden of regional disease and to distant metastases, while in functional cancers it is usually due to renal failure, cardiac arrhythmias or pancreatitis resulting from uncontrollable hypercalcemia [31, 148]."
-- **`complete_cure_unlikely_with_recurrence_palliative_surgery_prolongs_survival`** (`REACTIVE`, priority `22`) → `recurrence_alert = complete_cure_unlikely_recurrence_palliative_surgery_prolongs_survival`
-  - _Section:_ Prognosis
-  > "Complete cure is unlikely with tumour recurrence, although palliative surgery can still afford prolonged survival."
-- **`pc_overall_survival_rates_better_than_solid_tumours`** (`INFERENCE`, priority `20`) → `malignancy_risk_alert = pc_overall_survival_better_most_solid_tumours_76_85pct_5yr`
-  - _Section:_ Prognosis
-  > "Overall survival rates are generally better than in most solid tumours, with 76 to 85% and 49 to 77% patients alive respectively at 5-year and 10-year follow-up [8, 12, 31, 53, 110]."
-- **`higher_calcemia_at_recurrence_negative_prognostic_factor`** (`REACTIVE`, priority `22`) → `recurrence_alert = higher_calcemia_at_recurrence_independent_negative_prognostic_factor`
-  - _Section:_ Prognosis
-  > "Independent negative factors for survival have also been age, sex, distant metastases, time interval to first recurrence, higher calcaemia at recurrence, use of multiple calcimimetic agents, amount of recurrences in the neck, simple parathyroidectomy as initial surgery, inability to achieve complete tumour resection, and tumour DNA aneuploidy [12, 31, 53, 110]."
-- **`multiple_neck_recurrences_negative_prognostic_factor`** (`REACTIVE`, priority `22`) → `recurrence_alert = multiple_neck_recurrences_independent_negative_prognostic_factor`
-  - _Section:_ Prognosis
-  > "Independent negative factors for survival have also been age, sex, distant metastases, time interval to first recurrence, higher calcaemia at recurrence, use of multiple calcimimetic agents, amount of recurrences in the neck, simple parathyroidectomy as initial surgery, inability to achieve complete tumour resection, and tumour DNA aneuploidy [12, 31, 53, 110]."
-- **`inability_complete_tumour_resection_negative_prognostic_factor`** (`INFERENCE`, priority `20`) → `malignancy_risk_alert = inability_complete_tumour_resection_independent_negative_prognostic_factor`
-  - _Section:_ Prognosis
-  > "Independent negative factors for survival have also been age, sex, distant metastases, time interval to first recurrence, higher calcaemia at recurrence, use of multiple calcimimetic agents, amount of recurrences in the neck, simple parathyroidectomy as initial surgery, inability to achieve complete tumour resection, and tumour DNA aneuploidy [12, 31, 53, 110]."
-- **`use_multiple_calcimimetic_agents_negative_prognostic_factor`** (`INFERENCE`, priority `20`) → `malignancy_risk_alert = multiple_calcimimetic_agents_use_independent_negative_prognostic_factor`
-  - _Section:_ Prognosis
-  > "Independent negative factors for survival have also been age, sex, distant metastases, time interval to first recurrence, higher calcaemia at recurrence, use of multiple calcimimetic agents, amount of recurrences in the neck, simple parathyroidectomy as initial surgery, inability to achieve complete tumour resection, and tumour DNA aneuploidy [12, 31, 53, 110]."
-- **`time_interval_to_first_recurrence_negative_prognostic_factor`** (`REACTIVE`, priority `22`) → `recurrence_alert = short_time_interval_to_first_recurrence_negative_prognostic_factor`
-  - _Section:_ Prognosis
-  > "Independent negative factors for survival have also been age, sex, distant metastases, time interval to first recurrence, higher calcaemia at recurrence, use of multiple calcimimetic agents, amount of recurrences in the neck, simple parathyroidectomy as initial surgery, inability to achieve complete tumour resection, and tumour DNA aneuploidy [12, 31, 53, 110]."
-- **`nonfunctional_pc_death_due_regional_disease_distant_metastases`** (`INFERENCE`, priority `20`) → `recurrence_alert = nonfunctional_pc_death_due_regional_disease_distant_metastases`
-  - _Section:_ Prognosis
-  > "Cancer-related death in non-functional PC patients is primarily due to the burden of regional disease and to distant metastases, while in functional cancers it is usually due to renal failure, cardiac arrhythmias or pancreatitis resulting from uncontrollable hypercalcemia [31, 148]."
-- **`conclusion_pc_suspicion_triad_hpt_severe_ca_mass_renal_skeletal`** (`INFERENCE`, priority `20`) → `malignancy_risk_alert = pc_suspected_severe_ca_mass_renal_skeletal_triad` — **✓ Approved (1):** YPipe Auto-Review
-  - _Section:_ Conclusion
-  > "Despite its rarity, in the presence of HPT showing severe hypercalcemia, large cervical mass and concomitant renal and skeletal disease, PC should be suspected."
-- **`conclusion_complete_resection_earliest_time_optimal_treatment`** (`NORMATIVE`, priority `18`) → `therapy_recommendation = complete_surgical_resection_at_earliest_possible_time` — **✓ Approved (1):** YPipe Auto-Review
-  - _Section:_ Conclusion
-  > "Complete surgical resection at the earliest possible time is the optimal treatment, and patients with a suspicion of PC should be considered for referral to a Centre dedicated to PT surgery, to improve outcomes and offer the best chance of cure."
-- **`conclusion_referral_dedicated_endocrine_center_pc_suspicion`** (`NORMATIVE`, priority `18`) → `therapy_recommendation = referral_dedicated_pt_surgery_center_for_pc_suspicion` — **✓ Approved (1):** YPipe Auto-Review
-  - _Section:_ Conclusion
-  > "patients with a suspicion of PC should be considered for referral to a Centre dedicated to PT surgery, to improve outcomes and offer the best chance of cure."
-- **`conclusion_no_pc_criteria_met_conservative_pathway`** (`INFERENCE`, priority `10`) → `diagnostic_verdict = pc_not_suspected_conservative_monitoring`
-  - _Section:_ Conclusion
-  > "Despite its rarity, in the presence of HPT showing severe hypercalcemia, large cervical mass and concomitant renal and skeletal disease, PC should be suspected."
-- **`constraint_extended_lymph_node_excision_not_indicated_without_documented_nodal_disease`** (`CONSTRAINT`, priority `30`) → `clinical_exclusion_alert = extended_lymph_node_excision_not_indicated_unless_nodal_disease_clinically_documented_levels_vi_iii_iv` — **✓ Approved (1):** YPipe Auto-Review
+  > "Historically almost 96% of patients with PC have been surgically treated [8, 12], and surgery is the only effective therapy to control hypercalcaemia and reduce tumor load, both at initial resection and at the time of recurrence of metastasis [18, 21, 113]."
+- **`complete_resection_treatment_of_choice`** (`NORMATIVE`, priority `20`) → `surgical_recommendation = complete_resection_negative_margins`
+  - _Section:_ Surgical treatment
+  > "At the time of the first operation, complete resection with microscopically negative margins and intact tumour capsule is the treatment of choice to achieve the best chance of cure."
+- **`en_bloc_excision_first_operation`** (`NORMATIVE`, priority `18`) → `surgical_recommendation = en_bloc_resection_first_operation`
+  - _Section:_ Surgical treatment
+  > "However most authors concur that an en bloc excision at the initial operation reduces the need for repeat surgery and improve survival outcomes; en bloc excision consists of resection of the tumour, ipsilateral thyroid lobectomy and resection of adjacent cervical muscles, paratracheal lymphatic and alveolar tissue, and -if involved- an RLN segment [13, 79, 110]."
+- **`en_bloc_resection_components`** (`DECOMPOSITION`, priority `15`) → `surgical_recommendation = en_bloc_tumour_lobectomy_muscles_paratracheal_tissue_rln_segment`
+  - _Section:_ Surgical treatment
+  > "en bloc excision consists of resection of the tumour, ipsilateral thyroid lobectomy and resection of adjacent cervical muscles, paratracheal lymphatic and alveolar tissue, and -if involved- an RLN segment [13, 79, 110]."
+- **`refer_dedicated_endocrine_centre`** (`NORMATIVE`, priority `18`) → `surgical_recommendation = refer_dedicated_endocrine_centre`
+  - _Section:_ Surgical treatment
+  > "En bloc resection carries a moderate risk when performed by dedicated endocrine oncologic surgeons [112]."
+- **`parathyroidectomy_only_worse_local_control`** (`INFERENCE`, priority `20`) → `prognosis_estimate = simple_parathyroidectomy_higher_recurrence_risk`
+  - _Section:_ Surgical treatment
+  > "Overall, 8% local recurrence rate after en bloc resection compares with 51% after standard parathyroidectomy [27]."
+- **`completion_surgery_after_posthoc_carcinoma`** (`NORMATIVE`, priority `20`) → `surgical_recommendation = neck_reexploration_completion_surgery`
+  - _Section:_ Surgical treatment
+  > "Neck re-exploration, along with removal of the tissue surrounding the removed PC is recommended when diagnosis is made after the initial procedure [21]."
+- **`retrospective_en_bloc_requires_adjacent_resection`** (`NORMATIVE`, priority `18`) → `surgical_recommendation = retrospective_en_bloc_only_if_adjacent_removed`
+  - _Section:_ Surgical treatment
+  > "In case of thyroid surgery that encompasses parathyroid resection for PT incidentaloma (Case 3), en bloc resection of PC diagnosed in retrospect is possible as long as there is removal of all structures immediately adjacent to the affected PT at the time of first surgical approach."
+- **`prophylactic_neck_dissection_not_indicated`** (`CONSTRAINT`, priority `30`) → `surgical_recommendation = prophylactic_neck_dissection_not_indicated`
+  - _Section:_ Surgical treatment
+  > "There is no clear evidence that performing prophylactic CND or lateral neck dissection, may improve survival [8, 12, 14, 31, 115, 116]."
+- **`lymph_node_excision_only_documented_nodal_disease`** (`NORMATIVE`, priority `18`) → `surgical_recommendation = no_node_excision_beyond_en_bloc`
   - _Section:_ Surgical treatment
   > "Lymph node excision -beyond that necessary for in bloc excision of the primary tumour- is not currently indicated unless nodal disease is clinically documented by enlarged or firm nodes, particularly in the VI, III and IV levels [18]."
-
-## Composite Entity Decompositions
-
-- **En Bloc Resection for Parathyroid Carcinoma (en_bloc_resection)** (`1 procedure`)
-  - **Resection of the tumour** (`parathyroid_carcinoma`): 1 target_organ
-  - **Ipsilateral thyroid lobectomy** (`ipsilateral_thyroid_lobectomy`): 1 procedure_component
-  - **Resection of adjacent cervical muscles** (`adjacent_cervical_muscle_resection`): 1 procedure_component
-  - **Resection of paratracheal lymphatic and alveolar tissue** (`paratracheal_lymphatic_tissue_resection`): 1 procedure_component
-  - **RLN segment resection (if involved)** (`rln_segment_resection`): 1 procedure_component_conditional
-- **chemotherapy_regimen** (`1 regimen`)
-  - **Cyclophosphamide** (`cyclophosphamide`): 1 agent
-  - **Fluorouracil** (`fluorouracil`): 1 agent
-  - **Dacarbazine** (`dacarbazine`): 1 agent
+- **`omitted_central_dissection_higher_risk`** (`INFERENCE`, priority `20`) → `prognosis_estimate = omitted_central_dissection_higher_recurrence_death`
+  - _Section:_ Surgical treatment
+  > "On the other hand CND has been proposed at the first surgical approach in all patients with PC, on the basis that central compartment has been involved in up to 10% of cases, and that omitting a central and/or ipsilateral jugular compartment dissection might carry a 1.5 to 2 times higher risk of both 5-year recurrence and death [111]."
+- **`absent_intraoperative_pth_incomplete_resection`** (`REACTIVE`, priority `22`) → `malignancy_supporting_findings = absent_intraoperative_pth_incomplete_resection`
+  - _Section:_ Surgical treatment
+  > "After PC resection intra-operative PTH levels can fall significantly, although often not as quickly as with benign disease; no PTH may indicate incomplete tumour resection, or concomitant multiple gland hyperplasia [117], or even multiple PCs [118]."
+- **`explore_all_four_parathyroids`** (`NORMATIVE`, priority `15`) → `surgical_recommendation = explore_all_four_parathyroid_glands`
+  - _Section:_ Surgical treatment
+  > "Exploration of all four parathyroids may be required as both carcinoma in multiple glands and the concurrent presence of PC and PA has been documented in the literature [119, 120]."
+- **`normocalcemia_confirms_complete_resection`** (`AXIOM`, priority `28`) → `surveillance_plan = normocalcemia_confirms_hyperfunctioning_tissue_removed`
+  - _Section:_ Follow-up
+  > "The indication that all hyperfunctioning tissue has been removed after surgery is restoration of normal calcemia."
+- **`lifelong_surveillance_required`** (`NORMATIVE`, priority `20`) → `surveillance_plan = lifelong_surveillance_monitoring`
+  - _Section:_ Follow-up
+  > "Nevertheless, follow-up monitoring should be life-long because risk of multiple relapses may be relatively high over prolonged intervals of time after surgery [53]."
+- **`functioning_pc_surveillance_panel`** (`NORMATIVE`, priority `18`) → `surveillance_plan = calcium_pth_and_ultrasound_surveillance`
+  - _Section:_ Follow-up
+  > "During follow-up patients with functioning PC should undergo serum calcium, PTH levels and regular US surveillance, whereas those with non-functional PC should only rely on imaging studies."
+- **`nonfunctioning_pc_imaging_only_surveillance`** (`NORMATIVE`, priority `18`) → `surveillance_plan = imaging_studies_only_surveillance`
+  - _Section:_ Follow-up
+  > "During follow-up patients with functioning PC should undergo serum calcium, PTH levels and regular US surveillance, whereas those with non-functional PC should only rely on imaging studies."
+- **`reintervention_for_invasive_carcinoma`** (`NORMATIVE`, priority `22`) → `reoperation_trigger_alert = reintervention_resect_adjacent_structures`
+  - _Section:_ Follow-up
+  > "If the macroscopic features of the tumour are typical of a PC and histology shows extensive vascular or capsular invasion, reintervention with resection of the adjacent structures should be considered: vascular invasion has been reported as an important independent predictor associated with recurrence and haematogenous spread [111, 112]."
+- **`reoperation_for_persistent_hypercalcemia`** (`REACTIVE`, priority `22`) → `reoperation_trigger_alert = persistent_hypercalcemia_reoperation_considered`
+  - _Section:_ Follow-up
+  > "Repeat surgery should also be considered in patients with persistent or worsening hypercalcemia, after appropriate localization studies [21, 121]."
+- **`no_reoperation_normocalcemia_equivocal_histology`** (`NORMATIVE`, priority `18`) → `reoperation_trigger_alert = no_immediate_reoperation_indicated`
+  - _Section:_ Follow-up
+  > "Instead in the presence of normocalcemia and an equivocal histology there is no indication to immediate reoperation, as complete resection of the tumour may have been curative."
+- **`relapse_window_two_to_five_years`** (`REACTIVE`, priority `22`) → `recurrence_surveillance_event = rising_calcium_pth_peak_relapse_window`
+  - _Section:_ Metastasis and local recurrence
+  > "About one half of the patients has experienced relapse 2 to 5 years after the initial resection, usually presenting with a slowly increasing serum calcium and PTH level in functioning PCs [22, 47, 110, 123]."
+- **`distant_metastasis_up_to_twenty_years`** (`REACTIVE`, priority `22`) → `recurrence_surveillance_event = distant_metastasis_within_20_year_interval`
+  - _Section:_ Metastasis and local recurrence
+  > "The disease-free interval to the appearance of metastatic disease may be up to 20 years [94, 110, 124], with most common sites in the lungs (40%), liver (10%) and, very rarely, bone, pleura, pericardium, and pancreas [20, 21]."
+- **`regional_recurrence_scar_detection`** (`INFERENCE`, priority `20`) → `recurrence_surveillance_event = regional_recurrence_in_scar_difficult_detection`
+  - _Section:_ Metastasis and local recurrence
+  > "Recurrence is typically regional, accounts for approximately two thirds of relapses [26] and is often difficult to detect as it may be small, multifocal, or grow in the scar from the previous surgery."
+- **`recurrence_with_distant_metastases`** (`INFERENCE`, priority `20`) → `organ_involvement_risk_verdict = regional_recurrence_with_distant_metastases`
+  - _Section:_ Metastasis and local recurrence
+  > "Approximately one half of the patients with recurrence also present distant metastases [124]."
+- **`surgical_resection_of_relapse`** (`NORMATIVE`, priority `20`) → `surgical_recommendation = resect_local_recurrence_and_metastases`
+  - _Section:_ Metastasis and local recurrence
+  > "The primary treatment for tumour relapse is the surgical removal of the local recurrences and distant metastases whenever possible, even though repeat resection [8, 18, 45, 125–128]."
+- **`aggressive_resection_survival_benefit`** (`INFERENCE`, priority `20`) → `prognosis_estimate = aggressive_resection_improved_longterm_survival`
+  - _Section:_ Metastasis and local recurrence
+  > "In retrospective series aggressive surgical resection of recurrent disease has been associated with up to 30% increase in long-term survival [124, 126]."
+- **`resection_palliation_of_deposits`** (`NORMATIVE`, priority `18`) → `surgical_recommendation = resect_deposits_for_palliation_normocalcemia`
+  - _Section:_ Metastasis and local recurrence
+  > "Resection of tumour deposits in the neck, lymph nodes, liver or lungs, even when very small, may provide significant palliation, rendering hypercalcemia more medically manageable, and resulting in normocalcemia that may range from months to years [8, 9, 26, 45, 94, 125, 127, 129]."
+- **`dual_localization_before_reintervention`** (`NORMATIVE`, priority `22`) → `surveillance_plan = two_localization_studies_before_reintervention`
+  - _Section:_ Metastasis and local recurrence
+  > "At least two independent non-invasive preoperative localization studies should be performed in all patients prior to reintervention: US is effective in localizing local metastases, especially those involving neck lymph nodes, while MIBI scan can detect both local and distant metastases, which may also be visible on CT and MRI [65, 130, 131]."
+- **`selective_venous_pth_sampling`** (`NORMATIVE`, priority `18`) → `surveillance_plan = selective_venous_pth_sampling_considered`
+  - _Section:_ Metastasis and local recurrence
+  > "If previous imaging studies fail to locate the sites of recurrence or show equivocal results, selective venous catheterization with PTH sampling could be considered [57, 104]."
+- **`redo_surgery_complication_risk`** (`INFERENCE`, priority `20`) → `surgical_recommendation = redo_neck_surgery_higher_complication_risk`
+  - _Section:_ Metastasis and local recurrence
+  > "In redo neck surgeries the cumulative risks for surgical complication greatly increase (up to 60%) and the RLN injury rate is higher (up to 38%) [31, 104, 132]."
+- **`genetic_syndrome_recurrent_hypercalcemia`** (`REACTIVE`, priority `22`) → `recurrence_surveillance_event = syndromic_recurrent_hypercalcemia_workup`
+  - _Section:_ Metastasis and local recurrence
+  > "In patients affected by genetic syndromes as HPT-JT and MEN1, recurrent hypercalcemia following initial surgery may be a sign of recurrence of the primary tumour and/or distant metastases, metastases or disease in a further PT [133]."
+- **`radiofrequency_ablation_liver_lung_metastases`** (`NORMATIVE`, priority `18`) → `nonoperative_therapy_recommendation = radiofrequency_ablation_with_or_without_embolization`
+  - _Section:_ Metastasis and local recurrence
+  > "Radiofrequency ablation, either alone or in combination with arterial embolization has been effective in treating liver and pulmonary metastases, and has shown ability to improve serum PTH and calcium levels [134, 135]."
+- **`alcohol_injection_central_neck_caution`** (`CONSTRAINT`, priority `30`) → `nonoperative_therapy_recommendation = alcohol_injection_central_neck_caution`
+  - _Section:_ Metastasis and local recurrence
+  > "However, in view of complications associated with ethanol toxicity and RLN injuries [137] its use in the central neck region should be carefully considered."
+- **`alcohol_injection_local_recurrence`** (`NORMATIVE`, priority `15`) → `nonoperative_therapy_recommendation = us_guided_alcohol_injection_local_recurrence`
+  - _Section:_ Metastasis and local recurrence
+  > "Percutaneous US-guided alcohol injection has been reported in local recurrences, producing improvements in calcium and PTH levels in the short term [136]."
+- **`medical_management_pathway_route`** (`NORMATIVE`, priority `20`) → `management_pathway = medical_management`
+  - _Section:_ Chemotherapy and radiotherapy
+  > "Non-operative therapies for PC generally have poor results [18, 21, 53, 113]."
+- **`combination_chemotherapy_no_survival_gain`** (`CONSTRAINT`, priority `30`) → `nonoperative_therapy_recommendation = combination_chemotherapy_no_survival_gain`
+  - _Section:_ Chemotherapy and radiotherapy
+  > "There are anecdotal reports of short-term remissions with dacarbazine as a single agent [110], while therapy with combined cyclophosphamide, flurouracil and dacarbazine, or a combination of methotrexate, doxorubicin, cyclophosphamide, and lomustine in patients with metastatic PC has shown no overall survival gain [138–140]."
+- **`radiotherapy_not_primary_modality`** (`CONSTRAINT`, priority `30`) → `nonoperative_therapy_recommendation = radiotherapy_not_primary_modality`
+  - _Section:_ Chemotherapy and radiotherapy
+  > "The results of radiotherapy are also usually non satisfactory [45] and currently no evidence supports radiation therapy as a primary modality of treatment."
+- **`schulte_high_risk_relapse`** (`INFERENCE`, priority `20`) → `malignancy_supporting_findings = schulte_high_risk_relapse_and_death`
+  - _Section:_ Prognosis
+  > "Schulte et al show that the relative risk of cancer-related death is substantially higher in high-risk patients -in fact almost exclusive to such patients, given their 12.8 times higher relative risk of tumour relapse- [112]."
+- **`no_reliable_staging_prognostication`** (`CONSTRAINT`, priority `30`) → `clinical_exclusion_alert = no_validated_staging_prognostication`
+  - _Section:_ Prognosis
+  > "The lack of a universally approved staging system for PC does not allow to offer a reliable prognostication system to patients."
+- **`complete_resection_best_prognosis`** (`INFERENCE`, priority `20`) → `prognosis_estimate = complete_resection_best_prognosis`
+  - _Section:_ Prognosis
+  > "The best prognosis is tied to complete tumour resection at the initial surgery, with survival rates up to 90% at 5 years and 67% at 10 years [146]."
+- **`nodal_status_prognostic_factor`** (`INFERENCE`, priority `20`) → `prognosis_estimate = nodal_status_prognostic_for_mortality`
+  - _Section:_ Prognosis
+  > "In studies where complete pathology reports on lymph node status were available, nodal status was shown to be a prognostic factor associated with mortality [31, 122]."
+- **`negative_prognostic_factor_panel`** (`INFERENCE`, priority `20`) → `prognosis_estimate = independent_negative_survival_factors`
+  - _Section:_ Prognosis
+  > "Independent negative factors for survival have also been age, sex, distant metastases, time interval to first recurrence, higher calcaemia at recurrence, use of multiple calcimimetic agents, amount of recurrences in the neck, simple parathyroidectomy as initial surgery, inability to achieve complete tumour resection, and tumour DNA aneuploidy [12, 31, 53, 110]."
+- **`cdc73_parafibromin_loss_worse_survival`** (`INFERENCE`, priority `20`) → `prognosis_estimate = cdc73_parafibromin_loss_worse_survival`
+  - _Section:_ Prognosis
+  > "In addition, patients with a tumour harbouring a CDC73 mutation, or loss of CASR or parafibromin expression presented worse survival outcomes [101, 147]."
+- **`nonfunctional_pc_worse_prognosis`** (`INFERENCE`, priority `20`) → `prognosis_estimate = nonfunctional_pc_worse_prognosis_advanced_stage`
+  - _Section:_ Prognosis
+  > "The prognosis of non-functional PC also appears to be worse since they are often diagnosed in advanced stages, already showing local invasion, nodal and/or distant metastasis."
+- **`functional_pc_death_from_hypercalcemia`** (`INFERENCE`, priority `20`) → `prognosis_estimate = functional_pc_death_uncontrollable_hypercalcemia`
+  - _Section:_ Prognosis
+  > "Cancer-related death in non-functional PC patients is primarily due to the burden of regional disease and to distant metastases, while in functional cancers it is usually due to renal failure, cardiac arrhythmias or pancreatitis resulting from uncontrollable hypercalcemia [31, 148]."
+- **`recurrence_unlikely_complete_cure`** (`INFERENCE`, priority `20`) → `prognosis_estimate = complete_cure_unlikely_with_recurrence`
+  - _Section:_ Prognosis
+  > "Complete cure is unlikely with tumour recurrence, although palliative surgery can still afford prolonged survival."
+- **`schantz_castleman_definitive_carcinoma`** (`INFERENCE`, priority `22`) → `malignancy_classification = parathyroid_carcinoma`
+  - _Section:_ Follow-up
+  > "If the macroscopic features of the tumour are typical of a PC and histology shows extensive vascular or capsular invasion, reintervention with resection of the adjacent structures should be considered: vascular invasion has been reported as an important independent predictor associated with recurrence and haematogenous spread [111, 112]."
+- **`definitive_pathology_confirms_carcinoma`** (`AXIOM`, priority `28`) → `malignancy_classification = parathyroid_carcinoma`
+  - _Section:_ Follow-up
+  > "Post-operative diagnosis of PC in a patient formerly suspected to have benign pathology, as in Cases 2 and 3, is a common clinical situation."
+- **`suspicious_macroscopic_features`** (`INFERENCE`, priority `20`) → `malignancy_classification = suspicious_parathyroid_carcinoma`
+  - _Section:_ Follow-up
+  > "If the macroscopic features of the tumour are typical of a PC and histology shows extensive vascular or capsular invasion, reintervention with resection of the adjacent structures should be considered: vascular invasion has been reported as an important independent predictor associated with recurrence and haematogenous spread [111, 112]."
+- **`benign_appearing_index_strategy`** (`INFERENCE`, priority `20`) → `malignancy_classification = benign_parathyroid_adenoma`
+  - _Section:_ Surgical treatment
+  > "This situation is illustrated by the second case that we presented, where there were no preoperative or intraoperative signs raising the suspicion of PC, so surgical strategy was that for a benign disease in first instance, and only upon definitive pathological diagnosis completion surgery was planned."
+- **`proc_initial_operation_en_bloc_dag`** (`PROCEDURAL`, priority `25`)
+  - _Section:_ Surgical treatment
+  > "Optimal management of calcaemia is important prior to surgery [114]. At the time of the first operation, complete resection with microscopically negative margins and intact tumour capsule is the treatment of choice to achieve the best chance of cure. Reported surgical interventions fall into two main categories: in-bloc and local only excision. Local excision includes pericapsular excision only of the affected PT [112]. However most authors concur that an en bloc excision at the initial operation reduces the need for repeat surgery and improve survival outcomes; en bloc excision consists of resection of the tumour, ipsilateral thyroid lobectomy and resection of adjacent cervical muscles, paratracheal lymphatic and alveolar tissue, and -if involved- an RLN segment [13, 79, 110]."
+- **`proc_posthoc_carcinoma_reintervention_dag`** (`PROCEDURAL`, priority `24`)
+  - _Section:_ Follow-up / Metastasis and local recurrence
+  > "If the macroscopic features of the tumour are typical of a PC and histology shows extensive vascular or capsular invasion, reintervention with resection of the adjacent structures should be considered: vascular invasion has been reported as an important independent predictor associated with recurrence and haematogenous spread [111, 112]. Repeat surgery should also be considered in patients with persistent or worsening hypercalcemia, after appropriate localization studies [21, 121]. Instead in the presence of normocalcemia and an equivocal histology there is no indication to immediate reoperation, as complete resection of the tumour may have been curative."
+- **`proc_recurrence_workup_palliation_dag`** (`PROCEDURAL`, priority `22`)
+  - _Section:_ Metastasis and local recurrence
+  > "At least two independent non-invasive preoperative localization studies should be performed in all patients prior to reintervention: US is effective in localizing local metastases, especially those involving neck lymph nodes, while MIBI scan can detect both local and distant metastases, which may also be visible on CT and MRI [65, 130, 131]. If previous imaging studies fail to locate the sites of recurrence or show equivocal results, selective venous catheterization with PTH sampling could be considered [57, 104]. FNA of equivocal lesions should be avoided because of the potential for dissemination [72]."
+- **`proc_nonoperative_therapy_selection_dag`** (`PROCEDURAL`, priority `20`)
+  - _Section:_ Chemotherapy and radiotherapy / Novel therapies
+  > "Non-operative therapies for PC generally have poor results [18, 21, 53, 113]. Chemotherapy is usually ineffective. There are anecdotal reports of short-term remissions with dacarbazine as a single agent [110], while therapy with combined cyclophosphamide, flurouracil and dacarbazine, or a combination of methotrexate, doxorubicin, cyclophosphamide, and lomustine in patients with metastatic PC has shown no overall survival gain [138–140]."
+- **`proc_prognostic_estimation_dag`** (`PROCEDURAL`, priority `18`)
+  - _Section:_ Prognosis
+  > "The prognosis of PC is variable. Overall survival rates are generally better than in most solid tumours, with 76 to 85% and 49 to 77% patients alive respectively at 5-year and 10-year follow-up [8, 12, 31, 53, 110]. ... Schulte et al show that the relative risk of cancer-related death is substantially higher in high-risk patients -in fact almost exclusive to such patients, given their 12.8 times higher relative risk of tumour relapse- [112]."
+- **`pc_suspicion_triad_full`** (`INFERENCE`, priority `25`) → `malignancy_classification = suspicious_parathyroid_carcinoma`
+  - _Section:_ Conclusion
+  > "Despite its rarity, in the presence of HPT showing severe hypercalcemia, large cervical mass and concomitant renal and skeletal disease, PC should be suspected."
+- **`pc_suspicion_partial_triad`** (`INFERENCE`, priority `22`) → `malignancy_supporting_findings = severe_hypercalcemia_cervical_mass_organ_disease`
+  - _Section:_ Conclusion
+  > "Despite its rarity, in the presence of HPT showing severe hypercalcemia, large cervical mass and concomitant renal and skeletal disease, PC should be suspected."
+- **`pc_suspicion_cervical_mass_only`** (`INFERENCE`, priority `20`) → `malignancy_supporting_findings = cervical_mass_with_renal_skeletal_disease`
+  - _Section:_ Conclusion
+  > "Despite its rarity, in the presence of HPT showing severe hypercalcemia, large cervical mass and concomitant renal and skeletal disease, PC should be suspected."
+- **`exclude_secondary_tertiary_hpt_renal_confounder_c7`** (`CONSTRAINT`, priority `30`) → `clinical_exclusion_alert = excluded_secondary_cause`
+  - _Section:_ Etiology
+  > "Sporadic PC has been linked with exposure to external radiation [2, 26, 27] and rarely with secondary and tertiary HPT due to chronic renal failure [28–30]."
+- **`exclude_malignancy_classification_renal_confounder`** (`CONSTRAINT`, priority `30`) → `malignancy_classification = excluded_secondary_cause`
+  - _Section:_ Etiology
+  > "Sporadic PC has been linked with exposure to external radiation [2, 26, 27] and rarely with secondary and tertiary HPT due to chronic renal failure [28–30]."
+- **`exclude_fna_when_carcinoma_suspected_c7`** (`CONSTRAINT`, priority `30`) → `differential_exclusion_status = fna_contraindicated`
+  - _Section:_ Cytology, histopathology
+  > "If PC is pre-operatively suspected, FNA should be avoided due to the risk of tumour dissemination along the needle tract, with higher risk of recurrence; biopsy has resulted in capsular rupture and PT tissue diffusion [5, 66, 71, 72]."
+- **`alert_fna_needle_tract_dissemination_c7`** (`CONSTRAINT`, priority `30`) → `clinical_exclusion_alert = fna_needle_tract_dissemination_risk`
+  - _Section:_ Cytology, histopathology
+  > "If PC is pre-operatively suspected, FNA should be avoided due to the risk of tumour dissemination along the needle tract, with higher risk of recurrence; biopsy has resulted in capsular rupture and PT tissue diffusion [5, 66, 71, 72]."
+- **`exclude_malignancy_classification_fna`** (`CONSTRAINT`, priority `30`) → `malignancy_classification = excluded_procedural_contraindication`
+  - _Section:_ Cytology, histopathology
+  > "If PC is pre-operatively suspected, FNA should be avoided due to the risk of tumour dissemination along the needle tract, with higher risk of recurrence; biopsy has resulted in capsular rupture and PT tissue diffusion [5, 66, 71, 72]."
+- **`route_complete_resection_optimal_treatment`** (`NORMATIVE`, priority `20`) → `management_pathway = surgical_resection`
+  - _Section:_ Conclusion
+  > "Complete surgical resection at the earliest possible time is the optimal treatment, and patients with a suspicion of PC should be considered for referral to a Centre dedicated to PT surgery, to improve outcomes and offer the best chance of cure."
+- **`recommend_complete_resection_earliest_time`** (`NORMATIVE`, priority `20`) → `surgical_recommendation = complete_resection_earliest_possible_time`
+  - _Section:_ Conclusion
+  > "Complete surgical resection at the earliest possible time is the optimal treatment, and patients with a suspicion of PC should be considered for referral to a Centre dedicated to PT surgery, to improve outcomes and offer the best chance of cure."
+- **`recommend_referral_dedicated_pt_surgery_centre`** (`NORMATIVE`, priority `20`) → `surgical_recommendation = refer_dedicated_pt_surgery_centre`
+  - _Section:_ Conclusion
+  > "Complete surgical resection at the earliest possible time is the optimal treatment, and patients with a suspicion of PC should be considered for referral to a Centre dedicated to PT surgery, to improve outcomes and offer the best chance of cure."
+- **`referral_when_no_dedicated_centre_available`** (`NORMATIVE`, priority `18`) → `surgical_recommendation = expedite_referral_dedicated_endocrine_centre`
+  - _Section:_ Conclusion
+  > "Complete surgical resection at the earliest possible time is the optimal treatment, and patients with a suspicion of PC should be considered for referral to a Centre dedicated to PT surgery, to improve outcomes and offer the best chance of cure."
+- **`no_pc_criteria_conservative_classification`** (`INFERENCE`, priority `10`) → `malignancy_classification = no_pc_criteria_met`
+  - _Section:_ Conclusion
+  > "Despite its rarity, in the presence of HPT showing severe hypercalcemia, large cervical mass and concomitant renal and skeletal disease, PC should be suspected."
+- **`proc_suspect_pc_execute_complete_resection_referral_pathway`** (`PROCEDURAL`, priority `24`)
+  - _Section:_ Conclusion
+  > "Despite its rarity, in the presence of HPT showing severe hypercalcemia, large cervical mass and concomitant renal and skeletal disease, PC should be suspected. Complete surgical resection at the earliest possible time is the optimal treatment, and patients with a suspicion of PC should be considered for referral to a Centre dedicated to PT surgery, to improve outcomes and offer the best chance of cure."
+- **`conclusion_suspect_pc_phpt_severe_hypercalcemia_full_organ_disease`** (`INFERENCE`, priority `24`) → `malignancy_classification = suspicious_parathyroid_carcinoma`
+  - _Section:_ Abstract
+  > "CONCLUSION: Parathyroid cancer is a particularly rare endocrine malignancy, however it should be suspected in patients with primary hyperparathyroidism when severe hypercalcemia is associated to cervical mass, renal and skeletal disease."
+- **`conclusion_suspect_pc_phpt_severe_hypercalcemia_cervical_mass_organ_disease`** (`INFERENCE`, priority `22`) → `malignancy_supporting_findings = suspect_pc_severe_hypercalcemia_cervical_mass_renal_skeletal_disease`
+  - _Section:_ Conclusion
+  > "Parathyroid cancer is a particularly rare endocrine malignancy, however it should be suspected in patients with primary hyperparathyroidism when severe hypercalcemia is associated to cervical mass, renal and skeletal disease."
 
 ## Ontology, Taxonomies & Grounded Concepts
 
 ### Domain Taxonomies (`yp:DomainTaxonomy`)
 
-- **`medical:endocrine:parathyroid_carcinoma`** (parent: `medical:endocrine`) · `schema:MedicalEntity` — Specialty concerned with diagnosis and surgical management of parathyroid carcinoma, a rare endocrine malignancy accounting for 0.5-5% of primary hyperparathyroidism.
+- **`medical:endocrine:parathyroid_carcinoma`** (parent: `medical:endocrine`) · `schema:SurgicalProcedure` — Diagnosis, suspicion criteria and surgical management of parathyroid carcinoma.
+- **`medical:endocrine:hyperparathyroidism`** (parent: `medical:endocrine`) · `schema:MedicalEntity` — Domain of primary, secondary and tertiary hyperparathyroidism, the clinical context in which parathyroid carcinoma accounts for 0.5-5% of all circumstances.
+- **`medical:surgical:endocrine_surgery`** (parent: `medical:surgical`) · `schema:SurgicalProcedure` — Operative management of parathyroid disease, including complete resection and referral to dedicated parathyroid surgery centres.
+- **`medical:oncologic:genetic_syndromes`** (parent: `medical:oncology`) · `schema:MedicalEntity` — Domain of hereditary endocrine neoplasia syndromes (HPT-JT, MEN1, MEN2A, FIHP) within which parathyroid carcinoma may arise.
+- **`medical:pathology:endocrine_cytology_histopathology`** (parent: `medical:pathology`) · `schema:MedicalTestPanel` — Domain of cytologic and histopathologic criteria, immunohistochemical panels and molecular markers used to distinguish malignant from benign parathyroid disease.
 
-### Grounded Entities (Top 25 of 199)
+### Grounded Entities (Top 25 of 174)
 
 | Entity ID | Label | Broader (`skos:broader`) | Verified External Codes / Links |
 | --- | --- | --- | --- |
-| `parathyroid_carcinoma` | Parathyroid Carcinoma | `endocrine_malignancy` | `mesh:D010282`, `wd:Q40301` |
-| `primary_hyperparathyroidism` | Primary Hyperparathyroidism | `endocrine_disorder` | `mesh:D049950`, `sctid:36348003`, `wd:Q2919083` |
-| `men1_syndrome` | Multiple Endocrine Neoplasia Type 1 | `genetic_syndrome` | `mesh:D018761`, `wd:Q3347154` |
-| `en_bloc_resection` | En Bloc Resection | `surgical_procedure` | — |
-| `central_neck_dissection` | Central Neck Dissection | `surgical_procedure` | `wd:Q625581` |
-| `completion_hemithyroidectomy` | Completion Hemithyroidectomy | `surgical_procedure` | — |
-| `simple_parathyroidectomy` | Simple Parathyroidectomy | `surgical_procedure` | — |
-| `hypercalcaemic_crisis` | Hypercalcaemic Crisis | `medical_emergency` | — |
-| `neck_mass` | Neck Mass | `clinical_sign` | `wd:Q6985524` |
-| `dedicated_endocrine_center` | Dedicated Endocrine Center | `healthcare_facility` | — |
-| `total_thyroidectomy` | Total Thyroidectomy | `surgical_procedure` | — |
-| `fine_needle_aspiration` | Fine Needle Aspiration | `surgical_procedure` | `mesh:D044963`, `wd:Q180071` |
-| `sestamibi_scan` | Sestamibi Scan | `diagnostic_imaging` | — |
-| `ultrasound_scan` | Neck Ultrasound Scan | `diagnostic_imaging` | — |
-| `hypothyroidism` | Hypothyroidism | `endocrine_disorder` | `wd:Q16501` |
-| `follicular_thyroid_lesion` | Follicular Thyroid Lesion | `neoplasm` | — |
-| `renal_failure` | Renal Failure | `organ_failure` | `wd:Q15762963` |
-| `nephrolithiasis` | Nephrolithiasis | `renal_disorder` | `mesh:D007669`, `icd10:N20`, `wd:Q178623` |
-| `cdc73_gene` | CDC73 Gene | `gene` | `wd:Q18046180` |
-| `serum_phosphorus` | Serum Phosphorus | `biomarker` | — |
-| `radical_tumour_resection` | Radical Tumour Resection | — | — |
-| `cervical_mass` | Cervical Mass | — | `wd:Q6985524` |
-| `renal_disease_phpt` | Renal Disease in Primary Hyperparathyroidism | — | — |
-| `skeletal_disease_phpt` | Skeletal Disease in Primary Hyperparathyroidism | — | `wd:Q4941552` |
-| `expedited_treatment` | Expedited Treatment | — | — |
+| `parathyroid_carcinoma` | Parathyroid Carcinoma | `parathyroid_neoplasm` | `mesh:D010282`, `sctid:255037004`, `wd:Q40301` |
+| `parathyroid_adenoma` | Parathyroid Adenoma | `parathyroid_neoplasm` | `mesh:D049950`, `icd10:D35.1`, `sctid:128474007`, `wd:Q4057495` |
+| `parathyroid_neoplasm` | Parathyroid Neoplasm | `parathyroid_disease` | `mesh:D010282`, `icd10:C75.0`, `wd:Q7136148` |
+| `primary_hyperparathyroidism` | Primary Hyperparathyroidism | `hyperparathyroidism` | `mesh:D049950`, `sctid:36348003`, `wd:Q2919083` |
+| `hypercalcemia` | Hypercalcemia | `electrolyte_disorder` | `mesh:D006934`, `mesh:D06934`, `sctid:66931009`, `wd:Q1474877` |
+| `parathyroid_hormone` | Serum parathyroid hormone level | — | `mesh:D010281`, `wd:Q202476` |
+| `palpable_cervical_mass` | Palpable Cervical Mass | — | `wd:Q6985524` |
+| `hypercalcemic_crisis` | Hypercalcaemic Crisis | `hypercalcemia` | `mesh:D006934` |
+| `renal_disease` | Renal disease | — | `mesh:D006934`, `mesh:D007674`, `wd:Q1054718` |
+| `skeletal_disease` | Skeletal disease | — | `mesh:D001847`, `wd:Q4941552` |
+| `men1_syndrome` | Multiple Endocrine Neoplasia type 1 | `genetic_endocrine_syndrome` | `mesh:D018761`, `sctid:30664006`, `wd:Q3347154` |
+| `hpt_jt_syndrome` | Hyperparathyroidism-jaw tumour syndrome | `genetic_endocrine_syndrome` | `sctid:702378002`, `wd:Q9390545` |
+| `men2a_syndrome` | Multiple Endocrine Neoplasia type 2A | `genetic_endocrine_syndrome` | `mesh:D018813`, `sctid:721188000`, `wd:Q604075` |
+| `familial_isolated_hyperparathyroidism` | Familial isolated hyperparathyroidism | `genetic_endocrine_syndrome` | `sctid:786037006`, `wd:Q21113887` |
+| `en_bloc_resection` | En Bloc Resection | `parathyroidectomy` | `mesh:D003131`, `mesh:D013965`, `wd:Q1351681` |
+| `total_thyroidectomy` | Total Thyroidectomy | — | `mesh:D013965`, `sctid:24443003`, `wd:Q1351681` |
+| `completion_hemithyroidectomy_with_central_neck_dissection` | Completion hemithyroidectomy with central neck dissection | — | — |
+| `minimally_invasive_parathyroidectomy` | Minimally Invasive Video-Assisted Parathyroidectomy | — | — |
+| `central_neck_dissection` | Central Neck Dissection | `neck_dissection` | `wd:Q625581` |
+| `fine_needle_aspiration` | Fine-needle aspiration / biopsy | `biopsy_procedure` | `sctid:48635004`, `wd:Q1429295` |
+| `neck_ultrasonography` | Neck ultrasound scan | — | `mesh:D000069453`, `wd:Q162564` |
+| `mibi_scintigraphy` | Technetium-99m-sestamibi dual-phase scan | `localization_imaging` | — |
+| `histopathology` | Histopathological Examination | — | `sctid:394595002`, `wd:Q110842676` |
+| `dedicated_endocrine_centre` | Dedicated endocrine centre | `healthcare_organization` | — |
+| `no_agreed_biochemical_malignancy_threshold` | Absence of agreed PTH and calcium threshold for parathyroid malignancy | — | — |
 
 ## Module Files
 
@@ -576,7 +703,7 @@ A 62-year-old man underwent en bloc resection (total thyroidectomy and central n
 - **Legal & Provenance Files:** [Module `./LICENSE`](./LICENSE) · [Module `./NOTICE`](./NOTICE) · [Module `./parathyroid-carcinoma-management-8298a90d05.provenance.ypipe`](./parathyroid-carcinoma-management-8298a90d05.provenance.ypipe)
 - **No Endorsement:** Attribution is provided solely to credit the original source(s). No endorsement of [YPipe](https://ypipe.com) or this derived KnowledgeModule by the original authors, medical societies, standards bodies, or publishers is implied.
 - **Domain Disclaimer:** USE AT YOUR OWN RISK — NOT MEDICAL ADVICE: Automated neuro-symbolic clinical symbolization provided "AS IS" without warranty of any kind; may contain extraction, formula, or threshold errors. Never use for patient diagnosis or treatment without independent verification against the primary clinical guideline by a qualified, licensed clinician.
-- **Governance & Review Status:** `auto_reviewed`
+- **Governance & Review Status:** `draft`
 - **Automated Extraction Provenance:** YPipe KnowledgeModule Extractor `v2.0.0` — model `qwen4-35b-a3b` (provider: `alibaba-cloud`)
 
 ### Acquisition Sources
@@ -587,22 +714,14 @@ A 62-year-old man underwent en bloc resection (total thyroidectomy and central n
 
 ## Frequently Asked Questions
 
-### What serum calcium and PTH thresholds raise suspicion of parathyroid carcinoma rather than benign parathyroid disease?
+### Which calcium and PTH levels should raise suspicion of parathyroid carcinoma in a patient with primary hyperparathyroidism?
 
-Serum calcium levels frequently exceed 3.5 mmol/L in PC (vs. <2.8 mmol/L in benign disease), while PTH is commonly 3–10 times the upper normal limit. Alkaline phosphatase levels below 300 IU/L are unlikely to be associated with PC.
+The review states serum calcium in PC is frequently higher than 3.5 mmol/L, whereas benign parathyroid disease usually stays below 2.8 mmol/L, and PTH is commonly 3 to 10 times the upper normal limit; no single agreed PTH or calcium threshold defines malignancy, so these values are combined with a cervical mass and renal/skeletal disease to raise suspicion.
 
-### When is en bloc resection preferred over simple parathyroidectomy for parathyroid carcinoma?
+### Is fine-needle aspiration appropriate when parathyroid carcinoma is suspected pre-operatively?
 
-En bloc resection reduces local recurrence to 8% compared with 51% after standard parathyroidectomy. It consists of tumour resection, ipsilateral thyroid lobectomy, adjacent cervical muscles, paratracheal lymphatic tissue, and—if involved—a recurrent laryngeal nerve segment.
-
-### What triggers completion surgery after initial parathyroidectomy reveals parathyroid carcinoma on histology?
-
-Completion hemithyroidectomy and central neck dissection should be considered when macroscopic features are typical of PC and histology shows extensive vascular or capsular invasion. Vascular invasion is an independent predictor of recurrence and haematogenous spread.
-
-### What is the role of CDC73 gene mutation in parathyroid carcinoma diagnosis and prognosis?
-
-Somatic CDC73 mutations are carried by up to 70% of PC cases and are rarely found in benign sporadic adenomas (0.8%). Presence of CDC73 mutation with negative parafibromin staining increases the probability of malignancy.
+No. FNA should be avoided when PC is pre-operatively suspected because biopsy has caused capsular rupture and parathyroid tissue dissemination along the needle tract with higher recurrence risk; FNA of equivocal lesions at re-intervention is likewise avoided.
 
 ## Index Terms & Topics
 
-`neuro-symbolic AI` · `neurosymbolic AI` · `YPipe` · `ypipe.com` · `Sovereign AI Platform` · `YPipe Manifold Engine` · `local-first AI` · `on-premise AI` · `deterministic AI rules` · `verifiable AI` · `knowledge graph reasoning` · `Current Concepts in Parathyroid Carcinoma: A Single Centre Experience` · `medical/endocrine/hyperparathyroidism` · `research article` · `PMID 31142320` · `10.1186/s12902-019-0368-1` · `parathyroid carcinoma` · `hypercalcemia` · `primary hyperparathyroidism` · `en bloc resection` · `CDC73 mutation` · `parafibromin` · `PTH` · `alkaline phosphatase` · `Ki67` · `HPT-JT syndrome` · `MEN1` · `completion thyroidectomy` · `serum calcium` · `pth level` · `tumour size cm` · `ki67 index` · `imaging localization` · `diagnostic verdict` · `malignancy risk alert` · `clinical exclusion alert` · `surgical pathway`
+`neuro-symbolic AI` · `neurosymbolic AI` · `YPipe` · `ypipe.com` · `Sovereign AI Platform` · `YPipe Manifold Engine` · `local-first AI` · `on-premise AI` · `deterministic AI rules` · `verifiable AI` · `knowledge graph reasoning` · `Current concepts in parathyroid carcinoma: a single Centre experience` · `medical/endocrine/parathyroid carcinoma` · `research article` · `PMID 31142320` · `10.1186/s12902-019-0368-1` · `parathyroid carcinoma` · `primary hyperparathyroidism` · `severe hypercalcemia` · `PTH` · `en bloc resection` · `central neck dissection` · `CDC73 parafibromin` · `HPT-JT MEN1` · `capsular vascular invasion` · `Ki67` · `technetium-99m sestamibi` · `recurrence and metastasis` · `radiofrequency ablation` · `prognosis` · `parathyroid disease context` · `serum calcium` · `serum calcium at recurrence` · `pth level` · `pth upper normal limit` · `pth multiple of uln` · `differential exclusion status` · `clinical exclusion alert` · `malignancy classification` · `malignancy supporting findings`
