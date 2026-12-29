@@ -17,12 +17,11 @@
 apiVersion: "ypipe.com/v2"
 kind: "KnowledgeModuleRules"
 module: "ckd-valve-calcification-risk-factors-07da8e52f7"
-knowledgeModuleId: "b6246ee8-58a5-3f4e-9187-c86cefad17ae"
 rules:
-- id: "exclude_non_ckd_patient"
+- id: "exclude_non_ckd_population"
   modality: "CONSTRAINT"
   priority: 30
-  intent: "assess_cvc_risk_factors"
+  intent: "assess_cvc_risk_profile"
   when:
     all:
     - param: "gfr"
@@ -31,7 +30,7 @@ rules:
   then:
     subject: "patient"
     predicate: "cvc_risk_verdict"
-    value: "excluded_no_ckd_diagnosis"
+    value: "excluded_non_ckd_population"
     confidence: 1.0
   evidence:
     section: "Critérios de elegibilidade"
@@ -39,13 +38,33 @@ rules:
       \ pacientes com DRC (com ou sem diálise) e avaliassem a associação entre aspectos\
       \ clínicos/laboratoriais e calcificação valvar foram considerados elegíveis."
     line: "63"
-- id: "age_above_55_cvc_risk"
-  modality: "INFERENCE"
-  priority: 20
-  intent: "assess_cvc_risk_factors"
+- id: "exclude_non_ckd_renal_function_alert"
+  modality: "CONSTRAINT"
+  priority: 30
+  intent: "classify_ckd_renal_function"
   when:
     all:
-    - param: "patient_age"
+    - param: "gfr"
+      op: "gte"
+      value: 90
+  then:
+    subject: "patient"
+    predicate: "renal_function_classification"
+    value: "excluded_normal_gfr_no_ckd"
+    confidence: 1.0
+  evidence:
+    section: "Critérios de elegibilidade"
+    quote: "Estudos observacionais, em português, inglês e espanhol, que incluíssem\
+      \ pacientes com DRC (com ou sem diálise) e avaliassem a associação entre aspectos\
+      \ clínicos/laboratoriais e calcificação valvar foram considerados elegíveis."
+    line: "63"
+- id: "age_gt55_cvc_risk_elevated"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "assess_cvc_risk_profile"
+  when:
+    all:
+    - param: "age_years"
       op: "gt"
       value: 55
     none:
@@ -54,17 +73,21 @@ rules:
       value: 90
   then:
     subject: "patient"
-    predicate: "identified_risk_factors"
-    value: "advanced_age_gt_55_years"
-    confidence: 0.95
+    predicate: "elevated_risk_alert"
+    value: "age_gt55_cvc_risk_factor"
+    confidence: 0.9
   evidence:
     section: "Resultados:"
-    quote: "Os aspectos mais fortemente associados à CVC foram idade > 55 anos"
+    quote: "Os aspectos mais fortemente associados à CVC foram idade > 55 anos, taxa\
+      \ de filtração glomerular < 53mL/min/1,73m2, terapia renal substitutiva (TRS)\
+      \ > 20 meses, hipoalbuminemia, proteína C reativa (PCR), níveis séricos de IL-6,\
+      \ TNF- α, paratormônio, hiperfosfatemia, hipercalcemia, produto Ca x P e FGF-23\
+      \ decorrentes do hiperparatireoidismo secundário."
     line: "20"
-- id: "gfr_below_53_cvc_risk"
+- id: "gfr_lt53_cvc_risk_elevated"
   modality: "INFERENCE"
   priority: 20
-  intent: "assess_cvc_risk_factors"
+  intent: "assess_cvc_risk_profile"
   when:
     all:
     - param: "gfr"
@@ -76,17 +99,21 @@ rules:
       value: 90
   then:
     subject: "patient"
-    predicate: "identified_risk_factors"
-    value: "impaired_gfr_lt_53_ml_min"
-    confidence: 0.95
+    predicate: "elevated_risk_alert"
+    value: "gfr_lt53_cvc_risk_factor"
+    confidence: 0.9
   evidence:
     section: "Resultados:"
-    quote: "taxa de filtração glomerular < 53mL/min/1,73m2"
+    quote: "Os aspectos mais fortemente associados à CVC foram idade > 55 anos, taxa\
+      \ de filtração glomerular < 53mL/min/1,73m2, terapia renal substitutiva (TRS)\
+      \ > 20 meses, hipoalbuminemia, proteína C reativa (PCR), níveis séricos de IL-6,\
+      \ TNF- α, paratormônio, hiperfosfatemia, hipercalcemia, produto Ca x P e FGF-23\
+      \ decorrentes do hiperparatireoidismo secundário."
     line: "20"
-- id: "rrt_duration_above_20_months_cvc_risk"
-  modality: "INFERENCE"
-  priority: 20
-  intent: "assess_cvc_risk_factors"
+- id: "rrt_gt20mo_cvc_risk_elevated"
+  modality: "REACTIVE"
+  priority: 22
+  intent: "assess_cvc_risk_profile"
   when:
     all:
     - param: "rrt_duration_months"
@@ -98,17 +125,21 @@ rules:
       value: 90
   then:
     subject: "patient"
-    predicate: "identified_risk_factors"
-    value: "prolonged_rrrt_gt_20_months"
-    confidence: 0.95
+    predicate: "elevated_risk_alert"
+    value: "rrt_gt20mo_cvc_risk_factor"
+    confidence: 0.9
   evidence:
     section: "Resultados:"
-    quote: "terapia renal substitutiva (TRS) > 20 meses"
+    quote: "Os aspectos mais fortemente associados à CVC foram idade > 55 anos, taxa\
+      \ de filtração glomerular < 53mL/min/1,73m2, terapia renal substitutiva (TRS)\
+      \ > 20 meses, hipoalbuminemia, proteína C reativa (PCR), níveis séricos de IL-6,\
+      \ TNF- α, paratormônio, hiperfosfatemia, hipercalcemia, produto Ca x P e FGF-23\
+      \ decorrentes do hiperparatireoidismo secundário."
     line: "20"
-- id: "hypoalbuminemia_cvc_risk"
+- id: "hypoalbuminemia_cvc_risk_elevated"
   modality: "INFERENCE"
   priority: 20
-  intent: "assess_cvc_risk_factors"
+  intent: "assess_cvc_risk_profile"
   when:
     all:
     - param: "serum_albumin"
@@ -120,106 +151,99 @@ rules:
       value: 90
   then:
     subject: "patient"
-    predicate: "identified_risk_factors"
-    value: "hypoalbuminemia_lt_3_5_gdl"
-    confidence: 0.95
+    predicate: "elevated_risk_alert"
+    value: "hypoalbuminemia_cvc_risk_factor"
+    confidence: 0.9
   evidence:
     section: "Resultados:"
-    quote: "hipoalbuminemia"
+    quote: "Os aspectos mais fortemente associados à CVC foram idade > 55 anos, taxa\
+      \ de filtração glomerular < 53mL/min/1,73m2, terapia renal substitutiva (TRS)\
+      \ > 20 meses, hipoalbuminemia, proteína C reativa (PCR), níveis séricos de IL-6,\
+      \ TNF- α, paratormônio, hiperfosfatemia, hipercalcemia, produto Ca x P e FGF-23\
+      \ decorrentes do hiperparatireoidismo secundário."
     line: "20"
-- id: "elevated_crp_cvc_risk"
+- id: "crp_elevated_cvc_risk_elevated"
   modality: "INFERENCE"
   priority: 20
-  intent: "assess_cvc_risk_factors"
+  intent: "assess_inflammatory_burden"
   when:
     all:
     - param: "crp"
-      op: "gte"
-      value: 3.5
+      op: "gt"
+      value: 3.0
     none:
     - param: "gfr"
       op: "gte"
       value: 90
   then:
     subject: "patient"
-    predicate: "identified_risk_factors"
-    value: "elevated_crp_inflammation"
+    predicate: "inflammatory_burden_finding"
+    value: "crp_elevated_cvc_association"
     confidence: 0.9
   evidence:
     section: "Resultados:"
-    quote: "proteína C reativa (PCR)"
+    quote: "Os aspectos mais fortemente associados à CVC foram idade > 55 anos, taxa\
+      \ de filtração glomerular < 53mL/min/1,73m2, terapia renal substitutiva (TRS)\
+      \ > 20 meses, hipoalbuminemia, proteína C reativa (PCR), níveis séricos de IL-6,\
+      \ TNF- α, paratormônio, hiperfosfatemia, hipercalcemia, produto Ca x P e FGF-23\
+      \ decorrentes do hiperparatireoidismo secundário."
     line: "20"
-- id: "elevated_il6_cvc_risk"
+- id: "il6_elevated_cvc_risk_elevated"
   modality: "INFERENCE"
   priority: 20
-  intent: "assess_cvc_risk_factors"
+  intent: "assess_inflammatory_burden"
   when:
     all:
     - param: "il6"
       op: "gt"
-      value: 5.95
+      value: 5.0
     none:
     - param: "gfr"
       op: "gte"
       value: 90
   then:
     subject: "patient"
-    predicate: "identified_risk_factors"
-    value: "elevated_il6_inflammatory_cytokine"
-    confidence: 0.85
+    predicate: "inflammatory_burden_finding"
+    value: "il6_elevated_cvc_association"
+    confidence: 0.9
   evidence:
     section: "Resultados:"
-    quote: "níveis séricos de IL-6"
+    quote: "Os aspectos mais fortemente associados à CVC foram idade > 55 anos, taxa\
+      \ de filtração glomerular < 53mL/min/1,73m2, terapia renal substitutiva (TRS)\
+      \ > 20 meses, hipoalbuminemia, proteína C reativa (PCR), níveis séricos de IL-6,\
+      \ TNF- α, paratormônio, hiperfosfatemia, hipercalcemia, produto Ca x P e FGF-23\
+      \ decorrentes do hiperparatireoidismo secundário."
     line: "20"
-- id: "elevated_tnf_alpha_cvc_risk"
+- id: "tnf_alpha_elevated_cvc_risk_elevated"
   modality: "INFERENCE"
   priority: 20
-  intent: "assess_cvc_risk_factors"
+  intent: "assess_inflammatory_burden"
   when:
     all:
     - param: "tnf_alpha"
       op: "gt"
-      value: 0
+      value: 10.0
     none:
     - param: "gfr"
       op: "gte"
       value: 90
   then:
     subject: "patient"
-    predicate: "identified_risk_factors"
-    value: "elevated_tnf_alpha_inflammatory"
-    confidence: 0.8
-  evidence:
-    section: "Resultados:"
-    quote: "TNF- α"
-    line: "10"
-- id: "elevated_pth_secondary_hpt_cvc_risk"
-  modality: "INFERENCE"
-  priority: 20
-  intent: "assess_cvc_risk_factors"
-  when:
-    all:
-    - param: "pth"
-      op: "gt"
-      value: 0
-    none:
-    - param: "gfr"
-      op: "gte"
-      value: 90
-  then:
-    subject: "patient"
-    predicate: "mineral_hormonal_status"
-    value: "secondary_hyperparathyroidism_active"
+    predicate: "inflammatory_burden_finding"
+    value: "tnf_alpha_elevated_cvc_association"
     confidence: 0.9
   evidence:
     section: "Resultados:"
-    quote: "paratormônio, hiperfosfatemia, hipercalcemia, produto Ca x P e FGF-23\
-      \ decorrentes do hiperparatireoidismo secundário"
+    quote: "Os aspectos mais fortemente associados à CVC foram idade > 55 anos, taxa\
+      \ de filtração glomerular < 53mL/min/1,73m2, terapia renal substitutiva (TRS)\
+      \ > 20 meses, hipoalbuminemia, proteína C reativa (PCR), níveis séricos de IL-6,\
+      \ TNF- α, paratormônio, hiperfosfatemia, hipercalcemia, produto Ca x P e FGF-23\
+      \ decorrentes do hiperparatireoidismo secundário."
     line: "20"
-- id: "hyperphosphatemia_cvc_risk"
+- id: "hyperphosphatemia_mineral_disorder"
   modality: "INFERENCE"
   priority: 20
-  intent: "assess_cvc_risk_factors"
+  intent: "evaluate_mineral_bone_disorder"
   when:
     all:
     - param: "serum_phosphate"
@@ -231,98 +255,153 @@ rules:
       value: 90
   then:
     subject: "patient"
-    predicate: "identified_risk_factors"
-    value: "hyperphosphatemia_gt_4_1_mgdl"
-    confidence: 0.95
+    predicate: "mineral_disorder_finding"
+    value: "hyperphosphatemia_secondary_hpt"
+    confidence: 0.9
   evidence:
     section: "Resultados:"
-    quote: "hiperfosfatemia"
+    quote: "Os aspectos mais fortemente associados à CVC foram idade > 55 anos, taxa\
+      \ de filtração glomerular < 53mL/min/1,73m2, terapia renal substitutiva (TRS)\
+      \ > 20 meses, hipoalbuminemia, proteína C reativa (PCR), níveis séricos de IL-6,\
+      \ TNF- α, paratormônio, hiperfosfatemia, hipercalcemia, produto Ca x P e FGF-23\
+      \ decorrentes do hiperparatireoidismo secundário."
     line: "20"
-- id: "hypercalcemia_cvc_risk"
+- id: "hypercalcemia_mineral_disorder"
   modality: "INFERENCE"
   priority: 20
-  intent: "assess_cvc_risk_factors"
+  intent: "evaluate_mineral_bone_disorder"
   when:
     all:
     - param: "serum_calcium"
       op: "gt"
-      value: 2.5
+      value: 2.55
     none:
     - param: "gfr"
       op: "gte"
       value: 90
   then:
     subject: "patient"
-    predicate: "identified_risk_factors"
-    value: "hypercalcemia_elevated_serum_ca"
+    predicate: "mineral_disorder_finding"
+    value: "hypercalcemia_secondary_hpt"
     confidence: 0.9
   evidence:
     section: "Resultados:"
-    quote: "hipercalcemia"
+    quote: "Os aspectos mais fortemente associados à CVC foram idade > 55 anos, taxa\
+      \ de filtração glomerular < 53mL/min/1,73m2, terapia renal substitutiva (TRS)\
+      \ > 20 meses, hipoalbuminemia, proteína C reativa (PCR), níveis séricos de IL-6,\
+      \ TNF- α, paratormônio, hiperfosfatemia, hipercalcemia, produto Ca x P e FGF-23\
+      \ decorrentes do hiperparatireoidismo secundário."
     line: "20"
-- id: "fgf23_elevated_cvc_risk"
+- id: "pth_elevated_mineral_disorder"
   modality: "INFERENCE"
   priority: 20
-  intent: "assess_cvc_risk_factors"
+  intent: "evaluate_mineral_bone_disorder"
+  when:
+    all:
+    - param: "pth"
+      op: "gt"
+      value: 65.0
+    none:
+    - param: "gfr"
+      op: "gte"
+      value: 90
+  then:
+    subject: "patient"
+    predicate: "mineral_disorder_finding"
+    value: "pth_elevated_secondary_hpt"
+    confidence: 0.9
+  evidence:
+    section: "Resultados:"
+    quote: "Os aspectos mais fortemente associados à CVC foram idade > 55 anos, taxa\
+      \ de filtração glomerular < 53mL/min/1,73m2, terapia renal substitutiva (TRS)\
+      \ > 20 meses, hipoalbuminemia, proteína C reativa (PCR), níveis séricos de IL-6,\
+      \ TNF- α, paratormônio, hiperfosfatemia, hipercalcemia, produto Ca x P e FGF-23\
+      \ decorrentes do hiperparatireoidismo secundário."
+    line: "20"
+- id: "fgf23_elevated_mineral_disorder"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "evaluate_mineral_bone_disorder"
   when:
     all:
     - param: "fgf23"
       op: "gt"
-      value: 0
+      value: 100.0
     none:
     - param: "gfr"
       op: "gte"
       value: 90
   then:
     subject: "patient"
-    predicate: "mineral_hormonal_status"
-    value: "fgf23_elevated_from_shpt"
+    predicate: "mineral_disorder_finding"
+    value: "fgf23_elevated_secondary_hpt"
     confidence: 0.9
   evidence:
     section: "Resultados:"
-    quote: "FGF-23 decorrentes do hiperparatireoidismo secundário"
+    quote: "Os aspectos mais fortemente associados à CVC foram idade > 55 anos, taxa\
+      \ de filtração glomerular < 53mL/min/1,73m2, terapia renal substitutiva (TRS)\
+      \ > 20 meses, hipoalbuminemia, proteína C reativa (PCR), níveis séricos de IL-6,\
+      \ TNF- α, paratormônio, hiperfosfatemia, hipercalcemia, produto Ca x P e FGF-23\
+      \ decorrentes do hiperparatireoidismo secundário."
     line: "20"
-- id: "monitoring_parameters_surveillance_recommendation"
-  modality: "NORMATIVE"
-  priority: 18
-  intent: "recommend_surveillance_strategy"
+- id: "ca_p_product_elevated_mineral_disorder"
+  modality: "EQUATION"
+  priority: 23
+  intent: "evaluate_mineral_bone_disorder"
   when:
-    any:
-    - param: "patient_age"
+    all:
+    - param: "ca_p_product"
       op: "gt"
-      value: 55
-    - param: "gfr"
-      op: "lt"
-      value: 53
-    - param: "rrt_duration_months"
-      op: "gt"
-      value: 20
+      value: 55.0
     none:
     - param: "gfr"
       op: "gte"
       value: 90
   then:
     subject: "patient"
-    predicate: "surveillance_recommendation"
-    value: "regular_monitoring_of_cvc_parameters"
+    predicate: "mineral_disorder_finding"
+    value: "ca_p_product_elevated_cvc_risk"
     confidence: 0.9
   evidence:
-    section: "Conclusão:"
-    quote: "O acompanhamento de tais parâmetros permite oportunidades de prevençã\
-      o e tratamento."
-    line: "22"
-- id: "no_significant_cvc_risk_factors_fallthrough"
-  modality: "INFERENCE"
-  priority: 10
-  intent: "assess_cvc_risk_factors"
+    section: "Resultados:"
+    quote: "Os aspectos mais fortemente associados à CVC foram idade > 55 anos, taxa\
+      \ de filtração glomerular < 53mL/min/1,73m2, terapia renal substitutiva (TRS)\
+      \ > 20 meses, hipoalbuminemia, proteína C reativa (PCR), níveis séricos de IL-6,\
+      \ TNF- α, paratormônio, hiperfosfatemia, hipercalcemia, produto Ca x P e FGF-23\
+      \ decorrentes do hiperparatireoidismo secundário."
+    line: "20"
+- id: "ckd_diagnostic_gfr_lt60"
+  modality: "AXIOM"
+  priority: 28
+  intent: "classify_ckd_renal_function"
   when:
     all:
-    - param: "patient_age"
-      op: "lte"
-      value: 55
     - param: "gfr"
-      op: "gte"
-      value: 53
+      op: "lt"
+      value: 60
+  then:
+    subject: "patient"
+    predicate: "renal_function_classification"
+    value: "ckd_confirmed_gfr_below_60"
+    confidence: 1.0
+  evidence:
+    section: "Introdução"
+    quote: "A redução progressiva e irreversível da TFG, persistente por ao menos\
+      \ três meses, e em níveis inferiores a 60 mL/min/1,73m2, 2 constituiu um dos\
+      \ critérios para o diagnóstico de DRC."
+    line: "98"
+- id: "no_dialysis_modality_difference"
+  modality: "AXIOM"
+  priority: 25
+  intent: "assess_cvc_risk_profile"
+  when:
+    any:
+    - param: "dialysis_modality"
+      op: "eq"
+      value: "hemodialysis"
+    - param: "dialysis_modality"
+      op: "eq"
+      value: "peritoneal_dialysis"
     none:
     - param: "gfr"
       op: "gte"
@@ -330,83 +409,170 @@ rules:
   then:
     subject: "patient"
     predicate: "cvc_risk_verdict"
-    value: "low_risk_no_major_thresholds_met"
+    value: "no_modality_difference_cvc_risk"
+    confidence: 0.9
+  evidence:
+    section: "Resultados:"
+    quote: "Foram estudadas valvas mitral e aórtica. Não houve diferença entre hemodiá\
+      lise versus diálise peritoneal."
+    line: "20"
+- id: "monitoring_recommendation_multi_risk"
+  modality: "NORMATIVE"
+  priority: 18
+  intent: "monitor_valvular_calcification_progression"
+  when:
+    any:
+    - param: "age_years"
+      op: "gt"
+      value: 55
+    - param: "gfr"
+      op: "lt"
+      value: 53
+    - param: "rrt_duration_months"
+      op: "gt"
+      value: 20
+    none:
+    - param: "gfr"
+      op: "gte"
+      value: 90
+  then:
+    subject: "patient"
+    predicate: "monitoring_recommendation"
+    value: "regular_parameter_monitoring_indicated"
+    confidence: 0.9
+  evidence:
+    section: "Conclusão:"
+    quote: "Idade, TRS, inflamação crônica e hiperparatireoidismo favorecem a deposiç\
+      ão de Ca e P nas válvulas, tornando os pacientes com DRC mais susceptíveis à\
+      \ CVC. O acompanhamento de tais parâmetros permite oportunidades de prevençã\
+      o e tratamento."
+    line: "22"
+- id: "cvc_risk_verdict_elevated_trigger"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "assess_cvc_risk_profile"
+  when:
+    any:
+    - param: "age_years"
+      op: "gt"
+      value: 55
+    - param: "gfr"
+      op: "lt"
+      value: 53
+    - param: "rrt_duration_months"
+      op: "gt"
+      value: 20
+    - param: "serum_albumin"
+      op: "lt"
+      value: 3.5
+    - param: "crp"
+      op: "gt"
+      value: 3.0
+    - param: "serum_phosphate"
+      op: "gt"
+      value: 4.1
+    - param: "pth"
+      op: "gt"
+      value: 65.0
+    - param: "fgf23"
+      op: "gt"
+      value: 100.0
+    - param: "ca_p_product"
+      op: "gt"
+      value: 55.0
+    none:
+    - param: "gfr"
+      op: "gte"
+      value: 90
+  then:
+    subject: "patient"
+    predicate: "cvc_risk_verdict"
+    value: "elevated_risk"
+    confidence: 0.9
+  evidence:
+    section: "Resultados:"
+    quote: "Os aspectos mais fortemente associados à CVC foram idade > 55 anos, taxa\
+      \ de filtração glomerular < 53mL/min/1,73m2, terapia renal substitutiva (TRS)\
+      \ > 20 meses, hipoalbuminemia, proteína C reativa (PCR), níveis séricos de IL-6,\
+      \ TNF- α, paratormônio, hiperfosfatemia, hipercalcemia, produto Ca x P e FGF-23\
+      \ decorrentes do hiperparatireoidismo secundário."
+    line: "20"
+- id: "no_major_cvc_risk_factors_baseline"
+  modality: "INFERENCE"
+  priority: 10
+  intent: "assess_cvc_risk_profile"
+  when:
+    all:
+    - param: "age_years"
+      op: "lte"
+      value: 55
+    - param: "gfr"
+      op: "gte"
+      value: 53
+    - param: "gfr"
+      op: "lt"
+      value: 90
+    none:
+    - param: "gfr"
+      op: "gte"
+      value: 90
+  then:
+    subject: "patient"
+    predicate: "cvc_risk_verdict"
+    value: "baseline_risk_no_major_factors"
     confidence: 0.75
   evidence:
     section: "Resultados:"
     quote: "Os aspectos mais fortemente associados à CVC foram idade > 55 anos, taxa\
-      \ de filtração glomerular < 53mL/min/1,73m2"
+      \ de filtração glomerular < 53mL/min/1,73m2, terapia renal substitutiva (TRS)\
+      \ > 20 meses, hipoalbuminemia, proteína C reativa (PCR), níveis séricos de IL-6,\
+      \ TNF- α, paratormônio, hiperfosfatemia, hipercalcemia, produto Ca x P e FGF-23\
+      \ decorrentes do hiperparatireoidismo secundário."
     line: "20"
-- id: "exclude_acute_kidney_injury"
-  modality: "CONSTRAINT"
-  priority: 30
-  intent: "assess_cvc_risk_factors"
-  when:
-    all:
-    - param: "gfr"
-      op: "lt"
-      value: 60
-    - subject: "patient"
-      predicate: "ckd_chronicity_confirmed"
-  then:
-    subject: "patient"
-    predicate: "risk_factor_alert"
-    value: "acute_kidney_injury_excluded_from_ckd_framework"
-    confidence: 0.95
-  evidence:
-    section: "Síntese dos resultados"
-    quote: "A redução progressiva e irreversível da TFG, persistente por ao menos\
-      \ três meses, e em níveis inferiores a 60 mL/min/1,73m2, constituiu um dos crité\
-      rios para o diagnóstico de DRC."
-    line: "98"
-- id: "hd_duration_above_36_months_cvc_risk"
+- id: "age_gt60_cvc_risk_high"
   modality: "INFERENCE"
   priority: 20
-  intent: "assess_cvc_risk_factors"
+  intent: "assess_cvc_risk_profile"
   when:
     all:
-    - param: "rrt_duration_months"
-      op: "gte"
-      value: 36
-    - param: "dialysis_modality"
-      op: "eq"
-      value: "hemodialysis"
-  then:
-    subject: "patient"
-    predicate: "identified_risk_factors"
-    value: "hd_duration_gte_36_months"
-    confidence: 0.9
-  evidence:
-    section: "Síntese dos resultados"
-    quote: "Xiong et al. obtiveram associação significativa entre CVC e HD há mais\
-      \ de 36 meses (OR = 2,25; 95%IC 1.26-4.02, p=0,006,)."
-    line: "85-87"
-- id: "pd_duration_above_20_months_cvc_risk"
-  modality: "INFERENCE"
-  priority: 20
-  intent: "assess_cvc_risk_factors"
-  when:
-    all:
-    - param: "rrt_duration_months"
+    - param: "age_years"
       op: "gt"
-      value: 20
-    - param: "dialysis_modality"
-      op: "eq"
-      value: "peritoneal_dialysis"
+      value: 60
   then:
     subject: "patient"
-    predicate: "identified_risk_factors"
-    value: "pd_duration_gt_20_months"
+    predicate: "elevated_risk_alert"
+    value: "age_gt60_high_cvc_risk"
     confidence: 0.9
   evidence:
     section: "Síntese dos resultados"
-    quote: "Tian et al. analisaram especificamente DP, obtendo associação positiva\
-      \ para duração superior a 20 meses (OR=1,039; IC95% 1,004-1,075, p=0,03)."
-    line: "85-87"
-- id: "gfr_below_50_study_specific_cutoff"
+    quote: "Observou-se associação acima de 60 anos nos estudos de Engole et al. 15\
+      \ (ORa = 4,48; IC95% 1,67-30,10; p=0,003) Guo et al. 16 (r = 0,25; p=0,003),\
+      \ Guerraty et al. 12 (CVA moderada/grave, respectivamente, 62,26 ± 7,9 e 66,53\
+      \ ± 7 p<0,001), e Sayarlioglu et al. 19 (60,3 ± 13,5 anos, p<0,001)"
+    line: "83"
+- id: "age_gt70_cvc_risk_very_high"
   modality: "INFERENCE"
   priority: 20
-  intent: "assess_cvc_risk_factors"
+  intent: "assess_cvc_risk_profile"
+  when:
+    all:
+    - param: "age_years"
+      op: "gt"
+      value: 70
+  then:
+    subject: "patient"
+    predicate: "elevated_risk_alert"
+    value: "age_gt70_very_high_cvc_risk"
+    confidence: 0.9
+  evidence:
+    section: "Síntese dos resultados"
+    quote: "Rong et al. 13 acima dos 70 anos (70,42 ± 11,83 anos, p<001; OR = 1,091,\
+      \ IC95% 1,048-1,136; p<0,05)"
+    line: "83"
+- id: "gfr_lt50_cvc_risk_severely_impaired"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "classify_ckd_renal_function"
   when:
     all:
     - param: "gfr"
@@ -414,18 +580,18 @@ rules:
       value: 50
   then:
     subject: "patient"
-    predicate: "identified_risk_factors"
-    value: "gfr_lt_50_ml_min_1_73m2"
+    predicate: "elevated_risk_alert"
+    value: "gfr_lt50_cvc_risk_factor"
     confidence: 0.9
   evidence:
     section: "Síntese dos resultados"
-    quote: "sendo TFG < 50mL/min/1,73m2 no estudo de Alamir et al. (ORa = 2,30; IC95%\
-      \ 1,40-3,79)"
+    quote: "sendo TFG < 50mL/min/1,73m2 no estudo de Alamir et al. 10 (ORa = 2,30;\
+      \ IC95% 1,40-3,79)"
     line: "85"
-- id: "gfr_below_45_study_specific_cutoff"
+- id: "gfr_lt45_cvc_risk_critical"
   modality: "INFERENCE"
   priority: 20
-  intent: "assess_cvc_risk_factors"
+  intent: "classify_ckd_renal_function"
   when:
     all:
     - param: "gfr"
@@ -433,465 +599,81 @@ rules:
       value: 45
   then:
     subject: "patient"
-    predicate: "identified_risk_factors"
-    value: "gfr_lt_45_ml_min_1_73m2"
+    predicate: "elevated_risk_alert"
+    value: "gfr_lt45_critical_cvc_risk"
     confidence: 0.9
   evidence:
     section: "Síntese dos resultados"
-    quote: "ou menor que 45mL/min/1,73m2 no estudo de Asselbergs et al. (OR =1,15;\
-      \ IC95% 1,03-1,12, p=0,015) e Guerraty et al. (p<0,0001)."
+    quote: "ou menor que 45mL/min/1,73m2 no estudo de Asselbergs et al. 20 (OR =1,15;\
+      \ IC95% 1,03-1,12, p=0,015) e Guerraty et al. 12 (p<0,0001)"
     line: "85"
 - id: "cystatin_c_mac_association"
   modality: "INFERENCE"
   priority: 20
-  intent: "assess_cvc_risk_factors"
+  intent: "assess_cvc_risk_profile"
   when:
     all:
     - param: "cystatin_c"
       op: "gt"
-      value: 0
-    none:
-    - subject: "patient"
-      predicate: "cvc_risk_verdict"
+      value: 1.0
   then:
     subject: "patient"
-    predicate: "identified_risk_factors"
-    value: "elevated_cystatin_c_mac_risk"
+    predicate: "elevated_risk_alert"
+    value: "cystatin_c_mac_risk_association"
     confidence: 0.85
   evidence:
     section: "Síntese dos resultados"
     quote: "A cistatina C obteve associação com Calcificação do Anel Mitral (CAM)\
-      \ no estudo de Asselbergs et al. (OR = 1.12; IC95% 1,03-1,23; p=0,013)."
+      \ no estudo de Asselbergs et al. 20 (OR = 1.12; IC95% 1,03-1,23; p=0,013)."
     line: "85"
-- id: "alkaline_phosphatase_above_232_high_cvc_risk"
-  modality: "INFERENCE"
-  priority: 20
-  intent: "assess_cvc_risk_factors"
-  when:
-    all:
-    - param: "alkaline_phosphatase"
-      op: "gt"
-      value: 232
-  then:
-    subject: "patient"
-    predicate: "identified_risk_factors"
-    value: "alp_gt_232_u_l_high_cvc_risk"
-    confidence: 0.9
-  evidence:
-    section: "Síntese dos resultados"
-    quote: "FA>232 U/L e idade > 60 anos são determinantes para alto risco de CVC."
-    line: "249"
-- id: "pulse_pressure_above_72_cvc_risk"
-  modality: "INFERENCE"
-  priority: 20
-  intent: "assess_cvc_risk_factors"
-  when:
-    all:
-    - param: "pulse_pressure"
-      op: "gt"
-      value: 72
-  then:
-    subject: "patient"
-    predicate: "identified_risk_factors"
-    value: "pulse_pressure_gt_72_mmhg"
-    confidence: 0.9
-  evidence:
-    section: "Síntese dos resultados"
-    quote: "pressão de pulso > 72 mmHg (OR = 3,22, 95%CI 1,85-5,59, p<0,001) foram\
-      \ independentemente associados a CVC"
-    line: "256"
-- id: "calcium_phosphate_product_mvc_risk"
-  modality: "INFERENCE"
-  priority: 20
-  intent: "assess_cvc_risk_factors"
-  when:
-    all:
-    - param: "calcium_phosphate_product"
-      op: "gt"
-      value: 0
-    none:
-    - subject: "patient"
-      predicate: "cvc_risk_verdict"
-  then:
-    subject: "patient"
-    predicate: "identified_risk_factors"
-    value: "elevated_ca_x_p_product_mvc_risk"
-    confidence: 0.85
-  evidence:
-    section: "Síntese dos resultados"
-    quote: "produto CaxP, 11 , 15 PTH, 14 , 16 , 25 , 26 FGF-23 23 , 25 , 26 e do\
-      \ cofator Klotho 23 , 25 foram associados direta e positivamente a CVC."
-    line: "93"
-- id: "low_klotho_cvc_risk"
-  modality: "INFERENCE"
-  priority: 20
-  intent: "assess_cvc_risk_factors"
-  when:
-    all:
-    - param: "klotho"
-      op: "lt"
-      value: 159
-  then:
-    subject: "patient"
-    predicate: "identified_risk_factors"
-    value: "low_klotho_cofactor_deficiency"
-    confidence: 0.85
-  evidence:
-    section: "Síntese dos resultados"
-    quote: "Níveis séricos de fosfato, cálcio, produto CaxP, PTH, FGF-23 e do cofator\
-      \ Klotho foram associados direta e positivamente a CVC."
-    line: "93"
-- id: "low_grp_independent_risk_mvc_avc"
-  modality: "INFERENCE"
-  priority: 20
-  intent: "assess_cvc_risk_factors"
-  when:
-    all:
-    - param: "grp"
-      op: "lt"
-      value: 0
-    none:
-    - subject: "patient"
-      predicate: "cvc_risk_verdict"
-  then:
-    subject: "patient"
-    predicate: "identified_risk_factors"
-    value: "low_grp_independent_mvc_avc_risk"
-    confidence: 0.85
-  evidence:
-    section: "Síntese dos resultados"
-    quote: "Houve correlação negativa entre GRP e CVM (r =-0,754, p< 0,0001) e ní\
-      veis baixos são fatores de risco independente para CVM (ORa = 0,268, 95% IC\
-      \ 0,101-0,725, p= 0,005; aPR = 0,750; IC 95% 0,456–0,976; p= 0,024) e CVA (ORa\
-      \ = 0,202, IC95% 0,109-0,401, p= 0,022; aPR = 0,813; IC 95% 0,113–0,937; p<\
-      \ 0,0001)."
-    line: "240"
-- id: "low_magnesium_independent_risk_mvc_avc"
-  modality: "INFERENCE"
-  priority: 20
-  intent: "assess_cvc_risk_factors"
-  when:
-    all:
-    - param: "magnesium"
-      op: "lt"
-      value: 0
-    none:
-    - subject: "patient"
-      predicate: "cvc_risk_verdict"
-  then:
-    subject: "patient"
-    predicate: "identified_risk_factors"
-    value: "low_magnesium_independent_mvc_avc_risk"
-    confidence: 0.85
-  evidence:
-    section: "Síntese dos resultados"
-    quote: "O mesmo para baixos níveis de Mg e CVM (ORa = 0,747, IC95% 0,263-0,921,\
-      \ p= 0,003; aPR = 0,762; IC 95% 0,256–0,963; p = 0,02) e CVA (ORa = 0,580, IC95%\
-      \ 0,173-0,948, p= 0,008; aPR = 0,809; IC 95% 0,391–0,974; p= 0,006)."
-    line: "240"
-- id: "crp_severity_correlation_aortic_valve_calcification"
-  modality: "INFERENCE"
-  priority: 20
-  intent: "classify_valve_calcification_severity"
-  when:
-    all:
-    - param: "crp"
-      op: "gt"
-      value: 3.5
-    - param: "echo_findings"
-      op: "contains"
-      value: "moderate"
-  then:
-    subject: "patient"
-    predicate: "severity_classification"
-    value: "moderate_avc_with_elevated_crp"
-    confidence: 0.85
-  evidence:
-    section: "Síntese dos resultados"
-    quote: "Guerraty et al. demonstraram correlação direta entre PCR e gravidade da\
-      \ Calcificação da Válvula Aórtica (CVA), considerando níveis 4.85 ± 7.29 mg/L\
-      \ para CVA moderada e 5.48 ± 8.77 mg/L para CVA grave, p=0,01."
-    line: "89-91"
-- id: "crp_severe_avc_threshold"
-  modality: "INFERENCE"
-  priority: 20
-  intent: "classify_valve_calcification_severity"
-  when:
-    all:
-    - param: "crp"
-      op: "gt"
-      value: 3.5
-    - param: "echo_findings"
-      op: "contains"
-      value: "severe"
-  then:
-    subject: "patient"
-    predicate: "severity_classification"
-    value: "severe_avc_with_elevated_crp"
-    confidence: 0.85
-  evidence:
-    section: "Síntese dos resultados"
-    quote: "Guerraty et al. demonstraram correlação direta entre PCR e gravidade da\
-      \ Calcificação da Válvula Aórtica (CVA), considerando níveis 4.85 ± 7.29 mg/L\
-      \ para CVA moderada e 5.48 ± 8.77 mg/L para CVA grave, p=0,01."
-    line: "89-91"
-- id: "high_risk_trigger_severity_classification"
+- id: "hd_duration_gt36mo_cvc_risk"
   modality: "REACTIVE"
   priority: 22
-  intent: "classify_valve_calcification_severity"
+  intent: "assess_cvc_risk_profile"
   when:
     all:
-    - subject: "patient"
-      predicate: "cvc_risk_verdict"
-  then:
-    subject: "patient"
-    predicate: "severity_classification"
-    value: "severity_assessment_triggered_by_high_risk"
-    confidence: 0.9
-  evidence:
-    section: "Síntese dos resultados"
-    quote: "Foram identificados 38 fatores de risco para calcificação valvar."
-    line: "81"
-- id: "high_risk_trigger_surveillance_recommendation"
-  modality: "NORMATIVE"
-  priority: 18
-  intent: "recommend_surveillance_strategy"
-  when:
-    all:
-    - subject: "patient"
-      predicate: "cvc_risk_verdict"
-    - param: "gfr"
-      op: "lt"
-      value: 90
-    none:
-    - param: "echo_findings"
+    - param: "rrt_duration_months"
+      op: "gt"
+      value: 36
+    - param: "dialysis_modality"
       op: "eq"
-      value: "none"
+      value: "hemodialysis"
   then:
     subject: "patient"
-    predicate: "surveillance_recommendation"
-    value: "echocardiographic_surveillance_recommended_high_risk"
+    predicate: "elevated_risk_alert"
+    value: "hd_gt36mo_extended_cvc_risk"
     confidence: 0.9
   evidence:
     section: "Síntese dos resultados"
-    quote: "O acompanhamento regular e a vigilância desses parâmetros na prática clí\
-      nica podem propiciar a identificação precoce dos pacientes com DRC sob risco\
-      \ de calcificação valvar e valvopatias, possibilitando melhores oportunidades\
-      \ de prevenção e tratamento, com consequente aumento de sobrevida e qualidade\
-      \ de vida."
-    line: "108"
-- id: "mineral_hormonal_panel_composite_status"
-  modality: "DECOMPOSITION"
-  priority: 15
-  intent: "assess_cvc_risk_factors"
-  when:
-    any:
-    - param: "pth"
-      op: "gt"
-      value: 0
-    - param: "serum_phosphate"
-      op: "gt"
-      value: 4.1
-    - param: "fgf23"
-      op: "gt"
-      value: 0
-  then:
-    subject: "patient"
-    predicate: "mineral_hormonal_status"
-    value: "secondary_hyperparathyroidism_mineral_disorder_active"
-    confidence: 0.9
-  evidence:
-    section: "Síntese dos resultados"
-    quote: "As alterações em fatores minerais e hormonais apareceram com frequência\
-      \ nos estudos incluídos. Níveis séricos de fosfato, cálcio, produto CaxP, PTH,\
-      \ FGF-23 e do cofator Klotho foram associados direta e positivamente a CVC."
-    line: "93"
-- id: "age_above_60_years_additional_threshold"
-  modality: "INFERENCE"
-  priority: 20
-  intent: "assess_cvc_risk_factors"
+    quote: "Xiong et al. 21 obtiveram associação significativa entre CVC e HD há mais\
+      \ de 36 meses (OR = 2,25; 95%IC 1.26-4.02, p=0,006,)."
+    line: "87"
+- id: "pd_duration_gt20mo_cvc_risk"
+  modality: "REACTIVE"
+  priority: 22
+  intent: "assess_cvc_risk_profile"
   when:
     all:
-    - param: "patient_age"
+    - param: "rrt_duration_months"
       op: "gt"
-      value: 60
+      value: 20
+    - param: "dialysis_modality"
+      op: "eq"
+      value: "peritoneal_dialysis"
   then:
     subject: "patient"
-    predicate: "identified_risk_factors"
-    value: "advanced_age_gt_60_years"
-    confidence: 0.9
-  evidence:
-    section: "Síntese dos resultados"
-    quote: "Observou-se associação acima de 60 anos nos estudos de Engole et al. (ORa\
-      \ = 4,48; IC95% 1,67-30,10; p=0,003) Guo et al. (r = 0,25; p=0,003), Guerraty\
-      \ et al. (CVA moderada/grave, respectivamente, 62,26 ± 7,9 e 66,53 ± 7 p<0,001),\
-      \ e Sayarlioglu et al. (60,3 ± 13,5 anos, p<0,001)"
-    line: "83"
-- id: "age_above_70_years_highest_threshold"
-  modality: "INFERENCE"
-  priority: 20
-  intent: "assess_cvc_risk_factors"
-  when:
-    all:
-    - param: "patient_age"
-      op: "gt"
-      value: 70
-  then:
-    subject: "patient"
-    predicate: "identified_risk_factors"
-    value: "advanced_age_gt_70_years_highest_risk"
-    confidence: 0.9
-  evidence:
-    section: "Síntese dos resultados"
-    quote: "Rong et al. acima dos 70 anos (70,42 ± 11,83 anos, p<001; OR = 1,091,\
-      \ IC95% 1,048-1,136; p<0,05)."
-    line: "81-83"
-- id: "serum_calcium_above_2_11_mmol_l_cvc_risk"
-  modality: "INFERENCE"
-  priority: 20
-  intent: "assess_cvc_risk_factors"
-  when:
-    all:
-    - param: "serum_calcium"
-      op: "gte"
-      value: 2.11
-    none:
-    - subject: "patient"
-      predicate: "cvc_risk_verdict"
-  then:
-    subject: "patient"
-    predicate: "identified_risk_factors"
-    value: "serum_calcium_gte_2_11_mmol_l"
-    confidence: 0.9
-  evidence:
-    section: "Síntese dos resultados"
-    quote: "cálcio sérico ≥ 2,11 mmol/L (OR = 2,04, IC95% 1,01-4,12, p = 0,046) e\
-      \ pressão de pulso > 72 mmHg (OR = 3,22, 95%CI 1,85-5,59, p<0,001) foram independentemente\
-      \ associados a CVC"
-    line: "256"
-- id: "no_major_cvc_risk_factors_fallthrough_section2"
-  modality: "INFERENCE"
-  priority: 10
-  intent: "assess_cvc_risk_factors"
-  when:
-    all:
-    - param: "patient_age"
-      op: "lte"
-      value: 55
-    - param: "gfr"
-      op: "gte"
-      value: 53
-    none:
-    - subject: "patient"
-      predicate: "cvc_risk_verdict"
-    - subject: "patient"
-      predicate: "identified_risk_factors"
-  then:
-    subject: "patient"
-    predicate: "cvc_risk_verdict"
-    value: "low_risk_no_major_thresholds_met"
-    confidence: 0.85
-  evidence:
-    section: "Síntese dos resultados"
-    quote: "Foram identificados 38 fatores de risco para calcificação valvar."
-    line: "81"
-- id: "ckd_diagnostic_gfr_below_60_persisting_3_months"
-  modality: "AXIOM"
-  priority: 28
-  intent: "assess_cvc_risk_factors"
-  when:
-    all:
-    - param: "gfr"
-      op: "lt"
-      value: 60.0
-  then:
-    subject: "patient"
-    predicate: "cvc_risk_verdict"
-    value: "ckd_diagnostic_criteria_met"
-    confidence: 0.95
-  evidence:
-    section: "Discussão (Part 1/2)"
-    quote: "A redução progressiva e irreversível da TFG, persistente por ao menos\
-      \ três meses, e em níveis inferiores a 60 mL/min/1,73m2, 2 constituiu um dos\
-      \ critérios para o diagnóstico de DRC."
-    line: "98"
-- id: "secondary_hpt_pathway_calcium_phosphate_deposition"
-  modality: "DECOMPOSITION"
-  priority: 15
-  intent: "assess_cvc_risk_factors"
-  when:
-    all:
-    - param: "pth"
-      op: "gt"
-      value: 0
-    - param: "serum_phosphate"
-      op: "gt"
-      value: 4.1
-  then:
-    subject: "patient"
-    predicate: "mineral_hormonal_status"
-    value: "shpt_driven_extracellular_ca_deposition"
+    predicate: "elevated_risk_alert"
+    value: "pd_gt20mo_prolonged_cvc_risk"
     confidence: 0.88
   evidence:
-    section: "Discussão (Part 1/2)"
-    quote: "Na DRC, a perda de néfrons prejudica a capacidade de o rim excretar fosfatos,\
-      \ levando à formação aumentada de complexos de cálcio-fósforo. A redução resultante\
-      \ dos níveis de cálcio ionizado estimula os receptores sensíveis ao cálcio existentes\
-      \ nas glândulas paratireoides a secretarem PTH a fim de aumentar a excreção\
-      \ renal destes componentes. Entretanto, o PTH aumenta o cálcio sérico ao estimular\
-      \ a reabsorção a partir dos ossos e dos rins. Concomitantemente, a conversã\
-      o da vitamina D ao calcitriol ainda aumenta a reabsorção intestinal de ambos\
-      \ os íons. Tais desordens culminam no depósito extracelular de cálcio."
-    line: "104"
-- id: "hyperphosphatemia_mvc_avc_bilateral_association"
+    section: "Síntese dos resultados"
+    quote: "Tian et al. 3 analisaram especificamente DP, obtendo associação positiva\
+      \ para duração superior a 20 meses (OR=1,039; IC95% 1,004-1,075, p=0,03)."
+    line: "87"
+- id: "hypoalbuminemia_independent_cvc_predictor"
   modality: "INFERENCE"
   priority: 20
-  intent: "assess_cvc_risk_factors"
-  when:
-    all:
-    - param: "serum_phosphate"
-      op: "gt"
-      value: 4.1
-  then:
-    subject: "patient"
-    predicate: "identified_risk_factors"
-    value: "hyperphosphatemia_bilateral_mv_avc_calcification"
-    confidence: 0.88
-  evidence:
-    section: "Discussion (Part 1/2)"
-    quote: "Hyperphosphatemia, resulting from the inability to excrete phosphate,\
-      \ is associated with calcification of both the mitral and aortic valves."
-    line: "186"
-- id: "chronic_inflammation_terminal_ckd_cvc_origin"
-  modality: "INFERENCE"
-  priority: 20
-  intent: "assess_cvc_risk_factors"
-  when:
-    any:
-    - param: "crp"
-      op: "gte"
-      value: 3.5
-    - param: "il6"
-      op: "gt"
-      value: 0
-    - param: "tnf_alpha"
-      op: "gt"
-      value: 0
-  then:
-    subject: "patient"
-    predicate: "identified_risk_factors"
-    value: "chronic_inflammation_cvc_atherosclerotic_pathway"
-    confidence: 0.82
-  evidence:
-    section: "Discussão (Part 1/2)"
-    quote: "É sabido que a inflamação é comum nos estágios mais terminais da DRC e\
-      \ que o processo de calcificação tem origem principalmente em áreas sob inflamaç\
-      ão crônica, como observado na gênese de placas ateroscleróticas."
-    line: "102"
-- id: "hypoalbuminemia_independent_cv_event_predictor_ckd"
-  modality: "INFERENCE"
-  priority: 20
-  intent: "assess_cvc_risk_factors"
+  intent: "assess_cvc_risk_profile"
   when:
     all:
     - param: "serum_albumin"
@@ -899,177 +681,376 @@ rules:
       value: 3.5
   then:
     subject: "patient"
-    predicate: "risk_factor_alert"
-    value: "hypoalbuminemia_independent_cv_mortality_predictor"
+    predicate: "elevated_risk_alert"
+    value: "hypoalbuminemia_positive_cvc_predictor"
     confidence: 0.88
   evidence:
-    section: "Discussão (Part 1/2)"
-    quote: "Extrapolando a CVC, hipoalbuminemia é um conhecido preditor independente\
-      \ de eventos cardiovasculares de forma geral e de mortalidade e inflamação sistê\
-      mica crônica na DRC."
-    line: "100"
-- id: "endothelial_dysfunction_atherosclerosis_inflammatory_cytokines_cvc"
+    section: "Síntese dos resultados"
+    quote: "Para Plytzanopoulou et al., 18 essa diminuição é um preditor positivo\
+      \ de CVC, considerando a AUC 0,73, IC95% 0,57–0,89, p=0,012."
+    line: "89"
+- id: "crp_correlates_avc_severity"
   modality: "INFERENCE"
   priority: 20
-  intent: "assess_cvc_risk_factors"
+  intent: "assess_inflammatory_burden"
   when:
-    any:
+    all:
     - param: "crp"
-      op: "gte"
-      value: 3.5
-    - param: "tnf_alpha"
       op: "gt"
-      value: 0
+      value: 3.0
   then:
     subject: "patient"
-    predicate: "identified_risk_factors"
-    value: "endothelial_dysfunction_atherosclerosis_cvc_pathway"
-    confidence: 0.75
-  evidence:
-    section: "Discussão (Part 1/2)"
-    quote: "Disfunção endotelial e aterosclerose secundárias à ação das proteínas\
-      \ de fase aguda e de citocinas inflamatórias também poderiam explicar a CVC."
-    line: "100"
-- id: "hd_vs_pd_no_significant_cvc_risk_difference"
-  modality: "INFERENCE"
-  priority: 20
-  intent: "assess_cvc_risk_factors"
-  when:
-    any:
-    - param: "dialysis_modality"
-      op: "eq"
-      value: "hemodialysis"
-    - param: "dialysis_modality"
-      op: "eq"
-      value: "peritoneal_dialysis"
-  then:
-    subject: "patient"
-    predicate: "identified_risk_factors"
-    value: "dialysis_modality_not_independent_cvc_discriminator"
-    confidence: 0.8
-  evidence:
-    section: "Discussão (Part 1/2)"
-    quote: "Em relação à comparação entre HD e, Wang et al. 29 afirmaram que condiç\
-      ões cardiovasculares são similares entre os pacientes de ambas as modalidades."
-    line: "98"
-- id: "aging_affects_both_mitral_and_aortic_valves_similarly"
-  modality: "INFERENCE"
-  priority: 20
-  intent: "classify_valve_calcification_severity"
-  when:
-    all:
-    - param: "patient_age"
-      op: "gt"
-      value: 55.0
-    none:
-    - param: "echo_findings"
-      op: "contains"
-      value: "echo-dense mass"
-    - param: "wilkins_score"
-      op: "gte"
-      value: 2
-  then:
-    subject: "patient"
-    predicate: "severity_classification"
-    value: "aging_affects_both_mv_and_av_equally"
-    confidence: 0.85
-  evidence:
-    section: "Discussão (Part 1/2)"
-    quote: "Os resultados foram similares em estudos que calcularam a chance de CVM\
-      \ e CVA separadamente, permitindo concluir que o envelhecimento afeta similarmente\
-      \ ambas as válvulas, corroborando com outros estudos."
-    line: "96"
-- id: "gfr_45_to_50_cvc_specific_threshold_discussao"
-  modality: "INFERENCE"
-  priority: 20
-  intent: "assess_cvc_risk_factors"
-  when:
-    all:
-    - param: "gfr"
-      op: "lt"
-      value: 50.0
-  then:
-    subject: "patient"
-    predicate: "identified_risk_factors"
-    value: "gfr_45_to_50_cvc_association_threshold"
+    predicate: "inflammatory_burden_finding"
+    value: "crp_correlates_avc_severity"
     confidence: 0.88
   evidence:
-    section: "Discussão (Part 1/2)"
-    quote: "Nesta revisão sistemática, os estudos mostraram associação entre TFG e\
-      \ CVC a partir de 45-50ml/min/1,73m2."
-    line: "98"
-- id: "rrt_duration_19_6_months_to_13_4_years_hd_cvc_association"
+    section: "Síntese dos resultados"
+    quote: "Guerraty et al. 12 demonstraram correlação direta entre PCR e gravidade\
+      \ da Calcificação da Válvula Aórtica (CVA), considerando níveis 4.85 ± 7.29\
+      \ mg/L para CVA moderada e 5.48 ± 8.77 mg/L para CVA grave, p=0,01."
+    line: "91"
+- id: "mineral_hormonal_markers_cvc_association"
   modality: "INFERENCE"
   priority: 20
-  intent: "assess_cvc_risk_factors"
-  when:
-    all:
-    - param: "rrt_duration_months"
-      op: "gt"
-      value: 20.0
-    - param: "dialysis_modality"
-      op: "eq"
-      value: "hemodialysis"
-  then:
-    subject: "patient"
-    predicate: "identified_risk_factors"
-    value: "hd_chronicity_cvc_association_confirmed"
-    confidence: 0.85
-  evidence:
-    section: "Discussão (Part 1/2)"
-    quote: "A maioria dos estudos investigou a possibilidade de associação da cronicidade\
-      \ da HD com CVC, 16 , 19 , 21 , 24 e a duração variou entre 19,6 meses e 13,4\
-      \ anos."
-    line: "98"
-- id: "fgf23_hypercalcemia_shpt_indicators_cvc_association"
-  modality: "INFERENCE"
-  priority: 20
-  intent: "assess_cvc_risk_factors"
+  intent: "evaluate_mineral_bone_disorder"
   when:
     any:
+    - param: "pth"
+      op: "gt"
+      value: 65
     - param: "fgf23"
       op: "gt"
-      value: 0
-    - param: "serum_calcium"
+      value: 100
+    - param: "ca_p_product"
       op: "gt"
-      value: 2.5
+      value: 55
   then:
     subject: "patient"
-    predicate: "mineral_hormonal_status"
-    value: "fgf23_hypercalcemia_shpt_cvc_indicators"
-    confidence: 0.85
+    predicate: "mineral_disorder_finding"
+    value: "mineral_hormonal_markers_cvc_associated"
+    confidence: 0.88
   evidence:
-    section: "Discussão (Part 1/2)"
-    quote: "Hipercalcemia e níveis elevados de FGF-23 também já foram estudados em\
-      \ pacientes com DRC. Nesta revisão sistemática, esses indicadores se associaram\
-      \ a CVC."
-    line: "104"
-- id: "observational_cross_sectional_limitation_causal_inference"
-  modality: "CONSTRAINT"
-  priority: 30
-  intent: "assess_cvc_risk_factors"
+    section: "Síntese dos resultados"
+    quote: "Níveis séricos de fosfato, 3 , 10 , 11 , 15 , 23 cálcio, 17 , 21 , 25\
+      \ – 27 produto CaxP, 11 , 15 PTH, 14 , 16 , 25 , 26 FGF-23 23 , 25 , 26 e do\
+      \ cofator Klotho 23 , 25 foram associados direta e positivamente a CVC."
+    line: "93"
+- id: "klotho_low_cvc_risk_association"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "evaluate_mineral_bone_disorder"
   when:
     all:
-    - param: "gfr"
+    - param: "klotho"
       op: "lt"
-      value: 90
+      value: 100
   then:
     subject: "patient"
-    predicate: "risk_factor_alert"
-    value: "cross_sectional_evidence_limits_causal_inference"
+    predicate: "mineral_disorder_finding"
+    value: "klotho_low_cvc_risk_association"
+    confidence: 0.85
+  evidence:
+    section: "Síntese dos resultados"
+    quote: "Níveis séricos de fosfato, 3 , 10 , 11 , 15 , 23 cálcio, 17 , 21 , 25\
+      \ – 27 produto CaxP, 11 , 15 PTH, 14 , 16 , 25 , 26 FGF-23 23 , 25 , 26 e do\
+      \ cofator Klotho 23 , 25 foram associados direta e positivamente a CVC."
+    line: "93"
+- id: "ckd_stage_variability_no_standardized_cutoff"
+  modality: "AXIOM"
+  priority: 25
+  intent: "classify_ckd_renal_function"
+  when:
+    all:
+    - param: "ckd_stage"
+      op: "eq"
+      value: "unknown"
+    none:
+    - subject: "patient"
+      predicate: "renal_function_classification"
+  then:
+    subject: "patient"
+    predicate: "renal_function_classification"
+    value: "ckd_stage_unclassified_needs_gfr"
+    confidence: 0.9
+  evidence:
+    section: "Seleção dos estudos"
+    quote: "Alguns estudos avaliaram pacientes com DRC sem categorização dos está\
+      gios da doença (que variam de 01 a 05 pela literatura), 4 e outros estudos incluí\
+      ram apenas pacientes em determinados estágios."
+    line: "76"
+- id: "no_major_cvc_risk_factors_section2_fallthrough"
+  modality: "INFERENCE"
+  priority: 10
+  intent: "assess_cvc_risk_profile"
+  when:
+    all:
+    - param: "age_years"
+      op: "lte"
+      value: 55
+    - param: "gfr"
+      op: "gte"
+      value: 60
+  then:
+    subject: "patient"
+    predicate: "cvc_risk_verdict"
+    value: "baseline_risk_no_major_factors"
+    confidence: 0.8
+  evidence:
+    section: "Síntese dos resultados"
+    quote: "O fator associado mais frequente foi idade avançada, presente em 10 publicaç\
+      ões. 10 – 19 Para Alamir et al., 10 houve associação positiva a partir dos 55\
+      \ anos (OR = 4,01, IC95% 2,55-6,32)."
+    line: "83"
+- id: "exclude_observational_only_causal_limitation"
+  modality: "CONSTRAINT"
+  priority: 30
+  intent: "assess_cvc_risk_profile"
+  when:
+    all:
+    - param: "ckd_stage"
+      op: "eq"
+      value: "unknown"
+    - param: "gfr"
+      op: "lt"
+      value: 60
+    - param: "crp"
+      op: "gt"
+      value: 3.0
+  then:
+    subject: "patient"
+    predicate: "cvc_risk_verdict"
+    value: "causal_inference_limited_observational"
     confidence: 0.9
   evidence:
     section: "Discussão (Part 1/2)"
     quote: "Apenas estudos de metodologia observacional foram englobados, sendo a\
       \ maioria deles de corte transversal, que limita as inferências de causalidade."
     line: "106"
-- id: "composite_pathways_high_risk_cvc_verdict"
+- id: "nephron_loss_phosphate_cascade_mechanism"
+  modality: "AXIOM"
+  priority: 27
+  intent: "evaluate_mineral_bone_disorder"
+  when:
+    all:
+    - param: "serum_phosphate"
+      op: "gt"
+      value: 4.1
+    - param: "pth"
+      op: "gt"
+      value: 65.0
+  then:
+    subject: "patient"
+    predicate: "mineral_disorder_finding"
+    value: "nephron_loss_phosphate_retention_cascade_active"
+    confidence: 0.9
+  evidence:
+    section: "Discussão (Part 1/2)"
+    quote: "Na DRC, a perda de néfrons prejudica a capacidade de o rim excretar fosfatos,\
+      \ levando à formação aumentada de complexos de cálcio-fósforo."
+    line: "104"
+- id: "pth_calcium_reabsorption_deposition_pathway"
+  modality: "AXIOM"
+  priority: 26
+  intent: "evaluate_mineral_bone_disorder"
+  when:
+    all:
+    - param: "pth"
+      op: "gt"
+      value: 65.0
+    - param: "serum_calcium"
+      op: "gte"
+      value: 2.55
+  then:
+    subject: "patient"
+    predicate: "mineral_disorder_finding"
+    value: "pth_driven_extracellular_calcium_deposition"
+    confidence: 0.9
+  evidence:
+    section: "Discussão (Part 1/2)"
+    quote: "Entretanto, o PTH aumenta o cálcio sérico ao estimular a reabsorção a\
+      \ partir dos ossos e dos rins. Concomitantemente, a conversão da vitamina D\
+      \ ao calcitriol ainda aumenta a reabsorção intestinal de ambos os íons. Tais\
+      \ desordens culminam no depósito extracelular de cálcio."
+    line: "104"
+- id: "secondary_hpt_cvc_pathogenic_association"
   modality: "INFERENCE"
-  priority: 29
-  intent: "assess_cvc_risk_factors"
+  priority: 20
+  intent: "evaluate_mineral_bone_disorder"
+  when:
+    all:
+    - param: "serum_phosphate"
+      op: "gt"
+      value: 4.1
+    - param: "pth"
+      op: "gt"
+      value: 65.0
+    - param: "fgf23"
+      op: "gt"
+      value: 100.0
+    none:
+    - param: "gfr"
+      op: "gte"
+      value: 60.0
+  then:
+    subject: "patient"
+    predicate: "mineral_disorder_finding"
+    value: "secondary_hyperparathyroidism_cvc_driver"
+    confidence: 0.85
+  evidence:
+    section: "Discussão (Part 1/2)"
+    quote: "O hiperparatireoidismo secundário à DRC parece estar relacionado ao desenvolvimento\
+      \ de CVC. A hiperfosfatemia decorrente da incapacidade de excreção está associada\
+      \ à calcificação de ambas as válvulas mitral e aórtica."
+    line: "104"
+- id: "dialysis_valvular_stress_cycle_mechanism"
+  modality: "AXIOM"
+  priority: 26
+  intent: "assess_cvc_risk_profile"
+  when:
+    all:
+    - param: "dialysis_modality"
+      op: "ne"
+      value: "none"
+    - param: "rrt_duration_months"
+      op: "gt"
+      value: 20.0
+  then:
+    subject: "patient"
+    predicate: "elevated_risk_alert"
+    value: "dialysis_valvular_stress_cycle_active"
+    confidence: 0.85
+  evidence:
+    section: "Discussão (Part 1/2)"
+    quote: "London et al. afirmaram que os mecanismos de diálise promovem um ciclo\
+      \ repetitivo de estresse valvar devido à velocidade do fluxo sanguíneo e o grau\
+      \ de turbulência."
+    line: "96-98"
+- id: "hypoalbuminemia_inflammation_synergy_cvc"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "assess_inflammatory_burden"
+  when:
+    all:
+    - param: "serum_albumin"
+      op: "lt"
+      value: 3.5
+    - param: "crp"
+      op: "gt"
+      value: 3.0
+    none:
+    - param: "gfr"
+      op: "gte"
+      value: 60.0
+  then:
+    subject: "patient"
+    predicate: "inflammatory_burden_finding"
+    value: "hypoalbuminemia_inflammation_synergy_cvc_risk"
+    confidence: 0.85
+  evidence:
+    section: "Discussão (Part 1/2)"
+    quote: "Disfunção endotelial e aterosclerose secundárias à ação das proteínas\
+      \ de fase aguda e de citocinas inflamatórias também poderiam explicar a CVC."
+    line: "100"
+- id: "chronic_inflammation_terminal_ckd_cvc_origin"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "assess_inflammatory_burden"
+  when:
+    all:
+    - param: "ckd_stage"
+      op: "contains"
+      value: "stage_5"
+    - param: "crp"
+      op: "gt"
+      value: 3.0
+  then:
+    subject: "patient"
+    predicate: "inflammatory_burden_finding"
+    value: "chronic_inflammation_terminal_ckd_cvc_origin"
+    confidence: 0.85
+  evidence:
+    section: "Discussão (Part 1/2)"
+    quote: "É sabido que a inflamação é comum nos estágios mais terminais da DRC e\
+      \ que o processo de calcificação tem origem principalmente em áreas sob inflamaç\
+      ão crônica, como observado na gênese de placas ateroscleróticas."
+    line: "102"
+- id: "hyperphosphatemia_both_valves_association"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "evaluate_mineral_bone_disorder"
+  when:
+    all:
+    - param: "serum_phosphate"
+      op: "gt"
+      value: 4.1
+    none:
+    - param: "gfr"
+      op: "gte"
+      value: 60.0
+  then:
+    subject: "patient"
+    predicate: "mineral_disorder_finding"
+    value: "hyperphosphatemia_mitral_aortic_valve_calcification"
+    confidence: 0.9
+  evidence:
+    section: "Discussão (Part 1/2)"
+    quote: "A hiperfosfatemia decorrente da incapacidade de excreção está associada\
+      \ à calcificação de ambas as válvulas mitral e aórtica."
+    line: "104"
+- id: "hypoalbuminemia_cardiovascular_predictor_ckd"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "assess_cvc_risk_profile"
+  when:
+    all:
+    - param: "serum_albumin"
+      op: "lt"
+      value: 3.5
+    none:
+    - param: "gfr"
+      op: "gte"
+      value: 60.0
+  then:
+    subject: "patient"
+    predicate: "elevated_risk_alert"
+    value: "hypoalbuminemia_cv_event_mortality_predictor_ckd"
+    confidence: 0.85
+  evidence:
+    section: "Discussão (Part 1/2)"
+    quote: "Extrapolando a CVC, hipoalbuminemia é um conhecido preditor independente\
+      \ de eventos cardiovasculares de forma geral e de mortalidade e inflamação sistê\
+      mica crônica na DRC."
+    line: "100"
+- id: "tnf_alpha_strongest_inflammatory_association_ckd"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "assess_inflammatory_burden"
+  when:
+    all:
+    - param: "tnf_alpha"
+      op: "gt"
+      value: 10.0
+    none:
+    - param: "gfr"
+      op: "gte"
+      value: 60.0
+  then:
+    subject: "patient"
+    predicate: "inflammatory_burden_finding"
+    value: "tnf_alpha_strongest_inflammatory_ckd_association"
+    confidence: 0.85
+  evidence:
+    section: "Discussão (Part 1/2)"
+    quote: "como observado por Shankar et al. que avaliou os fatores IL-6, TNF- α\
+      , PCR e contagem das células brancas, com maior associação para o TNF- α."
+    line: "102"
+- id: "regular_monitoring_early_cvc_identification"
+  modality: "NORMATIVE"
+  priority: 18
+  intent: "monitor_valvular_calcification_progression"
   when:
     any:
-    - param: "patient_age"
+    - param: "age_years"
       op: "gt"
       value: 55
     - param: "gfr"
@@ -1078,37 +1059,11 @@ rules:
     - param: "rrt_duration_months"
       op: "gt"
       value: 20
-    - param: "serum_albumin"
-      op: "lt"
-      value: 3.5
   then:
     subject: "patient"
-    predicate: "cvc_risk_verdict"
-    value: "high_risk"
+    predicate: "monitoring_recommendation"
+    value: "regular_parameter_surveillance_for_early_cvc_detection"
     confidence: 0.9
-  evidence:
-    section: "Conclusion:"
-    quote: "Age, RRT, chronic inflammation, and secondary hyperparathyroidism promote\
-      \ calcium and phosphate deposition in the valves, making CKD patients more susceptible\
-      \ to CVC"
-    line: "12"
-- id: "early_identification_surveillance_prevention_recommendation"
-  modality: "NORMATIVE"
-  priority: 18
-  intent: "recommend_surveillance_strategy"
-  when:
-    all:
-    - param: "patient_age"
-      op: "gte"
-      value: 55
-    - param: "gfr"
-      op: "lt"
-      value: 53
-  then:
-    subject: "patient"
-    predicate: "surveillance_recommendation"
-    value: "regular_monitoring_early_identification_prevention_treatment"
-    confidence: 0.88
   evidence:
     section: "Discussão (Part 2/2)"
     quote: "O acompanhamento regular e a vigilância desses parâmetros na prática clí\
@@ -1117,32 +1072,57 @@ rules:
       \ de prevenção e tratamento, com consequente aumento de sobrevida e qualidade\
       \ de vida."
     line: "108"
-- id: "four_pathway_conclusion_decomposition"
-  modality: "DECOMPOSITION"
-  priority: 15
-  intent: "assess_cvc_risk_factors"
+- id: "composite_multifactor_cvc_susceptibility_verdict"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "assess_cvc_risk_profile"
   when:
-    any:
-    - param: "patient_age"
+    all:
+    - param: "age_years"
       op: "gt"
       value: 55
     - param: "gfr"
       op: "lt"
       value: 53
+    none:
+    - param: "ckd_stage"
+      op: "eq"
+      value: "unknown"
+  then:
+    subject: "patient"
+    predicate: "cvc_risk_verdict"
+    value: "elevated_risk"
+    confidence: 0.92
+  evidence:
+    section: "Conclusion:"
+    quote: "Age, RRT, chronic inflammation, and secondary hyperparathyroidism promote\
+      \ calcium and phosphate deposition in the valves, making CKD patients more susceptible\
+      \ to CVC) Monitoring these parameters provides opportunities for prevention\
+      \ and treatment."
+    line: "12"
+- id: "conclusion_primary_risk_factors_ckd_cvc"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "assess_cvc_risk_profile"
+  when:
+    any:
+    - param: "age_years"
+      op: "gt"
+      value: 55
     - param: "rrt_duration_months"
       op: "gt"
       value: 20
     - param: "crp"
-      op: "gte"
-      value: 3.5
+      op: "gt"
+      value: 3.0
     - param: "pth"
       op: "gt"
-      value: 0
+      value: 65
   then:
     subject: "patient"
-    predicate: "identified_risk_factors"
-    value: "age_rrt_inflammation_shpt_composite_pathways"
-    confidence: 0.9
+    predicate: "elevated_risk_alert"
+    value: "primary_conclusion_risk_factor_cluster_active"
+    confidence: 0.88
   evidence:
     section: "Conclusão"
     quote: "Neste estudo, foram identificados diversos fatores de risco para o desenvolvimento\
@@ -1151,13 +1131,50 @@ rules:
       \ outros agentes inflamatórios, além de produtos envolvidos no metabolismo do\
       \ hiperparatireoidismo secundário."
     line: "111"
-- id: "monitoring_provides_prevention_treatment_opportunity"
-  modality: "NORMATIVE"
-  priority: 17
-  intent: "recommend_surveillance_strategy"
+- id: "heterogeneity_meta_analysis_opportunity_constraint"
+  modality: "CONSTRAINT"
+  priority: 30
+  intent: "assess_cvc_risk_profile"
+  then:
+    subject: "patient"
+    predicate: "cvc_risk_verdict"
+    value: "heterogeneity_limits_external_validity"
+    confidence: 0.85
+  evidence:
+    section: "Discussão (Part 2/2)"
+    quote: "Esta heterogeneidade constitui uma limitação, visto que compromete a comparabilidade\
+      \ e validade externa dos achados. Entretanto tal fator não invalida os achados\
+      \ da revisão sistemática."
+    line: "108"
+- id: "results_confirms_no_hd_pd_difference_cvc"
+  modality: "AXIOM"
+  priority: 25
+  intent: "assess_cvc_risk_profile"
   when:
     any:
-    - param: "patient_age"
+    - param: "dialysis_modality"
+      op: "eq"
+      value: "hemodialysis"
+    - param: "dialysis_modality"
+      op: "eq"
+      value: "peritoneal_dialysis"
+  then:
+    subject: "patient"
+    predicate: "cvc_risk_verdict"
+    value: "no_modality_difference_cvc_risk"
+    confidence: 0.9
+  evidence:
+    section: "Results:"
+    quote: "Both mitral and aortic valves were studied, and no differences were observed\
+      \ between hemodialysis and peritoneal dialysis."
+    line: "10"
+- id: "results_strongest_cvc_associations_summary"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "assess_cvc_risk_profile"
+  when:
+    all:
+    - param: "age_years"
       op: "gt"
       value: 55
     - param: "gfr"
@@ -1168,79 +1185,581 @@ rules:
       value: 20
   then:
     subject: "patient"
-    predicate: "surveillance_recommendation"
-    value: "monitoring_parameters_enables_prevention_treatment"
-    confidence: 0.88
+    predicate: "elevated_risk_alert"
+    value: "multi_factor_results_cluster_age_gfr_rrt"
+    confidence: 0.9
+  evidence:
+    section: "Results:"
+    quote: "The factors most strongly associated with CVC were age >55 years, glomerular\
+      \ filtration rate <53 mL/min/1.73m2, renal replacement therapy (RRT) >20 months,\
+      \ hypoalbuminemia, C-reactive protein (CRP), serum levels of IL-6, TNF-α, parathyroid\
+      \ hormone, hyperphosphatemia, hypercalcemia, Ca × P product, and FGF-23 resulting\
+      \ from secondary hyperparathyroidism."
+    line: "10"
+- id: "mineral_disorder_secondary_hpt_cvc_pathway_conclusion"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "evaluate_mineral_bone_disorder"
+  when:
+    any:
+    - param: "pth"
+      op: "gt"
+      value: 65
+    - param: "fgf23"
+      op: "gt"
+      value: 100
+    - param: "serum_phosphate"
+      op: "gt"
+      value: 4.1
+  then:
+    subject: "patient"
+    predicate: "mineral_disorder_finding"
+    value: "secondary_hpt_promotes_ca_p_valve_deposition"
+    confidence: 0.9
   evidence:
     section: "Conclusion:"
-    quote: "Monitoring these parameters provides opportunities for prevention and\
-      \ treatment."
+    quote: "Age, RRT, chronic inflammation, and secondary hyperparathyroidism promote\
+      \ calcium and phosphate deposition in the valves, making CKD patients more susceptible\
+      \ to CVC) Monitoring these parameters provides opportunities for prevention\
+      \ and treatment."
     line: "12"
-- id: "heterogeneity_meta_analytic_exploration_note"
-  modality: "CONSTRAINT"
-  priority: 30
-  intent: "assess_cvc_risk_factors"
+- id: "chronic_inflammation_cvc_pathway_conclusion"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "assess_inflammatory_burden"
+  when:
+    any:
+    - param: "crp"
+      op: "gt"
+      value: 3.0
+    - param: "il6"
+      op: "gt"
+      value: 5.0
+    - param: "tnf_alpha"
+      op: "gt"
+      value: 10.0
+  then:
+    subject: "patient"
+    predicate: "inflammatory_burden_finding"
+    value: "chronic_inflammation_promotes_valve_ca_p_deposition"
+    confidence: 0.9
+  evidence:
+    section: "Conclusion:"
+    quote: "Age, RRT, chronic inflammation, and secondary hyperparathyroidism promote\
+      \ calcium and phosphate deposition in the valves, making CKD patients more susceptible\
+      \ to CVC) Monitoring these parameters provides opportunities for prevention\
+      \ and treatment."
+    line: "12"
+- id: "gfr_78_subckd_cvc_association"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "classify_ckd_renal_function"
   when:
     all:
     - param: "gfr"
       op: "lt"
       value: 90
+    - param: "gfr"
+      op: "gte"
+      value: 60
   then:
     subject: "patient"
-    predicate: "risk_factor_alert"
-    value: "heterogeneity_limits_external_validity_meta_analysis_needed"
-    confidence: 0.9
+    predicate: "elevated_risk_alert"
+    value: "gfr_reduced_below_normal_cvc_risk"
+    confidence: 0.8
   evidence:
-    section: "Discussão (Part 2/2)"
-    quote: "Esta heterogeneidade constitui uma limitação, visto que compromete a comparabilidade\
-      \ e validade externa dos achados."
-    line: "108"
-- id: "age_above_76_5_severe_cvc_plytzanopoulou"
+    section: "Summary of results"
+    quote: "Fox et al. 22 reported an association with a GFR = 78 ± 25mL/min/1.73m2(p<0.001),\
+      \ a level considered reduced based on normal GFR values (90mL/min/1.73m2), 4\
+      \ but above the cutoff value for determining CKD."
+    line: "167"
+- id: "il6_elevated_specific_threshold_cvc"
   modality: "INFERENCE"
   priority: 20
-  intent: "classify_valve_calcification_severity"
+  intent: "assess_inflammatory_burden"
   when:
     all:
-    - param: "patient_age"
+    - param: "il6"
       op: "gt"
-      value: 76.5
+      value: 5.95
   then:
     subject: "patient"
-    predicate: "severity_classification"
-    value: "severe_cvc_age_gt_76_5_years"
-    confidence: 0.89
+    predicate: "inflammatory_burden_finding"
+    value: "il6_above_cvc_associated_range"
+    confidence: 0.82
   evidence:
-    section: "Summary of results / Table 3"
-    quote: "Age >76.5 years (OR 9.56, IC95% 1,54–59,42, p= 0,015) e PCR>3,5 mg/dl\
-      \ (OR 9,26, IC95% 1,51–56,83), p=0,016) associados a CVC de alto grau."
-    line: "250-252"
-- id: "crp_above_3_5_mgdl_severe_cvc_plytzanopoulou"
+    section: "Summary of results"
+    quote: "Rong et al. 13 observed that patients with any CVC had higher CRP levels\
+      \ (mean value of 5.5, ranging from 0.5–16.35 mg/L, p=0.04)."
+    line: "173"
+- id: "alp_gt232_high_cvc_risk_determinant"
   modality: "INFERENCE"
   priority: 20
-  intent: "classify_valve_calcification_severity"
+  intent: "evaluate_mineral_bone_disorder"
+  when:
+    all:
+    - param: "alkaline_phosphatase"
+      op: "gt"
+      value: 232
+  then:
+    subject: "patient"
+    predicate: "mineral_disorder_finding"
+    value: "alp_gt232_high_cvc_risk_determinant"
+    confidence: 0.92
+  evidence:
+    section: "Table 3 – Guo et al., 2020, China"
+    quote: "PA > 232 U/L and age > 60 years are determinants for high risk of CVC."
+    line: "304"
+- id: "alp_gt232_age_gt60_combined_high_risk"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "assess_cvc_risk_profile"
+  when:
+    all:
+    - param: "alkaline_phosphatase"
+      op: "gt"
+      value: 232
+    - param: "age_years"
+      op: "gt"
+      value: 60
+  then:
+    subject: "patient"
+    predicate: "cvc_risk_verdict"
+    value: "elevated_risk"
+    confidence: 0.92
+  evidence:
+    section: "Table 3 – Guo et al., 2020, China"
+    quote: "PA > 232 U/L and age > 60 years are determinants for high risk of CVC."
+    line: "304"
+- id: "serum_calcium_gte_2_11_cvc_association"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "evaluate_mineral_bone_disorder"
+  when:
+    all:
+    - param: "serum_calcium"
+      op: "gte"
+      value: 2.11
+  then:
+    subject: "patient"
+    predicate: "mineral_disorder_finding"
+    value: "serum_calcium_gte_2_11_cvc_risk"
+    confidence: 0.9
+  evidence:
+    section: "Table 3 – Xiong et al, 2022, China"
+    quote: "serum calcium ≥ 2.11 mmol/L (OR = 2.04; 95% CI 1.01–4.12, p = 0.046) and\
+      \ pulse pressure > 72 mmHg (OR = 3,22, 95%CI 1.85-5.59, p<0.001) were independently\
+      \ associated with CVC"
+    line: "311"
+- id: "pulse_pressure_gt72_cvc_independent"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "assess_cvc_risk_profile"
+  when:
+    all:
+    - param: "pulse_pressure"
+      op: "gt"
+      value: 72
+  then:
+    subject: "patient"
+    predicate: "elevated_risk_alert"
+    value: "pulse_pressure_gt72_cvc_independent_risk"
+    confidence: 0.92
+  evidence:
+    section: "Table 3 – Xiong et al, 2022, China"
+    quote: "serum calcium ≥ 2.11 mmol/L (OR = 2.04; 95% CI 1.01–4.12, p = 0.046) and\
+      \ pulse pressure > 72 mmHg (OR = 3,22, 95%CI 1.85-5.59, p<0.001) were independently\
+      \ associated with CVC"
+    line: "311"
+- id: "crp_gt3_5_mg_dl_severe_cvc"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "assess_inflammatory_burden"
   when:
     all:
     - param: "crp"
       op: "gt"
-      value: 3.5
-    none:
-    - param: "echo_findings"
-      op: "contains"
-      value: "moderate"
+      value: 35
   then:
     subject: "patient"
-    predicate: "severity_classification"
-    value: "severe_cvc_crp_gt_3_5_mgdl"
-    confidence: 0.89
+    predicate: "inflammatory_burden_finding"
+    value: "crp_gt3_5_mg_dl_severe_cvc_associated"
+    confidence: 0.9
   evidence:
-    section: "Summary of results / Table 3"
-    quote: "Idade >76,5 anos (OR 9,56, IC95% 1,54–59,42, p= 0,015) e PCR>3,5 mg/dl\
-      \ (OR 9,26, IC95% 1,51–56,83), p=0,016) associados a CVC de alto grau."
-    line: "252"
-- id: "serum_albumin_below_40_gdl_cvc_xiong"
+    section: "Table 3 – Plytzanopoulou et al., 2020, Greece"
+    quote: "Age >76.5 years (OR 9.56, 95% CI 1.54–59.42, p=0.015) and CRP >3.5 mg/dL\
+      \ (OR 9.26, 95% CI 1.51–56.83), p=0.016) are associated with severe CVC"
+    line: "307"
+- id: "age_gt76_5_severe_cvc_association"
   modality: "INFERENCE"
   priority: 20
-  intent: "assess_cvc_risk_factors"
+  intent: "assess_cvc_risk_profile"
+  when:
+    all:
+    - param: "age_years"
+      op: "gt"
+      value: 76.5
+  then:
+    subject: "patient"
+    predicate: "elevated_risk_alert"
+    value: "age_gt76_5_severe_cvc_or_9_56"
+    confidence: 0.9
+  evidence:
+    section: "Table 3 – Plytzanopoulou et al., 2020, Greece"
+    quote: "Age >76.5 years (OR 9.56, 95% CI 1.54–59.42, p=0.015) and CRP >3.5 mg/dL\
+      \ (OR 9.26, 95% CI 1.51–56.83), p=0.016) are associated with severe CVC"
+    line: "307"
+- id: "smoking_current_cvc_independent_risk"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "assess_cvc_risk_profile"
+  when:
+    all:
+    - param: "smoking_status"
+      op: "eq"
+      value: "current"
+  then:
+    subject: "patient"
+    predicate: "elevated_risk_alert"
+    value: "smoking_current_aor_4_57_cvc_risk"
+    confidence: 0.9
+  evidence:
+    section: "Table 3 – Engole et al., 2020, Democratic Republic of the Congo"
+    quote: "Age > 60 years (aOR = 4.48; 95%CI 1.67-30.10, p=0.003), smoking (aOR=4.57;\
+      \ 95%CI 1.15-13.36, p=0.016), P levels (aOR=2.17; 95%CI 1.83-5.65, p=0.012)\
+      \ and hypertension (aOR=3.963, 95%CI 1.24–15.7, p=0.014) were independently\
+      \ associated with CVC"
+    line: "302"
+- id: "hypertension_cvc_independent_risk"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "assess_cvc_risk_profile"
+  when:
+    all:
+    - param: "has_hypertension"
+      op: "eq"
+      value: "yes"
+  then:
+    subject: "patient"
+    predicate: "elevated_risk_alert"
+    value: "hypertension_aor_3_96_cvc_independent_risk"
+    confidence: 0.9
+  evidence:
+    section: "Table 3 – Engole et al., 2020, Democratic Republic of the Congo"
+    quote: "Age > 60 years (aOR = 4.48; 95%CI 1.67-30.10, p=0.003), smoking (aOR=4.57;\
+      \ 95%CI 1.15-13.36, p=0.016), P levels (aOR=2.17; 95%CI 1.83-5.65, p=0.012)\
+      \ and hypertension (aOR=3.963, 95%CI 1.24–15.7, p=0.014) were independently\
+      \ associated with CVC"
+    line: "302"
+- id: "diabetes_mvc_association"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "assess_cvc_risk_profile"
+  when:
+    all:
+    - param: "has_diabetes"
+      op: "eq"
+      value: "yes"
+  then:
+    subject: "patient"
+    predicate: "elevated_risk_alert"
+    value: "diabetes_mvc_cvc_association_risk"
+    confidence: 0.85
+  evidence:
+    section: "Table 3 – Sayarlioglu et al, 2013, Turkey"
+    quote: "DM was associated with MVC (16.3%, p=0.02)."
+    line: "308"
+- id: "diabetes_cvc_xiong_association"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "assess_cvc_risk_profile"
+  when:
+    all:
+    - param: "has_diabetes"
+      op: "eq"
+      value: "yes"
+  then:
+    subject: "patient"
+    predicate: "elevated_risk_alert"
+    value: "diabetes_or_1_81_cvc_xiong_association"
+    confidence: 0.88
+  evidence:
+    section: "Table 3 – Xiong et al, 2022, China"
+    quote: "HD duration ≥ 36 months (OR = 2.25; 95% CI 1.26–4.02, p=0.006), DM (OR\
+      \ = 1.81; 95% CI 1.04–4.12, p=0.037)"
+    line: "311"
+- id: "sbp_gt140_aortic_stenosis_progression"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "monitor_valvular_calcification_progression"
+  when:
+    all:
+    - param: "systolic_bp"
+      op: "gt"
+      value: 161
+  then:
+    subject: "patient"
+    predicate: "monitoring_recommendation"
+    value: "sbp_elevated_aortic_stenosis_progression_risk"
+    confidence: 0.82
+  evidence:
+    section: "Table 3 – Hoshina et al., 2011, Japan"
+    quote: "Systolic blood pressure (161 ± 21.5 mmHg, OR = 1.06, 95%CI 1-1.11, p=0,04)\
+      \ and calcium serum levels (9.66 ± 1.05 mg/dl, OR = 6.08, 95%CI 1.28-28.8, p=0,02)."
+    line: "305"
+- id: "calcium_serum_mg_dl_avc_association"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "evaluate_mineral_bone_disorder"
+  when:
+    all:
+    - param: "serum_calcium_mg_dl"
+      op: "gt"
+      value: 9.66
+  then:
+    subject: "patient"
+    predicate: "mineral_disorder_finding"
+    value: "calcium_serum_mg_dl_avc_or_6_08"
+    confidence: 0.85
+  evidence:
+    section: "Table 3 – Hoshina et al., 2011, Japan"
+    quote: "Systolic blood pressure (161 ± 21.5 mmHg, OR = 1.06, 95%CI 1-1.11, p=0,04)\
+      \ and calcium serum levels (9.66 ± 1.05 md/dL, OR = 6.08, 95%CI 1.28-28.8, p=0,02)."
+    line: "305"
+- id: "grp_low_independent_mvc_avc_risk"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "evaluate_mineral_bone_disorder"
+  when:
+    all:
+    - param: "grp"
+      op: "lt"
+      value: 50
+  then:
+    subject: "patient"
+    predicate: "mineral_disorder_finding"
+    value: "grp_low_independent_mvc_avc_risk_factor"
+    confidence: 0.9
+  evidence:
+    section: "Table 2 – Silva et al., 2022, Portugal"
+    quote: "low levels of GRP were identified as an independent risk factor for MVC\
+      \ (ORa = 0.268, 95% CI 0.101–0.725, p= 0.005; aPR = 0.750; 95% CI 0.456–0.976;\
+      \ p= 0.024) and AVC (ORa = 0.202, 95% CI 0.109–0.401, p= 0.022; aPR = 0.813;\
+      \ 95% CI 0.113–0.937; p< 0.0001)."
+    line: "295"
+- id: "fgf23_high_mvc_avc_risk_factor"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "evaluate_mineral_bone_disorder"
+  when:
+    all:
+    - param: "fgf23"
+      op: "gt"
+      value: 100
+  then:
+    subject: "patient"
+    predicate: "mineral_disorder_finding"
+    value: "fgf23_elevated_mvc_avc_independent_risk"
+    confidence: 0.9
+  evidence:
+    section: "Table 2 – Silva et al., 2022, Portugal"
+    quote: "High levels of P were also identified as risk factors (for MVC, ORa =\
+      \ 1.078, 95% CI 1.0–1.612, p= 0.001; for AVC, ORa = 1.497, 95% CI 1.004–2.378,\
+      \ p= 0.002) and FGF-23 (for MVC, ORa = 1.209, 95% CI 1.099–1.619, p= 0.035;\
+      \ for AVC, ORa = 1.126, 95% CI 1.034–1.436, p= 0.011)."
+    line: "295"
+- id: "phosphate_high_mvc_avc_risk_silva"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "evaluate_mineral_bone_disorder"
+  when:
+    all:
+    - param: "serum_phosphate"
+      op: "gt"
+      value: 4.1
+  then:
+    subject: "patient"
+    predicate: "mineral_disorder_finding"
+    value: "phosphate_high_mvc_avc_independent_risk"
+    confidence: 0.9
+  evidence:
+    section: "Table 2 – Silva et al., 2022, Portugal"
+    quote: "High levels of P were also identified as risk factors (for MVC, ORa =\
+      \ 1.078, 95% CI 1.0–1.612, p= 0.001; for AVC, ORa = 1.497, 95% CI 1.004–2.378,\
+      \ p= 0.002)"
+    line: "295"
+- id: "ca_p_product_mvc_fernandez_association"
+  modality: "EQUATION"
+  priority: 23
+  intent: "evaluate_mineral_bone_disorder"
+  when:
+    all:
+    - param: "ca_p_product"
+      op: "gt"
+      value: 55
+  then:
+    subject: "patient"
+    predicate: "mineral_disorder_finding"
+    value: "ca_p_product_mvc_or_1_03_fernandez"
+    confidence: 0.88
+  evidence:
+    section: "Table 2 – Fernandez et al., 2021, Spain"
+    quote: "MVC associated with age (OR = 1.05. 95%CI 1.03-1.08), peripheral vascular\
+      \ disease (OR = 4.22, 95%CI 1.53-13.12) and Ca x P product (OR = 1.03, 95%CI\
+      \ 1.01-1.05)."
+    line: "291"
+- id: "phosphate_gt4_1_mvc_alamir"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "evaluate_mineral_bone_disorder"
+  when:
+    all:
+    - param: "serum_phosphate"
+      op: "gt"
+      value: 4.1
+  then:
+    subject: "patient"
+    predicate: "mineral_disorder_finding"
+    value: "phosphate_gt4_1_mvc_or_3_33_alamir"
+    confidence: 0.92
+  evidence:
+    section: "Table 2 – Alamir et al, 2015, USA"
+    quote: "MAC associated with GFR < 50mL/min/1.73m2 (ORa = 2.30, 95%CI 1.40-3.79),\
+      \ age > 55 years (OR = 4.01, 95%CI 2.55-6.32), phosphate > 4.1 mg/dL (OR = 3.33,\
+      \ 95%CI 1.37-8.09)"
+    line: "287"
+- id: "coronary_risk_factors_mac_progression"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "monitor_valvular_calcification_progression"
+  when:
+    any:
+    - param: "has_hypertension"
+      op: "eq"
+      value: "yes"
+    - param: "has_diabetes"
+      op: "eq"
+      value: "yes"
+    - param: "smoking_status"
+      op: "eq"
+      value: "current"
+  then:
+    subject: "patient"
+    predicate: "monitoring_recommendation"
+    value: "coronary_risk_factors_mac_progression_surveillance"
+    confidence: 0.85
+  evidence:
+    section: "Table 3 – Usuku et al, 2019, Japan"
+    quote: "The number of coronary risk factors (SAH, dyslipidemia, smoking, and DM)\
+      \ was significantly higher in the MAC progression group compared to the non-progression\
+      \ group (1.91 ± 0.83 vs. 1.18 ± 0.99; p=0.03) and an association was noted between\
+      \ them (OR = 2.67, 95% CI 1.24–5.76; p=0.01)."
+    line: "310"
+- id: "ckd_stage5_mineral_markers_cvc"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "evaluate_mineral_bone_disorder"
+  when:
+    all:
+    - param: "ckd_stage"
+      op: "eq"
+      value: "stage_5"
+  then:
+    subject: "patient"
+    predicate: "mineral_disorder_finding"
+    value: "ckd_stage5_elevated_mineral_markers_cvc"
+    confidence: 0.85
+  evidence:
+    section: "Table 2 – Chen et al., 2021, China"
+    quote: "Patients in stage 5 had higher levels of Hb (90.52 ± 23.36 g/L, p<0.05),\
+      \ albumin (36.61 ± 4.37 g/L, p<0.05), osteocalcin (197.32 ± 78.88 ng/ml, p<0.05),\
+      \ PTH (392.40 ± 233.88 pg/ml, p=0.05), and bone-specific ALP (86.36 ± 18.18\
+      \ U/L, p<0.05), along with lower corrected serum calcium levels (2.06 ± 0.15\
+      \ mmol/L, p<0.05)"
+    line: "289"
+- id: "pth_correlates_avc_mvcscore_dilullo"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "evaluate_mineral_bone_disorder"
+  when:
+    all:
+    - param: "pth"
+      op: "gt"
+      value: 65
+  then:
+    subject: "patient"
+    predicate: "mineral_disorder_finding"
+    value: "pth_correlates_avc_mvcscore_dilullo"
+    confidence: 0.85
+  evidence:
+    section: "Table 2 – Di Lullo et al., 2015, Italy"
+    quote: "AVC and PTH (r2 = 0,212 p=0,03) and FGF-23 (r2 = 0,272; p=0,01). MVC score\
+      \ associated with serum calcium (r2 = 0,565; p=0,01)"
+    line: "290"
+- id: "fgf23_correlates_avc_mvcscore_dilullo"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "evaluate_mineral_bone_disorder"
+  when:
+    all:
+    - param: "fgf23"
+      op: "gt"
+      value: 100
+  then:
+    subject: "patient"
+    predicate: "mineral_disorder_finding"
+    value: "fgf23_correlates_avc_mvcscore_dilullo"
+    confidence: 0.85
+  evidence:
+    section: "Table 2 – Di Lullo et al., 2015, Italy"
+    quote: "AVC and PTH (r2 = 0,212 p=0,03) and FGF-23 (r2 = 0,272; p=0,01). MVC score\
+      \ associated with serum calcium (r2 = 0,565; p=0,01)"
+    line: "290"
+- id: "phosphate_tian_pd_cvc_or_2_569"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "evaluate_mineral_bone_disorder"
+  when:
+    all:
+    - param: "dialysis_modality"
+      op: "eq"
+      value: "peritoneal_dialysis"
+    - param: "serum_phosphate"
+      op: "gt"
+      value: 4.1
+  then:
+    subject: "patient"
+    predicate: "mineral_disorder_finding"
+    value: "phosphate_pd_cvc_or_2_569_tian"
+    confidence: 0.9
+  evidence:
+    section: "Table 3 – Tian et al, 2016, China"
+    quote: "CVC associated with chronic PD (OR=1.039, 95%CI 1.004-1.075, p=0,03),\
+      \ serum P (OR=2.569, 95%CI 1.227-5.377, p=0,01), decreased serum albumin (OR\
+      \ albumin =0.935, 95%CI 0.877-0.997, p=0,01)"
+    line: "309"
+- id: "calcium_avc_ikee_or_2_16"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "evaluate_mineral_bone_disorder"
+  when:
+    all:
+    - param: "serum_calcium"
+      op: "gte"
+      value: 2.11
+  then:
+    subject: "patient"
+    predicate: "mineral_disorder_finding"
+    value: "calcium_avc_or_2_16_ikee_hd_patient"
+    confidence: 0.88
+  evidence:
+    section: "Table 3 – Ikee et al, 2010, Japan"
+    quote: "Calcium associated with AVC (OR = 2,16, IC95% 1,05-4,44, p=0,03)"
+    line: "306"
+- id: "albumin_lt40_g_l_cvc_xiong"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "assess_cvc_risk_profile"
   when:
     all:
     - param: "serum_albumin"
@@ -1248,681 +1767,131 @@ rules:
       value: 4.0
   then:
     subject: "patient"
-    predicate: "identified_risk_factors"
-    value: "low_serum_albumin_lt_40_gdl_cvc_risk"
-    confidence: 0.89
+    predicate: "elevated_risk_alert"
+    value: "albumin_lt40_g_l_cvc_or_0_54_xiong"
+    confidence: 0.88
   evidence:
-    section: "Summary of results / Table 3"
-    quote: "níveis baixos de albumina sérica (considerando albumina ≥ 40 g/L vs. <\
-      \ 40 g/L com OR = 0,54, IC95% 0,29-0,99 p=0,047)"
-    line: "256"
-- id: "systolic_bp_rapid_as_progression_hoshina"
-  modality: "INFERENCE"
-  priority: 20
-  intent: "assess_cvc_risk_factors"
+    section: "Table 3 – Xiong et al, 2022, China"
+    quote: "low serum albumin levels (considering albumin ≥ 40 g/L vs < 40 g/L, OR\
+      \ = 0.54; 95% CI 0.29–0.99, p=0.047)"
+    line: "311"
+- id: "exclude_alternative_valvular_etiology_section6"
+  modality: "CONSTRAINT"
+  priority: 30
+  intent: "assess_cvc_risk_profile"
   when:
-    all:
-    - param: "systolic_blood_pressure"
-      op: "gte"
-      value: 161
-  then:
-    subject: "patient"
-    predicate: "identified_risk_factors"
-    value: "elevated_sbp_rapid_as_progression_risk"
-    confidence: 0.85
-  evidence:
-    section: "Summary of results / Table 3"
-    quote: "Pressão arterial sistólica (161 ± 21,5 mmHg, OR = 1,06, IC95% 1-1,11,\
-      \ p=0,04) e níveis séricos de cálcio (9,66 ± 1,05 mg/dl, OR = 6,08, IC95% 1,28-28,8,\
-      \ p=0,02)."
-    line: "250"
-- id: "calcium_serum_rapid_as_progression_hoshina"
-  modality: "INFERENCE"
-  priority: 20
-  intent: "assess_cvc_risk_factors"
-  when:
-    all:
-    - param: "serum_calcium"
-      op: "gte"
-      value: 2.42
-  then:
-    subject: "patient"
-    predicate: "identified_risk_factors"
-    value: "elevated_ca_serum_rapid_as_progression"
-    confidence: 0.85
-  evidence:
-    section: "Summary of results / Table 3"
-    quote: "níveis séricos de cálcio (9,66 ± 1,05 mg/dl, OR = 6,08, IC95% 1,28-28,8,\
-      \ p=0,02)"
-    line: "250"
-- id: "osteoprotegerin_mvc_association_avila_diaz"
-  modality: "INFERENCE"
-  priority: 20
-  intent: "assess_cvc_risk_factors"
-  when:
-    all:
-    - param: "dialysis_modality"
-      op: "eq"
-      value: "peritoneal_dialysis"
-  then:
-    subject: "patient"
-    predicate: "identified_risk_factors"
-    value: "osteoprotegerin_elevated_mvc_risk_pd"
-    confidence: 0.82
-  evidence:
-    section: "Summary of results / Table 3"
-    quote: "CVM associada a idade (RR=1,051, IC95% 1,06-1,09, p=0,02), DM (RR=0,287,\
-      \ IC95% 0,1-0,8, p=0,01), osteoprotegerina (RR=1,15, IC95% 1,03-1,21, p=0,008),\
-      \ PTH (RR=0,41, IC95% 1,08-50,5, p=0,04) e PCR (RR=1,09, IC95% 1,04-1,19, p=0,04)."
-    line: "246"
-- id: "fgf23_ckd_stage5_cvc_association_chen"
-  modality: "INFERENCE"
-  priority: 20
-  intent: "assess_cvc_risk_factors"
-  when:
-    all:
-    - param: "fgf23"
-      op: "gt"
-      value: 1039
-  then:
-    subject: "patient"
-    predicate: "mineral_hormonal_status"
-    value: "fgf23_markedly_elevated_ckd5_cvc_risk"
-    confidence: 0.87
-  evidence:
-    section: "Summary of results / Table 2"
-    quote: "CVC was associated with serum creatinine (CKD stage 5, 845.09 ± 334.18\
-      \ μmol/L, p<0.05), FGF-23 (CKD stage 5, 1039.43 ± 214.83 pg/ml, p<0.05), and\
-      \ Klotho protein (CKD stages 2-3, 159.05 ± 27.53 U/L, p<0.05)."
-    line: "289"
-- id: "pth_ckd_stage5_cvc_association_chen"
-  modality: "INFERENCE"
-  priority: 20
-  intent: "assess_cvc_risk_factors"
-  when:
-    all:
-    - param: "pth"
-      op: "gte"
-      value: 392
-  then:
-    subject: "patient"
-    predicate: "mineral_hormonal_status"
-    value: "pth_elevated_ckd5_secondary_hpt_active"
-    confidence: 0.87
-  evidence:
-    section: "Summary of results / Table 2"
-    quote: "Patients in stage 5 had higher levels of Hb (90.52 ± 23.36 g/L, p<0.05),\
-      \ albumin (36.61 ± 4.37 g/L, p<0.05), osteocalcin (197.32 ± 78.88 ng/ml, p<0.05),\
-      \ PTH (392.40 ± 233.88 pg/ml, p=0.05), and bone-specific ALP (86.36 ± 18.18\
-      \ U/L, p=0.05)"
-    line: "289"
-- id: "bone_specific_alp_ckd5_cvc_association_chen"
-  modality: "INFERENCE"
-  priority: 20
-  intent: "assess_cvc_risk_factors"
-  when:
-    all:
-    - param: "alkaline_phosphatase"
-      op: "gte"
-      value: 86
-  then:
-    subject: "patient"
-    predicate: "identified_risk_factors"
-    value: "bone_specific_alp_elevated_ckd5_cvc"
-    confidence: 0.82
-  evidence:
-    section: "Summary of results / Table 2"
-    quote: "bone-specific ALP (86.36 ± 18.18 U/L, p=0.05)"
-    line: "289"
-- id: "gccs_gte_1_high_risk_cvc_guo"
-  modality: "INFERENCE"
-  priority: 29
-  intent: "classify_valve_calcification_severity"
-  when:
-    all:
-    - param: "global_cardiac_calcium_score"
-      op: "gte"
-      value: 1
-  then:
-    subject: "patient"
-    predicate: "cvc_risk_verdict"
-    value: "high_risk"
-    confidence: 0.9
-  evidence:
-    section: "Summary of results / Table 3"
-    quote: "PA > 232 U/L and age > 60 years are determinants for high risk of CVC."
-    line: "304"
-- id: "alp_gt_232_and_age_gt_60_composite_high_risk_guo"
-  modality: "INFERENCE"
-  priority: 29
-  intent: "assess_cvc_risk_factors"
-  when:
-    all:
-    - param: "alkaline_phosphatase"
-      op: "gt"
-      value: 232
-    - param: "patient_age"
-      op: "gt"
+    none:
+    - param: "gfr"
+      op: "lt"
       value: 60
   then:
     subject: "patient"
     predicate: "cvc_risk_verdict"
-    value: "high_risk"
-    confidence: 0.9
-  evidence:
-    section: "Summary of results / Table 3"
-    quote: "FA>232 U/L e idade > 60 anos são determinantes para alto risco de CVC."
-    line: "249"
-- id: "mac_echo_dense_mass_gte_5mm_definition_usuku"
-  modality: "AXIOM"
-  priority: 28
-  intent: "classify_valve_calcification_severity"
-  when:
-    all:
-    - param: "echo_findings"
-      op: "contains"
-      value: "echo-dense mass"
-  then:
-    subject: "patient"
-    predicate: "severity_classification"
-    value: "mac_defined_echo_dense_mass_gte_5mm"
-    confidence: 0.95
-  evidence:
-    section: "Summary of results / Table 3"
-    quote: "CAM, definida como massa ecodensa ≥ 5mm na junção do sulco atrioventricular\
-      \ e folheto posterior da valva mitral; ECO-2D."
-    line: "255"
-- id: "coronary_risk_factor_burden_mac_progression_usuku"
-  modality: "INFERENCE"
-  priority: 20
-  intent: "assess_cvc_risk_factors"
-  when:
-    all:
-    - param: "systolic_blood_pressure"
-      op: "gte"
-      value: 140
-    - param: "bmi"
-      op: "gte"
-      value: 30
-  then:
-    subject: "patient"
-    predicate: "identified_risk_factors"
-    value: "coronary_risk_burden_mac_progression_risk"
-    confidence: 0.82
-  evidence:
-    section: "Summary of results / Table 3"
-    quote: "O número de fatores de risco coronariano (HAS, dislipidemia, tabagismo\
-      \ e DM) foi significativamente maior no grupo progressão da CAM do que no grupo\
-      \ não progressão (1,91 ± 0,83 vs. 1,18 ± 0,99; p=0,03) e houve associação entre\
-      \ ambos (OR = 2,67; IC95% 1,24–5,76; p=0,01)."
-    line: "255"
-- id: "phosphate_gt_4_1_maclr_alamir"
-  modality: "INFERENCE"
-  priority: 20
-  intent: "assess_cvc_risk_factors"
-  when:
-    all:
-    - param: "serum_phosphate"
-      op: "gt"
-      value: 4.1
-  then:
-    subject: "patient"
-    predicate: "identified_risk_factors"
-    value: "hyperphosphatemia_gt_4_1_maclr_risk"
-    confidence: 0.9
-  evidence:
-    section: "Summary of results / Table 2"
-    quote: "MAC associated with GFR < 50mL/min/1.73m2 (ORa = 2.30, 95%CI 1.40-3.79),\
-      \ age > 55 years (OR = 4.01, 95%CI 2.55-6.32), phosphate > 4.1 mg/dL (OR = 3.33,\
-      \ 95%CI 1.37-8.09)"
-    line: "287"
-- id: "homocysteine_elevated_moderate_severe_avc_guerraty"
-  modality: "INFERENCE"
-  priority: 20
-  intent: "assess_cvc_risk_factors"
-  when:
-    all:
-    - param: "homocysteine"
-      op: "gt"
-      value: 14
-  then:
-    subject: "patient"
-    predicate: "identified_risk_factors"
-    value: "elevated_homocysteine_moderate_severe_avc"
-    confidence: 0.87
-  evidence:
-    section: "Summary of results / Table 2"
-    quote: "total plasma homocysteine (14.17 ± 4.86 and 16.55 ± 7.06; p<0.0001)"
-    line: "293"
-- id: "hba1c_elevated_moderate_severe_avc_guerraty"
-  modality: "INFERENCE"
-  priority: 20
-  intent: "assess_cvc_risk_factors"
-  when:
-    all:
-    - param: "hba1c"
-      op: "gte"
-      value: 6.5
-  then:
-    subject: "patient"
-    predicate: "identified_risk_factors"
-    value: "elevated_hba1c_moderate_severe_avc_risk"
-    confidence: 0.85
-  evidence:
-    section: "Summary of results / Table 2"
-    quote: "HbA1c (6.73 ± 1.52% and 6.64 ± 1.36%; p<0.001)"
-    line: "293"
-- id: "bmi_elevated_cvc_association_fox_guerraty"
-  modality: "INFERENCE"
-  priority: 20
-  intent: "assess_cvc_risk_factors"
-  when:
-    all:
-    - param: "bmi"
-      op: "gte"
-      value: 29
-  then:
-    subject: "patient"
-    predicate: "identified_risk_factors"
-    value: "elevated_bmi_cvc_independent_risk_factor"
-    confidence: 0.85
-  evidence:
-    section: "Summary of results / Table 2"
-    quote: "CVC associated with SAH (67%, p<0,01), DM (21%, p<0,05), total cholesterol/HDL\
-      \ (4.8 ± 1.8; p<0.01) and BMI (29.2 ± 5.2 Kg/2; p<0.001)"
-    line: "292"
-- id: "tnf_alpha_elevated_mvc_avc_silva"
-  modality: "INFERENCE"
-  priority: 20
-  intent: "assess_cvc_risk_factors"
-  when:
-    all:
-    - param: "tnf_alpha"
-      op: "gt"
-      value: 0
-  then:
-    subject: "patient"
-    predicate: "identified_risk_factors"
-    value: "elevated_tnf_alpha_mvc_avc_calcification"
-    confidence: 0.82
-  evidence:
-    section: "Summary of results / Table 2"
-    quote: "MVC e AVC were associated with lower eGFR (p< 0.0001), GRP (p< 0.0001),\
-      \ Mg (p= 0.029 for MVC and p= 0.001 for AVC), and α-Klotho (p= 0.002), as well\
-      \ as higher levels of P (p= 0.001), PTH (p= 0.025 for MVC and p=0.030 for AVC),\
-      \ FGF-23 (p< 0.0001), and TNF-α (p=0.037)."
-    line: "295"
-- id: "fgf23_high_levels_mvc_avc_silva"
-  modality: "INFERENCE"
-  priority: 20
-  intent: "assess_cvc_risk_factors"
-  when:
-    all:
-    - param: "fgf23"
-      op: "gt"
-      value: 0
-  then:
-    subject: "patient"
-    predicate: "mineral_hormonal_status"
-    value: "fgf23_high_levels_mvc_avc_risk_factor"
-    confidence: 0.87
-  evidence:
-    section: "Summary of results / Table 2"
-    quote: "High levels of P were also identified as risk factors (for MVC, ORa =\
-      \ 1.078, 95% CI 1.0–1.612, p= 0.001; for AVC, ORa = 1.497, 95% CI 1.004-2.378,\
-      \ p= 0.002) and FGF-23 (for MVC, ORa = 1.209, 95% CI 1.099-1.619, p= 0.035;\
-      \ for AVC, ORa = 1.126, 95% CI 1.034-1.436, p= 0.011)."
-    line: "295"
-- id: "serum_phosphate_high_mvc_avc_silva"
-  modality: "INFERENCE"
-  priority: 20
-  intent: "assess_cvc_risk_factors"
-  when:
-    all:
-    - param: "serum_phosphate"
-      op: "gt"
-      value: 4.1
-  then:
-    subject: "patient"
-    predicate: "identified_risk_factors"
-    value: "high_phosphate_mvc_avc_independent_risk"
-    confidence: 0.89
-  evidence:
-    section: "Summary of results / Table 2"
-    quote: "High levels of P were also identified as risk factors (for MVC, ORa =\
-      \ 1.078, 95% CI 1.0–1.612, p= 0.001; for AVC, ORa = 1.497, 95% CI 1.004-2.378,\
-      \ p= 0.002)"
-    line: "295"
-- id: "wilkins_score_mvc_assessment_di_lullo"
-  modality: "INFERENCE"
-  priority: 20
-  intent: "classify_valve_calcification_severity"
-  when:
-    all:
-    - param: "wilkins_score"
-      op: "gte"
-      value: 2
-  then:
-    subject: "patient"
-    predicate: "severity_classification"
-    value: "mvc_wilkins_score_gte_2_moderate"
-    confidence: 0.87
-  evidence:
-    section: "Summary of results / Table 2"
-    quote: "CVC by Wilkins score in 2D-ECHO | AVC and PTH (r2 = 0,212 p=0,03) and\
-      \ FGF-23 (r2 = 0,272; p=0.01). MVC score associated with serum calcium (r2 =\
-      \ 0,565; p=0.01)"
-    line: "290"
-- id: "serum_calcium_mvc_score_association_di_lullo"
-  modality: "INFERENCE"
-  priority: 20
-  intent: "assess_cvc_risk_factors"
-  when:
-    all:
-    - param: "serum_calcium"
-      op: "gt"
-      value: 2.5
-  then:
-    subject: "patient"
-    predicate: "identified_risk_factors"
-    value: "elevated_serum_calcium_mvc_score_risk"
-    confidence: 0.85
-  evidence:
-    section: "Summary of results / Table 2"
-    quote: "Escore de CVM associado ao cálcio sérico (r2 = 0,565; p=0,01)"
-    line: "235"
-- id: "ct_agatston_score_quantifies_valve_calcification"
-  modality: "INFERENCE"
-  priority: 20
-  intent: "classify_valve_calcification_severity"
-  when:
-    all:
-    - param: "ct_agatston_score"
-      op: "gt"
-      value: 0
-  then:
-    subject: "patient"
-    predicate: "severity_classification"
-    value: "valve_calcification_confirmed_by_ct_agatston"
-    confidence: 0.9
-  evidence:
-    section: "Summary of results / Table 2"
-    quote: "MAC in two CTs by the Agatston algorithm"
-    line: "287"
-- id: "thirty_eight_risk_factors_total_decomposition"
-  modality: "DECOMPOSITION"
-  priority: 15
-  intent: "assess_cvc_risk_factors"
-  when:
-    all:
-    - param: "patient_age"
-      op: "gte"
-      value: 55
-    - param: "gfr"
-      op: "lt"
-      value: 53
-  then:
-    subject: "patient"
-    predicate: "identified_risk_factors"
-    value: "multiple_cvc_risk_factors_concurrent_assessment"
-    confidence: 0.9
-  evidence:
-    section: "Summary of results"
-    quote: "A total of 38 risk factors for valvular calcification were identified."
-    line: "163"
-- id: "ckd_stage5_advanced_cvc_prevalence_rong"
-  modality: "INFERENCE"
-  priority: 20
-  intent: "assess_cvc_risk_factors"
-  when:
-    all:
-    - param: "gfr"
-      op: "lt"
-      value: 15
-    - param: "dialysis_modality"
-      op: "ne"
-      value: "none"
-  then:
-    subject: "patient"
-    predicate: "identified_risk_factors"
-    value: "ckd_stage5_dialysis_advanced_cvc_prevalence"
-    confidence: 0.87
-  evidence:
-    section: "Summary of results / Table 2"
-    quote: "The group with CVC at more advanced stages of CKD (stage 5 under dialysis)\
-      \ showed a prevalence of 30.3% with CVC compared to 18.9% without CVC, p=0.048."
-    line: "294"
-- id: "albumin_decrease_positive_predictor_cvc_plytzanopoulou"
-  modality: "INFERENCE"
-  priority: 20
-  intent: "assess_cvc_risk_factors"
-  when:
-    all:
-    - param: "serum_albumin"
-      op: "lt"
-      value: 3.5
-  then:
-    subject: "patient"
-    predicate: "risk_factor_alert"
-    value: "albumin_decrease_positive_cvc_predictor_auc_0_73"
-    confidence: 0.89
-  evidence:
-    section: "Summary of results"
-    quote: "According to Plytzanopoulou et al., 18 this decrease is a positive predictor\
-      \ of CVC, with an AUC of 0.73, 95% CI 0.57–0.89, p=0.012."
-    line: "171"
-- id: "crp_any_cvc_elevated_mean_5_5_rong"
-  modality: "INFERENCE"
-  priority: 20
-  intent: "assess_cvc_risk_factors"
-  when:
-    all:
-    - param: "crp"
-      op: "gte"
-      value: 5.5
-  then:
-    subject: "patient"
-    predicate: "identified_risk_factors"
-    value: "crp_gte_5_5_mg_l_any_cvc_association"
-    confidence: 0.87
-  evidence:
-    section: "Summary of results"
-    quote: "Rong et al. 13 observed that patients with any CVC had higher CRP levels\
-      \ (mean value of 5.5, ranging from 0.5–16.35 mg/L, p=0.04)."
-    line: "173"
-- id: "mineral_hormonal_factors_directly_positively_cvc"
-  modality: "DECOMPOSITION"
-  priority: 15
-  intent: "assess_cvc_risk_factors"
-  when:
-    any:
-    - param: "pth"
-      op: "gt"
-      value: 0
-    - param: "serum_phosphate"
-      op: "gt"
-      value: 4.1
-    - param: "serum_calcium"
-      op: "gt"
-      value: 2.5
-    - param: "fgf23"
-      op: "gt"
-      value: 0
-  then:
-    subject: "patient"
-    predicate: "mineral_hormonal_status"
-    value: "mineral_hormonal_derangements_cvc_positive_association"
-    confidence: 0.9
-  evidence:
-    section: "Summary of results"
-    quote: "Alterations in mineral and hormonal factors appeared frequently in the\
-      \ studies. Serum levels of phosphate, calcium, CaxP product, PTH, FGF-23 and\
-      \ the Klotho cofactor were directly and positively associated with CVC."
-    line: "175"
-- id: "surveillance_recommended_when_multiple_risk_factors"
-  modality: "NORMATIVE"
-  priority: 18
-  intent: "recommend_surveillance_strategy"
-  when:
-    all:
-    - param: "patient_age"
-      op: "gt"
-      value: 55
-    - param: "gfr"
-      op: "lt"
-      value: 53
-    none:
-    - param: "echo_findings"
-      op: "eq"
-      value: "none"
-  then:
-    subject: "patient"
-    predicate: "surveillance_recommendation"
-    value: "echocardiographic_surveillance_recommended_multiple_risks"
-    confidence: 0.87
+    value: "excluded_non_ckd_valvular_etiology"
+    confidence: 1.0
   evidence:
     section: "Summary of results"
     quote: "A total of 38 risk factors for valvular calcification were identified.\
       \ Table 2 summarizes studies that evaluated risk factors in patients with CKD\
       \ in general."
     line: "163"
-- id: "no_major_cvc_thresholds_met_section6_fallthrough"
+- id: "no_major_cvc_risk_factors_section6_fallthrough"
   modality: "INFERENCE"
   priority: 10
-  intent: "assess_cvc_risk_factors"
+  intent: "assess_cvc_risk_profile"
   when:
     all:
-    - param: "patient_age"
+    - param: "age_years"
       op: "lte"
       value: 55
     - param: "gfr"
       op: "gte"
-      value: 53
+      value: 60
     none:
-    - param: "crp"
-      op: "gt"
-      value: 3.5
-    - param: "serum_phosphate"
-      op: "gt"
-      value: 4.1
-    - param: "serum_albumin"
-      op: "lt"
-      value: 3.5
-  then:
-    subject: "patient"
-    predicate: "cvc_risk_verdict"
-    value: "low_risk_no_major_thresholds_met"
-    confidence: 0.85
-  evidence:
-    section: "Summary of results"
-    quote: "Some studies did not establish a reference value."
-    line: "165"
-- id: "gfr_45_to_50_cvc_association_threshold_discussion"
-  modality: "INFERENCE"
-  priority: 20
-  intent: "assess_cvc_risk_factors"
-  when:
-    any:
-    - param: "gfr"
-      op: "lt"
-      value: 50
-    - param: "gfr"
-      op: "lt"
-      value: 45
-  then:
-    subject: "patient"
-    predicate: "identified_risk_factors"
-    value: "gfr_45_to_50_cvc_association_threshold"
-    confidence: 0.88
-  evidence:
-    section: "Discussion (Part 1/2)"
-    quote: "In this systematic review, studies showed an association between GFR and\
-      \ CVC starting at 45-50 mL/min/1.73m2."
-    line: "180"
-- id: "hd_chronicity_19_6_months_to_13_4_years_cvc_range"
-  modality: "INFERENCE"
-  priority: 20
-  intent: "assess_cvc_risk_factors"
-  when:
-    all:
-    - param: "dialysis_modality"
-      op: "eq"
-      value: "hemodialysis"
     - param: "rrt_duration_months"
       op: "gt"
       value: 20
-  then:
-    subject: "patient"
-    predicate: "identified_risk_factors"
-    value: "hd_chronicity_19_6_months_to_13_4_years_cvc"
-    confidence: 0.85
-  evidence:
-    section: "Discussion (Part 1/2)"
-    quote: "Most studies investigated the possibility of an association between the\
-      \ chronicity of HD and CVC, 16 , 19 , 21 , 24 and the duration varied between\
-      \ 19.6 months and 13.4 years."
-    line: "180"
-- id: "dialysis_valvular_stress_mechanism_blood_flow_turbulence"
-  modality: "INFERENCE"
-  priority: 20
-  intent: "assess_cvc_risk_factors"
-  when:
-    any:
-    - param: "dialysis_modality"
-      op: "eq"
-      value: "hemodialysis"
-    - param: "dialysis_modality"
-      op: "eq"
-      value: "peritoneal_dialysis"
-  then:
-    subject: "patient"
-    predicate: "identified_risk_factors"
-    value: "dialysis_valvular_stress_blood_flow_turbulence"
-    confidence: 0.82
-  evidence:
-    section: "Discussion (Part 1/2)"
-    quote: "London et al. 31 stated that dialysis mechanisms promote a repetitive\
-      \ cycle of valvular stress due to blood flow speed and the degree of turbulence."
-    line: "180"
-- id: "hypoalbuminemia_lt_3_5_gdl_cvc_rrt_patients"
-  modality: "INFERENCE"
-  priority: 20
-  intent: "assess_cvc_risk_factors"
-  when:
-    all:
     - param: "serum_albumin"
       op: "lt"
       value: 3.5
-    - param: "dialysis_modality"
-      op: "ne"
-      value: "none"
+    - param: "crp"
+      op: "gt"
+      value: 3.0
+    - param: "serum_phosphate"
+      op: "gt"
+      value: 4.1
+    - param: "pth"
+      op: "gt"
+      value: 65
+    - param: "fgf23"
+      op: "gt"
+      value: 100
   then:
     subject: "patient"
-    predicate: "identified_risk_factors"
-    value: "hypoalbuminemia_lt_3_5_gdl_cvc_rrt"
+    predicate: "cvc_risk_verdict"
+    value: "baseline_risk_no_major_factors_section6"
+    confidence: 0.8
+  evidence:
+    section: "Summary of results"
+    quote: "Some studies did not establish a reference value. 11 , 14 , 16 – 18"
+    line: "165"
+- id: "aging_similarly_affects_mvc_avc"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "assess_cvc_risk_profile"
+  when:
+    all:
+    - param: "age_years"
+      op: "gt"
+      value: 55.0
+  then:
+    subject: "patient"
+    predicate: "elevated_risk_alert"
+    value: "aging_equally_affects_mvc_and_avc"
     confidence: 0.9
   evidence:
     section: "Discussion (Part 1/2)"
-    quote: "This systematic review observed an association between low serum albumin\
-      \ levels (<3.5 g/dL) and CVC in patients undergoing RRT."
-    line: "182"
-- id: "hypoalbuminemia_multifactorial_etiology_hd_decomposition"
-  modality: "DECOMPOSITION"
-  priority: 15
-  intent: "assess_cvc_risk_factors"
+    quote: "The results were similar in studies that separately calculated the likelihood\
+      \ of MVC and AVC, allowing the conclusion that aging similarly affects both\
+      \ valves, consistent with other studies."
+    line: "178"
+- id: "gfr_persistence_3months_ckd_criterion"
+  modality: "AXIOM"
+  priority: 28
+  intent: "classify_ckd_renal_function"
   when:
     all:
-    - param: "serum_albumin"
+    - param: "gfr"
       op: "lt"
-      value: 3.5
+      value: 60.0
+  then:
+    subject: "patient"
+    predicate: "mineral_disorder_finding"
+    value: "ckd_confirmed_gfr_below_60_persistent_3mo"
+    confidence: 0.95
+  evidence:
+    section: "Discussion (Part 1/2)"
+    quote: "The progressive and irreversible reduction of GFR, persisting for at least\
+      \ three months and at levels below 60 mL/min/1.73m2, 2 was one of the criteria\
+      \ for diagnosing CKD."
+    line: "180"
+- id: "metabolic_acidosis_contributes_hypoalbuminemia_hd"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "evaluate_mineral_bone_disorder"
+  when:
+    all:
     - param: "dialysis_modality"
       op: "eq"
       value: "hemodialysis"
+    - param: "serum_albumin"
+      op: "lt"
+      value: 3.5
   then:
     subject: "patient"
-    predicate: "identified_risk_factors"
-    value: "hypoalbuminemia_acidosis_inflammation_hemodilution_membrane"
-    confidence: 0.85
+    predicate: "mineral_disorder_finding"
+    value: "metabolic_acidosis_reduces_albumin_synthesis_hd"
+    confidence: 0.8
   evidence:
     section: "Discussion (Part 1/2)"
     quote: "Santos et al. 34 concluded that, beyond malnutrition, factors such as\
@@ -1931,167 +1900,54 @@ rules:
       \ when sterilized with sodium hypochlorite) contribute to the reduction of serum\
       \ albumin in patients on HD."
     line: "182"
-- id: "endothelial_dysfunction_atherosclerosis_cytokines_cvc_pathway"
+- id: "endothelial_dysfunction_atherosclerosis_cvc_explanation"
   modality: "INFERENCE"
   priority: 20
-  intent: "assess_cvc_risk_factors"
+  intent: "assess_inflammatory_burden"
   when:
     any:
     - param: "crp"
-      op: "gte"
-      value: 3.5
+      op: "gt"
+      value: 3.0
     - param: "il6"
       op: "gt"
-      value: 0
+      value: 5.0
     - param: "tnf_alpha"
       op: "gt"
-      value: 0
+      value: 10.0
   then:
     subject: "patient"
-    predicate: "identified_risk_factors"
-    value: "endothelial_dysfunction_atherosclerosis_cytokine_cvc"
-    confidence: 0.82
+    predicate: "inflammatory_burden_finding"
+    value: "endothelial_dysfunction_atherosclerosis_cvc_pathway"
+    confidence: 0.75
   evidence:
     section: "Discussion (Part 1/2)"
     quote: "Endothelial dysfunction and atherosclerosis secondary to the action of\
       \ acute-phase proteins and inflammatory cytokines could also explain CVC."
     line: "182"
-- id: "chronic_inflammation_late_ckd_calcification_origin_atherosclerotic"
-  modality: "INFERENCE"
-  priority: 20
-  intent: "assess_cvc_risk_factors"
-  when:
-    all:
-    - param: "gfr"
-      op: "lt"
-      value: 53
-    - param: "crp"
-      op: "gte"
-      value: 3.5
-  then:
-    subject: "patient"
-    predicate: "identified_risk_factors"
-    value: "chronic_inflammation_late_ckd_cvc_atherosclerotic_origin"
-    confidence: 0.83
-  evidence:
-    section: "Discussion (Part 1/2)"
-    quote: "It is well known that inflammation is common in the later stages of CKD\
-      \ and that the calcification process originates mainly in areas under chronic\
-      \ inflammation, as observed in the genesis of atherosclerotic plaques."
-    line: "184"
-- id: "shpt_nephron_loss_phosphate_excretion_impairment_cascade"
-  modality: "DECOMPOSITION"
-  priority: 15
-  intent: "assess_cvc_risk_factors"
+- id: "calcitriol_conversion_increases_ca_p_absorption"
+  modality: "AXIOM"
+  priority: 26
+  intent: "evaluate_mineral_bone_disorder"
   when:
     all:
     - param: "pth"
       op: "gt"
-      value: 0
-    - param: "serum_phosphate"
-      op: "gt"
-      value: 4.1
+      value: 65.0
   then:
     subject: "patient"
-    predicate: "mineral_hormonal_status"
-    value: "shpt_nephron_loss_phosphate_ca_complex_cascade"
-    confidence: 0.88
+    predicate: "mineral_disorder_finding"
+    value: "calcitriol_conversion_increases_intestinal_ca_p_absorption"
+    confidence: 0.9
   evidence:
     section: "Discussion (Part 1/2)"
-    quote: "In CKD, the loss of nephrons impairs the kidney's ability to excrete phosphates,\
-      \ leading to increased formation of calcium-phosphate complexes."
+    quote: "Concurrently, the conversion of vitamin D to calcitriol further increases\
+      \ intestinal absorption of both ions."
     line: "186"
-- id: "pth_reabsorption_bone_kidney_serum_calcium_rise"
-  modality: "DECOMPOSITION"
-  priority: 15
-  intent: "assess_cvc_risk_factors"
-  when:
-    all:
-    - param: "pth"
-      op: "gt"
-      value: 0
-    - param: "serum_calcium"
-      op: "gt"
-      value: 2.5
-  then:
-    subject: "patient"
-    predicate: "mineral_hormonal_status"
-    value: "pth_bone_kidney_reabsorption_extracellular_ca_deposition"
-    confidence: 0.87
-  evidence:
-    section: "Discussion (Part 1/2)"
-    quote: "However, PTH raises serum calcium by stimulating reabsorption from bones\
-      \ and kidneys. Concurrently, the conversion of vitamin D to calcitriol further\
-      \ increases intestinal absorption of both ions. These disorders ultimately result\
-      \ in extracellular calcium deposition."
-    line: "186"
-- id: "secondary_hpt_ckd_related_cvc_development"
+- id: "albumin_cvc_dose_response_pd_patients"
   modality: "INFERENCE"
   priority: 20
-  intent: "assess_cvc_risk_factors"
-  when:
-    all:
-    - param: "pth"
-      op: "gt"
-      value: 0
-    - param: "gfr"
-      op: "lt"
-      value: 60
-  then:
-    subject: "patient"
-    predicate: "mineral_hormonal_status"
-    value: "secondary_hyperparathyroidism_ckd_cvc_related"
-    confidence: 0.85
-  evidence:
-    section: "Discussion (Part 1/2)"
-    quote: "Secondary hyperparathyroidism due to CKD appears to be related to the\
-      \ development of CVC."
-    line: "186"
-- id: "age_degenerative_valvular_calcification_non_ckd_prevalence"
-  modality: "INFERENCE"
-  priority: 20
-  intent: "assess_cvc_risk_factors"
-  when:
-    all:
-    - param: "patient_age"
-      op: "gt"
-      value: 55
-  then:
-    subject: "patient"
-    predicate: "identified_risk_factors"
-    value: "age_degenerative_valvular_calcification_traditional_cv_risk"
-    confidence: 0.82
-  evidence:
-    section: "Discussion (Part 1/2)"
-    quote: "Even in patients without CKD, age is relevant to the development of valvular\
-      \ calcification of degenerative etiology, with a prevalence of 10% in the elderly\
-      \ population, 30 and is also a traditional risk factor for other cardiovascular\
-      \ conditions."
-    line: "178"
-- id: "hypoalbuminemia_independent_cv_event_mortality_predictor_ckd"
-  modality: "INFERENCE"
-  priority: 20
-  intent: "assess_cvc_risk_factors"
-  when:
-    all:
-    - param: "serum_albumin"
-      op: "lt"
-      value: 3.5
-  then:
-    subject: "patient"
-    predicate: "risk_factor_alert"
-    value: "hypoalbuminemia_independent_cv_mortality_inflammation_predictor"
-    confidence: 0.87
-  evidence:
-    section: "Discussion (Part 1/2)"
-    quote: "Extrapolating beyond CVC, hypoalbuminemia is a well-known independent\
-      \ predictor of cardiovascular events in general, as well as mortality and chronic\
-      \ systemic inflammation in CKD."
-    line: "182"
-- id: "wang_pd_cvc_malnourished_lower_albumin_prevalence_gradient"
-  modality: "INFERENCE"
-  priority: 20
-  intent: "assess_cvc_risk_factors"
+  intent: "assess_cvc_risk_profile"
   when:
     all:
     - param: "dialysis_modality"
@@ -2102,34 +1958,31 @@ rules:
       value: 3.5
   then:
     subject: "patient"
-    predicate: "identified_risk_factors"
-    value: "pd_cvc_malnourished_lower_albumin_prevalence_gradient"
-    confidence: 0.83
+    predicate: "elevated_risk_alert"
+    value: "lower_albumin_higher_cvc_prevalence_pd"
+    confidence: 0.8
   evidence:
     section: "Discussion (Part 1/2)"
     quote: "Wang et al. 35 observed that patients with CVC undergoing PD were significantly\
       \ more malnourished and had lower serum albumin levels compared to those without\
       \ CVC, and the prevalence of CVC was higher as albumin levels decreased."
     line: "182"
-- id: "three_inflammatory_markers_cvc_crp_il6_tnf_alpha"
-  modality: "DECOMPOSITION"
-  priority: 15
-  intent: "assess_cvc_risk_factors"
+- id: "only_crp_reported_in_rrt_inflammatory_markers"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "assess_inflammatory_burden"
   when:
-    any:
+    all:
+    - param: "dialysis_modality"
+      op: "ne"
+      value: "none"
     - param: "crp"
-      op: "gte"
-      value: 3.5
-    - param: "il6"
       op: "gt"
-      value: 0
-    - param: "tnf_alpha"
-      op: "gt"
-      value: 0
+      value: 3.0
   then:
     subject: "patient"
-    predicate: "identified_risk_factors"
-    value: "three_inflammatory_markers_crp_il6_tnf_alpha_cvc"
+    predicate: "inflammatory_burden_finding"
+    value: "crp_only_inflammatory_marker_confirmed_in_rrt"
     confidence: 0.85
   evidence:
     section: "Discussion (Part 1/2)"
@@ -2137,41 +1990,91 @@ rules:
       \ IL-6, and TNF-α, with only the first also reported in patients undergoing\
       \ RRT."
     line: "184"
-- id: "fgf23_hypercalcemia_shpt_indicators_cvc_systematic_review"
-  modality: "INFERENCE"
-  priority: 20
-  intent: "assess_cvc_risk_factors"
+- id: "monitoring_enables_early_cvc_identification"
+  modality: "NORMATIVE"
+  priority: 18
+  intent: "monitor_valvular_calcification_progression"
   when:
-    any:
-    - param: "fgf23"
+    all:
+    - param: "age_years"
       op: "gt"
-      value: 0
-    - param: "serum_calcium"
-      op: "gt"
-      value: 2.5
+      value: 55
   then:
     subject: "patient"
-    predicate: "mineral_hormonal_status"
-    value: "fgf23_hypercalcemia_shpt_indicators_cvc_associated"
+    predicate: "monitoring_recommendation"
+    value: "regular_surveillance_early_cvc_identification_indicated"
+    confidence: 0.9
+  evidence:
+    section: "Discussion (Part 2/2)"
+    quote: "Regular monitoring and vigilance of these parameters in clinical practice\
+      \ can enable the early identification of CKD patients at risk of valvular calcification\
+      \ and valvular diseases, allowing better opportunities for prevention and treatment,\
+      \ ultimately leading to increased survival and improved quality of life."
+    line: "190"
+- id: "monitoring_survival_quality_of_life_benefit"
+  modality: "NORMATIVE"
+  priority: 17
+  intent: "monitor_valvular_calcification_progression"
+  when:
+    all:
+    - param: "rrt_duration_months"
+      op: "gt"
+      value: 20
+  then:
+    subject: "patient"
+    predicate: "monitoring_recommendation"
+    value: "surveillance_improves_survival_quality_of_life"
+    confidence: 0.88
+  evidence:
+    section: "Discussion (Part 2/2)"
+    quote: "Regular monitoring and vigilance of these parameters in clinical practice\
+      \ can enable the early identification of CKD patients at risk of valvular calcification\
+      \ and valvular diseases, allowing better opportunities for prevention and treatment,\
+      \ ultimately leading to increased survival and improved quality of life."
+    line: "190"
+- id: "heterogeneity_does_not_invalidate_findings"
+  modality: "CONSTRAINT"
+  priority: 30
+  intent: "assess_cvc_risk_profile"
+  then:
+    subject: "patient"
+    predicate: "cvc_risk_verdict"
+    value: "heterogeneity_does_not_invalidate_review_findings"
+    confidence: 0.92
+  evidence:
+    section: "Discussion (Part 2/2)"
+    quote: "This heterogeneity constitutes a limitation as it compromises the comparability\
+      \ and external validity of the findings. However, this does not invalidate the\
+      \ findings of the systematic review."
+    line: "190"
+- id: "random_effects_meta_analysis_future_direction"
+  modality: "NORMATIVE"
+  priority: 16
+  intent: "assess_cvc_risk_profile"
+  then:
+    subject: "patient"
+    predicate: "cvc_risk_verdict"
+    value: "heterogeneity_explored_via_random_effects_meta_analysis"
     confidence: 0.85
   evidence:
-    section: "Discussion (Part 1/2)"
-    quote: "Hypercalcemia and elevated levels of FGF-23 have also been studied in\
-      \ CKD patients. In this systematic review, these indicators were associated\
-      \ with CVC."
-    line: "186"
-- id: "conclusion_four_pathway_composite_decomposition"
-  modality: "DECOMPOSITION"
-  priority: 15
-  intent: "assess_cvc_risk_factors"
+    section: "Discussion (Part 2/2)"
+    quote: "The heterogeneity of the results obtained can be explored through appropriate\
+      \ statistical analyses, such as random-effects models in meta-analyses, presenting\
+      \ an opportunity for new investigations and providing directions for future\
+      \ research."
+    line: "190"
+- id: "conclusion_composite_cvc_risk_verdict"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "assess_cvc_risk_profile"
   when:
     any:
-    - param: "patient_age"
+    - param: "age_years"
       op: "gt"
       value: 55
     - param: "gfr"
       op: "lt"
-      value: 53
+      value: 60
     - param: "rrt_duration_months"
       op: "gt"
       value: 20
@@ -2179,61 +2082,197 @@ rules:
       op: "lt"
       value: 3.5
     - param: "crp"
-      op: "gte"
-      value: 3.5
+      op: "gt"
+      value: 3.0
     - param: "pth"
       op: "gt"
-      value: 0
+      value: 65
   then:
     subject: "patient"
-    predicate: "identified_risk_factors"
-    value: "age_rrt_inflammation_shpt_composite_pathways"
-    confidence: 0.95
+    predicate: "cvc_risk_verdict"
+    value: "elevated_risk_conclusion_confirmed"
+    confidence: 0.9
   evidence:
     section: "Conclusion / Section 34 / Extracted Figure & Algorithm Captions"
-    quote: "The main ones were age, advanced stages of the disease, duration of RRT,\
-      \ hypoalbuminemia, cytokines and other inflammatory agents, as well as products\
-      \ involved in the metabolism of secondary hyperparathyroidism."
+    quote: "This study identified several risk factors for the development of valvular\
+      \ calcification in patients with CKD. The main ones were age, advanced stages\
+      \ of the disease, duration of RRT, hypoalbuminemia, cytokines and other inflammatory\
+      \ agents, as well as products involved in the metabolism of secondary hyperparathyroidism."
     line: "193"
-- id: "hypertension_independent_cvc_risk_fox_engole"
-  modality: "INFERENCE"
-  priority: 20
-  intent: "assess_cvc_risk_factors"
+- id: "conclusion_monitoring_recommendation_confirmed"
+  modality: "NORMATIVE"
+  priority: 18
+  intent: "monitor_valvular_calcification_progression"
   when:
     all:
-    - param: "hypertension"
-      op: "eq"
-      value: true
-    none:
+    - param: "age_years"
+      op: "gt"
+      value: 55
     - param: "gfr"
-      op: "gte"
-      value: 90
+      op: "lt"
+      value: 60
   then:
     subject: "patient"
-    predicate: "identified_risk_factors"
-    value: "hypertension_independent_cvc_risk_factor"
+    predicate: "monitoring_recommendation"
+    value: "conclusion_surveillance_indicated_ckd_cvc"
+    confidence: 0.88
   evidence:
-    section: "Table 2 / Table 3"
-    quote: "CVC associada a HAS (67%, p<0,01)"
-    line: "237"
-- id: "smoking_independent_cvc_risk_engole"
+    section: "Conclusion / Section 34 / Extracted Figure & Algorithm Captions"
+    quote: "This study identified several risk factors for the development of valvular\
+      \ calcification in patients with CKD. The main ones were age, advanced stages\
+      \ of the disease, duration of RRT, hypoalbuminemia, cytokines and other inflammatory\
+      \ agents, as well as products involved in the metabolism of secondary hyperparathyroidism."
+    line: "193"
+- id: "conclusion_baseline_fallthrough_no_major_factors"
+  modality: "INFERENCE"
+  priority: 10
+  intent: "assess_cvc_risk_profile"
+  when:
+    none:
+    - param: "age_years"
+      op: "gt"
+      value: 55
+    - param: "gfr"
+      op: "lt"
+      value: 60
+    - param: "rrt_duration_months"
+      op: "gt"
+      value: 20
+    - param: "serum_albumin"
+      op: "lt"
+      value: 3.5
+    - param: "crp"
+      op: "gt"
+      value: 3.0
+    - param: "pth"
+      op: "gt"
+      value: 65
+  then:
+    subject: "patient"
+    predicate: "cvc_risk_verdict"
+    value: "baseline_risk_no_major_factors_conclusion"
+    confidence: 0.8
+  evidence:
+    section: "Conclusion / Section 34 / Extracted Figure & Algorithm Captions"
+    quote: "This study identified several risk factors for the development of valvular\
+      \ calcification in patients with CKD. The main ones were age, advanced stages\
+      \ of the disease, duration of RRT, hypoalbuminemia, cytokines and other inflammatory\
+      \ agents, as well as products involved in the metabolism of secondary hyperparathyroidism."
+    line: "193"
+- id: "serum_creatinine_ckd5_cvc_association"
   modality: "INFERENCE"
   priority: 20
-  intent: "assess_cvc_risk_factors"
+  intent: "evaluate_mineral_bone_disorder"
   when:
     all:
-    - param: "smoking"
+    - param: "ckd_stage"
       op: "eq"
-      value: true
-    none:
-    - param: "gfr"
-      op: "gte"
-      value: 90
+      value: "stage_5"
+    - param: "serum_creatinine"
+      op: "gt"
+      value: 707
   then:
     subject: "patient"
-    predicate: "identified_risk_factors"
-    value: "smoking_independent_cvc_risk_factor"
+    predicate: "mineral_disorder_finding"
+    value: "serum_creatinine_elevated_ckd5_cvc_association"
   evidence:
-    section: "Table 3"
-    quote: "smoking (aOR=4.57; 95%CI 1.15-13.36, p=0.016)"
-    line: "302"
+    section: "Table 2 – Chen et al., 2021, China"
+    quote: "CVC associada creatinina sérica (DRC5, 845,09 ± 334,18 umol/L, p<0,05)"
+    line: "234"
+- id: "peripheral_vascular_disease_mvc_risk"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "assess_cvc_risk_profile"
+  when:
+    all:
+    - param: "has_peripheral_vascular_disease"
+      op: "eq"
+      value: "yes"
+  then:
+    subject: "patient"
+    predicate: "elevated_risk_alert"
+    value: "peripheral_vascular_disease_mvc_or_4_22_cvc_risk"
+  evidence:
+    section: "Table 2 – Fernández et al., 2021, Spain"
+    quote: "CVM associada a idade (OR = 1,05. IC95% 1,03-1,08), doença vascular perifé\
+      rica (OR = 4,22, IC95% 1,53-13,12) e produto Ca x P (OR = 1,03, IC95% 1,01-1,05)"
+    line: "236"
+- id: "carotid_plaque_area_avc_risk"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "assess_cvc_risk_profile"
+  when:
+    all:
+    - param: "carotid_plaque_area_cm2"
+      op: "gt"
+      value: 1.0
+  then:
+    subject: "patient"
+    predicate: "elevated_risk_alert"
+    value: "carotid_plaque_area_avc_or_3_10_cvc_risk"
+  evidence:
+    section: "Table 2 – Fernández et al., 2021, Spain"
+    quote: "CVA associada a idade (OR = 1,10, IC95%1,05-1,15), níveis de P (OR = 1,64,\
+      \ IC95% 1,16-2,42), aterosclerose e maior área total de placa carotídea (OR\
+      \ = 3,10, IC95% 1,18-8,80)"
+    line: "236"
+- id: "hba1c_elevated_avc_severity_association"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "assess_cvc_risk_profile"
+  when:
+    all:
+    - param: "hba1c"
+      op: "gt"
+      value: 6.64
+  then:
+    subject: "patient"
+    predicate: "elevated_risk_alert"
+    value: "hba1c_elevated_avc_severity_independent_association"
+  evidence:
+    section: "Table 2 – Guerraty et al., 2015, USA"
+    quote: "Independent association with moderate/severe AVC and age (62.26 ± 7.9\
+      \ and 66.53 ± 7; p<0.001, respectively); BMI: 31.73 and 31.72 (p<0.0007); AC\
+      \ (105.01 ± 15.53 and 106.81 ± 14.31; p<0.001); SBP (127.75 ± 21.99 and 132.28\
+      \ ± 21.21; p<0.001); hypercholesterolemia (463/90% and 401/94%; p<0.001); HbA1c\
+      \ (6.73 ± 1.52% and 6.64 ± 1.36%; p<0.001)"
+    line: "293"
+- id: "serum_magnesium_low_mvc_avc_risk"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "evaluate_mineral_bone_disorder"
+  when:
+    all:
+    - param: "serum_magnesium"
+      op: "lt"
+      value: 1.7
+  then:
+    subject: "patient"
+    predicate: "mineral_disorder_finding"
+    value: "serum_magnesium_low_independent_mvc_avc_risk_factor"
+  evidence:
+    section: "Table 2 – Silva et al., 2022, Portugal"
+    quote: "O mesmo para baixos níveis de Mg e CVM (ORa = 0,747, IC95% 0,263-0,921,\
+      \ p= 0,003; aPR = 0,762; IC95% 0,256–0,963; p = 0,02) e CVA (ORa = 0,580, IC95%\
+      \ 0,173-0,948, p= 0,008; aPR = 0,809; IC95% 0,391–0,974; p= 0,006)."
+    line: "240"
+- id: "osteoprotegerin_mvc_avc_risk_pd_patient"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "evaluate_mineral_bone_disorder"
+  when:
+    all:
+    - param: "dialysis_modality"
+      op: "eq"
+      value: "peritoneal_dialysis"
+  then:
+    subject: "patient"
+    predicate: "mineral_disorder_finding"
+    value: "osteoprotegerin_rr_1_15_mvc_avc_risk_pd_patient"
+  evidence:
+    section: "Table 3 – Avila-Díaz et al., 2013, Mexico"
+    quote: "CVM associada a idade (RR=1,051, IC95% 1,06-1,09, p=0,02), DM (RR=0,287,\
+      \ IC95% 0,1-0,8, p=0,01), osteoprotegerina (RR=1,15, IC95% 1,03-1,21, p=0,008),\
+      \ PTH (RR=0,41, IC95% 1,08-50,5, p=0,04) e PCR (RR=1,09, IC95% 1,04-1,19, p=0,04).\
+      \ iPTH (RR = 2.002, IC95% 1,052–3,81, p<0,034) para CVA."
+    line: "246"

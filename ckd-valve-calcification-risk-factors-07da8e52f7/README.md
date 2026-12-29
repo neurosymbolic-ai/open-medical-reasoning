@@ -16,15 +16,15 @@ This repository directory contains the machine-verifiable **neuro-symbolic AI** 
 > [!NOTE]
 > **AI-Generated Content Notice:** All KnowledgeModules, symbolic rules, formulas, ontology triples, summaries, and documentation in this repository are **AI-generated** via automated symbolization of published medical studies and clinical guidelines. Always verify outputs against the authoritative primary publication.
 
-**KnowledgeModuleID:** `b6246ee8-58a5-3f4e-9187-c86cefad17ae` · **Slug:** `ckd-valve-calcification-risk-factors-07da8e52f7` · **Domain:** `medical/renal/chronic_kidney_disease` · **Document Type:** `research_article` · **PMID:** [40929418](https://pubmed.ncbi.nlm.nih.gov/40929418/) · **DOI:** [10.36660/abc.20240222](https://doi.org/10.36660/abc.20240222) · **License:** `CC-BY-4.0` · **Status:** `active` · **Review:** `auto_reviewed` · **Extracted:** `2026-12-23T19:15:54.976945134Z` (v2.0.0)
+**KnowledgeModuleID:** `b6246ee8-58a5-3f4e-9187-c86cefad17ae` · **Slug:** `ckd-valve-calcification-risk-factors-07da8e52f7` · **Domain:** `medical/renal/chronic_kidney_disease` · **Document Type:** `research_article` · **PMID:** [40929418](https://pubmed.ncbi.nlm.nih.gov/40929418/) · **DOI:** [10.36660/abc.20240222](https://doi.org/10.36660/abc.20240222) · **License:** `CC-BY-4.0` · **Status:** `active` · **Review:** `auto_reviewed` · **Extracted:** `2026-12-24T19:46:41.003943372Z` (v2.0.0)
 
-- **Domains:** `medical/renal/chronic_kidney_disease` · `medical/cardiovascular/valvular_heart_disease` · `medical/endocrine/hyperparathyroidism` · `medical/renal/mineral_metabolism`
+- **Domains:** `medical/renal/chronic_kidney_disease` · `medical/cardiovascular/valvular_heart_disease` · `medical/endocrine/secondary_hyperparathyroidism` · `medical/renal/mineral_metabolism`
 - **Domain Classifications:** **schemaOrg:** `https://schema.org/Renal`, `https://schema.org/Cardiovascular`, `https://schema.org/Endocrine` · **mesh:** `http://id.nlm.nih.gov/mesh/D006349`, `http://id.nlm.nih.gov/mesh/D051436`, `http://id.nlm.nih.gov/mesh/D002114`
-- **Keywords:** `cardiac valve calcification` · `chronic kidney disease` · `secondary hyperparathyroidism` · `glomerular filtration rate` · `renal replacement therapy` · `hypoalbuminemia` · `C-reactive protein` · `FGF-23` · `calcium-phosphate metabolism` · `valvulopathy risk factors`
+- **Keywords:** `cardiac valve calcification` · `chronic kidney disease` · `secondary hyperparathyroidism` · `glomerular filtration rate` · `hyperphosphatemia` · `FGF-23` · `C-reactive protein` · `hypoalbuminemia` · `renal replacement therapy` · `valvular heart disease` · `calcium-phosphate metabolism` · `parathyroid hormone`
 
-> Systematic review (20 studies, 13,314 patients): CVC risk factors in CKD include age >55y (OR=4.01), GFR <53 mL/min/1.73m², RRT >20 months, hypoalbuminemia, CRP, PTH, phosphate, Ca×P product, FGF-23 from secondary hyperparathyroidism.
+> Systematic review (20 studies, 13314 patients): CVC risk factors in CKD include age>55y, GFR<50, RRT>20mo, low albumin, high CRP, phosphate>4.1mg/dL, PTH, FGF-23, Ca×P product, IL-6, TNF-α.
 
-Systematic review of 20 observational studies (13,314 patients, 10 countries) identifying risk factors for cardiac valve calcification (CVC) in CKD patients. Key thresholds: age >55 years (OR=4.01), GFR <53 mL/min/1.73m², RRT duration >20 months, hypoalbuminemia (<3.5 g/dL), elevated CRP, PTH, phosphate, calcium, Ca×P product, and FGF-23 from secondary hyperparathyroidism. Both mitral and aortic valves affected; no difference between hemodialysis and peritoneal dialysis modalities.
+Systematic review of 20 observational studies (13,314 patients, 10 countries) identifying 38 risk factors for cardiac valve calcification (CVC) in CKD patients. Key thresholds include age >55 years (OR=4.01), GFR <50 mL/min/1.73m² (ORa=2.30), RRT duration >20 months, hypoalbuminemia (<3.5 g/dL), elevated CRP (>3.5 mg/dL for severe CVC), hyperphosphatemia (>4.1 mg/dL), elevated PTH, FGF-23, Ca×P product, and inflammatory cytokines IL-6 and TNF-α. Secondary hyperparathyroidism and chronic inflammation are central pathogenic drivers promoting calcium-phosphate deposition in mitral and aortic valves.
 
 ## Run & Reproduce Locally
 
@@ -37,11 +37,11 @@ This neuro-symbolic AI study and its underlying knowledge module are indexed on 
 
 ### Verification Summary
 
-- **Verification Gate:** **VERIFIED** (`34/34` simulation tests passed · `1240` ontology triples · `100` symbolic rules)
+- **Verification Gate:** **VERIFIED** (`39/39` simulation tests passed · `1162` ontology triples · `98` symbolic rules)
 
 ## Neuro-Symbolic AI Execution in YPipe
 
-This systematic review synthesizes evidence from 20 observational studies identifying clinical and laboratory predictors of cardiac valve calcification in CKD patients. Age >55 years, GFR <53 mL/min/1.73m², prolonged renal replacement therapy (>20 months), hypoalbuminemia, inflammatory markers (CRP, IL-6, TNF-α), and mineral-hormonal derangements from secondary hyperparathyroidism (PTH, phosphate, calcium, Ca×P product, FGF-23) are independently associated with both mitral and aortic valve calcification. No significant difference was observed between hemodialysis and peritoneal dialysis modalities.
+This systematic review synthesizes evidence from 20 observational studies identifying 38 risk factors for cardiac valve calcification in CKD patients, with the strongest associations for age >55 years, GFR <50 mL/min/1.73m², RRT duration >20 months, hypoalbuminemia, elevated CRP, hyperphosphatemia, and secondary hyperparathyroidism markers (PTH, FGF-23, Ca×P product). Both mitral and aortic valves are equally affected, and no significant difference was observed between hemodialysis and peritoneal dialysis modalities.
 
 Unlike prompt-only RAG pipelines that approximate numeric cutoffs and multi-condition exclusions with token probabilities, **[YPipe](https://ypipe.com)** (*The Sovereign AI Platform*) executes this KnowledgeModule neuro-symbolically:
 
@@ -64,406 +64,400 @@ Download **[YPipe Free (macOS, Windows, Linux)](https://ypipe.com/download)** or
 
 Use these example prompts in **[YPipe](https://ypipe.com)** (`YAgent` or `SmartPipes`) with `ckd-valve-calcification-risk-factors-07da8e52f7.knowledgemodule.ypipe` loaded to test deterministic rule firing and verbatim source citations:
 
-### 1. Assess Cvc Risk Factors
+### 1. Assess Cvc Risk Profile
 
 ```text
-A 62-year-old CKD patient on hemodialysis for 28 months presents with GFR 45 mL/min/1.73m², serum albumin 3.2 g/dL, and PTH 650 pg/mL. Assess cardiac valve calcification risk.
+Evaluate patient with age years 62 years, gfr 38 mL/min/1.73m², rrt duration months 28 months, serum albumin 3.2 g/dL, crp 5.8 mg/L, serum phosphate 5.2 mg/dL, pth 310 pg/mL, fgf23 850 pg/mL, dialysis modality hemodialysis, ckd stage stage 3, smoking status never, has diabetes no, has hypertension no.
 ```
 
-### 2. Classify Valve Calcification Severity
+### 2. Classify Ckd Renal Function
 
 ```text
-A 68-year-old CKD patient on hemodialysis undergoes echocardiography revealing an echo-dense mass ≥5 mm at the atrioventricular junction and posterior mitral leaflet, consistent with the Usuku et al. definition of mitral annulus calcification (MAC). GFR is 28 mL/min/1.73m². Classify the severity finding.
+A 62-year-old man with chronic kidney disease has a measured GFR of 48 mL/min/1.73m² confirmed on two separate occasions three months apart. He is not yet on dialysis. His serum albumin is 3.8 g/dL, CRP is 2.1 mg/L, serum phosphate is 3.5 mg/dL, PTH is 55 pg/mL, and FGF-23 is 80 pg/mL. CKD stage is recorded as stage_3.
 ```
 
-### 3. Recommend Surveillance Strategy
+### 3. Evaluate Mineral Bone Disorder
 
 ```text
-A 48-year-old CKD patient on peritoneal dialysis for 34 months has GFR 58 mL/min/1.73m², serum albumin 3.9 g/dL, CRP 1.8 mg/L, and normal PTH at 55 pg/mL. No echocardiographic valve calcification has been detected. Should any surveillance be recommended based on RRT duration alone?
+A 56-year-old male with CKD stage 3 (GFR 42 mL/min/1.73m²), not on dialysis, presents with serum magnesium 1.4 mg/dL, serum phosphate 4.5 mg/dL, PTH 80 pg/mL, serum albumin 3.8 g/dL, and CRP 2.1 mg/L.
 ```
 
-### 4. Assess Cvc Risk Factors — High Risk
+### 4. Assess Inflammatory Burden
 
 ```text
-A 80-year-old CKD patient on hemodialysis for 42 months presents with GFR of 40 mL/min/1.73m², serum albumin 3.1 g/dL, and CRP of 5.2 mg/L. Echocardiography reveals moderate aortic valve calcification. What is the overall CVC risk classification and severity assessment?
+A 70-year-old male with CKD stage 3b (GFR 42 mL/min/1.73m²) presents for valve calcification risk assessment. His laboratory results show CRP of 5.5 mg/L, IL-6 of 18.76 pg/mL, serum albumin 3.2 g/dL, and serum phosphate 4.5 mg/dL. He is not on dialysis. Assess his inflammatory burden and overall CVC risk profile.
 ```
 
 ## Parameters, Ranges & Deterministic Formulas
 
 | Parameter | Type & Unit | Ranges / Enum / Formula | Description |
 | --- | --- | --- | --- |
-| `patient_age` | number (years) | `below_threshold`: [0.0, 55.0), `above_threshold`: [55.0, 150.0); Enum: `below_threshold`, `above_threshold` | Chronological age of the patient; abstract identifies age >55 years as the most frequently associated risk factor for CVC. |
-| `gfr` | number (mL/min/1.73m²) | `impaired`: [0.0, 53.0), `normal_or_above`: [53.0, 200.0); Enum: `impaired`, `normal_or_above` | Glomerular filtration rate; abstract identifies GFR <53 mL/min/1.73m² as a risk factor for CVC. |
-| `rrt_duration_months` | number (months) | `short_duration`: [0.0, 20.0), `prolonged_duration`: [20.0, 600.0); Enum: `short_duration`, `prolonged_duration` | Duration of renal replacement therapy (hemodialysis or peritoneal dialysis); abstract identifies RRT >20 months as a risk factor for CVC. |
-| `serum_albumin` | number (g/dL) | `hypoalbuminemia`: [0.0, 3.5), `normal_or_above`: [3.5, 6.0); Enum: `hypoalbuminemia`, `normal_or_above` | Serum albumin concentration; hypoalbuminemia (<3.5 g/dL) is identified as a risk factor for CVC in the abstract. |
-| `crp` | number (mg/L) | `low`: [0.0, 3.5), `elevated`: [3.5, 1000.0); Enum: `low`, `elevated` | C-reactive protein level; identified in the abstract as an inflammatory marker associated with CVC. |
-| `il6` | number (pg/mL) | — | Interleukin-6 serum level; identified in the abstract as an inflammatory cytokine associated with CVC. |
-| `tnf_alpha` | number (pg/mL) | — | Tumor necrosis factor alpha serum level; identified in the abstract as an inflammatory cytokine associated with CVC. |
-| `pth` | number (pg/mL) | — | Parathyroid hormone serum level; identified in the abstract as associated with CVC through secondary hyperparathyroidism. |
-| `serum_phosphate` | number (mg/dL) | `normal`: [2.5, 4.1), `hyperphosphatemia`: [4.1, 10.0); Enum: `normal`, `hyperphosphatemia` | Serum inorganic phosphate concentration; hyperphosphatemia is identified in the abstract as a risk factor for CVC. |
-| `serum_calcium` | number (mmol/L) | `low`: [0.0, 2.1), `normal`: [2.1, 2.5), `elevated`: [2.5, 4.0); Enum: `low`, `normal`, `elevated` | Serum total or corrected calcium concentration; hypercalcemia is identified in the abstract as a risk factor for CVC. |
-| `fgf23` | number (pg/mL) | — | Fibroblast growth factor 23 serum level; identified in the abstract as resulting from secondary hyperparathyroidism and associated with CVC. |
-| `dialysis_modality` | string | Enum: `none`, `hemodialysis`, `peritoneal_dialysis` | Type of renal replacement therapy; abstract states no differences were observed between hemodialysis and peritoneal dialysis for CVC risk. |
-| `alkaline_phosphatase` | number (U/L) | `normal`: [0.0, 232.0), `elevated`: [232.0, 1000.0); Enum: `normal`, `elevated` | Serum alkaline phosphatase level including bone-specific fraction; associated with CVC. Threshold of >232 U/L identified as determinant for high CVC risk (Guo et al.). |
-| `klotho` | number (U/L) | — | Soluble Klotho protein level, a cofactor inhibitor of vascular and valvular calcification; lower levels associated with CVC. |
-| `grp` | number (U/L) | — | Gla-rich protein level, a vitamin K-dependent calcification inhibitor; low levels are independent risk factors for both MVC and AVC. |
-| `magnesium` | number (mg/dL) | — | Serum magnesium concentration; low levels are independent risk factors for both MVC and AVC. |
-| `pulse_pressure` | number (mmHg) | Formula: `pulse_pressure = systolic_blood_pressure - diastolic_blood_pressure`; `normal`: [0.0, 72.0), `elevated`: [72.0, 200.0); Enum: `normal`, `elevated` | Pulse pressure (systolic minus diastolic blood pressure); >72 mmHg independently associated with CVC (Xiong et al.). |
-| `systolic_blood_pressure` | number (mmHg) | — | Systolic blood pressure measurement; associated with rapid progression of aortic stenosis in HD patients. |
-| `diastolic_blood_pressure` | number (mmHg) | — | Diastolic blood pressure measurement; used in calculation of pulse pressure (systolic minus diastolic). |
-| `bmi` | number (kg/m²) | — | Body mass index; associated with CVC in multiple studies. |
-| `hba1c` | number (%) | — | Glycated hemoglobin percentage; associated with moderate/severe AVC. |
-| `homocysteine` | number (μmol/L) | — | Total plasma homocysteine level; associated with moderate/severe AVC. |
-| `cystatin_c` | number (mg/L) | — | Serum cystatin C level as alternative marker of kidney function; associated with mitral annulus calcification. |
-| `echo_findings` | string | Enum: `none`, `mild`, `moderate`, `severe` | Qualitative description of echocardiographic valve calcification findings used to classify severity. |
-| `ct_agatston_score` | number (Agatston units) | — | Agatston calcium score from non-contrast CT for quantification of valve calcification. |
-| `wilkins_score` | number | — | Wilkins score for mitral valve morphology assessment by echocardiography. |
-| `global_cardiac_calcium_score` | number | — | Global cardiac calcium scoring system (GCCS) for comprehensive valve calcification assessment. |
-| `calcium_phosphate_product` | number (mg²/dL²) | Formula: `calcium_phosphate_product = serum_calcium * serum_phosphate` | Product of serum calcium multiplied by serum phosphate; elevated Ca×P product associated with mitral valve calcification. |
-| `hypertension` | boolean | Enum: `present`, `absent` | Presence of systemic arterial hypertension (SAH); independently associated with CVC in multiple included studies including Fox et al. (67% prevalence in CVC patients, p<0.01) and Engole et al. (aOR=3.963, 95%CI 1.24–15.7, p=0.014). |
-| `smoking` | boolean | Enum: `yes`, `no` | Current or former tobacco use; independently associated with CVC in Engole et al. (aOR=4.57, 95%CI 1.15-13.36, p=0.016) among CKD patients on hemodialysis. |
+| `age_years` | number (years) | `low_risk`: [0.0, 55.0), `moderate_risk`: [55.0, 60.0), `high_risk`: [60.0, 70.0), `very_high_risk`: [70.0, 200.0); Enum: `low_risk`, `moderate_risk`, `high_risk`, `very_high_risk` | Patient age in years; most frequently cited risk factor for cardiac valve calcification in CKD patients, with abstract cutoff >55 years. |
+| `gfr` | number (mL/min/1.73m²) | `critical`: [0.0, 45.0), `severely_impaired`: [45.0, 50.0), `impaired`: [50.0, 60.0), `normal`: [60.0, 200.0); Enum: `critical`, `severely_impaired`, `impaired`, `normal` | Glomerular filtration rate; abstract identifies <53 mL/min/1.73m² as associated with CVC risk. Individual studies report cutoffs at 50 and 45 mL/min/1.73m². |
+| `rrt_duration_months` | number (months) | `early`: [0.0, 20.0), `prolonged`: [20.0, 36.0), `extended`: [36.0, 600.0); Enum: `early`, `prolonged`, `extended` | Duration of renal replacement therapy (hemodialysis or peritoneal dialysis) in months; CVC risk increases with chronicity >20 months. |
+| `serum_albumin` | number (g/dL) | `hypoalbuminemia`: [0.0, 3.5), `normal`: [3.5, 6.0); Enum: `hypoalbuminemia`, `normal` | Serum albumin concentration; hypoalbuminemia (<3.5 g/dL) associated with CVC in multiple studies including those on RRT. |
+| `crp` | number (mg/L) | `low`: [0.0, 3.0), `elevated`: [3.0, 10.0), `high`: [10.0, 35.0), `very_high`: [35.0, 200.0); Enum: `low`, `elevated`, `high`, `very_high` | C-reactive protein level; inflammatory marker associated with CVC severity. Values >3.5 mg/dL (35 mg/L) linked to severe CVC. |
+| `serum_phosphate` | number (mg/dL) | `normal`: [0.0, 4.1), `hyperphosphatemia`: [4.1, 10.0); Enum: `normal`, `hyperphosphatemia` | Serum inorganic phosphate; hyperphosphatemia >4.1 mg/dL independently associated with CVC (OR=3.33). |
+| `serum_calcium` | number (mmol/L) | `low`: [0.0, 2.11), `normal`: [2.11, 2.55), `elevated`: [2.55, 4.0); Enum: `low`, `normal`, `elevated` | Serum calcium concentration; hypercalcemia and corrected calcium ≥2.11 mmol/L associated with CVC. |
+| `pth` | number (pg/mL) | `normal`: [0.0, 65.0), `elevated`: [65.0, 1000.0); Enum: `normal`, `elevated` | Parathyroid hormone level; elevated PTH associated with both mitral and aortic valve calcification via secondary hyperparathyroidism. |
+| `fgf23` | number (pg/mL) | `normal`: [0.0, 100.0), `elevated`: [100.0, 5000.0); Enum: `normal`, `elevated` | Fibroblast growth factor 23; elevated levels associated with CVC in CKD stages 3–5, reflecting secondary hyperparathyroidism. |
+| `serum_calcium_mg_dl` | number (mg/dL) | `low`: [0.0, 8.5), `normal`: [8.5, 10.2), `elevated`: [10.2, 16.0); Enum: `low`, `normal`, `elevated` | Serum calcium concentration expressed in mg/dL; required as input for Ca×P product formula calculation. Conversion: mg/dL = mmol/L × 4.008. |
+| `serum_phosphate_mg_d_l` | number (mg/dL) | `normal`: [0.0, 4.1), `hyperphosphatemia`: [4.1, 10.0); Enum: `normal`, `hyperphosphatemia` | Serum inorganic phosphate concentration in mg/dL; required as input for Ca×P product formula calculation. Same unit as serum_phosphate parameter. |
+| `ca_p_product` | number (mg²/dL²) | Formula: `serum_calcium_mg_dl * serum_phosphate_mg_d_l`; `normal`: [0.0, 55.0), `elevated`: [55.0, 200.0); Enum: `normal`, `elevated` | Calcium × Phosphate product; elevated Ca×P product associated with mitral valve calcification (OR=1.03). Requires calcium in mg/dL for calculation. |
+| `il6` | number (pg/mL) | `normal`: [0.0, 5.0), `elevated`: [5.0, 200.0); Enum: `normal`, `elevated` | Interleukin-6 serum level; inflammatory cytokine associated with CVC (mean 18.76 pg/mL in CVC patients). |
+| `tnf_alpha` | number (pg/mL) | `normal`: [0.0, 10.0), `elevated`: [10.0, 500.0); Enum: `normal`, `elevated` | Tumor necrosis factor alpha; inflammatory cytokine associated with both mitral and aortic valve calcification in CKD. |
+| `alkaline_phosphatase` | number (U/L) | `normal`: [0.0, 232.0), `elevated`: [232.0, 1000.0); Enum: `normal`, `elevated` | Serum alkaline phosphatase; values >232 U/L are determinants for high CVC risk (Guo et al.). |
+| `cystatin_c` | number (mg/L) | `normal`: [0.0, 1.0), `elevated`: [1.0, 10.0); Enum: `normal`, `elevated` | Serum cystatin C; associated with mitral annulus calcification (OR=1.12, p=0.013). |
+| `klotho` | number (U/L) | `low`: [0.0, 100.0), `normal`: [100.0, 500.0); Enum: `low`, `normal` | Alpha-Klotho cofactor level; lower levels associated with increased CVC risk for both mitral and aortic valves. |
+| `grp` | number (U/L) | `low`: [0.0, 50.0), `normal`: [50.0, 200.0); Enum: `low`, `normal` | Gla-rich protein level; low GRP is an independent risk factor for both mitral and aortic valve calcification. |
+| `systolic_bp` | number (mmHg) | `normal`: [0.0, 120.0), `elevated`: [120.0, 140.0), `hypertensive`: [140.0, 250.0); Enum: `normal`, `elevated`, `hypertensive` | Systolic blood pressure; associated with aortic stenosis progression and CVC. |
+| `pulse_pressure` | number (mmHg) | `normal`: [0.0, 72.0), `elevated`: [72.0, 200.0); Enum: `normal`, `elevated` | Pulse pressure; >72 mmHg independently associated with CVC (OR=3.22). |
+| `has_diabetes` | string | Enum: `yes`, `no`, `unknown` | Diabetes mellitus comorbidity status; associated with CVC in multiple studies. |
+| `has_hypertension` | string | Enum: `yes`, `no`, `unknown` | Systemic arterial hypertension comorbidity status. |
+| `smoking_status` | string | Enum: `current`, `former`, `never`, `unknown` | Smoking status; smoking independently associated with CVC (aOR=4.57). |
+| `dialysis_modality` | string | Enum: `hemodialysis`, `peritoneal_dialysis`, `none` | Type of renal replacement therapy; no significant difference in CVC risk between hemodialysis and peritoneal dialysis reported. |
+| `ckd_stage` | string | Enum: `stage_1`, `stage_2`, `stage_3`, `stage_4`, `stage_5`, `unknown` | Chronic kidney disease stage based on GFR classification (stages 1–5). |
+| `serum_creatinine` | number (μmol/L) | `normal`: [0.0, 110.0), `elevated`: [110.0, 707.0), `very_high_ckd5`: [707.0, 2000.0); Enum: `normal`, `elevated`, `very_high_ckd5` | Serum creatinine concentration; elevated levels in CKD stage 5 independently associated with cardiac valve calcification (Chen et al., 845.09 ± 334.18 μmol/L, p<0.05). |
+| `has_peripheral_vascular_disease` | string | Enum: `yes`, `no`, `unknown` | Peripheral vascular disease comorbidity status; independently associated with mitral valve calcification (OR=4.22, 95%CI 1.53-13.12 per Fernández et al.). |
+| `carotid_plaque_area_cm2` | number (cm²) | `low`: [0.0, 1.0), `moderate`: [1.0, 3.0), `high`: [3.0, 100.0); Enum: `low`, `moderate`, `high` | Total carotid plaque area; greater area independently associated with aortic valve calcification (OR=3.10, 95%CI 1.18-8.80 per Fernández et al.). |
+| `hba1c` | number (%) | `normal`: [0.0, 5.7), `prediabetes`: [5.7, 6.5), `diabetic_range`: [6.5, 20.0); Enum: `normal`, `prediabetes`, `diabetic_range` | Glycated hemoglobin (HbA1c); independently associated with moderate/severe aortic valve calcification (Guerraty et al.: 6.73 ± 1.52% moderate, 6.64 ± 1.36% severe, p<0.001). |
+| `serum_magnesium` | number (mg/dL) | `low`: [0.0, 1.7), `normal`: [1.7, 2.4), `high`: [2.4, 5.0); Enum: `low`, `normal`, `high` | Serum magnesium level; low magnesium is an independent risk factor for both mitral valve calcification (ORa=0.747, p=0.003) and aortic valve calcification (ORa=0.580, p=0.008) per Silva et al. |
 
 ## Extracted Symbolic Rules & Evidence Provenance
 
-- **`exclude_non_ckd_patient`** (`CONSTRAINT`, priority `30`) → `cvc_risk_verdict = excluded_no_ckd_diagnosis` — **✓ Approved (1):** YPipe Auto-Review
+- **`exclude_non_ckd_population`** (`CONSTRAINT`, priority `30`) → `cvc_risk_verdict = excluded_non_ckd_population` — **✓ Approved (1):** YPipe Auto-Review
   - _Section:_ Critérios de elegibilidade
   > "Estudos observacionais, em português, inglês e espanhol, que incluíssem pacientes com DRC (com ou sem diálise) e avaliassem a associação entre aspectos clínicos/laboratoriais e calcificação valvar foram considerados elegíveis."
-- **`age_above_55_cvc_risk`** (`INFERENCE`, priority `20`) → `identified_risk_factors = advanced_age_gt_55_years` — **✓ Approved (1):** YPipe Auto-Review
+- **`exclude_non_ckd_renal_function_alert`** (`CONSTRAINT`, priority `30`) → `renal_function_classification = excluded_normal_gfr_no_ckd` — **✓ Approved (1):** YPipe Auto-Review
+  - _Section:_ Critérios de elegibilidade
+  > "Estudos observacionais, em português, inglês e espanhol, que incluíssem pacientes com DRC (com ou sem diálise) e avaliassem a associação entre aspectos clínicos/laboratoriais e calcificação valvar foram considerados elegíveis."
+- **`age_gt55_cvc_risk_elevated`** (`INFERENCE`, priority `20`) → `elevated_risk_alert = age_gt55_cvc_risk_factor` — **✓ Approved (1):** YPipe Auto-Review
   - _Section:_ Resultados:
-  > "Os aspectos mais fortemente associados à CVC foram idade > 55 anos"
-- **`gfr_below_53_cvc_risk`** (`INFERENCE`, priority `20`) → `identified_risk_factors = impaired_gfr_lt_53_ml_min` — **✓ Approved (1):** YPipe Auto-Review
+  > "Os aspectos mais fortemente associados à CVC foram idade > 55 anos, taxa de filtração glomerular < 53mL/min/1,73m2, terapia renal substitutiva (TRS) > 20 meses, hipoalbuminemia, proteína C reativa (PCR), níveis séricos de IL-6, TNF- α, paratormônio, hiperfosfatemia, hipercalcemia, produto Ca x P e FGF-23 decorrentes do hiperparatireoidismo secundário."
+- **`gfr_lt53_cvc_risk_elevated`** (`INFERENCE`, priority `20`) → `elevated_risk_alert = gfr_lt53_cvc_risk_factor` — **✓ Approved (1):** YPipe Auto-Review
   - _Section:_ Resultados:
-  > "taxa de filtração glomerular < 53mL/min/1,73m2"
-- **`rrt_duration_above_20_months_cvc_risk`** (`INFERENCE`, priority `20`) → `identified_risk_factors = prolonged_rrrt_gt_20_months` — **✓ Approved (1):** YPipe Auto-Review
+  > "Os aspectos mais fortemente associados à CVC foram idade > 55 anos, taxa de filtração glomerular < 53mL/min/1,73m2, terapia renal substitutiva (TRS) > 20 meses, hipoalbuminemia, proteína C reativa (PCR), níveis séricos de IL-6, TNF- α, paratormônio, hiperfosfatemia, hipercalcemia, produto Ca x P e FGF-23 decorrentes do hiperparatireoidismo secundário."
+- **`rrt_gt20mo_cvc_risk_elevated`** (`REACTIVE`, priority `22`) → `elevated_risk_alert = rrt_gt20mo_cvc_risk_factor` — **✓ Approved (1):** YPipe Auto-Review
   - _Section:_ Resultados:
-  > "terapia renal substitutiva (TRS) > 20 meses"
-- **`hypoalbuminemia_cvc_risk`** (`INFERENCE`, priority `20`) → `identified_risk_factors = hypoalbuminemia_lt_3_5_gdl` — **✓ Approved (1):** YPipe Auto-Review
+  > "Os aspectos mais fortemente associados à CVC foram idade > 55 anos, taxa de filtração glomerular < 53mL/min/1,73m2, terapia renal substitutiva (TRS) > 20 meses, hipoalbuminemia, proteína C reativa (PCR), níveis séricos de IL-6, TNF- α, paratormônio, hiperfosfatemia, hipercalcemia, produto Ca x P e FGF-23 decorrentes do hiperparatireoidismo secundário."
+- **`hypoalbuminemia_cvc_risk_elevated`** (`INFERENCE`, priority `20`) → `elevated_risk_alert = hypoalbuminemia_cvc_risk_factor` — **✓ Approved (1):** YPipe Auto-Review
   - _Section:_ Resultados:
-  > "hipoalbuminemia"
-- **`elevated_crp_cvc_risk`** (`INFERENCE`, priority `20`) → `identified_risk_factors = elevated_crp_inflammation` — **✓ Approved (1):** YPipe Auto-Review
+  > "Os aspectos mais fortemente associados à CVC foram idade > 55 anos, taxa de filtração glomerular < 53mL/min/1,73m2, terapia renal substitutiva (TRS) > 20 meses, hipoalbuminemia, proteína C reativa (PCR), níveis séricos de IL-6, TNF- α, paratormônio, hiperfosfatemia, hipercalcemia, produto Ca x P e FGF-23 decorrentes do hiperparatireoidismo secundário."
+- **`crp_elevated_cvc_risk_elevated`** (`INFERENCE`, priority `20`) → `inflammatory_burden_finding = crp_elevated_cvc_association` — **✓ Approved (1):** YPipe Auto-Review
   - _Section:_ Resultados:
-  > "proteína C reativa (PCR)"
-- **`elevated_il6_cvc_risk`** (`INFERENCE`, priority `20`) → `identified_risk_factors = elevated_il6_inflammatory_cytokine`
+  > "Os aspectos mais fortemente associados à CVC foram idade > 55 anos, taxa de filtração glomerular < 53mL/min/1,73m2, terapia renal substitutiva (TRS) > 20 meses, hipoalbuminemia, proteína C reativa (PCR), níveis séricos de IL-6, TNF- α, paratormônio, hiperfosfatemia, hipercalcemia, produto Ca x P e FGF-23 decorrentes do hiperparatireoidismo secundário."
+- **`il6_elevated_cvc_risk_elevated`** (`INFERENCE`, priority `20`) → `inflammatory_burden_finding = il6_elevated_cvc_association` — **✓ Approved (1):** YPipe Auto-Review
   - _Section:_ Resultados:
-  > "níveis séricos de IL-6"
-- **`elevated_tnf_alpha_cvc_risk`** (`INFERENCE`, priority `20`) → `identified_risk_factors = elevated_tnf_alpha_inflammatory`
+  > "Os aspectos mais fortemente associados à CVC foram idade > 55 anos, taxa de filtração glomerular < 53mL/min/1,73m2, terapia renal substitutiva (TRS) > 20 meses, hipoalbuminemia, proteína C reativa (PCR), níveis séricos de IL-6, TNF- α, paratormônio, hiperfosfatemia, hipercalcemia, produto Ca x P e FGF-23 decorrentes do hiperparatireoidismo secundário."
+- **`tnf_alpha_elevated_cvc_risk_elevated`** (`INFERENCE`, priority `20`) → `inflammatory_burden_finding = tnf_alpha_elevated_cvc_association` — **✓ Approved (1):** YPipe Auto-Review
   - _Section:_ Resultados:
-  > "TNF- α"
-- **`elevated_pth_secondary_hpt_cvc_risk`** (`INFERENCE`, priority `20`) → `mineral_hormonal_status = secondary_hyperparathyroidism_active` — **✓ Approved (1):** YPipe Auto-Review
+  > "Os aspectos mais fortemente associados à CVC foram idade > 55 anos, taxa de filtração glomerular < 53mL/min/1,73m2, terapia renal substitutiva (TRS) > 20 meses, hipoalbuminemia, proteína C reativa (PCR), níveis séricos de IL-6, TNF- α, paratormônio, hiperfosfatemia, hipercalcemia, produto Ca x P e FGF-23 decorrentes do hiperparatireoidismo secundário."
+- **`hyperphosphatemia_mineral_disorder`** (`INFERENCE`, priority `20`) → `mineral_disorder_finding = hyperphosphatemia_secondary_hpt` — **✓ Approved (1):** YPipe Auto-Review
   - _Section:_ Resultados:
-  > "paratormônio, hiperfosfatemia, hipercalcemia, produto Ca x P e FGF-23 decorrentes do hiperparatireoidismo secundário"
-- **`hyperphosphatemia_cvc_risk`** (`INFERENCE`, priority `20`) → `identified_risk_factors = hyperphosphatemia_gt_4_1_mgdl` — **✓ Approved (1):** YPipe Auto-Review
+  > "Os aspectos mais fortemente associados à CVC foram idade > 55 anos, taxa de filtração glomerular < 53mL/min/1,73m2, terapia renal substitutiva (TRS) > 20 meses, hipoalbuminemia, proteína C reativa (PCR), níveis séricos de IL-6, TNF- α, paratormônio, hiperfosfatemia, hipercalcemia, produto Ca x P e FGF-23 decorrentes do hiperparatireoidismo secundário."
+- **`hypercalcemia_mineral_disorder`** (`INFERENCE`, priority `20`) → `mineral_disorder_finding = hypercalcemia_secondary_hpt` — **✓ Approved (1):** YPipe Auto-Review
   - _Section:_ Resultados:
-  > "hiperfosfatemia"
-- **`hypercalcemia_cvc_risk`** (`INFERENCE`, priority `20`) → `identified_risk_factors = hypercalcemia_elevated_serum_ca` — **✓ Approved (1):** YPipe Auto-Review
+  > "Os aspectos mais fortemente associados à CVC foram idade > 55 anos, taxa de filtração glomerular < 53mL/min/1,73m2, terapia renal substitutiva (TRS) > 20 meses, hipoalbuminemia, proteína C reativa (PCR), níveis séricos de IL-6, TNF- α, paratormônio, hiperfosfatemia, hipercalcemia, produto Ca x P e FGF-23 decorrentes do hiperparatireoidismo secundário."
+- **`pth_elevated_mineral_disorder`** (`INFERENCE`, priority `20`) → `mineral_disorder_finding = pth_elevated_secondary_hpt` — **✓ Approved (1):** YPipe Auto-Review
   - _Section:_ Resultados:
-  > "hipercalcemia"
-- **`fgf23_elevated_cvc_risk`** (`INFERENCE`, priority `20`) → `mineral_hormonal_status = fgf23_elevated_from_shpt` — **✓ Approved (1):** YPipe Auto-Review
+  > "Os aspectos mais fortemente associados à CVC foram idade > 55 anos, taxa de filtração glomerular < 53mL/min/1,73m2, terapia renal substitutiva (TRS) > 20 meses, hipoalbuminemia, proteína C reativa (PCR), níveis séricos de IL-6, TNF- α, paratormônio, hiperfosfatemia, hipercalcemia, produto Ca x P e FGF-23 decorrentes do hiperparatireoidismo secundário."
+- **`fgf23_elevated_mineral_disorder`** (`INFERENCE`, priority `20`) → `mineral_disorder_finding = fgf23_elevated_secondary_hpt` — **✓ Approved (1):** YPipe Auto-Review
   - _Section:_ Resultados:
-  > "FGF-23 decorrentes do hiperparatireoidismo secundário"
-- **`monitoring_parameters_surveillance_recommendation`** (`NORMATIVE`, priority `18`) → `surveillance_recommendation = regular_monitoring_of_cvc_parameters` — **✓ Approved (1):** YPipe Auto-Review
-  - _Section:_ Conclusão:
-  > "O acompanhamento de tais parâmetros permite oportunidades de prevenção e tratamento."
-- **`no_significant_cvc_risk_factors_fallthrough`** (`INFERENCE`, priority `10`) → `cvc_risk_verdict = low_risk_no_major_thresholds_met`
+  > "Os aspectos mais fortemente associados à CVC foram idade > 55 anos, taxa de filtração glomerular < 53mL/min/1,73m2, terapia renal substitutiva (TRS) > 20 meses, hipoalbuminemia, proteína C reativa (PCR), níveis séricos de IL-6, TNF- α, paratormônio, hiperfosfatemia, hipercalcemia, produto Ca x P e FGF-23 decorrentes do hiperparatireoidismo secundário."
+- **`ca_p_product_elevated_mineral_disorder`** (`EQUATION`, priority `23`) → `mineral_disorder_finding = ca_p_product_elevated_cvc_risk` — **✓ Approved (1):** YPipe Auto-Review
   - _Section:_ Resultados:
-  > "Os aspectos mais fortemente associados à CVC foram idade > 55 anos, taxa de filtração glomerular < 53mL/min/1,73m2"
-- **`exclude_acute_kidney_injury`** (`CONSTRAINT`, priority `30`) → `risk_factor_alert = acute_kidney_injury_excluded_from_ckd_framework` — **✓ Approved (1):** YPipe Auto-Review
-  - _Section:_ Síntese dos resultados
-  > "A redução progressiva e irreversível da TFG, persistente por ao menos três meses, e em níveis inferiores a 60 mL/min/1,73m2, constituiu um dos critérios para o diagnóstico de DRC."
-- **`hd_duration_above_36_months_cvc_risk`** (`INFERENCE`, priority `20`) → `identified_risk_factors = hd_duration_gte_36_months` — **✓ Approved (1):** YPipe Auto-Review
-  - _Section:_ Síntese dos resultados
-  > "Xiong et al. obtiveram associação significativa entre CVC e HD há mais de 36 meses (OR = 2,25; 95%IC 1.26-4.02, p=0,006,)."
-- **`pd_duration_above_20_months_cvc_risk`** (`INFERENCE`, priority `20`) → `identified_risk_factors = pd_duration_gt_20_months` — **✓ Approved (1):** YPipe Auto-Review
-  - _Section:_ Síntese dos resultados
-  > "Tian et al. analisaram especificamente DP, obtendo associação positiva para duração superior a 20 meses (OR=1,039; IC95% 1,004-1,075, p=0,03)."
-- **`gfr_below_50_study_specific_cutoff`** (`INFERENCE`, priority `20`) → `identified_risk_factors = gfr_lt_50_ml_min_1_73m2` — **✓ Approved (1):** YPipe Auto-Review
-  - _Section:_ Síntese dos resultados
-  > "sendo TFG < 50mL/min/1,73m2 no estudo de Alamir et al. (ORa = 2,30; IC95% 1,40-3,79)"
-- **`gfr_below_45_study_specific_cutoff`** (`INFERENCE`, priority `20`) → `identified_risk_factors = gfr_lt_45_ml_min_1_73m2` — **✓ Approved (1):** YPipe Auto-Review
-  - _Section:_ Síntese dos resultados
-  > "ou menor que 45mL/min/1,73m2 no estudo de Asselbergs et al. (OR =1,15; IC95% 1,03-1,12, p=0,015) e Guerraty et al. (p<0,0001)."
-- **`cystatin_c_mac_association`** (`INFERENCE`, priority `20`) → `identified_risk_factors = elevated_cystatin_c_mac_risk`
-  - _Section:_ Síntese dos resultados
-  > "A cistatina C obteve associação com Calcificação do Anel Mitral (CAM) no estudo de Asselbergs et al. (OR = 1.12; IC95% 1,03-1,23; p=0,013)."
-- **`alkaline_phosphatase_above_232_high_cvc_risk`** (`INFERENCE`, priority `20`) → `identified_risk_factors = alp_gt_232_u_l_high_cvc_risk` — **✓ Approved (1):** YPipe Auto-Review
-  - _Section:_ Síntese dos resultados
-  > "FA>232 U/L e idade > 60 anos são determinantes para alto risco de CVC."
-- **`pulse_pressure_above_72_cvc_risk`** (`INFERENCE`, priority `20`) → `identified_risk_factors = pulse_pressure_gt_72_mmhg` — **✓ Approved (1):** YPipe Auto-Review
-  - _Section:_ Síntese dos resultados
-  > "pressão de pulso > 72 mmHg (OR = 3,22, 95%CI 1,85-5,59, p<0,001) foram independentemente associados a CVC"
-- **`calcium_phosphate_product_mvc_risk`** (`INFERENCE`, priority `20`) → `identified_risk_factors = elevated_ca_x_p_product_mvc_risk`
-  - _Section:_ Síntese dos resultados
-  > "produto CaxP, 11 , 15 PTH, 14 , 16 , 25 , 26 FGF-23 23 , 25 , 26 e do cofator Klotho 23 , 25 foram associados direta e positivamente a CVC."
-- **`low_klotho_cvc_risk`** (`INFERENCE`, priority `20`) → `identified_risk_factors = low_klotho_cofactor_deficiency`
-  - _Section:_ Síntese dos resultados
-  > "Níveis séricos de fosfato, cálcio, produto CaxP, PTH, FGF-23 e do cofator Klotho foram associados direta e positivamente a CVC."
-- **`low_grp_independent_risk_mvc_avc`** (`INFERENCE`, priority `20`) → `identified_risk_factors = low_grp_independent_mvc_avc_risk`
-  - _Section:_ Síntese dos resultados
-  > "Houve correlação negativa entre GRP e CVM (r =-0,754, p< 0,0001) e níveis baixos são fatores de risco independente para CVM (ORa = 0,268, 95% IC 0,101-0,725, p= 0,005; aPR = 0,750; IC 95% 0,456–0,976; p= 0,024) e CVA (ORa = 0,202, IC95% 0,109-0,401, p= 0,022; aPR = 0,813; IC 95% 0,113–0,937; p< 0,0001)."
-- **`low_magnesium_independent_risk_mvc_avc`** (`INFERENCE`, priority `20`) → `identified_risk_factors = low_magnesium_independent_mvc_avc_risk`
-  - _Section:_ Síntese dos resultados
-  > "O mesmo para baixos níveis de Mg e CVM (ORa = 0,747, IC95% 0,263-0,921, p= 0,003; aPR = 0,762; IC 95% 0,256–0,963; p = 0,02) e CVA (ORa = 0,580, IC95% 0,173-0,948, p= 0,008; aPR = 0,809; IC 95% 0,391–0,974; p= 0,006)."
-- **`crp_severity_correlation_aortic_valve_calcification`** (`INFERENCE`, priority `20`) → `severity_classification = moderate_avc_with_elevated_crp`
-  - _Section:_ Síntese dos resultados
-  > "Guerraty et al. demonstraram correlação direta entre PCR e gravidade da Calcificação da Válvula Aórtica (CVA), considerando níveis 4.85 ± 7.29 mg/L para CVA moderada e 5.48 ± 8.77 mg/L para CVA grave, p=0,01."
-- **`crp_severe_avc_threshold`** (`INFERENCE`, priority `20`) → `severity_classification = severe_avc_with_elevated_crp`
-  - _Section:_ Síntese dos resultados
-  > "Guerraty et al. demonstraram correlação direta entre PCR e gravidade da Calcificação da Válvula Aórtica (CVA), considerando níveis 4.85 ± 7.29 mg/L para CVA moderada e 5.48 ± 8.77 mg/L para CVA grave, p=0,01."
-- **`high_risk_trigger_severity_classification`** (`REACTIVE`, priority `22`) → `severity_classification = severity_assessment_triggered_by_high_risk` — **✓ Approved (1):** YPipe Auto-Review
-  - _Section:_ Síntese dos resultados
-  > "Foram identificados 38 fatores de risco para calcificação valvar."
-- **`high_risk_trigger_surveillance_recommendation`** (`NORMATIVE`, priority `18`) → `surveillance_recommendation = echocardiographic_surveillance_recommended_high_risk` — **✓ Approved (1):** YPipe Auto-Review
-  - _Section:_ Síntese dos resultados
-  > "O acompanhamento regular e a vigilância desses parâmetros na prática clínica podem propiciar a identificação precoce dos pacientes com DRC sob risco de calcificação valvar e valvopatias, possibilitando melhores oportunidades de prevenção e tratamento, com consequente aumento de sobrevida e qualidade de vida."
-- **`mineral_hormonal_panel_composite_status`** (`DECOMPOSITION`, priority `15`) → `mineral_hormonal_status = secondary_hyperparathyroidism_mineral_disorder_active` — **✓ Approved (1):** YPipe Auto-Review
-  - _Section:_ Síntese dos resultados
-  > "As alterações em fatores minerais e hormonais apareceram com frequência nos estudos incluídos. Níveis séricos de fosfato, cálcio, produto CaxP, PTH, FGF-23 e do cofator Klotho foram associados direta e positivamente a CVC."
-- **`age_above_60_years_additional_threshold`** (`INFERENCE`, priority `20`) → `identified_risk_factors = advanced_age_gt_60_years` — **✓ Approved (1):** YPipe Auto-Review
-  - _Section:_ Síntese dos resultados
-  > "Observou-se associação acima de 60 anos nos estudos de Engole et al. (ORa = 4,48; IC95% 1,67-30,10; p=0,003) Guo et al. (r = 0,25; p=0,003), Guerraty et al. (CVA moderada/grave, respectivamente, 62,26 ± 7,9 e 66,53 ± 7 p<0,001), e Sayarlioglu et al. (60,3 ± 13,5 anos, p<0,001)"
-- **`age_above_70_years_highest_threshold`** (`INFERENCE`, priority `20`) → `identified_risk_factors = advanced_age_gt_70_years_highest_risk` — **✓ Approved (1):** YPipe Auto-Review
-  - _Section:_ Síntese dos resultados
-  > "Rong et al. acima dos 70 anos (70,42 ± 11,83 anos, p<001; OR = 1,091, IC95% 1,048-1,136; p<0,05)."
-- **`serum_calcium_above_2_11_mmol_l_cvc_risk`** (`INFERENCE`, priority `20`) → `identified_risk_factors = serum_calcium_gte_2_11_mmol_l` — **✓ Approved (1):** YPipe Auto-Review
-  - _Section:_ Síntese dos resultados
-  > "cálcio sérico ≥ 2,11 mmol/L (OR = 2,04, IC95% 1,01-4,12, p = 0,046) e pressão de pulso > 72 mmHg (OR = 3,22, 95%CI 1,85-5,59, p<0,001) foram independentemente associados a CVC"
-- **`no_major_cvc_risk_factors_fallthrough_section2`** (`INFERENCE`, priority `10`) → `cvc_risk_verdict = low_risk_no_major_thresholds_met`
-  - _Section:_ Síntese dos resultados
-  > "Foram identificados 38 fatores de risco para calcificação valvar."
-- **`ckd_diagnostic_gfr_below_60_persisting_3_months`** (`AXIOM`, priority `28`) → `cvc_risk_verdict = ckd_diagnostic_criteria_met` — **✓ Approved (1):** YPipe Auto-Review
-  - _Section:_ Discussão (Part 1/2)
+  > "Os aspectos mais fortemente associados à CVC foram idade > 55 anos, taxa de filtração glomerular < 53mL/min/1,73m2, terapia renal substitutiva (TRS) > 20 meses, hipoalbuminemia, proteína C reativa (PCR), níveis séricos de IL-6, TNF- α, paratormônio, hiperfosfatemia, hipercalcemia, produto Ca x P e FGF-23 decorrentes do hiperparatireoidismo secundário."
+- **`ckd_diagnostic_gfr_lt60`** (`AXIOM`, priority `28`) → `renal_function_classification = ckd_confirmed_gfr_below_60` — **✓ Approved (1):** YPipe Auto-Review
+  - _Section:_ Introdução
   > "A redução progressiva e irreversível da TFG, persistente por ao menos três meses, e em níveis inferiores a 60 mL/min/1,73m2, 2 constituiu um dos critérios para o diagnóstico de DRC."
-- **`secondary_hpt_pathway_calcium_phosphate_deposition`** (`DECOMPOSITION`, priority `15`) → `mineral_hormonal_status = shpt_driven_extracellular_ca_deposition`
-  - _Section:_ Discussão (Part 1/2)
-  > "Na DRC, a perda de néfrons prejudica a capacidade de o rim excretar fosfatos, levando à formação aumentada de complexos de cálcio-fósforo. A redução resultante dos níveis de cálcio ionizado estimula os receptores sensíveis ao cálcio existentes nas glândulas paratireoides a secretarem PTH a fim de aumentar a excreção renal destes componentes. Entretanto, o PTH aumenta o cálcio sérico ao estimular a reabsorção a partir dos ossos e dos rins. Concomitantemente, a conversão da vitamina D ao calcitriol ainda aumenta a reabsorção intestinal de ambos os íons. Tais desordens culminam no depósito extracelular de cálcio."
-- **`hyperphosphatemia_mvc_avc_bilateral_association`** (`INFERENCE`, priority `20`) → `identified_risk_factors = hyperphosphatemia_bilateral_mv_avc_calcification`
-  - _Section:_ Discussion (Part 1/2)
-  > "Hyperphosphatemia, resulting from the inability to excrete phosphate, is associated with calcification of both the mitral and aortic valves."
-- **`chronic_inflammation_terminal_ckd_cvc_origin`** (`INFERENCE`, priority `20`) → `identified_risk_factors = chronic_inflammation_cvc_atherosclerotic_pathway`
-  - _Section:_ Discussão (Part 1/2)
-  > "É sabido que a inflamação é comum nos estágios mais terminais da DRC e que o processo de calcificação tem origem principalmente em áreas sob inflamação crônica, como observado na gênese de placas ateroscleróticas."
-- **`hypoalbuminemia_independent_cv_event_predictor_ckd`** (`INFERENCE`, priority `20`) → `risk_factor_alert = hypoalbuminemia_independent_cv_mortality_predictor`
-  - _Section:_ Discussão (Part 1/2)
-  > "Extrapolando a CVC, hipoalbuminemia é um conhecido preditor independente de eventos cardiovasculares de forma geral e de mortalidade e inflamação sistêmica crônica na DRC."
-- **`endothelial_dysfunction_atherosclerosis_inflammatory_cytokines_cvc`** (`INFERENCE`, priority `20`) → `identified_risk_factors = endothelial_dysfunction_atherosclerosis_cvc_pathway`
-  - _Section:_ Discussão (Part 1/2)
-  > "Disfunção endotelial e aterosclerose secundárias à ação das proteínas de fase aguda e de citocinas inflamatórias também poderiam explicar a CVC."
-- **`hd_vs_pd_no_significant_cvc_risk_difference`** (`INFERENCE`, priority `20`) → `identified_risk_factors = dialysis_modality_not_independent_cvc_discriminator`
-  - _Section:_ Discussão (Part 1/2)
-  > "Em relação à comparação entre HD e, Wang et al. 29 afirmaram que condições cardiovasculares são similares entre os pacientes de ambas as modalidades."
-- **`aging_affects_both_mitral_and_aortic_valves_similarly`** (`INFERENCE`, priority `20`) → `severity_classification = aging_affects_both_mv_and_av_equally`
-  - _Section:_ Discussão (Part 1/2)
-  > "Os resultados foram similares em estudos que calcularam a chance de CVM e CVA separadamente, permitindo concluir que o envelhecimento afeta similarmente ambas as válvulas, corroborando com outros estudos."
-- **`gfr_45_to_50_cvc_specific_threshold_discussao`** (`INFERENCE`, priority `20`) → `identified_risk_factors = gfr_45_to_50_cvc_association_threshold`
-  - _Section:_ Discussão (Part 1/2)
-  > "Nesta revisão sistemática, os estudos mostraram associação entre TFG e CVC a partir de 45-50ml/min/1,73m2."
-- **`rrt_duration_19_6_months_to_13_4_years_hd_cvc_association`** (`INFERENCE`, priority `20`) → `identified_risk_factors = hd_chronicity_cvc_association_confirmed`
-  - _Section:_ Discussão (Part 1/2)
-  > "A maioria dos estudos investigou a possibilidade de associação da cronicidade da HD com CVC, 16 , 19 , 21 , 24 e a duração variou entre 19,6 meses e 13,4 anos."
-- **`fgf23_hypercalcemia_shpt_indicators_cvc_association`** (`INFERENCE`, priority `20`) → `mineral_hormonal_status = fgf23_hypercalcemia_shpt_cvc_indicators`
-  - _Section:_ Discussão (Part 1/2)
-  > "Hipercalcemia e níveis elevados de FGF-23 também já foram estudados em pacientes com DRC. Nesta revisão sistemática, esses indicadores se associaram a CVC."
-- **`observational_cross_sectional_limitation_causal_inference`** (`CONSTRAINT`, priority `30`) → `risk_factor_alert = cross_sectional_evidence_limits_causal_inference` — **✓ Approved (1):** YPipe Auto-Review
+- **`no_dialysis_modality_difference`** (`AXIOM`, priority `25`) → `cvc_risk_verdict = no_modality_difference_cvc_risk` — **✓ Approved (1):** YPipe Auto-Review
+  - _Section:_ Resultados:
+  > "Foram estudadas valvas mitral e aórtica. Não houve diferença entre hemodiálise versus diálise peritoneal."
+- **`monitoring_recommendation_multi_risk`** (`NORMATIVE`, priority `18`) → `monitoring_recommendation = regular_parameter_monitoring_indicated` — **✓ Approved (1):** YPipe Auto-Review
+  - _Section:_ Conclusão:
+  > "Idade, TRS, inflamação crônica e hiperparatireoidismo favorecem a deposição de Ca e P nas válvulas, tornando os pacientes com DRC mais susceptíveis à CVC. O acompanhamento de tais parâmetros permite oportunidades de prevenção e tratamento."
+- **`cvc_risk_verdict_elevated_trigger`** (`INFERENCE`, priority `20`) → `cvc_risk_verdict = elevated_risk` — **✓ Approved (1):** YPipe Auto-Review
+  - _Section:_ Resultados:
+  > "Os aspectos mais fortemente associados à CVC foram idade > 55 anos, taxa de filtração glomerular < 53mL/min/1,73m2, terapia renal substitutiva (TRS) > 20 meses, hipoalbuminemia, proteína C reativa (PCR), níveis séricos de IL-6, TNF- α, paratormônio, hiperfosfatemia, hipercalcemia, produto Ca x P e FGF-23 decorrentes do hiperparatireoidismo secundário."
+- **`no_major_cvc_risk_factors_baseline`** (`INFERENCE`, priority `10`) → `cvc_risk_verdict = baseline_risk_no_major_factors`
+  - _Section:_ Resultados:
+  > "Os aspectos mais fortemente associados à CVC foram idade > 55 anos, taxa de filtração glomerular < 53mL/min/1,73m2, terapia renal substitutiva (TRS) > 20 meses, hipoalbuminemia, proteína C reativa (PCR), níveis séricos de IL-6, TNF- α, paratormônio, hiperfosfatemia, hipercalcemia, produto Ca x P e FGF-23 decorrentes do hiperparatireoidismo secundário."
+- **`age_gt60_cvc_risk_high`** (`INFERENCE`, priority `20`) → `elevated_risk_alert = age_gt60_high_cvc_risk` — **✓ Approved (1):** YPipe Auto-Review
+  - _Section:_ Síntese dos resultados
+  > "Observou-se associação acima de 60 anos nos estudos de Engole et al. 15 (ORa = 4,48; IC95% 1,67-30,10; p=0,003) Guo et al. 16 (r = 0,25; p=0,003), Guerraty et al. 12 (CVA moderada/grave, respectivamente, 62,26 ± 7,9 e 66,53 ± 7 p<0,001), e Sayarlioglu et al. 19 (60,3 ± 13,5 anos, p<0,001)"
+- **`age_gt70_cvc_risk_very_high`** (`INFERENCE`, priority `20`) → `elevated_risk_alert = age_gt70_very_high_cvc_risk` — **✓ Approved (1):** YPipe Auto-Review
+  - _Section:_ Síntese dos resultados
+  > "Rong et al. 13 acima dos 70 anos (70,42 ± 11,83 anos, p<001; OR = 1,091, IC95% 1,048-1,136; p<0,05)"
+- **`gfr_lt50_cvc_risk_severely_impaired`** (`INFERENCE`, priority `20`) → `elevated_risk_alert = gfr_lt50_cvc_risk_factor` — **✓ Approved (1):** YPipe Auto-Review
+  - _Section:_ Síntese dos resultados
+  > "sendo TFG < 50mL/min/1,73m2 no estudo de Alamir et al. 10 (ORa = 2,30; IC95% 1,40-3,79)"
+- **`gfr_lt45_cvc_risk_critical`** (`INFERENCE`, priority `20`) → `elevated_risk_alert = gfr_lt45_critical_cvc_risk` — **✓ Approved (1):** YPipe Auto-Review
+  - _Section:_ Síntese dos resultados
+  > "ou menor que 45mL/min/1,73m2 no estudo de Asselbergs et al. 20 (OR =1,15; IC95% 1,03-1,12, p=0,015) e Guerraty et al. 12 (p<0,0001)"
+- **`cystatin_c_mac_association`** (`INFERENCE`, priority `20`) → `elevated_risk_alert = cystatin_c_mac_risk_association`
+  - _Section:_ Síntese dos resultados
+  > "A cistatina C obteve associação com Calcificação do Anel Mitral (CAM) no estudo de Asselbergs et al. 20 (OR = 1.12; IC95% 1,03-1,23; p=0,013)."
+- **`hd_duration_gt36mo_cvc_risk`** (`REACTIVE`, priority `22`) → `elevated_risk_alert = hd_gt36mo_extended_cvc_risk` — **✓ Approved (1):** YPipe Auto-Review
+  - _Section:_ Síntese dos resultados
+  > "Xiong et al. 21 obtiveram associação significativa entre CVC e HD há mais de 36 meses (OR = 2,25; 95%IC 1.26-4.02, p=0,006,)."
+- **`pd_duration_gt20mo_cvc_risk`** (`REACTIVE`, priority `22`) → `elevated_risk_alert = pd_gt20mo_prolonged_cvc_risk`
+  - _Section:_ Síntese dos resultados
+  > "Tian et al. 3 analisaram especificamente DP, obtendo associação positiva para duração superior a 20 meses (OR=1,039; IC95% 1,004-1,075, p=0,03)."
+- **`hypoalbuminemia_independent_cvc_predictor`** (`INFERENCE`, priority `20`) → `elevated_risk_alert = hypoalbuminemia_positive_cvc_predictor`
+  - _Section:_ Síntese dos resultados
+  > "Para Plytzanopoulou et al., 18 essa diminuição é um preditor positivo de CVC, considerando a AUC 0,73, IC95% 0,57–0,89, p=0,012."
+- **`crp_correlates_avc_severity`** (`INFERENCE`, priority `20`) → `inflammatory_burden_finding = crp_correlates_avc_severity`
+  - _Section:_ Síntese dos resultados
+  > "Guerraty et al. 12 demonstraram correlação direta entre PCR e gravidade da Calcificação da Válvula Aórtica (CVA), considerando níveis 4.85 ± 7.29 mg/L para CVA moderada e 5.48 ± 8.77 mg/L para CVA grave, p=0,01."
+- **`mineral_hormonal_markers_cvc_association`** (`INFERENCE`, priority `20`) → `mineral_disorder_finding = mineral_hormonal_markers_cvc_associated`
+  - _Section:_ Síntese dos resultados
+  > "Níveis séricos de fosfato, 3 , 10 , 11 , 15 , 23 cálcio, 17 , 21 , 25 – 27 produto CaxP, 11 , 15 PTH, 14 , 16 , 25 , 26 FGF-23 23 , 25 , 26 e do cofator Klotho 23 , 25 foram associados direta e positivamente a CVC."
+- **`klotho_low_cvc_risk_association`** (`INFERENCE`, priority `20`) → `mineral_disorder_finding = klotho_low_cvc_risk_association`
+  - _Section:_ Síntese dos resultados
+  > "Níveis séricos de fosfato, 3 , 10 , 11 , 15 , 23 cálcio, 17 , 21 , 25 – 27 produto CaxP, 11 , 15 PTH, 14 , 16 , 25 , 26 FGF-23 23 , 25 , 26 e do cofator Klotho 23 , 25 foram associados direta e positivamente a CVC."
+- **`ckd_stage_variability_no_standardized_cutoff`** (`AXIOM`, priority `25`) → `renal_function_classification = ckd_stage_unclassified_needs_gfr` — **✓ Approved (1):** YPipe Auto-Review
+  - _Section:_ Seleção dos estudos
+  > "Alguns estudos avaliaram pacientes com DRC sem categorização dos estágios da doença (que variam de 01 a 05 pela literatura), 4 e outros estudos incluíram apenas pacientes em determinados estágios."
+- **`no_major_cvc_risk_factors_section2_fallthrough`** (`INFERENCE`, priority `10`) → `cvc_risk_verdict = baseline_risk_no_major_factors`
+  - _Section:_ Síntese dos resultados
+  > "O fator associado mais frequente foi idade avançada, presente em 10 publicações. 10 – 19 Para Alamir et al., 10 houve associação positiva a partir dos 55 anos (OR = 4,01, IC95% 2,55-6,32)."
+- **`exclude_observational_only_causal_limitation`** (`CONSTRAINT`, priority `30`) → `cvc_risk_verdict = causal_inference_limited_observational` — **✓ Approved (1):** YPipe Auto-Review
   - _Section:_ Discussão (Part 1/2)
   > "Apenas estudos de metodologia observacional foram englobados, sendo a maioria deles de corte transversal, que limita as inferências de causalidade."
-- **`composite_pathways_high_risk_cvc_verdict`** (`INFERENCE`, priority `29`) → `cvc_risk_verdict = high_risk` — **✓ Approved (1):** YPipe Auto-Review
-  - _Section:_ Conclusion:
-  > "Age, RRT, chronic inflammation, and secondary hyperparathyroidism promote calcium and phosphate deposition in the valves, making CKD patients more susceptible to CVC"
-- **`early_identification_surveillance_prevention_recommendation`** (`NORMATIVE`, priority `18`) → `surveillance_recommendation = regular_monitoring_early_identification_prevention_treatment`
+- **`nephron_loss_phosphate_cascade_mechanism`** (`AXIOM`, priority `27`) → `mineral_disorder_finding = nephron_loss_phosphate_retention_cascade_active` — **✓ Approved (1):** YPipe Auto-Review
+  - _Section:_ Discussão (Part 1/2)
+  > "Na DRC, a perda de néfrons prejudica a capacidade de o rim excretar fosfatos, levando à formação aumentada de complexos de cálcio-fósforo."
+- **`pth_calcium_reabsorption_deposition_pathway`** (`AXIOM`, priority `26`) → `mineral_disorder_finding = pth_driven_extracellular_calcium_deposition` — **✓ Approved (1):** YPipe Auto-Review
+  - _Section:_ Discussão (Part 1/2)
+  > "Entretanto, o PTH aumenta o cálcio sérico ao estimular a reabsorção a partir dos ossos e dos rins. Concomitantemente, a conversão da vitamina D ao calcitriol ainda aumenta a reabsorção intestinal de ambos os íons. Tais desordens culminam no depósito extracelular de cálcio."
+- **`secondary_hpt_cvc_pathogenic_association`** (`INFERENCE`, priority `20`) → `mineral_disorder_finding = secondary_hyperparathyroidism_cvc_driver`
+  - _Section:_ Discussão (Part 1/2)
+  > "O hiperparatireoidismo secundário à DRC parece estar relacionado ao desenvolvimento de CVC. A hiperfosfatemia decorrente da incapacidade de excreção está associada à calcificação de ambas as válvulas mitral e aórtica."
+- **`dialysis_valvular_stress_cycle_mechanism`** (`AXIOM`, priority `26`) → `elevated_risk_alert = dialysis_valvular_stress_cycle_active`
+  - _Section:_ Discussão (Part 1/2)
+  > "London et al. afirmaram que os mecanismos de diálise promovem um ciclo repetitivo de estresse valvar devido à velocidade do fluxo sanguíneo e o grau de turbulência."
+- **`hypoalbuminemia_inflammation_synergy_cvc`** (`INFERENCE`, priority `20`) → `inflammatory_burden_finding = hypoalbuminemia_inflammation_synergy_cvc_risk`
+  - _Section:_ Discussão (Part 1/2)
+  > "Disfunção endotelial e aterosclerose secundárias à ação das proteínas de fase aguda e de citocinas inflamatórias também poderiam explicar a CVC."
+- **`chronic_inflammation_terminal_ckd_cvc_origin`** (`INFERENCE`, priority `20`) → `inflammatory_burden_finding = chronic_inflammation_terminal_ckd_cvc_origin`
+  - _Section:_ Discussão (Part 1/2)
+  > "É sabido que a inflamação é comum nos estágios mais terminais da DRC e que o processo de calcificação tem origem principalmente em áreas sob inflamação crônica, como observado na gênese de placas ateroscleróticas."
+- **`hyperphosphatemia_both_valves_association`** (`INFERENCE`, priority `20`) → `mineral_disorder_finding = hyperphosphatemia_mitral_aortic_valve_calcification` — **✓ Approved (1):** YPipe Auto-Review
+  - _Section:_ Discussão (Part 1/2)
+  > "A hiperfosfatemia decorrente da incapacidade de excreção está associada à calcificação de ambas as válvulas mitral e aórtica."
+- **`hypoalbuminemia_cardiovascular_predictor_ckd`** (`INFERENCE`, priority `20`) → `elevated_risk_alert = hypoalbuminemia_cv_event_mortality_predictor_ckd`
+  - _Section:_ Discussão (Part 1/2)
+  > "Extrapolando a CVC, hipoalbuminemia é um conhecido preditor independente de eventos cardiovasculares de forma geral e de mortalidade e inflamação sistêmica crônica na DRC."
+- **`tnf_alpha_strongest_inflammatory_association_ckd`** (`INFERENCE`, priority `20`) → `inflammatory_burden_finding = tnf_alpha_strongest_inflammatory_ckd_association`
+  - _Section:_ Discussão (Part 1/2)
+  > "como observado por Shankar et al. que avaliou os fatores IL-6, TNF- α, PCR e contagem das células brancas, com maior associação para o TNF- α."
+- **`regular_monitoring_early_cvc_identification`** (`NORMATIVE`, priority `18`) → `monitoring_recommendation = regular_parameter_surveillance_for_early_cvc_detection` — **✓ Approved (1):** YPipe Auto-Review
   - _Section:_ Discussão (Part 2/2)
   > "O acompanhamento regular e a vigilância desses parâmetros na prática clínica podem propiciar a identificação precoce dos pacientes com DRC sob risco de calcificação valvar e valvopatias, possibilitando melhores oportunidades de prevenção e tratamento, com consequente aumento de sobrevida e qualidade de vida."
-- **`four_pathway_conclusion_decomposition`** (`DECOMPOSITION`, priority `15`) → `identified_risk_factors = age_rrt_inflammation_shpt_composite_pathways` — **✓ Approved (1):** YPipe Auto-Review
+- **`composite_multifactor_cvc_susceptibility_verdict`** (`INFERENCE`, priority `20`) → `cvc_risk_verdict = elevated_risk` — **✓ Approved (1):** YPipe Auto-Review
+  - _Section:_ Conclusion:
+  > "Age, RRT, chronic inflammation, and secondary hyperparathyroidism promote calcium and phosphate deposition in the valves, making CKD patients more susceptible to CVC) Monitoring these parameters provides opportunities for prevention and treatment."
+- **`conclusion_primary_risk_factors_ckd_cvc`** (`INFERENCE`, priority `20`) → `elevated_risk_alert = primary_conclusion_risk_factor_cluster_active`
   - _Section:_ Conclusão
   > "Neste estudo, foram identificados diversos fatores de risco para o desenvolvimento de calcificação valvar em pacientes com DRC, sendo os principais a idade, estágios avançados da doença, duração da TRS, hipoalbuminemia, citocinas e outros agentes inflamatórios, além de produtos envolvidos no metabolismo do hiperparatireoidismo secundário."
-- **`monitoring_provides_prevention_treatment_opportunity`** (`NORMATIVE`, priority `17`) → `surveillance_recommendation = monitoring_parameters_enables_prevention_treatment`
-  - _Section:_ Conclusion:
-  > "Monitoring these parameters provides opportunities for prevention and treatment."
-- **`heterogeneity_meta_analytic_exploration_note`** (`CONSTRAINT`, priority `30`) → `risk_factor_alert = heterogeneity_limits_external_validity_meta_analysis_needed` — **✓ Approved (1):** YPipe Auto-Review
+- **`heterogeneity_meta_analysis_opportunity_constraint`** (`CONSTRAINT`, priority `30`) → `cvc_risk_verdict = heterogeneity_limits_external_validity`
   - _Section:_ Discussão (Part 2/2)
-  > "Esta heterogeneidade constitui uma limitação, visto que compromete a comparabilidade e validade externa dos achados."
-- **`age_above_76_5_severe_cvc_plytzanopoulou`** (`INFERENCE`, priority `20`) → `severity_classification = severe_cvc_age_gt_76_5_years`
-  - _Section:_ Summary of results / Table 3
-  > "Age >76.5 years (OR 9.56, IC95% 1,54–59,42, p= 0,015) e PCR>3,5 mg/dl (OR 9,26, IC95% 1,51–56,83), p=0,016) associados a CVC de alto grau."
-- **`crp_above_3_5_mgdl_severe_cvc_plytzanopoulou`** (`INFERENCE`, priority `20`) → `severity_classification = severe_cvc_crp_gt_3_5_mgdl`
-  - _Section:_ Summary of results / Table 3
-  > "Idade >76,5 anos (OR 9,56, IC95% 1,54–59,42, p= 0,015) e PCR>3,5 mg/dl (OR 9,26, IC95% 1,51–56,83), p=0,016) associados a CVC de alto grau."
-- **`serum_albumin_below_40_gdl_cvc_xiong`** (`INFERENCE`, priority `20`) → `identified_risk_factors = low_serum_albumin_lt_40_gdl_cvc_risk`
-  - _Section:_ Summary of results / Table 3
-  > "níveis baixos de albumina sérica (considerando albumina ≥ 40 g/L vs. < 40 g/L com OR = 0,54, IC95% 0,29-0,99 p=0,047)"
-- **`systolic_bp_rapid_as_progression_hoshina`** (`INFERENCE`, priority `20`) → `identified_risk_factors = elevated_sbp_rapid_as_progression_risk`
-  - _Section:_ Summary of results / Table 3
-  > "Pressão arterial sistólica (161 ± 21,5 mmHg, OR = 1,06, IC95% 1-1,11, p=0,04) e níveis séricos de cálcio (9,66 ± 1,05 mg/dl, OR = 6,08, IC95% 1,28-28,8, p=0,02)."
-- **`calcium_serum_rapid_as_progression_hoshina`** (`INFERENCE`, priority `20`) → `identified_risk_factors = elevated_ca_serum_rapid_as_progression`
-  - _Section:_ Summary of results / Table 3
-  > "níveis séricos de cálcio (9,66 ± 1,05 mg/dl, OR = 6,08, IC95% 1,28-28,8, p=0,02)"
-- **`osteoprotegerin_mvc_association_avila_diaz`** (`INFERENCE`, priority `20`) → `identified_risk_factors = osteoprotegerin_elevated_mvc_risk_pd`
-  - _Section:_ Summary of results / Table 3
-  > "CVM associada a idade (RR=1,051, IC95% 1,06-1,09, p=0,02), DM (RR=0,287, IC95% 0,1-0,8, p=0,01), osteoprotegerina (RR=1,15, IC95% 1,03-1,21, p=0,008), PTH (RR=0,41, IC95% 1,08-50,5, p=0,04) e PCR (RR=1,09, IC95% 1,04-1,19, p=0,04)."
-- **`fgf23_ckd_stage5_cvc_association_chen`** (`INFERENCE`, priority `20`) → `mineral_hormonal_status = fgf23_markedly_elevated_ckd5_cvc_risk`
-  - _Section:_ Summary of results / Table 2
-  > "CVC was associated with serum creatinine (CKD stage 5, 845.09 ± 334.18 μmol/L, p<0.05), FGF-23 (CKD stage 5, 1039.43 ± 214.83 pg/ml, p<0.05), and Klotho protein (CKD stages 2-3, 159.05 ± 27.53 U/L, p<0.05)."
-- **`pth_ckd_stage5_cvc_association_chen`** (`INFERENCE`, priority `20`) → `mineral_hormonal_status = pth_elevated_ckd5_secondary_hpt_active`
-  - _Section:_ Summary of results / Table 2
-  > "Patients in stage 5 had higher levels of Hb (90.52 ± 23.36 g/L, p<0.05), albumin (36.61 ± 4.37 g/L, p<0.05), osteocalcin (197.32 ± 78.88 ng/ml, p<0.05), PTH (392.40 ± 233.88 pg/ml, p=0.05), and bone-specific ALP (86.36 ± 18.18 U/L, p=0.05)"
-- **`bone_specific_alp_ckd5_cvc_association_chen`** (`INFERENCE`, priority `20`) → `identified_risk_factors = bone_specific_alp_elevated_ckd5_cvc`
-  - _Section:_ Summary of results / Table 2
-  > "bone-specific ALP (86.36 ± 18.18 U/L, p=0.05)"
-- **`gccs_gte_1_high_risk_cvc_guo`** (`INFERENCE`, priority `29`) → `cvc_risk_verdict = high_risk` — **✓ Approved (1):** YPipe Auto-Review
-  - _Section:_ Summary of results / Table 3
-  > "PA > 232 U/L and age > 60 years are determinants for high risk of CVC."
-- **`alp_gt_232_and_age_gt_60_composite_high_risk_guo`** (`INFERENCE`, priority `29`) → `cvc_risk_verdict = high_risk` — **✓ Approved (1):** YPipe Auto-Review
-  - _Section:_ Summary of results / Table 3
-  > "FA>232 U/L e idade > 60 anos são determinantes para alto risco de CVC."
-- **`mac_echo_dense_mass_gte_5mm_definition_usuku`** (`AXIOM`, priority `28`) → `severity_classification = mac_defined_echo_dense_mass_gte_5mm` — **✓ Approved (1):** YPipe Auto-Review
-  - _Section:_ Summary of results / Table 3
-  > "CAM, definida como massa ecodensa ≥ 5mm na junção do sulco atrioventricular e folheto posterior da valva mitral; ECO-2D."
-- **`coronary_risk_factor_burden_mac_progression_usuku`** (`INFERENCE`, priority `20`) → `identified_risk_factors = coronary_risk_burden_mac_progression_risk`
-  - _Section:_ Summary of results / Table 3
-  > "O número de fatores de risco coronariano (HAS, dislipidemia, tabagismo e DM) foi significativamente maior no grupo progressão da CAM do que no grupo não progressão (1,91 ± 0,83 vs. 1,18 ± 0,99; p=0,03) e houve associação entre ambos (OR = 2,67; IC95% 1,24–5,76; p=0,01)."
-- **`phosphate_gt_4_1_maclr_alamir`** (`INFERENCE`, priority `20`) → `identified_risk_factors = hyperphosphatemia_gt_4_1_maclr_risk` — **✓ Approved (1):** YPipe Auto-Review
-  - _Section:_ Summary of results / Table 2
-  > "MAC associated with GFR < 50mL/min/1.73m2 (ORa = 2.30, 95%CI 1.40-3.79), age > 55 years (OR = 4.01, 95%CI 2.55-6.32), phosphate > 4.1 mg/dL (OR = 3.33, 95%CI 1.37-8.09)"
-- **`homocysteine_elevated_moderate_severe_avc_guerraty`** (`INFERENCE`, priority `20`) → `identified_risk_factors = elevated_homocysteine_moderate_severe_avc`
-  - _Section:_ Summary of results / Table 2
-  > "total plasma homocysteine (14.17 ± 4.86 and 16.55 ± 7.06; p<0.0001)"
-- **`hba1c_elevated_moderate_severe_avc_guerraty`** (`INFERENCE`, priority `20`) → `identified_risk_factors = elevated_hba1c_moderate_severe_avc_risk`
-  - _Section:_ Summary of results / Table 2
-  > "HbA1c (6.73 ± 1.52% and 6.64 ± 1.36%; p<0.001)"
-- **`bmi_elevated_cvc_association_fox_guerraty`** (`INFERENCE`, priority `20`) → `identified_risk_factors = elevated_bmi_cvc_independent_risk_factor`
-  - _Section:_ Summary of results / Table 2
-  > "CVC associated with SAH (67%, p<0,01), DM (21%, p<0,05), total cholesterol/HDL (4.8 ± 1.8; p<0.01) and BMI (29.2 ± 5.2 Kg/2; p<0.001)"
-- **`tnf_alpha_elevated_mvc_avc_silva`** (`INFERENCE`, priority `20`) → `identified_risk_factors = elevated_tnf_alpha_mvc_avc_calcification`
-  - _Section:_ Summary of results / Table 2
-  > "MVC e AVC were associated with lower eGFR (p< 0.0001), GRP (p< 0.0001), Mg (p= 0.029 for MVC and p= 0.001 for AVC), and α-Klotho (p= 0.002), as well as higher levels of P (p= 0.001), PTH (p= 0.025 for MVC and p=0.030 for AVC), FGF-23 (p< 0.0001), and TNF-α (p=0.037)."
-- **`fgf23_high_levels_mvc_avc_silva`** (`INFERENCE`, priority `20`) → `mineral_hormonal_status = fgf23_high_levels_mvc_avc_risk_factor`
-  - _Section:_ Summary of results / Table 2
-  > "High levels of P were also identified as risk factors (for MVC, ORa = 1.078, 95% CI 1.0–1.612, p= 0.001; for AVC, ORa = 1.497, 95% CI 1.004-2.378, p= 0.002) and FGF-23 (for MVC, ORa = 1.209, 95% CI 1.099-1.619, p= 0.035; for AVC, ORa = 1.126, 95% CI 1.034-1.436, p= 0.011)."
-- **`serum_phosphate_high_mvc_avc_silva`** (`INFERENCE`, priority `20`) → `identified_risk_factors = high_phosphate_mvc_avc_independent_risk`
-  - _Section:_ Summary of results / Table 2
-  > "High levels of P were also identified as risk factors (for MVC, ORa = 1.078, 95% CI 1.0–1.612, p= 0.001; for AVC, ORa = 1.497, 95% CI 1.004-2.378, p= 0.002)"
-- **`wilkins_score_mvc_assessment_di_lullo`** (`INFERENCE`, priority `20`) → `severity_classification = mvc_wilkins_score_gte_2_moderate`
-  - _Section:_ Summary of results / Table 2
-  > "CVC by Wilkins score in 2D-ECHO | AVC and PTH (r2 = 0,212 p=0,03) and FGF-23 (r2 = 0,272; p=0.01). MVC score associated with serum calcium (r2 = 0,565; p=0.01)"
-- **`serum_calcium_mvc_score_association_di_lullo`** (`INFERENCE`, priority `20`) → `identified_risk_factors = elevated_serum_calcium_mvc_score_risk`
-  - _Section:_ Summary of results / Table 2
-  > "Escore de CVM associado ao cálcio sérico (r2 = 0,565; p=0,01)"
-- **`ct_agatston_score_quantifies_valve_calcification`** (`INFERENCE`, priority `20`) → `severity_classification = valve_calcification_confirmed_by_ct_agatston` — **✓ Approved (1):** YPipe Auto-Review
-  - _Section:_ Summary of results / Table 2
-  > "MAC in two CTs by the Agatston algorithm"
-- **`thirty_eight_risk_factors_total_decomposition`** (`DECOMPOSITION`, priority `15`) → `identified_risk_factors = multiple_cvc_risk_factors_concurrent_assessment` — **✓ Approved (1):** YPipe Auto-Review
+  > "Esta heterogeneidade constitui uma limitação, visto que compromete a comparabilidade e validade externa dos achados. Entretanto tal fator não invalida os achados da revisão sistemática."
+- **`results_confirms_no_hd_pd_difference_cvc`** (`AXIOM`, priority `25`) → `cvc_risk_verdict = no_modality_difference_cvc_risk` — **✓ Approved (1):** YPipe Auto-Review
+  - _Section:_ Results:
+  > "Both mitral and aortic valves were studied, and no differences were observed between hemodialysis and peritoneal dialysis."
+- **`results_strongest_cvc_associations_summary`** (`INFERENCE`, priority `20`) → `elevated_risk_alert = multi_factor_results_cluster_age_gfr_rrt` — **✓ Approved (1):** YPipe Auto-Review
+  - _Section:_ Results:
+  > "The factors most strongly associated with CVC were age >55 years, glomerular filtration rate <53 mL/min/1.73m2, renal replacement therapy (RRT) >20 months, hypoalbuminemia, C-reactive protein (CRP), serum levels of IL-6, TNF-α, parathyroid hormone, hyperphosphatemia, hypercalcemia, Ca × P product, and FGF-23 resulting from secondary hyperparathyroidism."
+- **`mineral_disorder_secondary_hpt_cvc_pathway_conclusion`** (`INFERENCE`, priority `20`) → `mineral_disorder_finding = secondary_hpt_promotes_ca_p_valve_deposition` — **✓ Approved (1):** YPipe Auto-Review
+  - _Section:_ Conclusion:
+  > "Age, RRT, chronic inflammation, and secondary hyperparathyroidism promote calcium and phosphate deposition in the valves, making CKD patients more susceptible to CVC) Monitoring these parameters provides opportunities for prevention and treatment."
+- **`chronic_inflammation_cvc_pathway_conclusion`** (`INFERENCE`, priority `20`) → `inflammatory_burden_finding = chronic_inflammation_promotes_valve_ca_p_deposition` — **✓ Approved (1):** YPipe Auto-Review
+  - _Section:_ Conclusion:
+  > "Age, RRT, chronic inflammation, and secondary hyperparathyroidism promote calcium and phosphate deposition in the valves, making CKD patients more susceptible to CVC) Monitoring these parameters provides opportunities for prevention and treatment."
+- **`gfr_78_subckd_cvc_association`** (`INFERENCE`, priority `20`) → `elevated_risk_alert = gfr_reduced_below_normal_cvc_risk`
   - _Section:_ Summary of results
-  > "A total of 38 risk factors for valvular calcification were identified."
-- **`ckd_stage5_advanced_cvc_prevalence_rong`** (`INFERENCE`, priority `20`) → `identified_risk_factors = ckd_stage5_dialysis_advanced_cvc_prevalence`
-  - _Section:_ Summary of results / Table 2
-  > "The group with CVC at more advanced stages of CKD (stage 5 under dialysis) showed a prevalence of 30.3% with CVC compared to 18.9% without CVC, p=0.048."
-- **`albumin_decrease_positive_predictor_cvc_plytzanopoulou`** (`INFERENCE`, priority `20`) → `risk_factor_alert = albumin_decrease_positive_cvc_predictor_auc_0_73`
-  - _Section:_ Summary of results
-  > "According to Plytzanopoulou et al., 18 this decrease is a positive predictor of CVC, with an AUC of 0.73, 95% CI 0.57–0.89, p=0.012."
-- **`crp_any_cvc_elevated_mean_5_5_rong`** (`INFERENCE`, priority `20`) → `identified_risk_factors = crp_gte_5_5_mg_l_any_cvc_association`
+  > "Fox et al. 22 reported an association with a GFR = 78 ± 25mL/min/1.73m2(p<0.001), a level considered reduced based on normal GFR values (90mL/min/1.73m2), 4 but above the cutoff value for determining CKD."
+- **`il6_elevated_specific_threshold_cvc`** (`INFERENCE`, priority `20`) → `inflammatory_burden_finding = il6_above_cvc_associated_range`
   - _Section:_ Summary of results
   > "Rong et al. 13 observed that patients with any CVC had higher CRP levels (mean value of 5.5, ranging from 0.5–16.35 mg/L, p=0.04)."
-- **`mineral_hormonal_factors_directly_positively_cvc`** (`DECOMPOSITION`, priority `15`) → `mineral_hormonal_status = mineral_hormonal_derangements_cvc_positive_association` — **✓ Approved (1):** YPipe Auto-Review
-  - _Section:_ Summary of results
-  > "Alterations in mineral and hormonal factors appeared frequently in the studies. Serum levels of phosphate, calcium, CaxP product, PTH, FGF-23 and the Klotho cofactor were directly and positively associated with CVC."
-- **`surveillance_recommended_when_multiple_risk_factors`** (`NORMATIVE`, priority `18`) → `surveillance_recommendation = echocardiographic_surveillance_recommended_multiple_risks`
+- **`alp_gt232_high_cvc_risk_determinant`** (`INFERENCE`, priority `20`) → `mineral_disorder_finding = alp_gt232_high_cvc_risk_determinant` — **✓ Approved (1):** YPipe Auto-Review
+  - _Section:_ Table 3 – Guo et al., 2020, China
+  > "PA > 232 U/L and age > 60 years are determinants for high risk of CVC."
+- **`alp_gt232_age_gt60_combined_high_risk`** (`INFERENCE`, priority `20`) → `cvc_risk_verdict = elevated_risk` — **✓ Approved (1):** YPipe Auto-Review
+  - _Section:_ Table 3 – Guo et al., 2020, China
+  > "PA > 232 U/L and age > 60 years are determinants for high risk of CVC."
+- **`serum_calcium_gte_2_11_cvc_association`** (`INFERENCE`, priority `20`) → `mineral_disorder_finding = serum_calcium_gte_2_11_cvc_risk` — **✓ Approved (1):** YPipe Auto-Review
+  - _Section:_ Table 3 – Xiong et al, 2022, China
+  > "serum calcium ≥ 2.11 mmol/L (OR = 2.04; 95% CI 1.01–4.12, p = 0.046) and pulse pressure > 72 mmHg (OR = 3,22, 95%CI 1.85-5.59, p<0.001) were independently associated with CVC"
+- **`pulse_pressure_gt72_cvc_independent`** (`INFERENCE`, priority `20`) → `elevated_risk_alert = pulse_pressure_gt72_cvc_independent_risk` — **✓ Approved (1):** YPipe Auto-Review
+  - _Section:_ Table 3 – Xiong et al, 2022, China
+  > "serum calcium ≥ 2.11 mmol/L (OR = 2.04; 95% CI 1.01–4.12, p = 0.046) and pulse pressure > 72 mmHg (OR = 3,22, 95%CI 1.85-5.59, p<0.001) were independently associated with CVC"
+- **`crp_gt3_5_mg_dl_severe_cvc`** (`INFERENCE`, priority `20`) → `inflammatory_burden_finding = crp_gt3_5_mg_dl_severe_cvc_associated` — **✓ Approved (1):** YPipe Auto-Review
+  - _Section:_ Table 3 – Plytzanopoulou et al., 2020, Greece
+  > "Age >76.5 years (OR 9.56, 95% CI 1.54–59.42, p=0.015) and CRP >3.5 mg/dL (OR 9.26, 95% CI 1.51–56.83), p=0.016) are associated with severe CVC"
+- **`age_gt76_5_severe_cvc_association`** (`INFERENCE`, priority `20`) → `elevated_risk_alert = age_gt76_5_severe_cvc_or_9_56` — **✓ Approved (1):** YPipe Auto-Review
+  - _Section:_ Table 3 – Plytzanopoulou et al., 2020, Greece
+  > "Age >76.5 years (OR 9.56, 95% CI 1.54–59.42, p=0.015) and CRP >3.5 mg/dL (OR 9.26, 95% CI 1.51–56.83), p=0.016) are associated with severe CVC"
+- **`smoking_current_cvc_independent_risk`** (`INFERENCE`, priority `20`) → `elevated_risk_alert = smoking_current_aor_4_57_cvc_risk` — **✓ Approved (1):** YPipe Auto-Review
+  - _Section:_ Table 3 – Engole et al., 2020, Democratic Republic of the Congo
+  > "Age > 60 years (aOR = 4.48; 95%CI 1.67-30.10, p=0.003), smoking (aOR=4.57; 95%CI 1.15-13.36, p=0.016), P levels (aOR=2.17; 95%CI 1.83-5.65, p=0.012) and hypertension (aOR=3.963, 95%CI 1.24–15.7, p=0.014) were independently associated with CVC"
+- **`hypertension_cvc_independent_risk`** (`INFERENCE`, priority `20`) → `elevated_risk_alert = hypertension_aor_3_96_cvc_independent_risk` — **✓ Approved (1):** YPipe Auto-Review
+  - _Section:_ Table 3 – Engole et al., 2020, Democratic Republic of the Congo
+  > "Age > 60 years (aOR = 4.48; 95%CI 1.67-30.10, p=0.003), smoking (aOR=4.57; 95%CI 1.15-13.36, p=0.016), P levels (aOR=2.17; 95%CI 1.83-5.65, p=0.012) and hypertension (aOR=3.963, 95%CI 1.24–15.7, p=0.014) were independently associated with CVC"
+- **`diabetes_mvc_association`** (`INFERENCE`, priority `20`) → `elevated_risk_alert = diabetes_mvc_cvc_association_risk`
+  - _Section:_ Table 3 – Sayarlioglu et al, 2013, Turkey
+  > "DM was associated with MVC (16.3%, p=0.02)."
+- **`diabetes_cvc_xiong_association`** (`INFERENCE`, priority `20`) → `elevated_risk_alert = diabetes_or_1_81_cvc_xiong_association`
+  - _Section:_ Table 3 – Xiong et al, 2022, China
+  > "HD duration ≥ 36 months (OR = 2.25; 95% CI 1.26–4.02, p=0.006), DM (OR = 1.81; 95% CI 1.04–4.12, p=0.037)"
+- **`sbp_gt140_aortic_stenosis_progression`** (`INFERENCE`, priority `20`) → `monitoring_recommendation = sbp_elevated_aortic_stenosis_progression_risk`
+  - _Section:_ Table 3 – Hoshina et al., 2011, Japan
+  > "Systolic blood pressure (161 ± 21.5 mmHg, OR = 1.06, 95%CI 1-1.11, p=0,04) and calcium serum levels (9.66 ± 1.05 md/dL, OR = 6.08, 95%CI 1.28-28.8, p=0,02)."
+- **`calcium_serum_mg_dl_avc_association`** (`INFERENCE`, priority `20`) → `mineral_disorder_finding = calcium_serum_mg_dl_avc_or_6_08`
+  - _Section:_ Table 3 – Hoshina et al., 2011, Japan
+  > "Systolic blood pressure (161 ± 21.5 mmHg, OR = 1.06, 95%CI 1-1.11, p=0,04) and calcium serum levels (9.66 ± 1.05 md/dL, OR = 6.08, 95%CI 1.28-28.8, p=0,02)."
+- **`grp_low_independent_mvc_avc_risk`** (`INFERENCE`, priority `20`) → `mineral_disorder_finding = grp_low_independent_mvc_avc_risk_factor` — **✓ Approved (1):** YPipe Auto-Review
+  - _Section:_ Table 2 – Silva et al., 2022, Portugal
+  > "low levels of GRP were identified as an independent risk factor for MVC (ORa = 0.268, 95% CI 0.101–0.725, p= 0.005; aPR = 0.750; 95% CI 0.456–0.976; p= 0.024) and AVC (ORa = 0.202, 95% CI 0.109–0.401, p= 0.022; aPR = 0.813; 95% CI 0.113–0.937; p< 0.0001)."
+- **`fgf23_high_mvc_avc_risk_factor`** (`INFERENCE`, priority `20`) → `mineral_disorder_finding = fgf23_elevated_mvc_avc_independent_risk` — **✓ Approved (1):** YPipe Auto-Review
+  - _Section:_ Table 2 – Silva et al., 2022, Portugal
+  > "High levels of P were also identified as risk factors (for MVC, ORa = 1.078, 95% CI 1.0–1.612, p= 0.001; for AVC, ORa = 1.497, 95% CI 1.004–2.378, p= 0.002) and FGF-23 (for MVC, ORa = 1.209, 95% CI 1.099–1.619, p= 0.035; for AVC, ORa = 1.126, 95% CI 1.034–1.436, p= 0.011)."
+- **`phosphate_high_mvc_avc_risk_silva`** (`INFERENCE`, priority `20`) → `mineral_disorder_finding = phosphate_high_mvc_avc_independent_risk` — **✓ Approved (1):** YPipe Auto-Review
+  - _Section:_ Table 2 – Silva et al., 2022, Portugal
+  > "High levels of P were also identified as risk factors (for MVC, ORa = 1.078, 95% CI 1.0–1.612, p= 0.001; for AVC, ORa = 1.497, 95% CI 1.004–2.378, p= 0.002)"
+- **`ca_p_product_mvc_fernandez_association`** (`EQUATION`, priority `23`) → `mineral_disorder_finding = ca_p_product_mvc_or_1_03_fernandez`
+  - _Section:_ Table 2 – Fernandez et al., 2021, Spain
+  > "MVC associated with age (OR = 1.05. 95%CI 1.03-1.08), peripheral vascular disease (OR = 4.22, 95%CI 1.53-13.12) and Ca x P product (OR = 1.03, 95%CI 1.01-1.05)."
+- **`phosphate_gt4_1_mvc_alamir`** (`INFERENCE`, priority `20`) → `mineral_disorder_finding = phosphate_gt4_1_mvc_or_3_33_alamir` — **✓ Approved (1):** YPipe Auto-Review
+  - _Section:_ Table 2 – Alamir et al, 2015, USA
+  > "MAC associated with GFR < 50mL/min/1.73m2 (ORa = 2.30, 95%CI 1.40-3.79), age > 55 years (OR = 4.01, 95%CI 2.55-6.32), phosphate > 4.1 mg/dL (OR = 3.33, 95%CI 1.37-8.09)"
+- **`coronary_risk_factors_mac_progression`** (`INFERENCE`, priority `20`) → `monitoring_recommendation = coronary_risk_factors_mac_progression_surveillance`
+  - _Section:_ Table 3 – Usuku et al, 2019, Japan
+  > "The number of coronary risk factors (SAH, dyslipidemia, smoking, and DM) was significantly higher in the MAC progression group compared to the non-progression group (1.91 ± 0.83 vs. 1.18 ± 0.99; p=0.03) and an association was noted between them (OR = 2.67, 95% CI 1.24–5.76; p=0.01)."
+- **`ckd_stage5_mineral_markers_cvc`** (`INFERENCE`, priority `20`) → `mineral_disorder_finding = ckd_stage5_elevated_mineral_markers_cvc`
+  - _Section:_ Table 2 – Chen et al., 2021, China
+  > "Patients in stage 5 had higher levels of Hb (90.52 ± 23.36 g/L, p<0.05), albumin (36.61 ± 4.37 g/L, p<0.05), osteocalcin (197.32 ± 78.88 ng/ml, p<0.05), PTH (392.40 ± 233.88 pg/ml, p=0.05), and bone-specific ALP (86.36 ± 18.18 U/L, p<0.05), along with lower corrected serum calcium levels (2.06 ± 0.15 mmol/L, p<0.05)"
+- **`pth_correlates_avc_mvcscore_dilullo`** (`INFERENCE`, priority `20`) → `mineral_disorder_finding = pth_correlates_avc_mvcscore_dilullo`
+  - _Section:_ Table 2 – Di Lullo et al., 2015, Italy
+  > "AVC and PTH (r2 = 0,212 p=0,03) and FGF-23 (r2 = 0,272; p=0,01). MVC score associated with serum calcium (r2 = 0,565; p=0,01)"
+- **`fgf23_correlates_avc_mvcscore_dilullo`** (`INFERENCE`, priority `20`) → `mineral_disorder_finding = fgf23_correlates_avc_mvcscore_dilullo`
+  - _Section:_ Table 2 – Di Lullo et al., 2015, Italy
+  > "AVC and PTH (r2 = 0,212 p=0,03) and FGF-23 (r2 = 0,272; p=0,01). MVC score associated with serum calcium (r2 = 0,565; p=0,01)"
+- **`phosphate_tian_pd_cvc_or_2_569`** (`INFERENCE`, priority `20`) → `mineral_disorder_finding = phosphate_pd_cvc_or_2_569_tian` — **✓ Approved (1):** YPipe Auto-Review
+  - _Section:_ Table 3 – Tian et al, 2016, China
+  > "CVC associated with chronic PD (OR=1.039, 95%CI 1.004-1.075, p=0,03), serum P (OR=2.569, 95%CI 1.227-5.377, p=0,01), decreased serum albumin (OR albumin =0.935, 95%CI 0.877-0.997, p=0,01)"
+- **`calcium_avc_ikee_or_2_16`** (`INFERENCE`, priority `20`) → `mineral_disorder_finding = calcium_avc_or_2_16_ikee_hd_patient`
+  - _Section:_ Table 3 – Ikee et al, 2010, Japan
+  > "Calcium associated with AVC (OR = 2,16, IC95% 1,05-4,44, p=0,03)"
+- **`albumin_lt40_g_l_cvc_xiong`** (`INFERENCE`, priority `20`) → `elevated_risk_alert = albumin_lt40_g_l_cvc_or_0_54_xiong`
+  - _Section:_ Table 3 – Xiong et al, 2022, China
+  > "low serum albumin levels (considering albumin ≥ 40 g/L vs < 40 g/L, OR = 0.54; 95% CI 0.29–0.99, p=0.047)"
+- **`exclude_alternative_valvular_etiology_section6`** (`CONSTRAINT`, priority `30`) → `cvc_risk_verdict = excluded_non_ckd_valvular_etiology` — **✓ Approved (1):** YPipe Auto-Review
   - _Section:_ Summary of results
   > "A total of 38 risk factors for valvular calcification were identified. Table 2 summarizes studies that evaluated risk factors in patients with CKD in general."
-- **`no_major_cvc_thresholds_met_section6_fallthrough`** (`INFERENCE`, priority `10`) → `cvc_risk_verdict = low_risk_no_major_thresholds_met`
+- **`no_major_cvc_risk_factors_section6_fallthrough`** (`INFERENCE`, priority `10`) → `cvc_risk_verdict = baseline_risk_no_major_factors_section6`
   - _Section:_ Summary of results
-  > "Some studies did not establish a reference value."
-- **`gfr_45_to_50_cvc_association_threshold_discussion`** (`INFERENCE`, priority `20`) → `identified_risk_factors = gfr_45_to_50_cvc_association_threshold`
+  > "Some studies did not establish a reference value. 11 , 14 , 16 – 18"
+- **`aging_similarly_affects_mvc_avc`** (`INFERENCE`, priority `20`) → `elevated_risk_alert = aging_equally_affects_mvc_and_avc` — **✓ Approved (1):** YPipe Auto-Review
   - _Section:_ Discussion (Part 1/2)
-  > "In this systematic review, studies showed an association between GFR and CVC starting at 45-50 mL/min/1.73m2."
-- **`hd_chronicity_19_6_months_to_13_4_years_cvc_range`** (`INFERENCE`, priority `20`) → `identified_risk_factors = hd_chronicity_19_6_months_to_13_4_years_cvc`
+  > "The results were similar in studies that separately calculated the likelihood of MVC and AVC, allowing the conclusion that aging similarly affects both valves, consistent with other studies."
+- **`gfr_persistence_3months_ckd_criterion`** (`AXIOM`, priority `28`) → `mineral_disorder_finding = ckd_confirmed_gfr_below_60_persistent_3mo` — **✓ Approved (1):** YPipe Auto-Review
   - _Section:_ Discussion (Part 1/2)
-  > "Most studies investigated the possibility of an association between the chronicity of HD and CVC, 16 , 19 , 21 , 24 and the duration varied between 19.6 months and 13.4 years."
-- **`dialysis_valvular_stress_mechanism_blood_flow_turbulence`** (`INFERENCE`, priority `20`) → `identified_risk_factors = dialysis_valvular_stress_blood_flow_turbulence`
-  - _Section:_ Discussion (Part 1/2)
-  > "London et al. 31 stated that dialysis mechanisms promote a repetitive cycle of valvular stress due to blood flow speed and the degree of turbulence."
-- **`hypoalbuminemia_lt_3_5_gdl_cvc_rrt_patients`** (`INFERENCE`, priority `20`) → `identified_risk_factors = hypoalbuminemia_lt_3_5_gdl_cvc_rrt` — **✓ Approved (1):** YPipe Auto-Review
-  - _Section:_ Discussion (Part 1/2)
-  > "This systematic review observed an association between low serum albumin levels (<3.5 g/dL) and CVC in patients undergoing RRT."
-- **`hypoalbuminemia_multifactorial_etiology_hd_decomposition`** (`DECOMPOSITION`, priority `15`) → `identified_risk_factors = hypoalbuminemia_acidosis_inflammation_hemodilution_membrane`
+  > "The progressive and irreversible reduction of GFR, persisting for at least three months and at levels below 60 mL/min/1.73m2, 2 was one of the criteria for diagnosing CKD."
+- **`metabolic_acidosis_contributes_hypoalbuminemia_hd`** (`INFERENCE`, priority `20`) → `mineral_disorder_finding = metabolic_acidosis_reduces_albumin_synthesis_hd`
   - _Section:_ Discussion (Part 1/2)
   > "Santos et al. 34 concluded that, beyond malnutrition, factors such as reduced synthesis rate due to metabolic acidosis, inflammation, insufficient protein intake, hemodilution, and the type of membrane used in RRT (especially when sterilized with sodium hypochlorite) contribute to the reduction of serum albumin in patients on HD."
-- **`endothelial_dysfunction_atherosclerosis_cytokines_cvc_pathway`** (`INFERENCE`, priority `20`) → `identified_risk_factors = endothelial_dysfunction_atherosclerosis_cytokine_cvc`
+- **`endothelial_dysfunction_atherosclerosis_cvc_explanation`** (`INFERENCE`, priority `20`) → `inflammatory_burden_finding = endothelial_dysfunction_atherosclerosis_cvc_pathway`
   - _Section:_ Discussion (Part 1/2)
   > "Endothelial dysfunction and atherosclerosis secondary to the action of acute-phase proteins and inflammatory cytokines could also explain CVC."
-- **`chronic_inflammation_late_ckd_calcification_origin_atherosclerotic`** (`INFERENCE`, priority `20`) → `identified_risk_factors = chronic_inflammation_late_ckd_cvc_atherosclerotic_origin`
+- **`calcitriol_conversion_increases_ca_p_absorption`** (`AXIOM`, priority `26`) → `mineral_disorder_finding = calcitriol_conversion_increases_intestinal_ca_p_absorption` — **✓ Approved (1):** YPipe Auto-Review
   - _Section:_ Discussion (Part 1/2)
-  > "It is well known that inflammation is common in the later stages of CKD and that the calcification process originates mainly in areas under chronic inflammation, as observed in the genesis of atherosclerotic plaques."
-- **`shpt_nephron_loss_phosphate_excretion_impairment_cascade`** (`DECOMPOSITION`, priority `15`) → `mineral_hormonal_status = shpt_nephron_loss_phosphate_ca_complex_cascade`
-  - _Section:_ Discussion (Part 1/2)
-  > "In CKD, the loss of nephrons impairs the kidney's ability to excrete phosphates, leading to increased formation of calcium-phosphate complexes."
-- **`pth_reabsorption_bone_kidney_serum_calcium_rise`** (`DECOMPOSITION`, priority `15`) → `mineral_hormonal_status = pth_bone_kidney_reabsorption_extracellular_ca_deposition`
-  - _Section:_ Discussion (Part 1/2)
-  > "However, PTH raises serum calcium by stimulating reabsorption from bones and kidneys. Concurrently, the conversion of vitamin D to calcitriol further increases intestinal absorption of both ions. These disorders ultimately result in extracellular calcium deposition."
-- **`secondary_hpt_ckd_related_cvc_development`** (`INFERENCE`, priority `20`) → `mineral_hormonal_status = secondary_hyperparathyroidism_ckd_cvc_related`
-  - _Section:_ Discussion (Part 1/2)
-  > "Secondary hyperparathyroidism due to CKD appears to be related to the development of CVC."
-- **`age_degenerative_valvular_calcification_non_ckd_prevalence`** (`INFERENCE`, priority `20`) → `identified_risk_factors = age_degenerative_valvular_calcification_traditional_cv_risk`
-  - _Section:_ Discussion (Part 1/2)
-  > "Even in patients without CKD, age is relevant to the development of valvular calcification of degenerative etiology, with a prevalence of 10% in the elderly population, 30 and is also a traditional risk factor for other cardiovascular conditions."
-- **`hypoalbuminemia_independent_cv_event_mortality_predictor_ckd`** (`INFERENCE`, priority `20`) → `risk_factor_alert = hypoalbuminemia_independent_cv_mortality_inflammation_predictor`
-  - _Section:_ Discussion (Part 1/2)
-  > "Extrapolating beyond CVC, hypoalbuminemia is a well-known independent predictor of cardiovascular events in general, as well as mortality and chronic systemic inflammation in CKD."
-- **`wang_pd_cvc_malnourished_lower_albumin_prevalence_gradient`** (`INFERENCE`, priority `20`) → `identified_risk_factors = pd_cvc_malnourished_lower_albumin_prevalence_gradient`
+  > "Concurrently, the conversion of vitamin D to calcitriol further increases intestinal absorption of both ions."
+- **`albumin_cvc_dose_response_pd_patients`** (`INFERENCE`, priority `20`) → `elevated_risk_alert = lower_albumin_higher_cvc_prevalence_pd`
   - _Section:_ Discussion (Part 1/2)
   > "Wang et al. 35 observed that patients with CVC undergoing PD were significantly more malnourished and had lower serum albumin levels compared to those without CVC, and the prevalence of CVC was higher as albumin levels decreased."
-- **`three_inflammatory_markers_cvc_crp_il6_tnf_alpha`** (`DECOMPOSITION`, priority `15`) → `identified_risk_factors = three_inflammatory_markers_crp_il6_tnf_alpha_cvc`
+- **`only_crp_reported_in_rrt_inflammatory_markers`** (`INFERENCE`, priority `20`) → `inflammatory_burden_finding = crp_only_inflammatory_marker_confirmed_in_rrt`
   - _Section:_ Discussion (Part 1/2)
   > "In this systematic review, three markers were associated with CVC – CRP, IL-6, and TNF-α, with only the first also reported in patients undergoing RRT."
-- **`fgf23_hypercalcemia_shpt_indicators_cvc_systematic_review`** (`INFERENCE`, priority `20`) → `mineral_hormonal_status = fgf23_hypercalcemia_shpt_indicators_cvc_associated`
-  - _Section:_ Discussion (Part 1/2)
-  > "Hypercalcemia and elevated levels of FGF-23 have also been studied in CKD patients. In this systematic review, these indicators were associated with CVC."
-- **`conclusion_four_pathway_composite_decomposition`** (`DECOMPOSITION`, priority `15`) → `identified_risk_factors = age_rrt_inflammation_shpt_composite_pathways` — **✓ Approved (1):** YPipe Auto-Review
+- **`monitoring_enables_early_cvc_identification`** (`NORMATIVE`, priority `18`) → `monitoring_recommendation = regular_surveillance_early_cvc_identification_indicated` — **✓ Approved (1):** YPipe Auto-Review
+  - _Section:_ Discussion (Part 2/2)
+  > "Regular monitoring and vigilance of these parameters in clinical practice can enable the early identification of CKD patients at risk of valvular calcification and valvular diseases, allowing better opportunities for prevention and treatment, ultimately leading to increased survival and improved quality of life."
+- **`monitoring_survival_quality_of_life_benefit`** (`NORMATIVE`, priority `17`) → `monitoring_recommendation = surveillance_improves_survival_quality_of_life`
+  - _Section:_ Discussion (Part 2/2)
+  > "Regular monitoring and vigilance of these parameters in clinical practice can enable the early identification of CKD patients at risk of valvular calcification and valvular diseases, allowing better opportunities for prevention and treatment, ultimately leading to increased survival and improved quality of life."
+- **`heterogeneity_does_not_invalidate_findings`** (`CONSTRAINT`, priority `30`) → `cvc_risk_verdict = heterogeneity_does_not_invalidate_review_findings` — **✓ Approved (1):** YPipe Auto-Review
+  - _Section:_ Discussion (Part 2/2)
+  > "This heterogeneity constitutes a limitation as it compromises the comparability and external validity of the findings. However, this does not invalidate the findings of the systematic review."
+- **`random_effects_meta_analysis_future_direction`** (`NORMATIVE`, priority `16`) → `cvc_risk_verdict = heterogeneity_explored_via_random_effects_meta_analysis`
+  - _Section:_ Discussion (Part 2/2)
+  > "The heterogeneity of the results obtained can be explored through appropriate statistical analyses, such as random-effects models in meta-analyses, presenting an opportunity for new investigations and providing directions for future research."
+- **`conclusion_composite_cvc_risk_verdict`** (`INFERENCE`, priority `20`) → `cvc_risk_verdict = elevated_risk_conclusion_confirmed` — **✓ Approved (1):** YPipe Auto-Review
   - _Section:_ Conclusion / Section 34 / Extracted Figure & Algorithm Captions
-  > "The main ones were age, advanced stages of the disease, duration of RRT, hypoalbuminemia, cytokines and other inflammatory agents, as well as products involved in the metabolism of secondary hyperparathyroidism."
-- **`hypertension_independent_cvc_risk_fox_engole`** (`INFERENCE`, priority `20`) → `identified_risk_factors = hypertension_independent_cvc_risk_factor` — **✓ Approved (1):** YPipe Auto-Review
-  - _Section:_ Table 2 / Table 3
-  > "CVC associada a HAS (67%, p<0,01)"
-- **`smoking_independent_cvc_risk_engole`** (`INFERENCE`, priority `20`) → `identified_risk_factors = smoking_independent_cvc_risk_factor` — **✓ Approved (1):** YPipe Auto-Review
-  - _Section:_ Table 3
-  > "smoking (aOR=4.57; 95%CI 1.15-13.36, p=0.016)"
+  > "This study identified several risk factors for the development of valvular calcification in patients with CKD. The main ones were age, advanced stages of the disease, duration of RRT, hypoalbuminemia, cytokines and other inflammatory agents, as well as products involved in the metabolism of secondary hyperparathyroidism."
+- **`conclusion_monitoring_recommendation_confirmed`** (`NORMATIVE`, priority `18`) → `monitoring_recommendation = conclusion_surveillance_indicated_ckd_cvc`
+  - _Section:_ Conclusion / Section 34 / Extracted Figure & Algorithm Captions
+  > "This study identified several risk factors for the development of valvular calcification in patients with CKD. The main ones were age, advanced stages of the disease, duration of RRT, hypoalbuminemia, cytokines and other inflammatory agents, as well as products involved in the metabolism of secondary hyperparathyroidism."
+- **`conclusion_baseline_fallthrough_no_major_factors`** (`INFERENCE`, priority `10`) → `cvc_risk_verdict = baseline_risk_no_major_factors_conclusion`
+  - _Section:_ Conclusion / Section 34 / Extracted Figure & Algorithm Captions
+  > "This study identified several risk factors for the development of valvular calcification in patients with CKD. The main ones were age, advanced stages of the disease, duration of RRT, hypoalbuminemia, cytokines and other inflammatory agents, as well as products involved in the metabolism of secondary hyperparathyroidism."
+- **`serum_creatinine_ckd5_cvc_association`** (`INFERENCE`, priority `20`) → `mineral_disorder_finding = serum_creatinine_elevated_ckd5_cvc_association` — **✓ Approved (1):** YPipe Auto-Review
+  - _Section:_ Table 2 – Chen et al., 2021, China
+  > "CVC associada creatinina sérica (DRC5, 845,09 ± 334,18 umol/L, p<0,05)"
+- **`peripheral_vascular_disease_mvc_risk`** (`INFERENCE`, priority `20`) → `elevated_risk_alert = peripheral_vascular_disease_mvc_or_4_22_cvc_risk` — **✓ Approved (1):** YPipe Auto-Review
+  - _Section:_ Table 2 – Fernández et al., 2021, Spain
+  > "CVM associada a idade (OR = 1,05. IC95% 1,03-1,08), doença vascular periférica (OR = 4,22, IC95% 1,53-13,12) e produto Ca x P (OR = 1,03, IC95% 1,01-1,05)"
+- **`carotid_plaque_area_avc_risk`** (`INFERENCE`, priority `20`) → `elevated_risk_alert = carotid_plaque_area_avc_or_3_10_cvc_risk` — **✓ Approved (1):** YPipe Auto-Review
+  - _Section:_ Table 2 – Fernández et al., 2021, Spain
+  > "CVA associada a idade (OR = 1,10, IC95%1,05-1,15), níveis de P (OR = 1,64, IC95% 1,16-2,42), aterosclerose e maior área total de placa carotídea (OR = 3,10, IC95% 1,18-8,80)"
+- **`hba1c_elevated_avc_severity_association`** (`INFERENCE`, priority `20`) → `elevated_risk_alert = hba1c_elevated_avc_severity_independent_association` — **✓ Approved (1):** YPipe Auto-Review
+  - _Section:_ Table 2 – Guerraty et al., 2015, USA
+  > "Associação independente entre CVA moderada/grave e idade (respectivamente, 62,26 ± 7,9 e 66,53 ± 7 p<0,001), IMC (31,73 e 31,72, p<0,0007), CA (105,01 ± 15,53 e 106,81 ± 14,31, p<0,001), PAS (127,75 ± 21,99 e 132,28±21,21, p <0,001), hipercolesterolemia (463/90% e 401 94%, p<0,001), HbA1c (6,73 ± 1,52% e 6,64 ± 1,36%, p<0,001)"
+- **`serum_magnesium_low_mvc_avc_risk`** (`INFERENCE`, priority `20`) → `mineral_disorder_finding = serum_magnesium_low_independent_mvc_avc_risk_factor` — **✓ Approved (1):** YPipe Auto-Review
+  - _Section:_ Table 2 – Silva et al., 2022, Portugal
+  > "O mesmo para baixos níveis de Mg e CVM (ORa = 0,747, IC95% 0,263-0,921, p= 0,003; aPR = 0,762; IC95% 0,256–0,963; p = 0,02) e CVA (ORa = 0,580, IC95% 0,173-0,948, p= 0,008; aPR = 0,809; IC95% 0,391–0,974; p= 0,006)."
+- **`osteoprotegerin_mvc_avc_risk_pd_patient`** (`INFERENCE`, priority `20`) → `mineral_disorder_finding = osteoprotegerin_rr_1_15_mvc_avc_risk_pd_patient` — **✓ Approved (1):** YPipe Auto-Review
+  - _Section:_ Table 3 – Avila-Díaz et al., 2013, Mexico
+  > "CVM associada a idade (RR=1,051, IC95% 1,06-1,09, p=0,02), DM (RR=0,287, IC95% 0,1-0,8, p=0,01), osteoprotegerina (RR=1,15, IC95% 1,03-1,21, p=0,008), PTH (RR=0,41, IC95% 1,08-50,5, p=0,04) e PCR (RR=1,09, IC95% 1,04-1,19, p=0,04). iPTH (RR = 2.002, IC95% 1,052–3,81, p<0,034) para CVA."
 
 ## Ontology, Taxonomies & Grounded Concepts
 
 ### Domain Taxonomies (`yp:DomainTaxonomy`)
 
-- **`medical/renal/chronic_kidney_disease`** (parent: `medical`) · `schema:MedicalEntity` — Specialty focused on progressive and irreversible loss of kidney function, staging CKD 1-5, and managing complications including mineral-bone disorder and cardiovascular disease.
-- **`medical/cardiovascular/valvular_heart_disease`** (parent: `medical`) · `schema:MedicalEntity` — Specialty addressing structural and functional valve abnormalities including calcification, stenosis, and regurgitation of cardiac valves.
-- **`medical/endocrine/hyperparathyroidism`** (parent: `medical`) · `schema:MedicalEntity` — Specialty addressing parathyroid gland dysfunction including primary, secondary, and tertiary hyperparathyroidism and its systemic consequences.
-- **`medical/renal/mineral_metabolism`** (parent: `medical`) · `schema:MedicalEntity` — Sub-specialty addressing calcium-phosphate homeostasis, bone-mineral disorder, and CKD-MBD.
+- **`medical/renal/chronic_kidney_disease`** (parent: `medical`) · `schema:MedicalEntity` — Specialty concerned with progressive and irreversible loss of kidney function, its complications including valvular calcification, mineral bone disorder, and cardiovascular mortality.
+- **`medical/cardiovascular/valvular_heart_disease`** (parent: `medical`) · `schema:MedicalEntity` — Specialty focused on valvular abnormalities including calcification of mitral and aortic valves, aortic stenosis, and related morbidity and mortality markers.
+- **`medical/endocrine/secondary_hyperparathyroidism`** (parent: `medical`) · `schema:MedicalEntity` — Sub-specialty addressing parathyroid gland dysregulation secondary to CKD-driven phosphate retention, PTH overproduction, and consequent calcium-phosphate metabolic derangements.
+- **`medical/renal/mineral_metabolism`** (parent: `medical`) · `schema:MedicalEntity` — Domain covering calcium-phosphorus homeostasis, FGF-23, Klotho, GRP, PTH, and their roles in CKD-mineral and bone disorder and vascular/valvular calcification.
 
-### Grounded Entities (Top 25 of 81)
+### Grounded Entities (Top 25 of 67)
 
 | Entity ID | Label | Broader (`skos:broader`) | Verified External Codes / Links |
 | --- | --- | --- | --- |
-| `cardiac_valve_calcification` | Cardiac Valve Calcification | `heart_valve_disease` | `mesh:D006349`, `mesh:D065660`, `wd:Q140532602` |
-| `chronic_kidney_disease` | Chronic Kidney Disease | — | `mesh:D051436`, `wd:Q1054718` |
-| `secondary_hyperparathyroidism` | Secondary Hyperparathyroidism | `hyperparathyroidism` | `mesh:D006962`, `icd10:E21.1`, `wd:Q3622611` |
-| `renal_replacement_therapy` | Renal Replacement Therapy | — | `wd:Q50815312` |
+| `chronic_kidney_disease` | Chronic Kidney Disease | — | `mesh:D051436`, `mesh:D007674`, `wd:Q1054718` |
+| `cardiac_valve_calcification` | Cardiac Valve Calcification | `chronic_kidney_disease` | `mesh:D006349`, `mesh:D002114`, `mesh:D065650`, `wd:Q140532602` |
+| `secondary_hyperparathyroidism` | Secondary Hyperparathyroidism | `chronic_kidney_disease` | `mesh:D006962`, `icd10:E21.1`, `wd:Q3622611` |
+| `mitral_valve_calcification` | Mitral Valve Calcification | `cardiac_valve_calcification` | — |
+| `aortic_valve_calcification` | Aortic Valve Calcification | `cardiac_valve_calcification` | `wd:Q431852` |
 | `hemodialysis` | Hemodialysis | `renal_replacement_therapy` | `wd:Q391744` |
 | `peritoneal_dialysis` | Peritoneal Dialysis | `renal_replacement_therapy` | `wd:Q1756474` |
-| `fibroblast_growth_factor_23` | Fibroblast Growth Factor 23 | — | `wd:Q14897899` |
+| `renal_replacement_therapy` | Renal Replacement Therapy | — | `wd:Q50815312` |
+| `hyperphosphatemia` | Hyperphosphatemia | `secondary_hyperparathyroidism` | `wd:Q1641062` |
+| `hypercalcemia` | Hypercalcemia | `secondary_hyperparathyroidism` | `mesh:D006934`, `sctid:66931009`, `wd:Q1474877` |
+| `hypoalbuminemia` | Hypoalbuminemia | `chronic_kidney_disease` | — |
+| `chronic_inflammation` | Chronic Inflammation in CKD | `chronic_kidney_disease` | `wd:Q7663815` |
+| `calcinosis` | Calcinosis | — | `mesh:D002114`, `wd:Q239027` |
+| `calcium_phosphate_metabolism_disorder` | Calcium-Phosphate Metabolism Disorder | — | — |
 | `parathyroid_hormone` | Parathyroid Hormone | — | `mesh:D010281`, `wd:Q202476` |
+| `fibroblast_growth_factor_23` | Fibroblast Growth Factor 23 | — | `wd:Q14897899` |
 | `c_reactive_protein` | C-Reactive Protein | — | `wd:Q422766` |
-| `interleukin_6` | Interleukin-6 | — | `wd:Q24724988` |
+| `interleukin_6` | Interleukin-6 | — | `mesh:D015850`, `wd:Q24724988` |
 | `tumor_necrosis_factor_alpha` | Tumor Necrosis Factor Alpha | — | `wd:Q18032037` |
-| `calcium_phosphate_product` | Calcium × Phosphate Product | — | — |
-| `mitral_valve` | Mitral Valve | `heart_valve` | `wd:Q369939` |
-| `aortic_valve` | Aortic Valve | `heart_valve` | `wd:Q616071` |
-| `chronic_inflammation` | Chronic Inflammation | — | — |
-| `fgf23_entity` | Fibroblast Growth Factor 23 | — | `wd:Q14897899` |
-| `pth_entity` | Parathyroid Hormone | — | `mesh:D010281`, `wd:Q202476` |
-| `crp_entity` | C-Reactive Protein | — | `wd:Q422766` |
-| `il6_entity` | Interleukin-6 | — | `wd:Q24724988` |
-| `tnf_alpha_entity` | Tumor Necrosis Factor Alpha | — | `wd:Q18032037` |
-| `hyperphosphatemia` | Hyperphosphatemia | — | `wd:Q1641062` |
-| `hypercalcemia` | Hypercalcemia | — | `mesh:D006934`, `sctid:66931009`, `wd:Q1474877` |
-| `hypoalbuminemia` | Hypoalbuminemia | — | — |
-| `fgf23` | Fibroblast Growth Factor 23 | — | `wd:Q14897899` |
-| `pth` | Parathyroid Hormone | — | `mesh:D010281`, `wd:Q202476` |
+| `glomerular_filtration_rate` | Glomerular Filtration Rate | — | `mesh:D005919`, `wd:Q1542839` |
+| `systematic_review_methodology` | Systematic Review Methodology | — | `wd:Q15733154` |
+| `newcastle_ottawa_scale` | Newcastle-Ottawa Scale | `systematic_review_methodology` | `wd:Q3046943` |
+| `strobe_guidelines` | STROBE Guidelines | `systematic_review_methodology` | `wd:Q7623265` |
+| `charms_pf_checklist` | CHARMS-PF Checklist | `systematic_review_methodology` | — |
+| `nephron_loss_phosphate_retention` | Nephron Loss Leading to Phosphate Retention | `chronic_kidney_disease` | — |
 
 ## Module Files
 
@@ -501,20 +495,20 @@ A 80-year-old CKD patient on hemodialysis for 42 months presents with GFR of 40 
 
 ### What age threshold is most strongly associated with cardiac valve calcification in CKD patients?
 
-Age >55 years is the most frequently cited cutoff, with OR=4.01 (95% CI 2.55-6.32) per Alamir et al. Studies also report associations above 60 years (Engole et al., Guo et al.) and 70 years (Rong et al.).
+Age >55 years is the most frequently cited cutoff, with OR=4.01 (95%CI 2.55–6.32) per Alamir et al. Multiple studies also report associations above 60 years and 70 years.
 
-### At what glomerular filtration rate level does valvular calcification risk increase in CKD?
+### At what GFR level does valvular calcification risk become significant in CKD?
 
-GFR <50 mL/min/1.73m² (Alamir et al., ORa=2.30) or <45 mL/min/1.73m² (Asselbergs et al., OR=1.15). The review's abstract cites <53 mL/min/1.73m² as the aggregate threshold.
+Studies show association starting at GFR <50 mL/min/1.73m² (Alamir et al., ORa=2.30) or <45 mL/min/1.73m² (Asselbergs et al., OR=1.15). The CKD diagnostic criterion itself uses GFR <60 mL/min/1.73m².
 
-### What serum albumin level predicts cardiac valve calcification in dialysis patients?
+### Which mineral and hormonal markers are associated with valve calcification in CKD?
 
-Serum albumin <3.5 g/dL is associated with CVC in patients undergoing RRT. Plytzanopoulou et al. reported AUC=0.73 (95% CI 0.57-0.89, p=0.012) as a positive predictor.
+Serum phosphate >4.1 mg/dL (OR=3.33, 95%CI 1.37–8.09 per Alamir et al.), along with elevated Ca×P product, PTH, FGF-23, and hypercalcemia are all independently associated with CVC through secondary hyperparathyroidism mechanisms.
 
-### How long must peritoneal dialysis be administered before valvular calcification risk increases?
+### How long does renal replacement therapy need to be before it increases valve calcification risk?
 
-Per Tian et al., PD duration >20 months (OR=1.039, 95% CI 1.004-1.075, p=0.03). For HD, Xiong et al. found ≥36 months (OR=2.25, 95% CI 1.26-4.02, p=0.006).
+RRT duration >20 months (Tian et al., PD: OR=1.039), HD ≥36 months (Xiong et al., OR=2.25), and longer dialysis tenure (Usuku et al.: 13.4 vs 7.7 years) are all significantly associated with CVC. No difference was found between HD and PD modalities overall.
 
 ## Index Terms & Topics
 
-`neuro-symbolic AI` · `neurosymbolic AI` · `YPipe` · `ypipe.com` · `Sovereign AI Platform` · `YPipe Manifold Engine` · `local-first AI` · `on-premise AI` · `deterministic AI rules` · `verifiable AI` · `knowledge graph reasoning` · `Clinical and Laboratory Predictors for the Development of Heart Valve Diseases in Chronic Kidney Disease: A Systematic Review` · `medical/renal/chronic kidney disease` · `research article` · `PMID 40929418` · `10.36660/abc.20240222` · `cardiac valve calcification` · `chronic kidney disease` · `secondary hyperparathyroidism` · `glomerular filtration rate` · `renal replacement therapy` · `hypoalbuminemia` · `C-reactive protein` · `FGF-23` · `calcium-phosphate metabolism` · `valvulopathy risk factors` · `patient age` · `gfr` · `rrt duration months` · `serum albumin` · `crp` · `il6` · `cvc risk verdict` · `identified risk factors` · `risk factor alert` · `severity classification`
+`neuro-symbolic AI` · `neurosymbolic AI` · `YPipe` · `ypipe.com` · `Sovereign AI Platform` · `YPipe Manifold Engine` · `local-first AI` · `on-premise AI` · `deterministic AI rules` · `verifiable AI` · `knowledge graph reasoning` · `Clinical and Laboratory Predictors for the Development of Heart Valve Diseases in Chronic Kidney Disease: A Systematic Review` · `medical/renal/chronic kidney disease` · `research article` · `PMID 40929418` · `10.36660/abc.20240222` · `cardiac valve calcification` · `chronic kidney disease` · `secondary hyperparathyroidism` · `glomerular filtration rate` · `hyperphosphatemia` · `FGF-23` · `C-reactive protein` · `hypoalbuminemia` · `renal replacement therapy` · `valvular heart disease` · `calcium-phosphate metabolism` · `parathyroid hormone` · `age years` · `gfr` · `rrt duration months` · `serum albumin` · `crp` · `serum phosphate` · `cvc risk verdict` · `elevated risk alert` · `mineral disorder finding` · `inflammatory burden finding`
